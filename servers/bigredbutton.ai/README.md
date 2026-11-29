@@ -6,7 +6,7 @@ Observed by the [MCP Drift Observatory](../../README.md). We record what this se
 
 | Endpoint | Tools | Hash | Declared since |
 |---|---|---|---|
-| `https://bigredbutton.ai/api/mcp` | 3 | [`b235aab62389`](2bd0b518c9a318a73c48.json) | 2026-11-26 |
+| `https://bigredbutton.ai/api/mcp` | 3 | [`87c852bc3405`](2bd0b518c9a318a73c48.json) | 2026-11-29 |
 
 ## Tools at `https://bigredbutton.ai/api/mcp`
 
@@ -16,7 +16,7 @@ Observed by the [MCP Drift Observatory](../../README.md). We record what this se
 
 ## Changes
 
-- None observed since we started watching.
+- 2026-11-29: [field changed](../../deltas/2026-11-29/2bd0b518c9a318a73c48.json): `1 field(s) changed`
 
 ## Check it from your agent
 

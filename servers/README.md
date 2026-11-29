@@ -33,7 +33,7 @@ Every crawl's changes across all servers, on Telegram: https://t.me/mcp_drift_al
 - [agents.avasis.ai](agents.avasis.ai/) (5 tools)
 - [agentsec.kernora.ai](agentsec.kernora.ai/) (2 tools)
 - [agentsindex.ai](agentsindex.ai/) (11 tools)
-- [agentsrank.ai](agentsrank.ai/) (33 tools)
+- [agentsrank.ai](agentsrank.ai/) (34 tools)
 - [ai-akari.ai](ai-akari.ai/) (7 tools)
 - [aibotoffice.ai](aibotoffice.ai/) (26 tools)
 - [aient.ai](aient.ai/) (2 tools)

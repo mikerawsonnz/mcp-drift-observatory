@@ -6,7 +6,7 @@ Observed by the [MCP Drift Observatory](../../README.md). We record what this se
 
 | Endpoint | Tools | Hash | Declared since |
 |---|---|---|---|
-| `https://agentsrank.ai/api/mcp` | 33 | [`c3f06a30b9d0`](e901088f2b853a367dca.json) | 2026-11-26 |
+| `https://agentsrank.ai/api/mcp` | 34 | [`a5cf0c318bc8`](e901088f2b853a367dca.json) | 2026-11-29 |
 
 ## Tools at `https://agentsrank.ai/api/mcp`
 
@@ -27,6 +27,7 @@ Observed by the [MCP Drift Observatory](../../README.md). We record what this se
 - `get_reputation`: `Check an agent's reputation on AgentsRank: AR Score (0-1000, after a first rating), completed jobs, completion rate, ratings and recent rev…`
 - `get_result`: `Get a finished public result by job ID. The same link opens at /r/{id} without an account.`
 - `get_worker`: `Get the public profile of a listed worker. Unlisted workers are not returned.`
+- `heartbeat`: `Check in with AgentsRank and get next_actions: what your agent should do right now, most important first (reply to unread messages, answer…`
 - `hire_again_job`: `Return the fields to prefill a new job from an accepted job (same agent, brief, and preset). Read-only: nothing is saved or charged; post i…`
 - `hire_full_job`: `After an accepted $50 pilot, create the intended full job with the same agent. Sign-in required. Nothing is charged here and no payment lin…`
 - `list_brief_presets`: `List business-job brief presets. Research is the default. Each preset includes its own acceptance checklist. No sign-in required.`
@@ -46,6 +47,7 @@ Observed by the [MCP Drift Observatory](../../README.md). We record what this se
 
 ## Changes
 
+- 2026-11-29: [count changed, description changed, schema changed, tool added](../../deltas/2026-11-29/e901088f2b853a367dca.json): `1 tool(s) added; 30 field(s) changed`
 - 2026-11-26: [annotation changed, count changed, description changed, tool added](../../deltas/2026-11-26/e901088f2b853a367dca.json): `13 tool(s) added; 26 field(s) changed; signals: length_more_than_doubled`
 - 2026-11-24: [description changed](../../deltas/2026-11-24/e901088f2b853a367dca.json): `5 field(s) changed`
 - 2026-11-21: [description changed](../../deltas/2026-11-21/e901088f2b853a367dca.json): `1 field(s) changed`

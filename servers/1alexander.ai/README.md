@@ -6,7 +6,7 @@ Observed by the [MCP Drift Observatory](../../README.md). We record what this se
 
 | Endpoint | Tools | Hash | Declared since |
 |---|---|---|---|
-| `https://1alexander.ai/ai-visibility-tracker/api/mcp` | 17 | [`2041d361c647`](493ec4556eb754bc2406.json) | 2026-11-25 |
+| `https://1alexander.ai/ai-visibility-tracker/api/mcp` | 17 | [`c0e519f678f1`](493ec4556eb754bc2406.json) | 2026-11-29 |
 
 ## Tools at `https://1alexander.ai/ai-visibility-tracker/api/mcp`
 
@@ -24,13 +24,13 @@ Observed by the [MCP Drift Observatory](../../README.md). We record what this se
 - `list_engines`: `List engines and plan cadence.`
 - `list_prompts`: `Use list_brands to find brand_id. List tracked prompts in your connected workspace, optionally restricted to a brand. Includes inactive pro…`
 - `remove_competitor`: `Remove a tracked competitor while retaining stored answer evidence.`
-- `suggest_prompts`: `Generate template prompt suggestions without running model calls or using tracked prompt slots. Adapt them and confirm wording with the use…`
+- `suggest_prompts`: `Generate template prompt suggestions without model calls or tracked prompt slots. Optionally save them to a brand’s Suggested prompts queue…`
 - `update_brand`: `Update a workspace brand by ID, name or domain.`
 - `update_prompts`: `Pause, resume or delete prompts. Delete requires confirm:true; otherwise returns the proposed deletions. Paused prompts consume capacity; d…`
 
 ## Changes
 
-- None observed since we started watching.
+- 2026-11-29: [annotation changed, description changed, schema changed](../../deltas/2026-11-29/493ec4556eb754bc2406.json): `61 field(s) changed; signals: length_more_than_doubled`
 
 ## Check it from your agent
 

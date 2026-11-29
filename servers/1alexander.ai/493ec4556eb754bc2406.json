@@ -1,8 +1,8 @@
 {
   "canon_version": "1",
-  "full_hash": "2041d361c647b7f9300a608c87ec0f15bed6a1ba5435ce3939106b447fef711a",
+  "full_hash": "c0e519f678f128642d0c927af005b1f51699c66aea3beddf79729c9dc5899259",
   "name": "ai.1alexander/ai-visibility-tracker",
-  "observed_at": "2026-11-25T02:02:13.669967Z",
+  "observed_at": "2026-11-29T02:02:40.144137Z",
   "sources": [
     "official"
   ],
@@ -409,6 +409,7 @@
               "gemini",
               "perplexity",
               "google_aio",
+              "google_ai_mode",
               "grok"
             ],
             "type": "string"
@@ -484,10 +485,49 @@
           },
           "per_prompt": {
             "items": {
-              "additionalProperties": {},
-              "propertyNames": {
-                "type": "string"
+              "additionalProperties": false,
+              "properties": {
+                "prompt_id": {
+                  "type": "string"
+                },
+                "weeks": {
+                  "items": {
+                    "additionalProperties": {},
+                    "properties": {
+                      "ai_visibility_score": {
+                        "minimum": 0,
+                        "type": "number"
+                      },
+                      "ai_visibility_score_per_answer": {
+                        "maximum": 100,
+                        "minimum": 0,
+                        "type": "number"
+                      },
+                      "top_1_mention_rate": {
+                        "maximum": 1,
+                        "minimum": 0,
+                        "type": "number"
+                      },
+                      "top_3_mention_rate": {
+                        "maximum": 1,
+                        "minimum": 0,
+                        "type": "number"
+                      }
+                    },
+                    "required": [
+                      "ai_visibility_score",
+                      "ai_visibility_score_per_answer",
+                      "top_1_mention_rate",
+                      "top_3_mention_rate"
+                    ],
+                    "type": "object"
+                  },
+                  "type": "array"
+                }
               },
+              "required": [
+                "weeks"
+              ],
               "type": "object"
             },
             "type": "array"
@@ -636,9 +676,33 @@
           "weeks": {
             "items": {
               "additionalProperties": {},
-              "propertyNames": {
-                "type": "string"
+              "properties": {
+                "ai_visibility_score": {
+                  "minimum": 0,
+                  "type": "number"
+                },
+                "ai_visibility_score_per_answer": {
+                  "maximum": 100,
+                  "minimum": 0,
+                  "type": "number"
+                },
+                "top_1_mention_rate": {
+                  "maximum": 1,
+                  "minimum": 0,
+                  "type": "number"
+                },
+                "top_3_mention_rate": {
+                  "maximum": 1,
+                  "minimum": 0,
+                  "type": "number"
+                }
               },
+              "required": [
+                "ai_visibility_score",
+                "ai_visibility_score_per_answer",
+                "top_1_mention_rate",
+                "top_3_mention_rate"
+              ],
               "type": "object"
             },
             "type": "array"
@@ -690,6 +754,7 @@
               "gemini",
               "perplexity",
               "google_aio",
+              "google_ai_mode",
               "grok"
             ],
             "type": "string"
@@ -877,9 +942,30 @@
         "properties": {
           "account": {
             "additionalProperties": {},
-            "propertyNames": {
-              "type": "string"
+            "properties": {
+              "email": {
+                "type": "string"
+              },
+              "workspace": {
+                "additionalProperties": false,
+                "properties": {
+                  "id": {
+                    "type": "string"
+                  },
+                  "name": {
+                    "type": "string"
+                  }
+                },
+                "required": [
+                  "id",
+                  "name"
+                ],
+                "type": "object"
+              }
             },
+            "required": [
+              "workspace"
+            ],
             "type": "object"
           },
           "error": {
@@ -1329,9 +1415,9 @@
         "destructiveHint": false,
         "idempotentHint": true,
         "openWorldHint": false,
-        "readOnlyHint": true
+        "readOnlyHint": false
       },
-      "description": "Generate template prompt suggestions without running model calls or using tracked prompt slots. Adapt them and confirm wording with the user before adding.",
+      "description": "Generate template prompt suggestions without model calls or tracked prompt slots. Optionally save them to a brand’s Suggested prompts queue with mcp:write.",
       "execution": {
         "taskSupport": "forbidden"
       },
@@ -1354,6 +1440,12 @@
             "description": "Name of the brand the prompts are for.",
             "maxLength": 100,
             "minLength": 1,
+            "type": "string"
+          },
+          "save_to_brand_id": {
+            "description": "Save to this brand UUID for review. Requires mcp:write.",
+            "format": "uuid",
+            "pattern": "^([0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[1-8][0-9a-fA-F]{3}-[89abAB][0-9a-fA-F]{3}-[0-9a-fA-F]{12}|00000000-0000-0000-0000-000000000000|ffffffff-ffff-ffff-ffff-ffffffffffff)$",
             "type": "string"
           },
           "sells": {
@@ -1387,6 +1479,11 @@
           },
           "message": {
             "type": "string"
+          },
+          "queued": {
+            "maximum": 9007199254740991,
+            "minimum": 0,
+            "type": "integer"
           },
           "scope": {
             "type": "string"
@@ -1688,6 +1785,7 @@
               "gemini",
               "perplexity",
               "google_aio",
+              "google_ai_mode",
               "grok"
             ],
             "type": "string"

@@ -5,24 +5,21 @@ servers: what tools each one **declared**, byte-exactly, and when that declarati
 
 One commit per crawl cycle. A change to a server's tool surface appears as a diff.
 
-## Latest crawl: 2026-11-28 02:02 UTC
+## Latest crawl: 2026-11-29 02:02 UTC
 
-12 of 270 observable servers changed their declared tools. Attempted 305: 270 observable, 24 auth-walled, 11 unreachable, 0 blocked.
+9 of 275 observable servers changed their declared tools. Attempted 305: 275 observable, 24 auth-walled, 4 unreachable, 2 blocked.
 
-- [ad.pantheon/mcp](deltas/2026-11-28/c385e5b261a52bf286e2.json): count changed, description changed, schema changed, tool removed; 1 tool(s) removed; 3 field(s) changed
-- [ae.brainy/brainy-48](deltas/2026-11-28/469089a5676175c4aa62.json): count changed, tool added; 1 tool(s) added
-- [ae.mrk/dubai-property](deltas/2026-11-28/bb43c026bcc1ebed4e48.json): annotation changed, description changed, field changed; 44 field(s) changed
-- [ai.agentapigate/amazon-product-walmart-shopify-ecommerce-mcp](deltas/2026-11-28/db2d4296f359addb82c6.json): description changed, schema changed; 5 field(s) changed
-- [ai.agenticfabricationnetwork/ufp](deltas/2026-11-28/db3010688319f7ebe01c.json): description changed; 3 field(s) changed
-- [ai.ahel/ahel](deltas/2026-11-28/f81cefdfba92e36c524a.json): description changed, schema changed; 3 field(s) changed
-- [ai.alphabazaar/arena](deltas/2026-11-28/9edc0fb290126b4b5256.json): description changed; 2 field(s) changed; signals: length_more_than_doubled
-- [ai.augmap/maps](deltas/2026-11-28/84a4400d881dca99e201.json): count changed, description changed, schema changed, tool added; 1 tool(s) added; 17 field(s) changed
-- [ai.azquo/azquo](deltas/2026-11-28/a27acba80c8350153e96.json): count changed, description changed, tool added; 5 tool(s) added; 3 field(s) changed; signals: credential_shaped_string_introduced **(notable)**
-- [ai.beatra/beatra](deltas/2026-11-28/4f93d616eb97e76f800a.json): description changed, schema changed; 10 field(s) changed; signals: length_more_than_doubled
-- [ai.betslipdoctor/mcp](deltas/2026-11-28/f29327f2a9147dd897c0.json): description changed; 1 field(s) changed
-- [ai.bittuitive.api/bittuitive](deltas/2026-11-28/c0c8c3bdf1cbda3c2fcd.json): description changed, schema changed; 10 field(s) changed
+- [ai.1alexander/ai-visibility-tracker](deltas/2026-11-29/493ec4556eb754bc2406.json): annotation changed, description changed, schema changed; 61 field(s) changed; signals: length_more_than_doubled
+- [ai.agentapigate/amazon-product-walmart-shopify-ecommerce-mcp](deltas/2026-11-29/db2d4296f359addb82c6.json): description changed; 1 field(s) changed
+- [ai.agentlookups/groundtruth](deltas/2026-11-29/e4737c6c08d0e753c7d6.json): description changed; 1 field(s) changed
+- [ai.agentsrank/agentsrank](deltas/2026-11-29/e901088f2b853a367dca.json): count changed, description changed, schema changed, tool added; 1 tool(s) added; 30 field(s) changed
+- [ai.agilex.service/docs](deltas/2026-11-29/4f9bb92e8706287aa594.json): description changed; 2 field(s) changed; signals: imperative_language_introduced **(notable)**
+- [ai.betslipdoctor/mcp](deltas/2026-11-29/f29327f2a9147dd897c0.json): description changed; 6 field(s) changed
+- [ai.bigredbutton/local-services](deltas/2026-11-29/2bd0b518c9a318a73c48.json): field changed; 1 field(s) changed
+- [ai.bowmark/bowmark](deltas/2026-11-29/5f2d24be930573ed8878.json): description changed; 1 field(s) changed
+- [ai.bowmark/bowmark](deltas/2026-11-29/e742a173e323c903336e.json): description changed; 1 field(s) changed
 
-Changes per day: [2026-11-22](deltas/2026-11-22/) 6, [2026-11-23](deltas/2026-11-23/) 8, [2026-11-24](deltas/2026-11-24/) 3, [2026-11-25](deltas/2026-11-25/) 10, [2026-11-26](deltas/2026-11-26/) 15, [2026-11-27](deltas/2026-11-27/) 8, [2026-11-28](deltas/2026-11-28/) 12
+Changes per day: [2026-11-23](deltas/2026-11-23/) 8, [2026-11-24](deltas/2026-11-24/) 3, [2026-11-25](deltas/2026-11-25/) 10, [2026-11-26](deltas/2026-11-26/) 15, [2026-11-27](deltas/2026-11-27/) 8, [2026-11-28](deltas/2026-11-28/) 12, [2026-11-29](deltas/2026-11-29/) 9
 
 ## What this is
 
