@@ -1,12 +1,12 @@
 {
   "canon_version": "1",
-  "full_hash": "ffc8c2b700714724366c129f62711be9551e48cf99d2f48f93320d016a7bddca",
+  "full_hash": "98ca76d4df4e9683cdabcda511991995fd4ac63db3276ed47fb9758b09a7d5f3",
   "name": "ai.bettershell/resume-builder",
-  "observed_at": "2026-11-27T02:02:49.431737Z",
+  "observed_at": "2026-11-30T02:02:20.061523Z",
   "sources": [
     "official"
   ],
-  "tool_count": 13,
+  "tool_count": 16,
   "tools": [
     {
       "_meta": {
@@ -1168,9 +1168,46 @@
         "readOnlyHint": false,
         "title": "Save to the profile"
       },
-      "description": "Saves what the person tells you to save to their BetterShell profile, in their own words: lines under a job, project or activity, a new entry, or skills. Nothing already there is repeated. Use it only for what they asked to save; every résumé BetterShell makes after can use it.",
+      "description": "Saves what the person tells you to save to their BetterShell profile, in their own words: lines under a job, project or activity, a new entry, an earlier title at the same employer, their education, skills, courses, a section such as certifications, languages or awards, or contact details they haven't saved yet. Nothing already there is repeated or overwritten. Use it only for what they asked to save; every résumé BetterShell makes after can use it.",
       "inputSchema": {
         "properties": {
+          "contact": {
+            "description": "Their contact details, as they give them.",
+            "properties": {
+              "email": {
+                "description": "Email address.",
+                "type": "string"
+              },
+              "linkedin": {
+                "description": "LinkedIn URL.",
+                "type": "string"
+              },
+              "location": {
+                "description": "City, e.g. Denver, CO.",
+                "type": "string"
+              },
+              "name": {
+                "description": "Full name.",
+                "type": "string"
+              },
+              "phone": {
+                "description": "Phone number.",
+                "type": "string"
+              },
+              "website": {
+                "description": "Personal website or portfolio URL.",
+                "type": "string"
+              }
+            },
+            "type": "object"
+          },
+          "courses": {
+            "description": "Relevant courses to add.",
+            "items": {
+              "type": "string"
+            },
+            "type": "array"
+          },
           "entries": {
             "items": {
               "properties": {
@@ -1182,23 +1219,34 @@
                   "description": "An entry already in the profile, by its id (get_profile lists them).",
                   "type": "string"
                 },
+                "field": {
+                  "description": "For education, the field of study (e.g. 'Economics').",
+                  "type": "string"
+                },
+                "gpa": {
+                  "description": "For education, the GPA, if they give it.",
+                  "type": "string"
+                },
                 "kind": {
+                  "description": "earlier_title: a title they held before at the job entry_id names (a promotion).",
                   "enum": [
                     "job",
                     "project",
-                    "activity"
+                    "activity",
+                    "education",
+                    "earlier_title"
                   ],
                   "type": "string"
                 },
                 "lines": {
-                  "description": "What they did, in their own words, one line each.",
+                  "description": "What they did, in their own words, one line each (not for education).",
                   "items": {
                     "type": "string"
                   },
                   "type": "array"
                 },
                 "organization": {
-                  "description": "Employer or organization, for a new entry.",
+                  "description": "Employer or organization, for a new entry; for education, the school.",
                   "type": "string"
                 },
                 "start": {
@@ -1206,10 +1254,34 @@
                   "type": "string"
                 },
                 "title": {
-                  "description": "Job title, project name or role, for a new entry.",
+                  "description": "Job title, project name or role, for a new entry; for education, the degree (e.g. 'B.S.').",
                   "type": "string"
                 }
               },
+              "type": "object"
+            },
+            "type": "array"
+          },
+          "sections": {
+            "description": "Lines under a section of their own, e.g. Certifications, Languages, Awards.",
+            "items": {
+              "properties": {
+                "lines": {
+                  "description": "Its lines, one each, e.g. 'Spanish (fluent)'.",
+                  "items": {
+                    "type": "string"
+                  },
+                  "type": "array"
+                },
+                "title": {
+                  "description": "The section's heading.",
+                  "type": "string"
+                }
+              },
+              "required": [
+                "title",
+                "lines"
+              ],
               "type": "object"
             },
             "type": "array"
@@ -1234,6 +1306,182 @@
         }
       ],
       "title": "Save to the profile"
+    },
+    {
+      "_meta": {
+        "openai/toolInvocation/invoked": "Changed your profile",
+        "openai/toolInvocation/invoking": "Changing your profile…",
+        "securitySchemes": [
+          {
+            "scopes": [
+              "email"
+            ],
+            "type": "oauth2"
+          }
+        ]
+      },
+      "annotations": {
+        "destructiveHint": true,
+        "idempotentHint": false,
+        "openWorldHint": false,
+        "readOnlyHint": false,
+        "title": "Change the saved profile"
+      },
+      "description": "Changes or takes off what the person asks in their saved BetterShell profile: rewords a line in their words, takes off a line, a job, an earlier title, a project, activity or degree, a skill, a course or a section's line, fixes an entry's title, organization or dates, or corrects a contact detail. get_profile gives the ids. Use it only for what they asked to change, and never add a number or a result they didn't say. Résumés already made keep their own lines.",
+      "inputSchema": {
+        "properties": {
+          "changes": {
+            "description": "Lines to reword or take off, by id.",
+            "items": {
+              "properties": {
+                "line_id": {
+                  "description": "The line's id.",
+                  "type": "string"
+                },
+                "remove": {
+                  "description": "True to take the line off.",
+                  "type": "boolean"
+                },
+                "text": {
+                  "description": "Its new text, in their words.",
+                  "type": "string"
+                }
+              },
+              "required": [
+                "line_id"
+              ],
+              "type": "object"
+            },
+            "type": "array"
+          },
+          "contact": {
+            "description": "Their contact details, as they give them.",
+            "properties": {
+              "email": {
+                "description": "Email address.",
+                "type": "string"
+              },
+              "linkedin": {
+                "description": "LinkedIn URL.",
+                "type": "string"
+              },
+              "location": {
+                "description": "City, e.g. Denver, CO.",
+                "type": "string"
+              },
+              "name": {
+                "description": "Full name.",
+                "type": "string"
+              },
+              "phone": {
+                "description": "Phone number.",
+                "type": "string"
+              },
+              "website": {
+                "description": "Personal website or portfolio URL.",
+                "type": "string"
+              }
+            },
+            "type": "object"
+          },
+          "entries": {
+            "description": "Entries to fix or take off, by id. Fields left out stay as they are.",
+            "items": {
+              "properties": {
+                "end": {
+                  "description": "As written on the résumé, e.g. 'Mar 2022', '2020' or 'Present'.",
+                  "type": "string"
+                },
+                "entry_id": {
+                  "description": "The entry's id.",
+                  "type": "string"
+                },
+                "field": {
+                  "description": "For education, the field of study.",
+                  "type": "string"
+                },
+                "gpa": {
+                  "description": "For education, the GPA.",
+                  "type": "string"
+                },
+                "organization": {
+                  "description": "Employer or organization; for education, the school.",
+                  "type": "string"
+                },
+                "remove": {
+                  "description": "True to take the whole entry off.",
+                  "type": "boolean"
+                },
+                "start": {
+                  "description": "As written on the résumé, e.g. 'Mar 2022', '2020' or 'Present'.",
+                  "type": "string"
+                },
+                "title": {
+                  "description": "Job title, project name or role; for education, the degree.",
+                  "type": "string"
+                }
+              },
+              "required": [
+                "entry_id"
+              ],
+              "type": "object"
+            },
+            "type": "array"
+          },
+          "remove_courses": {
+            "description": "Courses to take off, as get_profile lists them.",
+            "items": {
+              "type": "string"
+            },
+            "type": "array"
+          },
+          "remove_skills": {
+            "description": "Skills to take off, as get_profile lists them.",
+            "items": {
+              "type": "string"
+            },
+            "type": "array"
+          },
+          "sections": {
+            "description": "A section to take off, or lines to take off it, by its heading.",
+            "items": {
+              "properties": {
+                "remove": {
+                  "description": "True to take the whole section off.",
+                  "type": "boolean"
+                },
+                "remove_lines": {
+                  "description": "Its lines to take off, as get_profile lists them.",
+                  "items": {
+                    "type": "string"
+                  },
+                  "type": "array"
+                },
+                "title": {
+                  "description": "The section's heading, as get_profile lists it.",
+                  "type": "string"
+                }
+              },
+              "required": [
+                "title"
+              ],
+              "type": "object"
+            },
+            "type": "array"
+          }
+        },
+        "type": "object"
+      },
+      "name": "edit_profile",
+      "securitySchemes": [
+        {
+          "scopes": [
+            "email"
+          ],
+          "type": "oauth2"
+        }
+      ],
+      "title": "Change the saved profile"
     },
     {
       "_meta": {
@@ -1347,6 +1595,136 @@
         }
       ],
       "title": "Record an application's news"
+    },
+    {
+      "_meta": {
+        "openai/toolInvocation/invoked": "Added",
+        "openai/toolInvocation/invoking": "Adding it…",
+        "securitySchemes": [
+          {
+            "scopes": [
+              "email"
+            ],
+            "type": "oauth2"
+          }
+        ]
+      },
+      "annotations": {
+        "destructiveHint": false,
+        "idempotentHint": false,
+        "openWorldHint": false,
+        "readOnlyHint": false,
+        "title": "Add an application"
+      },
+      "description": "Saves an application the person made some other way (their own résumé, an employer's site, a referral) to their job search in BetterShell, so it is counted and followed up with the rest. Résumés BetterShell makes are saved as applications already. Use it when they tell you they applied somewhere.",
+      "inputSchema": {
+        "properties": {
+          "applied_on": {
+            "description": "The day they applied, as YYYY-MM-DD, if not today.",
+            "type": "string"
+          },
+          "company": {
+            "description": "The company.",
+            "type": "string"
+          },
+          "description": {
+            "description": "The posting's text, if they shared it.",
+            "type": "string"
+          },
+          "link": {
+            "description": "Link to the posting, if they have it.",
+            "type": "string"
+          },
+          "notes": {
+            "description": "Anything they want kept with it, in their words.",
+            "type": "string"
+          },
+          "round": {
+            "description": "The interview round, for an interview.",
+            "type": "integer"
+          },
+          "stage": {
+            "enum": [
+              "applied",
+              "phone_screen",
+              "interview",
+              "offer",
+              "rejected",
+              "withdrawn",
+              "not_applied"
+            ],
+            "type": "string"
+          },
+          "title": {
+            "description": "The job title.",
+            "type": "string"
+          }
+        },
+        "required": [
+          "company",
+          "title"
+        ],
+        "type": "object"
+      },
+      "name": "add_application",
+      "securitySchemes": [
+        {
+          "scopes": [
+            "email"
+          ],
+          "type": "oauth2"
+        }
+      ],
+      "title": "Add an application"
+    },
+    {
+      "_meta": {
+        "openai/toolInvocation/invoked": "Removed",
+        "openai/toolInvocation/invoking": "Removing it…",
+        "securitySchemes": [
+          {
+            "scopes": [
+              "email"
+            ],
+            "type": "oauth2"
+          }
+        ]
+      },
+      "annotations": {
+        "destructiveHint": true,
+        "idempotentHint": false,
+        "openWorldHint": false,
+        "readOnlyHint": false,
+        "title": "Remove an application"
+      },
+      "description": "Takes an application off the person's job search in BetterShell when they ask: saved by mistake, saved twice, or one they never sent. Its saved résumé goes with it. Confirm which one before you call it.",
+      "inputSchema": {
+        "properties": {
+          "application_id": {
+            "description": "The application's id, from list_applications.",
+            "type": "string"
+          },
+          "company": {
+            "description": "Or the company, when there is one application there.",
+            "type": "string"
+          },
+          "title": {
+            "description": "The job title, to tell two at one company apart.",
+            "type": "string"
+          }
+        },
+        "type": "object"
+      },
+      "name": "remove_application",
+      "securitySchemes": [
+        {
+          "scopes": [
+            "email"
+          ],
+          "type": "oauth2"
+        }
+      ],
+      "title": "Remove an application"
     },
     {
       "_meta": {

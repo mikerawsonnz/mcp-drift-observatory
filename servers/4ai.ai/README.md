@@ -6,7 +6,7 @@ Observed by the [MCP Drift Observatory](../../README.md). We record what this se
 
 | Endpoint | Tools | Hash | Declared since |
 |---|---|---|---|
-| `https://4ai.ai/mcp` | 10 | [`17272ff57c90`](d22db45d94128c733636.json) | 2026-11-02 |
+| `https://4ai.ai/mcp` | 10 | [`63b102957087`](d22db45d94128c733636.json) | 2026-11-30 |
 
 ## Tools at `https://4ai.ai/mcp`
 
@@ -23,7 +23,7 @@ Observed by the [MCP Drift Observatory](../../README.md). We record what this se
 
 ## Changes
 
-- None observed since we started watching.
+- 2026-11-30: [annotation changed](../../deltas/2026-11-30/d22db45d94128c733636.json): `10 field(s) changed`
 
 ## Check it from your agent
 

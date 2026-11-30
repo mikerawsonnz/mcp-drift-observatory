@@ -1,0 +1,313 @@
+{
+  "canon_version": "1",
+  "full_hash": "7dac4b6bb1382dcce5f92bb56d772c75f04baa13cac3444dc090de347980170e",
+  "name": "ai.algofinix.api/quant-mcp",
+  "observed_at": "2026-11-30T02:02:13.596845Z",
+  "sources": [
+    "official"
+  ],
+  "tool_count": 4,
+  "tools": [
+    {
+      "annotations": {
+        "destructiveHint": false,
+        "idempotentHint": false,
+        "openWorldHint": true,
+        "readOnlyHint": true,
+        "title": "Finix Blind Swarm Debate"
+      },
+      "description": "Costs 5 credits fresh (only 1 credit if served from 60-min ticker cache). Stress-test any stock/ETF ticker or investment thesis with 12 specialist AI market archetypes across a 4-round Two-Phase Blind-then-Calibrated debate. Phase 1 runs strictly BLIND (Wall Street analyst consensus stripped) to compute an independent first-principles price target; Phase 2 reveals Wall Street consensus to measure exact Blind-vs-Street Divergence %, round-by-round trajectory, top bull/bear rebuttals, key risks, and a public shareable report URL.",
+      "inputSchema": {
+        "properties": {
+          "agent_count": {
+            "default": 12,
+            "description": "Number of specialist market agents (default full 12-archetype panel).",
+            "maximum": 15,
+            "minimum": 4,
+            "type": "integer"
+          },
+          "blind_rounds": {
+            "default": 2,
+            "description": "Rounds run without Wall Street analyst ratings/targets before calibration.",
+            "maximum": 5,
+            "minimum": 1,
+            "type": "integer"
+          },
+          "force_refresh": {
+            "default": false,
+            "description": "Set true to bypass the 60-minute ticker+thesis cache.",
+            "type": "boolean"
+          },
+          "market_context_override": {
+            "description": "Optional market seed override for deterministic backtests/evals.",
+            "type": "object"
+          },
+          "prefer_deterministic": {
+            "default": false,
+            "description": "Set true for deterministic quantitative factor simulation (0 external LLM calls).",
+            "type": "boolean"
+          },
+          "thesis": {
+            "description": "Optional investment question or thesis to debate, e.g. 'Will NVDA beat Q4 data-center margins?'",
+            "type": "string"
+          },
+          "ticker": {
+            "description": "Uppercase stock or ETF symbol, e.g. 'NVDA', 'AAPL', 'TSLA', 'SPY'.",
+            "type": "string"
+          },
+          "time_horizon_days": {
+            "description": "Optional forecast horizon in calendar days (default 60).",
+            "maximum": 730,
+            "minimum": 1,
+            "type": "integer"
+          },
+          "total_rounds": {
+            "default": 4,
+            "description": "Total debate rounds (default 4: 2 blind + 2 calibration).",
+            "maximum": 6,
+            "minimum": 2,
+            "type": "integer"
+          }
+        },
+        "required": [
+          "ticker"
+        ],
+        "type": "object"
+      },
+      "name": "run_blind_swarm",
+      "title": "Finix Blind Swarm Multi-Agent Stock Debate"
+    },
+    {
+      "annotations": {
+        "destructiveHint": false,
+        "idempotentHint": true,
+        "openWorldHint": false,
+        "readOnlyHint": true,
+        "title": "Behavioral Trading Audit"
+      },
+      "description": "Costs 2 credits. Audits closed trades OR raw BUY/SELL broker fills (automatically FIFO-paired) across 7 quantitative behavioral engines: Revenge Trading (re-entry <=30 min after a loss), Hold-Time Asymmetry (holding losers longer than winners), Overtrading, Symbol Obsession, Drawdown Tilt, Time-of-Day Win Windows, and Best Statistical Edge Setup. LLM EXTRACTION RULE: If the user uploads a broker CSV, PDF, or screenshot (Robinhood, IBKR, Webull, Topstep, Schwab, etc.), parse their rows into the `trades` array and call this tool directly—no broker account linking required.",
+      "inputSchema": {
+        "properties": {
+          "account_equity": {
+            "default": 0,
+            "description": "Optional current portfolio equity in USD for drawdown tilt & % sizing alerts.",
+            "minimum": 0,
+            "type": "number"
+          },
+          "input_mode": {
+            "default": "auto",
+            "enum": [
+              "auto",
+              "closed_trades",
+              "raw_fills"
+            ],
+            "type": "string"
+          },
+          "prefer_deterministic": {
+            "default": false,
+            "type": "boolean"
+          },
+          "trades": {
+            "description": "Closed round-trip trades or raw BUY/SELL execution fills.",
+            "items": {
+              "properties": {
+                "duration_minutes": {
+                  "minimum": 0,
+                  "type": "integer"
+                },
+                "entry_price": {
+                  "minimum": 0,
+                  "type": "number"
+                },
+                "entry_timestamp": {
+                  "description": "ISO-8601 entry timestamp",
+                  "type": "string"
+                },
+                "exit_price": {
+                  "minimum": 0,
+                  "type": "number"
+                },
+                "exit_timestamp": {
+                  "description": "ISO-8601 exit timestamp",
+                  "type": "string"
+                },
+                "pnl": {
+                  "description": "Realized P&L in USD (optional if prices or raw fills given)",
+                  "type": "number"
+                },
+                "price": {
+                  "description": "Fill price for raw BUY/SELL legs",
+                  "minimum": 0,
+                  "type": "number"
+                },
+                "quantity": {
+                  "default": 1,
+                  "exclusiveMinimum": 0,
+                  "type": "number"
+                },
+                "side": {
+                  "default": "buy",
+                  "enum": [
+                    "buy",
+                    "sell",
+                    "long",
+                    "short",
+                    "sell_short",
+                    "buy_to_cover"
+                  ],
+                  "type": "string"
+                },
+                "symbol": {
+                  "description": "Ticker symbol, e.g. 'NVDA'",
+                  "type": "string"
+                },
+                "tags": {
+                  "items": {
+                    "type": "string"
+                  },
+                  "type": "array"
+                },
+                "timestamp": {
+                  "description": "Execution timestamp for raw fills",
+                  "type": "string"
+                }
+              },
+              "required": [
+                "symbol"
+              ],
+              "type": "object"
+            },
+            "minItems": 1,
+            "type": "array"
+          }
+        },
+        "required": [
+          "trades"
+        ],
+        "type": "object"
+      },
+      "name": "audit_trading_behavior",
+      "title": "Behavioral Trading Coach & Leak Detector"
+    },
+    {
+      "annotations": {
+        "destructiveHint": false,
+        "idempotentHint": true,
+        "openWorldHint": true,
+        "readOnlyHint": true,
+        "title": "Portfolio Stress-Test & Hedge Plan"
+      },
+      "description": "Costs 2 credits. Stress-tests any equity/ETF portfolio across market crash scenarios (e.g. -5%, -10%, -15%, -20%), computes portfolio beta and HHI concentration risk, and generates concrete dollar-impact hedge actions enforcing a strict 25% max-trim guardrail. LLM EXTRACTION RULE: If the user shares a portfolio screenshot, table, or plain English holdings (e.g. '$50k NVDA, $30k QQQ, $20k cash'), extract `positions` and call this tool directly.",
+      "inputSchema": {
+        "properties": {
+          "cash": {
+            "default": 0,
+            "minimum": 0,
+            "type": "number"
+          },
+          "positions": {
+            "items": {
+              "properties": {
+                "avg_entry_price": {
+                  "exclusiveMinimum": 0,
+                  "type": "number"
+                },
+                "beta": {
+                  "description": "Optional beta override vs S&P 500",
+                  "type": "number"
+                },
+                "current_price": {
+                  "exclusiveMinimum": 0,
+                  "type": "number"
+                },
+                "market_value": {
+                  "description": "Position value in USD",
+                  "type": "number"
+                },
+                "qty": {
+                  "description": "Share count (optional if market_value provided)",
+                  "type": "number"
+                },
+                "side": {
+                  "default": "long",
+                  "enum": [
+                    "long",
+                    "short"
+                  ],
+                  "type": "string"
+                },
+                "symbol": {
+                  "description": "Ticker symbol, e.g. 'NVDA', 'QQQ'",
+                  "type": "string"
+                }
+              },
+              "required": [
+                "symbol"
+              ],
+              "type": "object"
+            },
+            "minItems": 1,
+            "type": "array"
+          },
+          "prefer_deterministic": {
+            "default": false,
+            "type": "boolean"
+          },
+          "risk_tolerance": {
+            "default": 0.5,
+            "description": "0.0 = maximum protection, 1.0 = aggressive risk tolerance.",
+            "maximum": 1.0,
+            "minimum": 0.0,
+            "type": "number"
+          },
+          "scenario_shocks": {
+            "default": [
+              0.05,
+              0.1,
+              0.15,
+              0.2
+            ],
+            "description": "Market drop shocks as decimals (0.10) or whole percentages (10).",
+            "items": {
+              "type": "number"
+            },
+            "type": "array"
+          },
+          "strategy_style": {
+            "description": "Optional hedge philosophy.",
+            "enum": [
+              "taleb",
+              "dalio",
+              "buffett",
+              "growth"
+            ],
+            "type": "string"
+          }
+        },
+        "required": [
+          "positions"
+        ],
+        "type": "object"
+      },
+      "name": "stress_test_portfolio_hedge",
+      "title": "Portfolio Crash Stress-Test & Hedge Architect"
+    },
+    {
+      "annotations": {
+        "destructiveHint": false,
+        "idempotentHint": true,
+        "openWorldHint": false,
+        "readOnlyHint": true,
+        "title": "Check Credit Balance"
+      },
+      "description": "Costs 0 credits (free). Returns your current Algofinix Agent credit balance, recent ledger activity, tool credit schedule, and one-click Stripe Checkout top-up URLs.",
+      "inputSchema": {
+        "properties": {},
+        "type": "object"
+      },
+      "name": "check_algofinix_credits",
+      "title": "Check Algofinix Credit Balance & Upgrade Links"
+    }
+  ],
+  "url": "https://api.algofinix.ai/mcp"
+}

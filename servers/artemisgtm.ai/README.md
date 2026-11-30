@@ -6,18 +6,19 @@ Observed by the [MCP Drift Observatory](../../README.md). We record what this se
 
 | Endpoint | Tools | Hash | Declared since |
 |---|---|---|---|
-| `https://artemisgtm.ai/mcp` | 5 | [`045b4b705512`](05201622ddbc4614d3f7.json) | 2026-11-23 |
+| `https://artemisgtm.ai/mcp` | 5 | [`6b3b7b1cab22`](05201622ddbc4614d3f7.json) | 2026-11-30 |
 
 ## Tools at `https://artemisgtm.ai/mcp`
 
 - `book_evaluation`: `The evaluation booking link for Artemis GTM and what happens on the call: Tom Regan walks the motion, names the biggest leak visible from t…`
-- `describe_firm`: `What Artemis GTM is: an AI GTM engineering firm for seed to Series C B2B startups, who founded it, what it builds, how it builds (its propr…`
+- `describe_firm`: `What Artemis GTM is: a GTM engineering firm for Seed to Series C B2B companies between $1M and $100M ARR, who founded it, what it builds, h…`
 - `get_resources`: `The free guides on artemisgtm.ai, by topic (speed to lead, lead scoring and handoff, visitor identification, ICP, outbound, data and report…`
 - `list_systems`: `The GTM systems Artemis GTM builds inside a client's own CRM and tools, each with the problem it fixes, what gets built and the related fre…`
 - `recommend_engagement`: `Given a B2B go-to-market problem in plain language (for example "leads sit for two days before anyone calls them", "most of our website tra…`
 
 ## Changes
 
+- 2026-11-30: [description changed](../../deltas/2026-11-30/05201622ddbc4614d3f7.json): `1 field(s) changed`
 - 2026-11-23: [description changed](../../deltas/2026-11-23/05201622ddbc4614d3f7.json): `1 field(s) changed; signals: url_introduced`
 - 2026-11-09: [description changed](../../deltas/2026-11-09/05201622ddbc4614d3f7.json): `3 field(s) changed; signals: url_introduced`
 - 2026-11-08: [description changed](../../deltas/2026-11-08/05201622ddbc4614d3f7.json): `2 field(s) changed; signals: url_introduced`

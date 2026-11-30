@@ -6,13 +6,15 @@ Observed by the [MCP Drift Observatory](../../README.md). We record what this se
 
 | Endpoint | Tools | Hash | Declared since |
 |---|---|---|---|
-| `https://bettershell.ai/mcp` | 13 | [`ffc8c2b70071`](68243e6e3554c247bb83.json) | 2026-11-27 |
+| `https://bettershell.ai/mcp` | 16 | [`98ca76d4df4e`](68243e6e3554c247bb83.json) | 2026-11-30 |
 
 ## Tools at `https://bettershell.ai/mcp`
 
+- `add_application`: `Saves an application the person made some other way (their own résumé, an employer's site, a referral) to their job search in BetterShell,…`
 - `add_to_profile`: `Saves what the person tells you to save to their BetterShell profile, in their own words: lines under a job, project or activity, a new ent…`
 - `check_fit`: `Checks a job posting against the person's saved profile, measured the way BetterShell makes the page: whether there is a full page of mater…`
 - `connect_bettershell_account`: `Connects the person's BetterShell account, so the résumés BetterShell makes in this chat are made on that account and saved there, where th…`
+- `edit_profile`: `Changes or takes off what the person asks in their saved BetterShell profile: rewords a line in their words, takes off a line, a job, an ea…`
 - `edit_resume`: `Changes lines, the summary or the look of a résumé BetterShell made, fits it back to its page and redraws it, with a new PDF. Use it when t…`
 - `get_profile`: `Returns the person's saved BetterShell profile: every job, project and activity with its lines, and their skills, in their own words. Use i…`
 - `interview_prep`: `For one application, returns the page that was sent, the person's own lines that page left off, and the posting, to prepare them for that i…`
@@ -20,13 +22,14 @@ Observed by the [MCP Drift Observatory](../../README.md). We record what this se
 - `make_cover_letter`: `Prints a cover letter you wrote as the pair of a résumé BetterShell made: the same header, type and colours, fitted to one page, with a PDF…`
 - `read_job_posting`: `Reads the job posting at a link and returns its title, company and text, so you can see what the job asks for before tailoring the person's…`
 - `read_resume`: `Returns the text of a résumé BetterShell made, line by line with ids, as it prints. Use it to talk about the résumé, write or change a line…`
+- `remove_application`: `Takes an application off the person's job search in BetterShell when they ask: saved by mistake, saved twice, or one they never sent. Its s…`
 - `review_resume`: `Measures the person's résumé the way BetterShell lays out a page and returns the facts for a review: how much of a page it fills, which job…`
 - `tailor_resume`: `BetterShell's resume builder. Makes the person a finished, tailored one-page résumé PDF from their own résumé or CV: it picks their stronge…`
 - `update_application`: `Records news on one of the person's applications when they tell you: they applied, had a phone screen or an interview round, got an offer o…`
 
 ## Changes
 
-- None observed since we started watching.
+- 2026-11-30: [count changed, description changed, schema changed, tool added](../../deltas/2026-11-30/68243e6e3554c247bb83.json): `3 tool(s) added; 38 field(s) changed; signals: imperative_language_introduced` **(notable)**
 
 ## Check it from your agent
 

@@ -6,7 +6,7 @@ Observed by the [MCP Drift Observatory](../../README.md). We record what this se
 
 | Endpoint | Tools | Hash | Declared since |
 |---|---|---|---|
-| `https://api.bittuitive.ai/mcp` | 41 | [`b9ec30db7d0b`](c0c8c3bdf1cbda3c2fcd.json) | 2026-11-28 |
+| `https://api.bittuitive.ai/mcp` | 41 | [`4b2b2d9cc4e7`](c0c8c3bdf1cbda3c2fcd.json) | 2026-11-30 |
 
 ## Tools at `https://api.bittuitive.ai/mcp`
 
@@ -21,8 +21,8 @@ Observed by the [MCP Drift Observatory](../../README.md). We record what this se
 - `delete_feed`: `Use this when removing a feed. PERMANENTLY deletes the feed definition and stops future deliveries (cannot be undone; prefer update_feed st…`
 - `fetch_page`: `Use this to read a public web page as Markdown (URL to Markdown, self-hosted, no JS; use convert_pdf for PDFs). Pass url. Price: $0.002 fla…`
 - `find_best_endpoint`: `Use this when you need a paid data API by keyword (e.g. 'bitcoin price', 'air quality', 'stock fundamentals') ranked by 0-100 quality score…`
-- `get_ai_buildout`: `Use this when you need the AI Buildout headline from SEC filings (company-wide capex, YoY growth, acceleration) for optional symbol (e.g. M…`
-- `get_ai_data`: `Use this when a research agent needs AI Buildout trends from SEC filings (company-wide capex, revenue, cash flow; optional symbol, else uni…`
+- `get_ai_buildout`: `Use this when you need the AI Buildout headline from periodic filings (company-wide capex, YoY growth, acceleration) for optional symbol (e…`
+- `get_ai_data`: `Use this when a research agent needs AI Buildout capex trends from periodic filings (26-company universe in 6 layers, or optional symbol).…`
 - `get_alerts_data`: `Use this when an agent needs US government alerts (USGS earthquakes, CISA KEV, openFDA recalls, Federal Register). Pass stream (default usg…`
 - `get_bitcoin_price`: `Use this when you need the current Bitcoin price (BTC/USD, btc price). Returns btc_intuitive multi-source price, the price BitScore, and th…`
 - `get_bittuition`: `Use this when an agent needs BitTuition sentiment (0-100: 100=bullish, 50=neutral, 0=bearish) on allowlisted stocks, cryptos, or AI subject…`
@@ -54,6 +54,7 @@ Observed by the [MCP Drift Observatory](../../README.md). We record what this se
 
 ## Changes
 
+- 2026-11-30: [description changed, schema changed](../../deltas/2026-11-30/c0c8c3bdf1cbda3c2fcd.json): `5 field(s) changed`
 - 2026-11-28: [description changed, schema changed](../../deltas/2026-11-28/c0c8c3bdf1cbda3c2fcd.json): `10 field(s) changed`
 - 2026-11-27: [description changed, tool added, tool removed](../../deltas/2026-11-27/c0c8c3bdf1cbda3c2fcd.json): `1 tool(s) added; 1 tool(s) removed; 2 field(s) changed`
 - 2026-11-26: [count changed, description changed, field changed, schema changed, tool added, tool removed](../../deltas/2026-11-26/c0c8c3bdf1cbda3c2fcd.json): `6 tool(s) added; 4 tool(s) removed; 438 field(s) changed; signals: length_more_than_doubled, url_introduced`

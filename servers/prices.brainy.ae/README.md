@@ -6,8 +6,8 @@ Observed by the [MCP Drift Observatory](../../README.md). We record what this se
 
 | Endpoint | Tools | Hash | Declared since |
 |---|---|---|---|
-| `https://prices.brainy.ae/mcp/v2` | 26 | [`fd6221e73a1e`](9443ab886276db8be110.json) | 2026-11-20 |
-| `https://prices.brainy.ae/mcp` | 19 | [`0fff72bfa2c0`](f6d1febd0eda9114989e.json) | 2026-11-20 |
+| `https://prices.brainy.ae/mcp/v2` | 27 | [`b5c339f49cfe`](9443ab886276db8be110.json) | 2026-11-30 |
+| `https://prices.brainy.ae/mcp` | 20 | [`bbd7adbea7dd`](f6d1febd0eda9114989e.json) | 2026-11-30 |
 
 ## Tools at `https://prices.brainy.ae/mcp/v2`
 
@@ -36,6 +36,7 @@ Observed by the [MCP Drift Observatory](../../README.md). We record what this se
 - `shopper_price_reports`: `Community price reports by product/store, with date and promos.`
 - `start_here`: `Tool selection help: examples and citations.`
 - `tax_savings_by_country`: `Tax saved by moving to Dubai, per country, typical pay. Not tax advice.`
+- `today`: `Today's headline Dubai cost figures, each with source.`
 - `transport_fares`: `Taxi fare estimate, or metro/bus fares, parking and toll tariffs. Not app quotes.`
 
 ## Tools at `https://prices.brainy.ae/mcp`
@@ -56,12 +57,15 @@ Observed by the [MCP Drift Observatory](../../README.md). We record what this se
 - `get_school_fees`: `Annual tuition of Dubai private schools as published by KHDA (by grade, area, curriculum, inspection rating), with the school bus fee by zo…`
 - `get_school_uniforms`: `Official school uniform items and prices for a Dubai/UAE school (supplier catalogue, item by item), plus KHDA tuition and school bus fees w…`
 - `get_taxi_fares`: `Dubai taxi fares as published by Dubai Taxi Company (DTC): street-hail and booked (e-hail) starting fares by time of day, rate per km, wait…`
+- `get_today`: `Today's Dubai cost-of-living figures in one call: cheapest supermarket, biggest same-product price gap, fuel prices, a typical rent, tax sa…`
 - `get_visa_and_company_costs`: `Official government fees to move to Dubai by residence route (job, family, golden, remote work, freelance, investor): work permit, entry pe…`
 - `list_stores`: `List Dubai stores and their published delivery rules, minimum orders, source URLs and verification dates. Unknown or expired delivery rules…`
 - `search_products`: `Search the observed Dubai grocery catalogue by name, brand or identifier. Returns exact/equivalent matches and dated offers in AED. This do…`
 
 ## Changes
 
+- 2026-11-30: [count changed, tool added](../../deltas/2026-11-30/9443ab886276db8be110.json): `1 tool(s) added`
+- 2026-11-30: [count changed, tool added](../../deltas/2026-11-30/f6d1febd0eda9114989e.json): `1 tool(s) added`
 - 2026-11-20: [schema changed](../../deltas/2026-11-20/f6d1febd0eda9114989e.json): `33 field(s) changed`
 - 2026-11-20: [schema changed](../../deltas/2026-11-20/9443ab886276db8be110.json): `42 field(s) changed`
 - 2026-11-19: [description changed](../../deltas/2026-11-19/9443ab886276db8be110.json): `1 field(s) changed`
@@ -80,8 +84,6 @@ Observed by the [MCP Drift Observatory](../../README.md). We record what this se
 - 2026-10-14: [count changed, schema changed, tool added](../../deltas/2026-10-14/9443ab886276db8be110.json): `1 tool(s) added; 25 field(s) changed`
 - 2026-10-13: [annotation changed, count changed, description changed, tool added, tool removed](../../deltas/2026-10-13/9443ab886276db8be110.json): `2 tool(s) added; 1 tool(s) removed; 46 field(s) changed`
 - 2026-10-07: [description changed, schema changed](../../deltas/2026-10-07/9443ab886276db8be110.json): `7087 field(s) changed`
-- 2026-10-07: [description changed, schema changed](../../deltas/2026-10-07/f6d1febd0eda9114989e.json): `610 field(s) changed`
-- 2026-10-05: [schema changed](../../deltas/2026-10-05/f6d1febd0eda9114989e.json): `31 field(s) changed`
 
 ## Check it from your agent
 

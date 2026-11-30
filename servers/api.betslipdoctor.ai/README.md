@@ -6,7 +6,7 @@ Observed by the [MCP Drift Observatory](../../README.md). We record what this se
 
 | Endpoint | Tools | Hash | Declared since |
 |---|---|---|---|
-| `https://api.betslipdoctor.ai/api/mcp` | 106 | [`4bca2018f1ee`](f29327f2a9147dd897c0.json) | 2026-11-29 |
+| `https://api.betslipdoctor.ai/api/mcp` | 107 | [`8c3139163706`](f29327f2a9147dd897c0.json) | 2026-11-30 |
 
 ## Tools at `https://api.betslipdoctor.ai/api/mcp`
 
@@ -33,7 +33,7 @@ Observed by the [MCP Drift Observatory](../../README.md). We record what this se
 - `get_bettor_profile`: `Read this authenticated account’s bettor model, optionally filtered by topic: confirmed notes and revisions, separately attributed Honcho i…`
 - `get_box_score`: `Read the in-play or final score and box score for one game (eventId from search_markets or the board), the same read as the app’s Live game…`
 - `get_crowd_parlay`: `Read the crowd parlay (the app’s Heat Check card): the one parlay bettors are on most right now, built in code, 2 to 4 legs on different ga…`
-- `get_desk`: `v1.6 pulse (counts only, every plan): pulse.posted lists picks posted per UTC hour for the last 193 hours ({hour, picks}) and pulse.settled…`
+- `get_desk`: `v1.7 rules (every plan; only while the Desk runs them, otherwise these keys are absent): rules.ruleSet is the tag of the rule set new picks…`
 - `get_desk_arbitrage`: `The Desk’s open sure-win pairs (GET desk/arbitrage): two bets on the two sides of the same bet at the same line at two different books whos…`
 - `get_desk_evidence`: `One Desk pick’s number and the evidence that moved its Grade (GET desk/evidence): {pickId, label, book, oddsAmerican, fairPct (the Desk’s o…`
 - `get_desk_expired`: `Desk picks that left the Queue because their edge is gone (expiredWhy "edge") or because their Grade came back D or F (expiredWhy "grade"),…`
@@ -70,10 +70,11 @@ Observed by the [MCP Drift Observatory](../../README.md). We record what this se
 - `list_connected_agents`: `List the agents (OAuth apps) connected to your BetSlip Doctor account: name, scopes, connected and last used.`
 - `list_doctor_conversations`: `Read this account’s saved app Doctor threads. Does not generate an answer.`
 - `list_grade_jobs`: `Read the authenticated account’s current Grade library, with optional limit 1-20 and account-bound cursor. Each row’s headline is its Rocky…`
-- and 46 more in [f29327f2a9147dd897c0.json](f29327f2a9147dd897c0.json)
+- and 47 more in [f29327f2a9147dd897c0.json](f29327f2a9147dd897c0.json)
 
 ## Changes
 
+- 2026-11-30: [count changed, description changed, field changed, schema changed, tool added](../../deltas/2026-11-30/f29327f2a9147dd897c0.json): `1 tool(s) added; 341 field(s) changed; signals: imperative_language_introduced, length_more_than_doubled` **(notable)**
 - 2026-11-29: [description changed](../../deltas/2026-11-29/f29327f2a9147dd897c0.json): `6 field(s) changed`
 - 2026-11-28: [description changed](../../deltas/2026-11-28/f29327f2a9147dd897c0.json): `1 field(s) changed`
 - 2026-11-24: [description changed](../../deltas/2026-11-24/f29327f2a9147dd897c0.json): `1 field(s) changed`
@@ -93,7 +94,6 @@ Observed by the [MCP Drift Observatory](../../README.md). We record what this se
 - 2026-10-29: [description changed](../../deltas/2026-10-29/f29327f2a9147dd897c0.json): `1 field(s) changed`
 - 2026-10-28: [description changed, schema changed](../../deltas/2026-10-28/f29327f2a9147dd897c0.json): `7 field(s) changed`
 - 2026-10-26: [schema changed](../../deltas/2026-10-26/f29327f2a9147dd897c0.json): `4 field(s) changed`
-- 2026-10-25: [description changed](../../deltas/2026-10-25/f29327f2a9147dd897c0.json): `1 field(s) changed`
 
 ## Check it from your agent
 

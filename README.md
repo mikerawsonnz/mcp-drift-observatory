@@ -5,21 +5,23 @@ servers: what tools each one **declared**, byte-exactly, and when that declarati
 
 One commit per crawl cycle. A change to a server's tool surface appears as a diff.
 
-## Latest crawl: 2026-11-29 02:02 UTC
+## Latest crawl: 2026-11-30 02:02 UTC
 
-9 of 275 observable servers changed their declared tools. Attempted 305: 275 observable, 24 auth-walled, 4 unreachable, 2 blocked.
+11 of 278 observable servers changed their declared tools. Attempted 305: 278 observable, 23 auth-walled, 4 unreachable, 0 blocked.
 
-- [ai.1alexander/ai-visibility-tracker](deltas/2026-11-29/493ec4556eb754bc2406.json): annotation changed, description changed, schema changed; 61 field(s) changed; signals: length_more_than_doubled
-- [ai.agentapigate/amazon-product-walmart-shopify-ecommerce-mcp](deltas/2026-11-29/db2d4296f359addb82c6.json): description changed; 1 field(s) changed
-- [ai.agentlookups/groundtruth](deltas/2026-11-29/e4737c6c08d0e753c7d6.json): description changed; 1 field(s) changed
-- [ai.agentsrank/agentsrank](deltas/2026-11-29/e901088f2b853a367dca.json): count changed, description changed, schema changed, tool added; 1 tool(s) added; 30 field(s) changed
-- [ai.agilex.service/docs](deltas/2026-11-29/4f9bb92e8706287aa594.json): description changed; 2 field(s) changed; signals: imperative_language_introduced **(notable)**
-- [ai.betslipdoctor/mcp](deltas/2026-11-29/f29327f2a9147dd897c0.json): description changed; 6 field(s) changed
-- [ai.bigredbutton/local-services](deltas/2026-11-29/2bd0b518c9a318a73c48.json): field changed; 1 field(s) changed
-- [ai.bowmark/bowmark](deltas/2026-11-29/5f2d24be930573ed8878.json): description changed; 1 field(s) changed
-- [ai.bowmark/bowmark](deltas/2026-11-29/e742a173e323c903336e.json): description changed; 1 field(s) changed
+- [ae.brainy/grocery-prices](deltas/2026-11-30/f6d1febd0eda9114989e.json): count changed, tool added; 1 tool(s) added
+- [ae.brainy/grocery-prices](deltas/2026-11-30/9443ab886276db8be110.json): count changed, tool added; 1 tool(s) added
+- [agency.zoll/ausfuhr](deltas/2026-11-30/4a6b54c7b92fc67af28d.json): description changed, schema changed; 10 field(s) changed
+- [ai.1alexander/ai-visibility-tracker](deltas/2026-11-30/493ec4556eb754bc2406.json): count changed, tool added; 29 tool(s) added
+- [ai.4ai/domains](deltas/2026-11-30/d22db45d94128c733636.json): annotation changed; 10 field(s) changed
+- [ai.artemisgtm/gtm-engineer](deltas/2026-11-30/05201622ddbc4614d3f7.json): description changed; 1 field(s) changed
+- [ai.betslipdoctor/mcp](deltas/2026-11-30/f29327f2a9147dd897c0.json): count changed, description changed, field changed, schema changed, tool added; 1 tool(s) added; 341 field(s) changed; signals: imperative_language_introduced, length_more_than_doubled **(notable)**
+- [ai.bettershell/resume-builder](deltas/2026-11-30/68243e6e3554c247bb83.json): count changed, description changed, schema changed, tool added; 3 tool(s) added; 38 field(s) changed; signals: imperative_language_introduced **(notable)**
+- [ai.bittuitive.api/bittuitive](deltas/2026-11-30/c0c8c3bdf1cbda3c2fcd.json): description changed, schema changed; 5 field(s) changed
+- [ai.bowmark/bowmark](deltas/2026-11-30/5f2d24be930573ed8878.json): description changed, schema changed; 5 field(s) changed
+- [ai.bowmark/bowmark](deltas/2026-11-30/e742a173e323c903336e.json): description changed, schema changed; 5 field(s) changed
 
-Changes per day: [2026-11-23](deltas/2026-11-23/) 8, [2026-11-24](deltas/2026-11-24/) 3, [2026-11-25](deltas/2026-11-25/) 10, [2026-11-26](deltas/2026-11-26/) 15, [2026-11-27](deltas/2026-11-27/) 8, [2026-11-28](deltas/2026-11-28/) 12, [2026-11-29](deltas/2026-11-29/) 9
+Changes per day: [2026-11-24](deltas/2026-11-24/) 3, [2026-11-25](deltas/2026-11-25/) 10, [2026-11-26](deltas/2026-11-26/) 15, [2026-11-27](deltas/2026-11-27/) 8, [2026-11-28](deltas/2026-11-28/) 12, [2026-11-29](deltas/2026-11-29/) 9, [2026-11-30](deltas/2026-11-30/) 11
 
 ## What this is
 

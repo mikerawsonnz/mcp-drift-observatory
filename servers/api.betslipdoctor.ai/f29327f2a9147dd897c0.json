@@ -1,12 +1,12 @@
 {
   "canon_version": "1",
-  "full_hash": "4bca2018f1ee94eddafa5b0f64ca2dd9b0e90bf1687af4bf898d160805cb9725",
+  "full_hash": "8c313916370606cf2bdcc985eb6fa0b70420923ede27174e1892b9b8fa19ffc1",
   "name": "ai.betslipdoctor/mcp",
-  "observed_at": "2026-11-29T02:02:50.672505Z",
+  "observed_at": "2026-11-30T02:02:19.758067Z",
   "sources": [
     "official"
   ],
-  "tool_count": 106,
+  "tool_count": 107,
   "tools": [
     {
       "_meta": {
@@ -4730,10 +4730,22 @@
         "readOnlyHint": true,
         "title": "Price-shop a slip"
       },
-      "description": "Compare books on a saved slip, exactly the app's Compare books (POST tickets/compare-books): each leg's current price at up to 5 books (books: book ids; default the slip's own book, DraftKings and FanDuel), the best price for the bettor and how much the slip's own price gives up (lineShop). comparison is the app answer unchanged. Save the slip first (track_slip, ticket_actions save_live, scan_slip). Every paid plan, as the app; a free account gets { locked: true, betterPriceExists } only (no book or price). Never places a wager.",
+      "description": "Compare books on a saved slip, exactly the app's Compare books (POST tickets/compare-books): each leg's current price at up to 5 books (books: book ids; default the slip's own book, DraftKings and FanDuel), the best price for the bettor and how much the slip's own price gives up (lineShop). comparison is the app answer unchanged. Save the slip first (track_slip, ticket_actions save_live, scan_slip). Every paid plan, as the app; a free account gets { locked: true, betterPriceExists } only (no book or price). Never places a wager. Every book (additive; with ticketId send allBooks: true): shop is the same slip at every bettable book from saved prices only (POST tickets/price-shop, bsd-price-shop-v1): per leg {verified, gameId, marketKey, selectionKey, lineKey, line, best {bookIds (equal payouts tie), oddsAmerican} or null}; per book {bookId, book, own, stateAvailable (on the state list for the bettor’s state: true, false or null unknown), legsAvailable, allLegsAvailable, wholeSlipQuote (always null: no whole-parlay price is ever made from leg odds), legs [{status available|not_offered|stale|closed|conflict|unverified|unknown, reason, price {oddsAmerican, line, confirmedAt, validUntil} or null, quoteKey, source}]}. Only available is a price; a stale or unknown book is never best. Unsaved draft: send legs instead of ticketId (no save needed): each leg is {gameId, marketKey, selectionKey, lineKey, line} or the slip’s own {provider, eventId, marketSelectionId, line, period, side}, optional oddsAmerican (the price held) and selectionId; the answer is { source, shop }.",
       "inputSchema": {
         "additionalProperties": false,
         "properties": {
+          "allBooks": {
+            "description": "With ticketId: also return shop, the slip at every bettable book from saved prices.",
+            "enum": [
+              true
+            ],
+            "type": "boolean"
+          },
+          "bookId": {
+            "description": "With legs: the draft’s own book, marked own.",
+            "pattern": "^BOOK_[A-Za-z0-9_-]{1,80}$",
+            "type": "string"
+          },
           "books": {
             "items": {
               "pattern": "^BOOK_[A-Za-z0-9_-]{1,80}$",
@@ -4743,15 +4755,29 @@
             "minItems": 1,
             "type": "array"
           },
+          "intent": {
+            "description": "With legs: singles or one parlay (default parlay for 2+ legs).",
+            "enum": [
+              "singles",
+              "parlay"
+            ],
+            "type": "string"
+          },
+          "legs": {
+            "description": "An unsaved draft instead of ticketId: one object per leg, by canonical identity {gameId, marketKey, selectionKey, lineKey, line} or by the slip’s feed identity {provider, eventId, marketSelectionId, line, period, side}; optional oddsAmerican and selectionId.",
+            "items": {
+              "type": "object"
+            },
+            "maxItems": 25,
+            "minItems": 1,
+            "type": "array"
+          },
           "ticketId": {
             "description": "The saved slip to compare.",
             "format": "uuid",
             "type": "string"
           }
         },
-        "required": [
-          "ticketId"
-        ],
         "type": "object"
       },
       "name": "price_shop_slip",
@@ -4783,9 +4809,416 @@
         "readOnlyHint": false,
         "title": "Ask the Doctor"
       },
-      "description": "Read or change a Doctor conversation with version bsd-agent-doctor-v1 and an action; the individual Doctor tools omit version and action. For quote send {version: \"bsd-agent-doctor-v1\", action: \"quote\", commandKey, threadId, sequence, text}: commandKey is a new 16–120 character letters/digits/underscore/hyphen key, reused on retry; threadId is the owned thread UUID; sequence is its current integer sequence (read action conversation); text is the question. Optional responseStyle applies only to this reply. Optional doctorType fast/pro/elite picks the Fast, Pro or Elite Doctor for this reply; omit for the plan’s own Doctor. Show the quote and get the customer’s yes, then start with {version: \"bsd-agent-doctor-v1\", action: \"start\", commandKey: a new key, quoteId: the quote id}. Remember or forget a note only when explicitly asked. Read the saved result before relaying an answer.",
+      "description": "Read or change a Doctor conversation with version bsd-agent-doctor-v1 and an action; the individual Doctor tools omit version and action. For quote send {version: \"bsd-agent-doctor-v1\", action: \"quote\", commandKey, threadId, sequence, text}: commandKey is a new 16–120 character letters/digits/underscore/hyphen key, reused on retry; threadId is the owned thread UUID; sequence is its current integer sequence (read action conversation); text is the question. Optional responseStyle applies only to this reply. Show the quote and get the customer’s yes, then start with {version: \"bsd-agent-doctor-v1\", action: \"start\", commandKey: a new key, quoteId: the quote id}. Remember or forget a note only when explicitly asked. Read the saved result before relaying an answer.",
       "inputSchema": {
         "additionalProperties": false,
+        "else": {
+          "else": {
+            "else": {
+              "else": {
+                "else": {
+                  "else": {
+                    "else": {
+                      "else": {
+                        "else": {
+                          "else": {
+                            "else": {
+                              "else": {
+                                "else": {
+                                  "else": {
+                                    "if": {
+                                      "properties": {
+                                        "action": {
+                                          "const": "cancel"
+                                        }
+                                      },
+                                      "required": [
+                                        "action"
+                                      ]
+                                    },
+                                    "then": {
+                                      "propertyNames": {
+                                        "enum": [
+                                          "version",
+                                          "action",
+                                          "commandKey",
+                                          "jobId"
+                                        ]
+                                      },
+                                      "required": [
+                                        "version",
+                                        "action",
+                                        "commandKey",
+                                        "jobId"
+                                      ]
+                                    }
+                                  },
+                                  "if": {
+                                    "properties": {
+                                      "action": {
+                                        "const": "events"
+                                      }
+                                    },
+                                    "required": [
+                                      "action"
+                                    ]
+                                  },
+                                  "then": {
+                                    "propertyNames": {
+                                      "enum": [
+                                        "version",
+                                        "action",
+                                        "jobId",
+                                        "after"
+                                      ]
+                                    },
+                                    "required": [
+                                      "version",
+                                      "action",
+                                      "jobId"
+                                    ]
+                                  }
+                                },
+                                "if": {
+                                  "properties": {
+                                    "action": {
+                                      "const": "job"
+                                    }
+                                  },
+                                  "required": [
+                                    "action"
+                                  ]
+                                },
+                                "then": {
+                                  "propertyNames": {
+                                    "enum": [
+                                      "version",
+                                      "action",
+                                      "jobId"
+                                    ]
+                                  },
+                                  "required": [
+                                    "version",
+                                    "action",
+                                    "jobId"
+                                  ]
+                                }
+                              },
+                              "if": {
+                                "properties": {
+                                  "action": {
+                                    "const": "start"
+                                  }
+                                },
+                                "required": [
+                                  "action"
+                                ]
+                              },
+                              "then": {
+                                "propertyNames": {
+                                  "enum": [
+                                    "version",
+                                    "action",
+                                    "commandKey",
+                                    "quoteId"
+                                  ]
+                                },
+                                "required": [
+                                  "version",
+                                  "action",
+                                  "commandKey",
+                                  "quoteId"
+                                ]
+                              }
+                            },
+                            "if": {
+                              "properties": {
+                                "action": {
+                                  "const": "cancel_send"
+                                }
+                              },
+                              "required": [
+                                "action"
+                              ]
+                            },
+                            "then": {
+                              "propertyNames": {
+                                "enum": [
+                                  "version",
+                                  "action",
+                                  "commandKey",
+                                  "sendKey"
+                                ]
+                              },
+                              "required": [
+                                "version",
+                                "action",
+                                "commandKey",
+                                "sendKey"
+                              ]
+                            }
+                          },
+                          "if": {
+                            "properties": {
+                              "action": {
+                                "const": "send_with_slip"
+                              }
+                            },
+                            "required": [
+                              "action"
+                            ]
+                          },
+                          "then": {
+                            "properties": {
+                              "confirmation": {
+                                "const": "SEND"
+                              }
+                            },
+                            "propertyNames": {
+                              "enum": [
+                                "version",
+                                "action",
+                                "commandKey",
+                                "text",
+                                "responseStyle",
+                                "pendingSlip",
+                                "confirmation"
+                              ]
+                            },
+                            "required": [
+                              "version",
+                              "action",
+                              "commandKey",
+                              "text",
+                              "pendingSlip",
+                              "confirmation"
+                            ]
+                          }
+                        },
+                        "if": {
+                          "properties": {
+                            "action": {
+                              "const": "quote"
+                            }
+                          },
+                          "required": [
+                            "action"
+                          ]
+                        },
+                        "then": {
+                          "propertyNames": {
+                            "enum": [
+                              "version",
+                              "action",
+                              "commandKey",
+                              "threadId",
+                              "sequence",
+                              "text",
+                              "responseStyle"
+                            ]
+                          },
+                          "required": [
+                            "version",
+                            "action",
+                            "commandKey",
+                            "threadId",
+                            "sequence",
+                            "text"
+                          ]
+                        }
+                      },
+                      "if": {
+                        "properties": {
+                          "action": {
+                            "const": "forget"
+                          }
+                        },
+                        "required": [
+                          "action"
+                        ]
+                      },
+                      "then": {
+                        "properties": {
+                          "confirmation": {
+                            "const": "forget_for_future_consults"
+                          }
+                        },
+                        "propertyNames": {
+                          "enum": [
+                            "version",
+                            "action",
+                            "commandKey",
+                            "id",
+                            "expectedRevision",
+                            "confirmation"
+                          ]
+                        },
+                        "required": [
+                          "version",
+                          "action",
+                          "commandKey",
+                          "id",
+                          "expectedRevision",
+                          "confirmation"
+                        ]
+                      }
+                    },
+                    "if": {
+                      "properties": {
+                        "action": {
+                          "const": "remember"
+                        }
+                      },
+                      "required": [
+                        "action"
+                      ]
+                    },
+                    "then": {
+                      "propertyNames": {
+                        "enum": [
+                          "version",
+                          "action",
+                          "commandKey",
+                          "note"
+                        ]
+                      },
+                      "required": [
+                        "version",
+                        "action",
+                        "commandKey",
+                        "note"
+                      ]
+                    }
+                  },
+                  "if": {
+                    "properties": {
+                      "action": {
+                        "const": "profile"
+                      }
+                    },
+                    "required": [
+                      "action"
+                    ]
+                  },
+                  "then": {
+                    "propertyNames": {
+                      "enum": [
+                        "version",
+                        "action",
+                        "topic"
+                      ]
+                    },
+                    "required": [
+                      "version",
+                      "action"
+                    ]
+                  }
+                },
+                "if": {
+                  "properties": {
+                    "action": {
+                      "const": "memory"
+                    }
+                  },
+                  "required": [
+                    "action"
+                  ]
+                },
+                "then": {
+                  "propertyNames": {
+                    "enum": [
+                      "version",
+                      "action"
+                    ]
+                  },
+                  "required": [
+                    "version",
+                    "action"
+                  ]
+                }
+              },
+              "if": {
+                "properties": {
+                  "action": {
+                    "const": "quota"
+                  }
+                },
+                "required": [
+                  "action"
+                ]
+              },
+              "then": {
+                "propertyNames": {
+                  "enum": [
+                    "version",
+                    "action"
+                  ]
+                },
+                "required": [
+                  "version",
+                  "action"
+                ]
+              }
+            },
+            "if": {
+              "properties": {
+                "action": {
+                  "const": "conversation"
+                }
+              },
+              "required": [
+                "action"
+              ]
+            },
+            "then": {
+              "propertyNames": {
+                "enum": [
+                  "version",
+                  "action",
+                  "threadId",
+                  "before"
+                ]
+              },
+              "required": [
+                "version",
+                "action",
+                "threadId"
+              ]
+            }
+          },
+          "if": {
+            "properties": {
+              "action": {
+                "const": "threads"
+              }
+            },
+            "required": [
+              "action"
+            ]
+          },
+          "then": {
+            "propertyNames": {
+              "enum": [
+                "version",
+                "action"
+              ]
+            },
+            "required": [
+              "version",
+              "action"
+            ]
+          }
+        },
+        "if": {
+          "properties": {
+            "action": {
+              "const": "open"
+            }
+          },
+          "required": [
+            "action"
+          ]
+        },
         "properties": {
           "action": {
             "enum": [
@@ -4793,14 +5226,17 @@
               "threads",
               "conversation",
               "quota",
+              "memory",
+              "profile",
+              "remember",
+              "forget",
               "quote",
+              "send_with_slip",
+              "cancel_send",
               "start",
               "job",
               "events",
-              "cancel",
-              "memory",
-              "remember",
-              "forget"
+              "cancel"
             ],
             "type": "string"
           },
@@ -4821,15 +5257,9 @@
             "type": "string"
           },
           "confirmation": {
-            "const": "forget_for_future_consults",
-            "type": "string"
-          },
-          "doctorType": {
-            "description": "This reply only: the Fast, Pro (recommended) or Elite Doctor. Omit for the plan’s own Doctor. Free plans have the Fast Doctor only.",
             "enum": [
-              "fast",
-              "pro",
-              "elite"
+              "forget_for_future_consults",
+              "SEND"
             ],
             "type": "string"
           },
@@ -4899,8 +5329,8 @@
                 "type": "string"
               },
               "text": {
-                "maxLength": 1000,
-                "minLength": 1,
+                "description": "1–1000 characters after surrounding whitespace is trimmed.",
+                "pattern": "^\\s*\\S(?:[\\s\\S]{0,998}\\S)?\\s*$",
                 "type": "string"
               }
             },
@@ -4908,6 +5338,216 @@
               "category",
               "text",
               "confirmation"
+            ],
+            "type": "object"
+          },
+          "pendingSlip": {
+            "additionalProperties": false,
+            "properties": {
+              "bookId": {
+                "maxLength": 128,
+                "minLength": 1,
+                "pattern": "^[A-Za-z0-9_-]+$",
+                "type": "string"
+              },
+              "clientRevision": {
+                "maximum": 1000000000,
+                "minimum": 0,
+                "type": "integer"
+              },
+              "clientSlipId": {
+                "maxLength": 200,
+                "minLength": 1,
+                "pattern": "^[a-zA-Z0-9_.:@/-]+$",
+                "type": "string"
+              },
+              "confirmation": {
+                "const": "exact_fields_confirmed",
+                "type": "string"
+              },
+              "currency": {
+                "pattern": "^[A-Z]{3}$",
+                "type": "string"
+              },
+              "intent": {
+                "enum": [
+                  "singles",
+                  "parlay"
+                ],
+                "type": "string"
+              },
+              "jurisdiction": {
+                "maxLength": 32,
+                "minLength": 2,
+                "type": "string"
+              },
+              "offeredReturnMinor": {
+                "anyOf": [
+                  {
+                    "maximum": 1000000000000,
+                    "minimum": 0,
+                    "type": "integer"
+                  },
+                  {
+                    "type": "null"
+                  }
+                ]
+              },
+              "parentTicketId": {
+                "format": "uuid",
+                "type": "string"
+              },
+              "selections": {
+                "items": {
+                  "additionalProperties": false,
+                  "properties": {
+                    "bookId": {
+                      "maxLength": 128,
+                      "minLength": 1,
+                      "pattern": "^[A-Za-z0-9_-]+$",
+                      "type": "string"
+                    },
+                    "eventId": {
+                      "maxLength": 128,
+                      "minLength": 1,
+                      "pattern": "^[A-Za-z0-9_-]+$",
+                      "type": "string"
+                    },
+                    "future": {
+                      "const": true,
+                      "type": "boolean"
+                    },
+                    "line": {
+                      "anyOf": [
+                        {
+                          "pattern": "^-?\\d{1,8}(\\.\\d{1,4})?$",
+                          "type": "string"
+                        },
+                        {
+                          "type": "null"
+                        }
+                      ]
+                    },
+                    "marketSelectionId": {
+                      "maxLength": 128,
+                      "minLength": 1,
+                      "pattern": "^[A-Za-z0-9_-]+$",
+                      "type": "string"
+                    },
+                    "oddsAmerican": {
+                      "maximum": 1000000,
+                      "minimum": -1000000,
+                      "type": "integer"
+                    },
+                    "priceKey": {
+                      "pattern": "^[a-f0-9]{64}$",
+                      "type": "string"
+                    }
+                  },
+                  "required": [
+                    "marketSelectionId",
+                    "eventId",
+                    "bookId",
+                    "priceKey",
+                    "oddsAmerican",
+                    "line"
+                  ],
+                  "type": "object"
+                },
+                "maxItems": 25,
+                "minItems": 1,
+                "type": "array"
+              },
+              "settlementTerms": {
+                "additionalProperties": false,
+                "properties": {
+                  "cashParlay": {
+                    "const": "normal_win_loss",
+                    "type": "string"
+                  },
+                  "cashSingle": {
+                    "const": "win_loss_refund",
+                    "type": "string"
+                  },
+                  "pushes": {
+                    "enum": [
+                      "refund",
+                      "reprice",
+                      "lose",
+                      "unknown"
+                    ],
+                    "type": "string"
+                  },
+                  "reference": {
+                    "anyOf": [
+                      {
+                        "maxLength": 500,
+                        "minLength": 1,
+                        "type": "string"
+                      },
+                      {
+                        "type": "null"
+                      }
+                    ]
+                  },
+                  "source": {
+                    "enum": [
+                      "provider",
+                      "book_document",
+                      "user_reported",
+                      "unknown"
+                    ],
+                    "type": "string"
+                  },
+                  "version": {
+                    "anyOf": [
+                      {
+                        "maxLength": 200,
+                        "minLength": 1,
+                        "pattern": "^[a-zA-Z0-9_.:@/-]+$",
+                        "type": "string"
+                      },
+                      {
+                        "type": "null"
+                      }
+                    ]
+                  },
+                  "voids": {
+                    "enum": [
+                      "refund",
+                      "reprice",
+                      "unknown"
+                    ],
+                    "type": "string"
+                  }
+                },
+                "required": [
+                  "source",
+                  "reference",
+                  "version",
+                  "pushes",
+                  "voids"
+                ],
+                "type": "object"
+              },
+              "stakeMinor": {
+                "maximum": 1000000000000,
+                "minimum": 0,
+                "type": "integer"
+              }
+            },
+            "required": [
+              "clientSlipId",
+              "clientRevision",
+              "intent",
+              "bookId",
+              "currency",
+              "stakeMinor",
+              "confirmation",
+              "jurisdiction",
+              "offeredReturnMinor",
+              "settlementTerms",
+              "selections"
             ],
             "type": "object"
           },
@@ -4931,6 +5571,12 @@
             ],
             "type": "string"
           },
+          "sendKey": {
+            "maxLength": 120,
+            "minLength": 16,
+            "pattern": "^[a-zA-Z0-9_-]+$",
+            "type": "string"
+          },
           "sequence": {
             "description": "Current thread sequence from conversation.",
             "maximum": 1998,
@@ -4938,8 +5584,8 @@
             "type": "integer"
           },
           "text": {
-            "maxLength": 4000,
-            "minLength": 1,
+            "description": "1–4000 characters after surrounding whitespace is trimmed.",
+            "pattern": "^\\s*\\S(?:[\\s\\S]{0,3998}\\S)?\\s*$",
             "type": "string"
           },
           "threadId": {
@@ -4953,6 +5599,11 @@
               "null"
             ]
           },
+          "topic": {
+            "description": "1–200 characters after surrounding whitespace is trimmed.",
+            "pattern": "^\\s*\\S(?:[\\s\\S]{0,198}\\S)?\\s*$",
+            "type": "string"
+          },
           "version": {
             "const": "bsd-agent-doctor-v1",
             "type": "string"
@@ -4962,6 +5613,23 @@
           "version",
           "action"
         ],
+        "then": {
+          "propertyNames": {
+            "enum": [
+              "version",
+              "action",
+              "commandKey",
+              "ticketId",
+              "reportId",
+              "history"
+            ]
+          },
+          "required": [
+            "version",
+            "action",
+            "commandKey"
+          ]
+        },
         "type": "object"
       },
       "name": "doctor_conversation",
@@ -8597,7 +9265,7 @@
         "readOnlyHint": false,
         "title": "Quote Doctor reply"
       },
-      "description": "Send commandKey (a new 16–120 character letters/digits/underscore/hyphen key), owned threadId UUID, current integer sequence from get_doctor_conversation, and text. Optional responseStyle learning/technical/roast applies to this reply; omit for the account default. Optional doctorType fast/pro/elite picks the Fast, Pro or Elite Doctor; omit for the plan’s own Doctor. Returns the allowance quote and the chosen doctorType without starting a reply. Show the quote before requesting a start. Reuse its commandKey on every retry.",
+      "description": "Send commandKey (a new 16–120 character letters/digits/underscore/hyphen key), owned threadId UUID, current integer sequence from get_doctor_conversation, and text. Optional responseStyle learning/technical/roast applies to this reply; omit for the account default. Returns the allowance quote without starting a reply. Show the quote before requesting a start. Reuse its commandKey on every retry.",
       "inputSchema": {
         "additionalProperties": false,
         "properties": {
@@ -8605,15 +9273,6 @@
             "maxLength": 120,
             "minLength": 16,
             "pattern": "^[a-zA-Z0-9_-]+$",
-            "type": "string"
-          },
-          "doctorType": {
-            "description": "Which Doctor answers this reply: fast = Fast Doctor (quick answers), pro = Pro Doctor (sharper reads for most questions, recommended), elite = Elite Doctor (the sharpest Doctor for the hardest slips). Omit for the plan's own Doctor. Free plans have the Fast Doctor only; a Doctor the plan does not include is refused with subscription_required, never swapped. Smarter Doctors take a little longer and use the plan faster.",
-            "enum": [
-              "fast",
-              "pro",
-              "elite"
-            ],
             "type": "string"
           },
           "responseStyle": {
@@ -8663,7 +9322,7 @@
         "securitySchemes": [
           {
             "scopes": [
-              null
+              "doctor.use"
             ],
             "type": "oauth2"
           }
@@ -8688,15 +9347,6 @@
           },
           "confirmation": {
             "const": "SEND",
-            "type": "string"
-          },
-          "doctorType": {
-            "description": "Which Doctor answers this reply: fast = Fast Doctor (quick answers), pro = Pro Doctor (sharper reads for most questions, recommended), elite = Elite Doctor (the sharpest Doctor for the hardest slips). Omit for the plan's own Doctor. Free plans have the Fast Doctor only; a Doctor the plan does not include is refused with subscription_required, never swapped. Smarter Doctors take a little longer and use the plan faster.",
-            "enum": [
-              "fast",
-              "pro",
-              "elite"
-            ],
             "type": "string"
           },
           "pendingSlip": {
@@ -8935,7 +9585,7 @@
       "securitySchemes": [
         {
           "scopes": [
-            null
+            "doctor.use"
           ],
           "type": "oauth2"
         }
@@ -8947,7 +9597,7 @@
         "securitySchemes": [
           {
             "scopes": [
-              null
+              "doctor.use"
             ],
             "type": "oauth2"
           }
@@ -8987,7 +9637,7 @@
       "securitySchemes": [
         {
           "scopes": [
-            null
+            "doctor.use"
           ],
           "type": "oauth2"
         }
@@ -12030,7 +12680,7 @@
         "securitySchemes": [
           {
             "scopes": [
-              null
+              "tail.read"
             ],
             "type": "oauth2"
           }
@@ -12082,7 +12732,7 @@
       "securitySchemes": [
         {
           "scopes": [
-            null
+            "tail.read"
           ],
           "type": "oauth2"
         }
@@ -14307,10 +14957,18 @@
         "readOnlyHint": true,
         "title": "Read the Desk"
       },
-      "description": "v1.6 pulse (counts only, every plan): pulse.posted lists picks posted per UTC hour for the last 193 hours ({hour, picks}) and pulse.settled picks settled per UTC hour for the last 49 hours ({hour, wins, losses, pushes, profitUnits}); empty hours are left out. Use it to say how many picks the Desk posted today, how today went, and when picks usually land, in the customer’s own time zone, when the Queue is empty. v1.5 Kalshi: a Kalshi pick’s link opens Kalshi’s board for the game (linkKind \"game\") and linkMarket names the one Kalshi market that is the bet and the side to buy: {ticker, side (\"yes\" | \"no\"), title (Kalshi’s own wording)}; linkMarket is null at every other book. v1.4 links: each pick’s link is the book’s own link rebuilt for the customer’s state, with linkKind (\"bet\" = the book opens with the bet in the slip, \"game\" = on the game’s page, null = no link) and linkNeedsState (true when the book has per-state sites only and the customer’s state is unknown); rules.bookLinks lists every book with opens (\"bet\" | \"game\" | null), needsState, and for Desk plan picks, betLinks, gameLinks on this answer. v1.3: each pick also carries fairPct (the Desk’s one fair chance for the bet) and evidence (the biggest thing that moved its Grade: line, top {what, direction, points, sourceName, sourceUrl, quote}) and contextLine (when nothing moved the Grade but it holds a quoted sentence code could not size for the bet, such as team news on a game total: that sentence with its source and link; null otherwise); the answer also holds arbitrage (sure-win pairs, see get_desk_arbitrage; optional total = dollars to split) and expired (picks whose edge is gone, see get_desk_expired). The Desk tab as the app reads it (GET desk). picks: the open Desk picks whose real Grade is B or better (B, B+, A-, A, A+), each with label, matchup, book, price, edge, paper stake in units, bet link and grade {letter, score, jobId, report: true}; picks with no Grade yet or a lower Grade are not on the Desk. Optional placed: pick ids the customer placed, returned as bets (open or settled) with their Grade whatever its letter. record: every settled Desk pick (totals, with beatClosePct over every pick whose closing line is final and settledBeatClosePct over settled picks only; history: the newest 500 settled picks with the running units; byDay: every Eastern day since the start with that day’s settled count, won-lost, units, running units and beat-the-close share; windows: the record for each History pill, 1d (since Eastern midnight today), 1w, 1m, 3m, 1y and all, each {settled, wins, losses, pushes, profitUnits, roiPct}, the same figures the Doctor’s History shows for that pill; quote a pill’s units from here, never by adding up history). The Desk plan and up get the picks (a Pro subscription that was paying when the Desk plan began keeps it while that subscription stays active); Free, Starter and Pro get locked rows (league and start time only), the same count, and the record. Reads only; nothing is placed.",
+      "description": "v1.7 rules (every plan; only while the Desk runs them, otherwise these keys are absent): rules.ruleSet is the tag of the rule set new picks are taken under; rules.bookBars lists every Desk book with barPct (the edge a new pick there needs: 3, 5 or 7), moves (\"weekly\": FanDuel and ESPN BET, which start at 7 and are re-measured weekly from their own closing record; \"colton\": every other book, whose bar changes only on the owner’s word), recordSaysPct and measuredAt for the \"colton\" books (what the weekly measure says its record alone would give; it never moves the bar), since, reason, and basis {picks, closeEdgePct, windowDays}; ESPN BET is our data partner feed and theScore the our data partner feed of the same book, measured apart; rules.stakeRules lists stake rules ({rule: \"ncaaf-alt-half\", active, factor 0.5, since, reason}: while active, NCAAF alternate spreads are at half stake, so their stakeUnits and results are half); rules.paperRules lists rules that only keep paper picks (nfl-early: NFL picks more than 14 hours out; nfl-props), never shown as picks. v1.6 pulse (counts only, every plan): pulse.posted lists picks posted per UTC hour for the last 193 hours ({hour, picks}) and pulse.settled picks settled per UTC hour for the last 49 hours ({hour, wins, losses, pushes, profitUnits}); empty hours are left out. Use it to say how many picks the Desk posted today, how today went, and when picks usually land, in the customer’s own time zone, when the Queue is empty. Desk views (2026-11-28, additive): each Desk plan pick carries favourite (true when the price shown on the pick, oddsAmerican, is -110 or shorter, -110 included; a Kalshi pick shown at -104 is not one); record.favourites is the real settled record of those picks since 2026-11-16 {rule, settled, wins, losses, pushes, profitUnits, roiPct, winPct, breakEvenPct} (wins and losses only in winPct and breakEvenPct; pushes counted apart; a parlay counts once on its shown price; winPct beside breakEvenPct: the share of wins those prices need); optional view \"favourites\" returns only favourite picks and expired picks. deskState {state (the customer’s chosen two-letter US state, or null), chosenAt, guess (the server’s guess from linked books or region, or null), checkedAt (when the state list was last checked), books [{book, states (the list’s states for that book, or null when the list does not hold it, as for Kalshi), available (on the list for the chosen state: true, false, or null when unknown)}], noBooks}; when the account’s state could not be read this time, deskState is left out and deskStateError is \"unavailable\" (not the same as no state chosen: say it could not be read, never that none is set); optional onlyMyState true leaves out picks at books with available false. Set the state with set_desk_state. view, when either filter is asked, says how many picks each hid; Record, History and counts never change. v1.5 Kalshi: a Kalshi pick’s link opens Kalshi’s board for the game (linkKind \"game\") and linkMarket names the one Kalshi market that is the bet and the side to buy: {ticker, side (\"yes\" | \"no\"), title (Kalshi’s own wording)}; linkMarket is null at every other book. v1.4 links: each pick’s link is the book’s own link rebuilt for the customer’s state, with linkKind (\"bet\" = the book opens with the bet in the slip, \"game\" = on the game’s page, null = no link) and linkNeedsState (true when the book has per-state sites only and the customer’s state is unknown); rules.bookLinks lists every book with opens (\"bet\" | \"game\" | null), needsState, and for Desk plan picks, betLinks, gameLinks on this answer. v1.3: each pick also carries fairPct (the Desk’s one fair chance for the bet) and evidence (the biggest thing that moved its Grade: line, top {what, direction, points, sourceName, sourceUrl, quote}) and contextLine (when nothing moved the Grade but it holds a quoted sentence code could not size for the bet, such as team news on a game total: that sentence with its source and link; null otherwise); the answer also holds arbitrage (sure-win pairs, see get_desk_arbitrage; optional total = dollars to split) and expired (picks whose edge is gone, see get_desk_expired). Offers (2026-11-29, additive, Desk plan picks only, off by default: only when you send offers: true; without it the answer has no offers or offersRead keys): each pick carries offers, the same saved-only answer as price_shop_slip’s shop for that pick’s exact bet (a parlay: each leg) at every bettable book (books [{bookId, book, own, stateAvailable, legsAvailable, allLegsAvailable, wholeSlipQuote null, legs [{status, reason, price, quoteKey, source}]}], legs [{best}]), or null when the pick has no stored bet identity; offersRead is {status, withOffers, leftOutForSize}: status \"ok\", or \"unavailable\" when that read failed this time (then no pick carries offers); the answer is kept at or under 448 KiB, so on a long Queue the first picks in order carry offers and leftOutForSize picks after them carry none (use price_shop_slip for those). Offers never change which picks are shown, their order or their stakes. The Desk tab as the app reads it (GET desk). picks: the open Desk picks whose real Grade is B or better (B, B+, A-, A, A+), each with label, matchup, book, price, edge, paper stake in units, bet link and grade {letter, score, jobId, report: true}; picks with no Grade yet or a lower Grade are not on the Desk. Optional placed: pick ids the customer placed, returned as bets (open or settled) with their Grade whatever its letter. record: every settled Desk pick (totals, with beatClosePct over every pick whose closing line is final and settledBeatClosePct over settled picks only; history: the newest 500 settled picks with the running units; byDay: every Eastern day since the start with that day’s settled count, won-lost, units, running units and beat-the-close share; windows: the record for each History pill, 1d (since Eastern midnight today), 1w, 1m, 3m, 1y and all, each {settled, wins, losses, pushes, profitUnits, roiPct}, the same figures the Doctor’s History shows for that pill; quote a pill’s units from here, never by adding up history). The Desk plan and up get the picks (a Pro subscription that was paying when the Desk plan began keeps it while that subscription stays active); Free, Starter and Pro get locked rows (league and start time only), the same count, and the record. Reads only; nothing is placed.",
       "inputSchema": {
         "additionalProperties": false,
         "properties": {
+          "offers": {
+            "description": "true: each Desk-plan pick also carries offers (its saved prices at every bettable book) and the answer carries offersRead. Default false: no offers read, the answer as before.",
+            "type": "boolean"
+          },
+          "onlyMyState": {
+            "description": "true: only picks at books on the state list for the customer’s chosen Desk state (deskState.state; Kalshi and any book the list does not hold are always kept). No chosen state: nothing is hidden.",
+            "type": "boolean"
+          },
           "placed": {
             "description": "Pick ids the customer placed.",
             "items": {
@@ -14326,6 +14984,13 @@
             "maximum": 100000,
             "minimum": 1,
             "type": "number"
+          },
+          "view": {
+            "description": "favourites: only picks shown at -110 or shorter (the app’s Favourites view). The record is never filtered: record.favourites is the settled record of those picks.",
+            "enum": [
+              "favourites"
+            ],
+            "type": "string"
           }
         },
         "type": "object"
@@ -14340,6 +15005,61 @@
         }
       ],
       "title": "Read the Desk"
+    },
+    {
+      "_meta": {
+        "securitySchemes": [
+          {
+            "scopes": [
+              "account.preferences"
+            ],
+            "type": "oauth2"
+          }
+        ]
+      },
+      "annotations": {
+        "destructiveHint": false,
+        "idempotentHint": true,
+        "openWorldHint": false,
+        "readOnlyHint": false,
+        "title": "Set the Desk state"
+      },
+      "description": "Save the customer’s US state on the Desk (POST desk/state), the same choice as the state question on the app’s Desk Books card: state is a two-letter US state, DC or PR (for example \"NC\"), or null to forget it. Send only after the customer says which state; reuse the commandKey on every retry. Answers the deskState block (see get_desk). On the app, books not on the list for that state start switched off on the Desk and can be switched back on; picks are never deleted and Record and History do not change. Any plan.",
+      "inputSchema": {
+        "additionalProperties": false,
+        "properties": {
+          "commandKey": {
+            "description": "A unique key for this change; reuse it on retries.",
+            "maxLength": 120,
+            "minLength": 16,
+            "pattern": "^[a-zA-Z0-9_-]+$",
+            "type": "string"
+          },
+          "state": {
+            "description": "Two-letter US state, DC or PR, or null.",
+            "pattern": "^[A-Za-z]{2}$",
+            "type": [
+              "string",
+              "null"
+            ]
+          }
+        },
+        "required": [
+          "state",
+          "commandKey"
+        ],
+        "type": "object"
+      },
+      "name": "set_desk_state",
+      "securitySchemes": [
+        {
+          "scopes": [
+            "account.preferences"
+          ],
+          "type": "oauth2"
+        }
+      ],
+      "title": "Set the Desk state"
     },
     {
       "_meta": {
@@ -16064,7 +16784,7 @@
         "readOnlyHint": false,
         "title": "Prepare sportsbook link"
       },
-      "description": "Prepare the existing app’s fresh, vetted direct sportsbook link for an owned saved ticket. Choose the same sportsbook as the saved ticket and the customer-provided state, or null if unknown. Returns full-slip or explicit individual-selection/manual fallbacks with expiry, plus handoff.explain: what the link fills (picks, never the stake), what the customer does at the book, and that BSD tracks nothing until the bet syncs from a connected book; say its title, line and steps before the link. Set sendToPhone=true only on an explicit customer request; this sends an ID-only push to that account’s registered devices. The phone opens BSD for review. Only an explicit customer tap in BSD opens the sportsbook; this tool never executes a wager or records placement.",
+      "description": "Prepare the existing app’s fresh, vetted direct sportsbook link for an owned saved ticket. Choose the same sportsbook as the saved ticket and the customer-provided state, or null if unknown. Returns full-slip or explicit individual-selection/manual fallbacks with expiry, plus handoff.explain: what the link fills (picks, never the stake), what the customer does at the book, and that BSD tracks nothing until the bet syncs from a connected book; say its title, line and steps before the link. Offers (off by default: only when you send offers: true; without it the answer has no offers, offersRead or offersBetterPrice keys): this saved slip’s exact picks at every eligible book from saved prices (per pick: price, expiry and quote, or an honest status; best marked; never a whole-parlay price), on every signed-in plan, Free included (offersRead says why offers is null). Set sendToPhone=true only on an explicit customer request; this sends an ID-only push to that account’s registered devices. The phone opens BSD for review. Only an explicit customer tap in BSD opens the sportsbook; this tool never executes a wager or records placement.",
       "inputSchema": {
         "$schema": "https://json-schema.org/draft/2020-12/schema",
         "additionalProperties": false,
@@ -16085,6 +16805,10 @@
               "fliff"
             ],
             "type": "string"
+          },
+          "offers": {
+            "description": "true: also return offers (this saved slip at every eligible book from saved prices). Default false: no offers read, the answer as before.",
+            "type": "boolean"
           },
           "platform": {
             "enum": [
@@ -16233,7 +16957,7 @@
         "readOnlyHint": true,
         "title": "Review Tail prices"
       },
-      "description": "Show current supported prices for tailing or fading one visible public post at the customer’s chosen bookId and jurisdiction. Use original provider IDs, not guessed book names. Preserves changed/unavailable legs and exact preview binding. Does not save, Grade, publish or place.",
+      "description": "Show current supported prices for tailing or fading one visible public post at the customer’s chosen bookId and jurisdiction. Use original provider IDs, not guessed book names. Preserves changed/unavailable legs and exact preview binding. Offers (off by default: only when you send offers: true; without it the preview has no offers, offersRead or offersBetterPrice keys): preview.offers is the same exact picks (the opposite side for fade) at every eligible book from saved prices, best marked, books Tail cannot confirm greyed with their reason, on every signed-in plan, Free included (offersRead says why offers is null). Choosing a book is another preview. Does not save, Grade, publish or place.",
       "inputSchema": {
         "$schema": "https://json-schema.org/draft/2020-12/schema",
         "additionalProperties": false,
@@ -16255,6 +16979,10 @@
               "fade"
             ],
             "type": "string"
+          },
+          "offers": {
+            "description": "true: also return preview.offers (this post at every eligible book from saved prices). Default false: no offers read, the answer as before.",
+            "type": "boolean"
           },
           "postId": {
             "format": "uuid",
