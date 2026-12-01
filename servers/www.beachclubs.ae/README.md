@@ -6,7 +6,7 @@ Observed by the [MCP Drift Observatory](../../README.md). We record what this se
 
 | Endpoint | Tools | Hash | Declared since |
 |---|---|---|---|
-| `https://www.beachclubs.ae/mcp` | 4 | [`d19ddeb141a6`](342c8a5bf0901ef67c50.json) | 2026-11-05 |
+| `https://www.beachclubs.ae/mcp` | 4 | [`9c82b4f39458`](342c8a5bf0901ef67c50.json) | 2026-12-01 |
 
 ## Tools at `https://www.beachclubs.ae/mcp`
 
@@ -17,6 +17,7 @@ Observed by the [MCP Drift Observatory](../../README.md). We record what this se
 
 ## Changes
 
+- 2026-12-01: [annotation changed](../../deltas/2026-12-01/342c8a5bf0901ef67c50.json): `3 field(s) changed`
 - 2026-11-05: [schema changed](../../deltas/2026-11-05/342c8a5bf0901ef67c50.json): `1 field(s) changed`
 - 2026-10-24: [annotation changed, count changed, description changed, schema changed, tool added](../../deltas/2026-10-24/342c8a5bf0901ef67c50.json): `1 tool(s) added; 233 field(s) changed; signals: length_more_than_doubled, url_introduced`
 

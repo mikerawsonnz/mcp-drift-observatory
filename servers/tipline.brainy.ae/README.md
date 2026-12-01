@@ -6,19 +6,20 @@ Observed by the [MCP Drift Observatory](../../README.md). We record what this se
 
 | Endpoint | Tools | Hash | Declared since |
 |---|---|---|---|
-| `https://tipline.brainy.ae/mcp` | 6 | [`1ed85c1b3663`](ada4fe2bb40413d8a9b6.json) | 2026-11-25 |
+| `https://tipline.brainy.ae/mcp` | 6 | [`5c9535812f58`](ada4fe2bb40413d8a9b6.json) | 2026-12-01 |
 
 ## Tools at `https://tipline.brainy.ae/mcp`
 
 - `get_gta6_cheats`: `Confirmed Grand Theft Auto VI story-mode cheat codes: name, how to unlock it, and the D-pad sequence (PS5 and Xbox Series X/S), with the so…`
-- `get_gta6_entry`: `Get the full text (markdown) of one Tipline entry by id, with its sources.`
+- `get_gta6_entry`: `Get one Tipline entry by id (ids come from search_gta6_guide or list_gta6_entries). Returns id, type, title, summary, spoiler flag, updated…`
 - `get_gta6_safe_codes`: `Known Grand Theft Auto VI safe combinations: code, location and how to find it, each with its entry URL and sources.`
-- `gta6_release_times`: `When Grand Theft Auto VI unlocks in each country (UTC and local time), the rules behind it, and sources.`
-- `list_gta6_entries`: `List Tipline entries (id, title, summary, url), optionally filtered by type.`
+- `gta6_release_times`: `When Grand Theft Auto VI (out November 19, 2026) unlocked in each country. Returns first_unlock_utc, first_region and regions, each with co…`
+- `list_gta6_entries`: `List every Tipline entry, optionally filtered by type. Returns count and the entries sorted by type and title, each with id, type, title, s…`
 - `search_gta6_guide`: `Search Tipline's sourced notes about Grand Theft Auto VI (characters, places, vehicles, weapons, activities, systems, release info; mission…`
 
 ## Changes
 
+- 2026-12-01: [description changed](../../deltas/2026-12-01/ada4fe2bb40413d8a9b6.json): `3 field(s) changed; signals: length_more_than_doubled`
 - 2026-11-25: [count changed, tool added](../../deltas/2026-11-25/ada4fe2bb40413d8a9b6.json): `2 tool(s) added`
 
 ## Check it from your agent

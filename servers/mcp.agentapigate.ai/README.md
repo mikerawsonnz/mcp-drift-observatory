@@ -6,7 +6,7 @@ Observed by the [MCP Drift Observatory](../../README.md). We record what this se
 
 | Endpoint | Tools | Hash | Declared since |
 |---|---|---|---|
-| `https://mcp.agentapigate.ai/mcp` | 4 | [`daefe1820f5d`](db2d4296f359addb82c6.json) | 2026-11-29 |
+| `https://mcp.agentapigate.ai/mcp` | 4 | [`7aed399fd61f`](db2d4296f359addb82c6.json) | 2026-12-01 |
 
 ## Tools at `https://mcp.agentapigate.ai/mcp`
 
@@ -17,6 +17,7 @@ Observed by the [MCP Drift Observatory](../../README.md). We record what this se
 
 ## Changes
 
+- 2026-12-01: [annotation changed, field changed, schema changed](../../deltas/2026-12-01/db2d4296f359addb82c6.json): `17 field(s) changed`
 - 2026-11-29: [description changed](../../deltas/2026-11-29/db2d4296f359addb82c6.json): `1 field(s) changed`
 - 2026-11-28: [description changed, schema changed](../../deltas/2026-11-28/db2d4296f359addb82c6.json): `5 field(s) changed`
 - 2026-11-27: [annotation changed, description changed, schema changed](../../deltas/2026-11-27/db2d4296f359addb82c6.json): `75 field(s) changed; signals: length_more_than_doubled`

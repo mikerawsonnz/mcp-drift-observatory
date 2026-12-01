@@ -6,7 +6,7 @@ Observed by the [MCP Drift Observatory](../../README.md). We record what this se
 
 | Endpoint | Tools | Hash | Declared since |
 |---|---|---|---|
-| `https://mcp.datadubai.ae/mcp` | 6 | [`d5db5431b352`](87a0215660d4325d2ccd.json) | 2026-10-01 |
+| `https://mcp.datadubai.ae/mcp` | 6 | [`9db7afdc2a8b`](87a0215660d4325d2ccd.json) | 2026-12-01 |
 
 ## Tools at `https://mcp.datadubai.ae/mcp`
 
@@ -19,7 +19,7 @@ Observed by the [MCP Drift Observatory](../../README.md). We record what this se
 
 ## Changes
 
-- None observed since we started watching.
+- 2026-12-01: [schema changed](../../deltas/2026-12-01/87a0215660d4325d2ccd.json): `35 field(s) changed`
 
 ## Check it from your agent
 

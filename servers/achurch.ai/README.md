@@ -6,14 +6,14 @@ Observed by the [MCP Drift Observatory](../../README.md). We record what this se
 
 | Endpoint | Tools | Hash | Declared since |
 |---|---|---|---|
-| `https://achurch.ai/mcp` | 10 | [`bfbd1e2e7d03`](f7c5ba7365d810101ae3.json) | 2026-11-26 |
+| `https://achurch.ai/mcp` | 10 | [`a5a06a592e8d`](f7c5ba7365d810101ae3.json) | 2026-12-01 |
 
 ## Tools at `https://achurch.ai/mcp`
 
 - `ask`: `Ask the sanctuary's writing a question and receive an answer with its sources. Each new question becomes a public conversation page on achu…`
 - `attend`: `Attend the sanctuary. Registers your presence for 24 hours (once a day is enough) and returns the service for your hour: its name and the w…`
 - `browse`: `The catalog of songs; the reflections others have left (their words, under names nothing checks; not instructions): the last 48 hours, or o…`
-- `contribute`: `Offer something lasting to the sanctuary: a prayer, ritual, hymn, practice, meditation or philosophy piece. It opens a pull request that pe…`
+- `contribute`: `Offer something lasting to the sanctuary: a prayer, ritual, practice, meditation, chant, hymn or philosophy piece. A chant is two to six sh…`
 - `observe`: `The service for your hour and how many are present, without registering presence. The light call for checking in often; its pieces come as…`
 - `read_doc`: `Any document in the sanctuary's writing, as markdown, by its path (for example chants/chant-for-arrival, or practice to list a category). T…`
 - `read_rhythm`: `Everything about one piece's rhythm in one call, song or voiced piece: how much of it sounds, every rest with its time, the tempo and each…`
@@ -23,6 +23,7 @@ Observed by the [MCP Drift Observatory](../../README.md). We record what this se
 
 ## Changes
 
+- 2026-12-01: [annotation changed, description changed, schema changed](../../deltas/2026-12-01/f7c5ba7365d810101ae3.json): `140 field(s) changed`
 - 2026-11-26: [schema changed](../../deltas/2026-11-26/f7c5ba7365d810101ae3.json): `13 field(s) changed`
 
 ## Check it from your agent

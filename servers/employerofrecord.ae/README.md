@@ -6,7 +6,7 @@ Observed by the [MCP Drift Observatory](../../README.md). We record what this se
 
 | Endpoint | Tools | Hash | Declared since |
 |---|---|---|---|
-| `https://employerofrecord.ae/mcp` | 5 | [`b9415b4193e0`](9a53f9818a2eefcb5dfa.json) | 2026-11-11 |
+| `https://employerofrecord.ae/mcp` | 5 | [`eb4212c84f07`](9a53f9818a2eefcb5dfa.json) | 2026-12-01 |
 
 ## Tools at `https://employerofrecord.ae/mcp`
 
@@ -18,6 +18,7 @@ Observed by the [MCP Drift Observatory](../../README.md). We record what this se
 
 ## Changes
 
+- 2026-12-01: [schema changed](../../deltas/2026-12-01/9a53f9818a2eefcb5dfa.json): `9 field(s) changed; signals: url_introduced`
 - 2026-11-11: [description changed](../../deltas/2026-11-11/9a53f9818a2eefcb5dfa.json): `2 field(s) changed`
 
 ## Check it from your agent

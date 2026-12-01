@@ -1,10 +1,10 @@
 # Observed MCP servers
 
-496 hosts whose MCP tool declarations we have observed. Each page lists the declared tools, every observed change, and an Atom feed of changes to that server.
+498 hosts whose MCP tool declarations we have observed. Each page lists the declared tools, every observed change, and an Atom feed of changes to that server.
 
 Every crawl's changes across all servers, on Telegram: https://t.me/mcp_drift_alerts
 
-- [1alexander.ai](1alexander.ai/) (46 tools)
+- [1alexander.ai](1alexander.ai/) (57 tools)
 - [28in28.ai](28in28.ai/) (3 tools)
 - [48.brainy.ae](48.brainy.ae/) (5 tools)
 - [4ai.ai](4ai.ai/) (10 tools)
@@ -59,8 +59,8 @@ Every crawl's changes across all servers, on Telegram: https://t.me/mcp_drift_al
 - [api.athenahq.ai](api.athenahq.ai/) (132 tools)
 - [api.atmy.ai](api.atmy.ai/) (12 tools)
 - [api.bareun.ai](api.bareun.ai/) (6 tools)
-- [api.betslipdoctor.ai](api.betslipdoctor.ai/) (107 tools)
-- [api.bittuitive.ai](api.bittuitive.ai/) (41 tools)
+- [api.betslipdoctor.ai](api.betslipdoctor.ai/) (108 tools)
+- [api.bittuitive.ai](api.bittuitive.ai/) (36 tools)
 - [api.bluerate.ai](api.bluerate.ai/) (3 tools)
 - [api.bowmark.ai](api.bowmark.ai/) (58 tools)
 - [api.bumblebox.ai](api.bumblebox.ai/) (17 tools)
@@ -188,7 +188,7 @@ Every crawl's changes across all servers, on Telegram: https://t.me/mcp_drift_al
 - [cold-api.coldstate.ai](cold-api.coldstate.ai/) (16 tools)
 - [collager.ai](collager.ai/) (5 tools)
 - [companyproof.ai](companyproof.ai/) (3 tools)
-- [compare.ac](compare.ac/) (4 tools)
+- [compare.ac](compare.ac/) (8 tools)
 - [compeller.ai](compeller.ai/) (30 tools)
 - [contabo.run.mcp.com.ai](contabo.run.mcp.com.ai/) (124 tools)
 - [contentsweep.ai](contentsweep.ai/) (35 tools)
@@ -319,6 +319,7 @@ Every crawl's changes across all servers, on Telegram: https://t.me/mcp_drift_al
 - [maxcv.ai](maxcv.ai/) (2 tools)
 - [mcp-server-295985738387.europe-west1.run.app](mcp-server-295985738387.europe-west1.run.app/) (20 tools)
 - [mcp.aarna.ai](mcp.aarna.ai/) (18 tools)
+- [mcp.achiral.ai](mcp.achiral.ai/) (9 tools)
 - [mcp.adoraads.ai](mcp.adoraads.ai/) (6 tools)
 - [mcp.aetherya.ai](mcp.aetherya.ai/) (26 tools)
 - [mcp.agentapigate.ai](mcp.agentapigate.ai/) (4 tools)
@@ -377,6 +378,7 @@ Every crawl's changes across all servers, on Telegram: https://t.me/mcp_drift_al
 - [mcp.ironscout.ai](mcp.ironscout.ai/) (5 tools)
 - [mcp.jeda.ai](mcp.jeda.ai/) (5 tools)
 - [mcp.justpublish.ai](mcp.justpublish.ai/) (3 tools)
+- [mcp.kaswari.ag](mcp.kaswari.ag/) (127 tools)
 - [mcp.kolonie.ai](mcp.kolonie.ai/) (8 tools)
 - [mcp.kooma.ai](mcp.kooma.ai/) (4 tools)
 - [mcp.law.ai](mcp.law.ai/) (5 tools)

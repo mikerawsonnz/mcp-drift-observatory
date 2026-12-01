@@ -6,7 +6,7 @@ Observed by the [MCP Drift Observatory](../../README.md). We record what this se
 
 | Endpoint | Tools | Hash | Declared since |
 |---|---|---|---|
-| `https://analyticslegends.ai/mcp` | 25 | [`4edca6beb87d`](44700875edd0c1c1f674.json) | 2026-11-12 |
+| `https://analyticslegends.ai/mcp` | 25 | [`77568a5f75b3`](44700875edd0c1c1f674.json) | 2026-12-01 |
 
 ## Tools at `https://analyticslegends.ai/mcp`
 
@@ -34,10 +34,11 @@ Observed by the [MCP Drift Observatory](../../README.md). We record what this se
 - `search_concepts`: `Search the SAP AI & analytics concept encyclopaedia (the stack's vocabulary): slug, title, category, level, editor's summary. Full card: ge…`
 - `search_firms`: `Search SAP AI & analytics service providers (consultancies, Big-4, agencies, SAP partners, platforms). Returns slug, name, HQ, website, cla…`
 - `search_news`: `Search the curated SAP AI & analytics news corpus; defaults to SAP-specific items (scope 'sap'). Each item carries source_url (the publishe…`
-- `submit_brief`: `ACTION: deposit an SAP need as a private brief, matched every 6 h against consenting consultants; nothing is e-mailed. Paid: MCP Pass or Fi…`
+- `submit_brief`: `ACTION: deposit an SAP need as a private brief, matched every 6 h against consenting consultants; no e-mail. Paid: MCP Pass or Firm Pass ke…`
 
 ## Changes
 
+- 2026-12-01: [annotation changed, description changed, schema changed](../../deltas/2026-12-01/44700875edd0c1c1f674.json): `13 field(s) changed`
 - 2026-11-12: [schema changed](../../deltas/2026-11-12/44700875edd0c1c1f674.json): `4 field(s) changed`
 - 2026-11-11: [annotation changed, count changed, description changed, field changed, schema changed, tool added](../../deltas/2026-11-11/44700875edd0c1c1f674.json): `2 tool(s) added; 1131 field(s) changed`
 - 2026-11-10: [description changed, schema changed](../../deltas/2026-11-10/44700875edd0c1c1f674.json): `3 field(s) changed`
@@ -57,7 +58,6 @@ Observed by the [MCP Drift Observatory](../../README.md). We record what this se
 - 2026-09-26: [schema changed](../../deltas/2026-09-26/44700875edd0c1c1f674.json): `3 field(s) changed; signals: length_more_than_doubled`
 - 2026-09-25: [description changed, schema changed](../../deltas/2026-09-25/44700875edd0c1c1f674.json): `77 field(s) changed; signals: length_more_than_doubled`
 - 2026-09-22: [description changed, schema changed](../../deltas/2026-09-22/44700875edd0c1c1f674.json): `3 field(s) changed`
-- 2026-09-20: [description changed](../../deltas/2026-09-20/44700875edd0c1c1f674.json): `3 field(s) changed; signals: length_more_than_doubled`
 
 ## Check it from your agent
 

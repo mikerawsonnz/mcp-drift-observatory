@@ -6,7 +6,7 @@ Observed by the [MCP Drift Observatory](../../README.md). We record what this se
 
 | Endpoint | Tools | Hash | Declared since |
 |---|---|---|---|
-| `https://api.betslipdoctor.ai/api/mcp` | 107 | [`8c3139163706`](f29327f2a9147dd897c0.json) | 2026-11-30 |
+| `https://api.betslipdoctor.ai/api/mcp` | 108 | [`7e540ee445b1`](f29327f2a9147dd897c0.json) | 2026-12-01 |
 
 ## Tools at `https://api.betslipdoctor.ai/api/mcp`
 
@@ -45,6 +45,7 @@ Observed by the [MCP Drift Observatory](../../README.md). We record what this se
 - `get_doctor_parlays`: `Read the Doctor’s posted parlays for one league (e.g. LGUE_nfl): 2-3 legs on different games, each B+ or better when posted. Upcoming first…`
 - `get_doctor_picks`: `Read today’s saved Doctor picks and recent settled WON/LOST/PUSH results. Each item carries league (first leg’s league id), sport (first le…`
 - `get_doctor_quota`: `Read this account’s current app consult allowance, held and used amounts, and reset information. Does not reserve a consult.`
+- `get_doctor_record`: `The Doctor’s one record for a History pill (GET desk/record), the answer the app’s Desk Record and the Doctor’s Tail profile History draw:…`
 - `get_game_file`: `Read the shared game file by event key, or by league and team for the next game on the slate.`
 - `get_grade_catalog`: `Read this account’s Grade research options and available capabilities, including in-play eligibility when enabled. Does not start a Grade.`
 - `get_grade_evidence`: `Return the evidence behind an owned completed Grade jobId: each claim checked (price, injury and lineup, matchup, form, line move, situatio…`
@@ -69,11 +70,11 @@ Observed by the [MCP Drift Observatory](../../README.md). We record what this se
 - `list_api_keys`: `List your active personal BetSlip Doctor API keys (name, display prefix, scopes, created, last used). Secrets are never returned.`
 - `list_connected_agents`: `List the agents (OAuth apps) connected to your BetSlip Doctor account: name, scopes, connected and last used.`
 - `list_doctor_conversations`: `Read this account’s saved app Doctor threads. Does not generate an answer.`
-- `list_grade_jobs`: `Read the authenticated account’s current Grade library, with optional limit 1-20 and account-bound cursor. Each row’s headline is its Rocky…`
-- and 47 more in [f29327f2a9147dd897c0.json](f29327f2a9147dd897c0.json)
+- and 48 more in [f29327f2a9147dd897c0.json](f29327f2a9147dd897c0.json)
 
 ## Changes
 
+- 2026-12-01: [count changed, schema changed, tool added](../../deltas/2026-12-01/f29327f2a9147dd897c0.json): `1 tool(s) added; 3 field(s) changed`
 - 2026-11-30: [count changed, description changed, field changed, schema changed, tool added](../../deltas/2026-11-30/f29327f2a9147dd897c0.json): `1 tool(s) added; 341 field(s) changed; signals: imperative_language_introduced, length_more_than_doubled` **(notable)**
 - 2026-11-29: [description changed](../../deltas/2026-11-29/f29327f2a9147dd897c0.json): `6 field(s) changed`
 - 2026-11-28: [description changed](../../deltas/2026-11-28/f29327f2a9147dd897c0.json): `1 field(s) changed`
@@ -93,7 +94,6 @@ Observed by the [MCP Drift Observatory](../../README.md). We record what this se
 - 2026-10-31: [description changed, schema changed](../../deltas/2026-10-31/f29327f2a9147dd897c0.json): `4 field(s) changed; signals: imperative_language_introduced` **(notable)**
 - 2026-10-29: [description changed](../../deltas/2026-10-29/f29327f2a9147dd897c0.json): `1 field(s) changed`
 - 2026-10-28: [description changed, schema changed](../../deltas/2026-10-28/f29327f2a9147dd897c0.json): `7 field(s) changed`
-- 2026-10-26: [schema changed](../../deltas/2026-10-26/f29327f2a9147dd897c0.json): `4 field(s) changed`
 
 ## Check it from your agent
 

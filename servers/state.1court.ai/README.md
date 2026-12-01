@@ -6,7 +6,7 @@ Observed by the [MCP Drift Observatory](../../README.md). We record what this se
 
 | Endpoint | Tools | Hash | Declared since |
 |---|---|---|---|
-| `https://state.1court.ai/api/mcp` | 11 | [`74988d947667`](c36a3ccafbf96b7eca38.json) | 2026-11-11 |
+| `https://state.1court.ai/api/mcp` | 11 | [`6e61ff7460f0`](c36a3ccafbf96b7eca38.json) | 2026-12-01 |
 
 ## Tools at `https://state.1court.ai/api/mcp`
 
@@ -24,6 +24,7 @@ Observed by the [MCP Drift Observatory](../../README.md). We record what this se
 
 ## Changes
 
+- 2026-12-01: [annotation changed, schema changed](../../deltas/2026-12-01/c36a3ccafbf96b7eca38.json): `52 field(s) changed`
 - 2026-11-11: [count changed, tool added](../../deltas/2026-11-11/c36a3ccafbf96b7eca38.json): `2 tool(s) added`
 - 2026-11-07: [annotation changed, count changed, description changed, schema changed, tool added](../../deltas/2026-11-07/c36a3ccafbf96b7eca38.json): `3 tool(s) added; 13 field(s) changed; signals: length_more_than_doubled`
 - 2026-11-04: [description changed, schema changed](../../deltas/2026-11-04/c36a3ccafbf96b7eca38.json): `3 field(s) changed`

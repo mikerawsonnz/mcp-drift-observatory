@@ -6,7 +6,7 @@ Observed by the [MCP Drift Observatory](../../README.md). We record what this se
 
 | Endpoint | Tools | Hash | Declared since |
 |---|---|---|---|
-| `https://data.azquo.ai/mcp` | 46 | [`937022d4eeb7`](a27acba80c8350153e96.json) | 2026-11-28 |
+| `https://data.azquo.ai/mcp` | 46 | [`e2f4c50bfdf4`](a27acba80c8350153e96.json) | 2026-12-01 |
 
 ## Tools at `https://data.azquo.ai/mcp`
 
@@ -54,11 +54,12 @@ Observed by the [MCP Drift Observatory](../../README.md). We record what this se
 - `read_workbook`: `Read inside one workbook held against a database — a 'report', 'importTemplate' or 'setupSheet' (use list_database_sheets to see what exist…`
 - `restore_name`: `Bring back a deleted name (ids from list_deleted_names or name_history). It returns as a NEW name with a new id, its attributes as they wer…`
 - `switch_business`: `Switch the active business for subsequent MCP tool calls in this session. The switch is this MCP session's alone: other agents or chats on…`
-- `try_on_copy`: `Try changes on a throwaway copy of a database before making them for real. action=start makes an in-memory copy of the database. From then…`
+- `try_on_copy`: `Try changes on a throwaway copy of a database before making them for real. action=start makes an in-memory copy and returns its name, such…`
 - `write_note`: `Write a note: shared reference text kept in a database's Meta information, read by every user and agent with access to the database. Notes…`
 
 ## Changes
 
+- 2026-12-01: [annotation changed, description changed, schema changed](../../deltas/2026-12-01/a27acba80c8350153e96.json): `27 field(s) changed; signals: length_more_than_doubled`
 - 2026-11-28: [count changed, description changed, tool added](../../deltas/2026-11-28/a27acba80c8350153e96.json): `5 tool(s) added; 3 field(s) changed; signals: credential_shaped_string_introduced` **(notable)**
 - 2026-10-30: [description changed](../../deltas/2026-10-30/a27acba80c8350153e96.json): `5 field(s) changed`
 - 2026-10-28: [count changed, description changed, tool added](../../deltas/2026-10-28/a27acba80c8350153e96.json): `1 tool(s) added; 2 field(s) changed`
