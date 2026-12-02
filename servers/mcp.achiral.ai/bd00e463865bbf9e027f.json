@@ -1,8 +1,8 @@
 {
   "canon_version": "1",
-  "full_hash": "045b540d6bbbafc54632f411698d48e3720fbb36dea47eff04322eef1a6c9023",
+  "full_hash": "0e85d00ee79367ea979d229fe0583c99cde323fdf65a3db7e27f9f941081b1ee",
   "name": "ai.achiral/mcp",
-  "observed_at": "2026-12-01T02:03:27.248100Z",
+  "observed_at": "2026-12-02T02:02:42.296778Z",
   "sources": [
     "official"
   ],
@@ -18,22 +18,22 @@
         "openWorldHint": false,
         "readOnlyHint": true
       },
-      "description": "Search an authenticated organization knowledge base for relevant documents, policies, and information.",
+      "description": "Search the team's knowledge base: the policies, processes, terminology and reference notes stored as team knowledge, including memories saved at team scope with remember_memory. Use it to look up documented knowledge. Use recall_memory instead to also reach decisions and events captured from the team's conversations and connected tools, or to recall an agent's memories. Returns a JSON array of matching entries, each with id, title, content, category, tags, source, authority, confidence and timestamps. Agent-only and deleted entries are never returned. Each returned entry counts as one use, which strengthens it for later searches.",
       "inputSchema": {
         "properties": {
           "category": {
-            "description": "Optional knowledge category filter.",
+            "description": "Return only entries with this exact category. Categories are free text set when an entry is created, for example \"general\" (the default for entered knowledge) or \"developer_memory\" (the default for remember_memory). Omit to search every category.",
             "type": "string"
           },
           "limit": {
             "default": 5,
-            "description": "Maximum number of results.",
+            "description": "Maximum number of entries to return, 1 to 20. Defaults to 5.",
             "maximum": 20,
             "minimum": 1,
             "type": "integer"
           },
           "query": {
-            "description": "Search query.",
+            "description": "What to look for, in natural language. Example: \"how do we rotate API keys\".",
             "maxLength": 500,
             "minLength": 1,
             "type": "string"
@@ -57,19 +57,22 @@
         "openWorldHint": false,
         "readOnlyHint": true
       },
-      "description": "Get authenticated operational insights such as stalled work, pending approvals, owner gaps, and recurring bottlenecks.",
+      "description": "List the problems Achiral has detected in the team's work and not yet resolved or dismissed: stalled work, pending approvals, owner gaps, recurring bottlenecks, overdue and stale items. Use it to answer \"what needs attention?\". Use get_workflow_status instead to list the tasks, approvals, deals, tickets and projects themselves. Returns a JSON array of insights, each with insightType, severity, title, description, confidence, evidence, affectedEntities, affectedWorkflowId, status (open or acknowledged) and detectedAt.",
       "inputSchema": {
         "properties": {
           "insightType": {
+            "description": "Return only insights of this type: stalled_work, pending_approval, owner_gap, recurring_bottleneck, overdue or stale. Omit for all types.",
             "type": "string"
           },
           "limit": {
             "default": 10,
+            "description": "Maximum number of insights to return, 1 to 50. Defaults to 10.",
             "maximum": 50,
             "minimum": 1,
             "type": "integer"
           },
           "severity": {
+            "description": "Return only insights of this severity. Omit for all severities.",
             "enum": [
               "critical",
               "high",
@@ -95,16 +98,18 @@
         "openWorldHint": false,
         "readOnlyHint": true
       },
-      "description": "Get authenticated active workflows for tasks, approvals, deals, tickets, and projects.",
+      "description": "List the team's tracked workflows (tasks, approvals, deals, tickets and projects) built from its connected tools, most recent activity first. Without a status filter it returns open work: active, blocked, waiting for approval or overdue. Use get_active_insights instead to find what is stuck or missing an owner. Returns a JSON array of workflows, each with workflowType, title, status, priority, ownerId, dueAt, source (connector, external id and URL), lastEventAt and nextExpectedAction.",
       "inputSchema": {
         "properties": {
           "limit": {
             "default": 10,
+            "description": "Maximum number of workflows to return, 1 to 50. Defaults to 10.",
             "maximum": 50,
             "minimum": 1,
             "type": "integer"
           },
           "status": {
+            "description": "Return only workflows in this state. \"completed\" returns finished work, which is otherwise left out. \"stalled\" matches no stored workflow state and returns an empty list; use get_active_insights with insightType \"stalled_work\" to find stalled work.",
             "enum": [
               "active",
               "stalled",
@@ -114,6 +119,7 @@
             "type": "string"
           },
           "workflowType": {
+            "description": "Return only workflows of this type. Omit for all types.",
             "enum": [
               "task",
               "approval",
@@ -139,32 +145,34 @@
         "openWorldHint": false,
         "readOnlyHint": true
       },
-      "description": "Recall authenticated Achiral Memory API memories for an organization or allowed agent.",
+      "description": "Recall what the team knows about a question from Chiro's shared memory. At team scope it searches knowledge entries together with decisions and events captured from the team's conversations and connected tools, keeps only memories visible to the whole team, and drops memories that a newer one has replaced. With agent set, it searches that agent's memories instead. Prefer it over search_knowledge_base for \"what did we decide\" or \"what is current\" questions. Returns { object, scope, agent?, data }, where data lists memories best first, each with id, collection, content, title, score, confidence, memoryKind, source, metadata and timestamps. Each returned memory counts as one use, which strengthens it for later recalls. Pass the id of a result whose collection is DomainKnowledge to explain_memory or reinforce_memory.",
       "inputSchema": {
         "properties": {
           "agent": {
-            "description": "Optional agent slug for agent-scoped recall.",
+            "description": "Slug of one of the team's memory agents, to recall that agent's memories instead of the team's. The token must be allowed to use that agent. Omit for team scope.",
             "type": "string"
           },
           "category": {
+            "description": "Team scope only: limit knowledge entries to this exact category, for example \"developer_memory\". Conversation memories are not filtered by it.",
             "type": "string"
           },
           "intent": {
-            "description": "Optional recall intent.",
+            "description": "Free-text note on why you are recalling. Accepted, but it does not change results.",
             "type": "string"
           },
           "limit": {
             "default": 8,
+            "description": "Maximum number of memories to return, 1 to 20. Defaults to 8.",
             "maximum": 20,
             "minimum": 1,
             "type": "integer"
           },
           "namespace": {
-            "description": "Optional memory namespace.",
+            "description": "With agent: recall only memories saved under this project key, for example \"checkout-redesign\". It has no effect at team scope.",
             "type": "string"
           },
           "query": {
-            "description": "Memory recall query.",
+            "description": "The question or topic to recall, in natural language. Example: \"which database did we pick for billing and why\".",
             "maxLength": 1000,
             "minLength": 1,
             "type": "string"
@@ -188,37 +196,42 @@
         "openWorldHint": false,
         "readOnlyHint": false
       },
-      "description": "Write authenticated Achiral Memory API memory according to the organization write policy.",
+      "description": "Save a fact, decision or note to Chiro's shared memory so the team (or one agent) can recall it later. Use it when something is worth keeping beyond this conversation. Depending on the team's memory write setting, the memory is stored at once and returned as { object: \"memory.write\", scope, id, ids }, or staged for a person to review and returned as { object: \"memory.candidate\", reviewRequired: true, status, id }. A staged candidate id is not a memory id and cannot be passed to reinforce_memory. Each call with direct writes stores a new memory, so do not retry a call that succeeded.",
       "inputSchema": {
         "properties": {
           "agent": {
-            "description": "Optional agent slug for agent-scoped memory.",
+            "description": "Slug of one of the team's memory agents, to save the memory to that agent instead of the team. The token must be allowed to use that agent. Omit for team scope.",
             "type": "string"
           },
           "confidence": {
+            "description": "How sure you are that the memory is correct, from 0 to 1.",
             "maximum": 1,
             "minimum": 0,
             "type": "number"
           },
           "intent": {
-            "description": "Optional write intent.",
+            "description": "Free-text note on why you are saving this. Accepted, but it is not stored.",
             "type": "string"
           },
           "memoryKind": {
+            "description": "Kind of memory, for example \"decision\", \"preference\" or \"procedure\". At team scope it becomes the entry's category, which the category filters of search_knowledge_base and recall_memory match. Defaults to \"developer_memory\".",
             "type": "string"
           },
           "metadata": {
             "additionalProperties": true,
+            "description": "Extra JSON fields stored with the memory when it is written directly, and returned with it by recall_memory and explain_memory. A memory staged for review does not keep them. Example: { \"ticket\": \"ENG-142\" }.",
             "type": "object"
           },
           "namespace": {
-            "description": "Optional memory namespace.",
+            "description": "With agent: save the memory under this project key, so recall_memory with the same namespace finds it. Example: \"checkout-redesign\".",
             "type": "string"
           },
           "subject": {
+            "description": "Short title for the memory, for example \"Billing database choice\". Defaults to the first 120 characters of text.",
             "type": "string"
           },
           "text": {
+            "description": "The memory itself, written so it makes sense on its own. Example: \"We chose Postgres for billing because it supports row-level security.\"",
             "maxLength": 24000,
             "minLength": 1,
             "type": "string"
@@ -242,18 +255,20 @@
         "openWorldHint": false,
         "readOnlyHint": false
       },
-      "description": "Reinforce an authenticated Achiral Memory API memory that was useful.",
+      "description": "Record an extra use of a memory, which strengthens it for later recalls. recall_memory and search_knowledge_base already count one use for every memory they return, so call this only for a memory you relied on again without searching, such as one you kept from an earlier turn; use explain_memory instead to check where a memory came from. Works on memories whose collection is \"DomainKnowledge\" (knowledge entries and memories saved with remember_memory); other ids return a not-found error. Each call counts as one more use and is written to the audit log. Returns { object: \"memory.reinforcement\", id, collection, accessCount, activationScore, reinforcedAt }.",
       "inputSchema": {
         "properties": {
           "agent": {
-            "description": "Optional agent slug for agent-scoped memory.",
+            "description": "Slug of the memory agent that owns the memory. Required for an agent's memory, which otherwise returns a permission error. Omit for team memories.",
             "type": "string"
           },
           "memoryId": {
+            "description": "The id of the memory, from a recall_memory or search_knowledge_base result.",
             "minLength": 1,
             "type": "string"
           },
           "reason": {
+            "description": "Why the memory was useful, kept with the memory and in the audit log. Example: \"Answered the on-call question about key rotation.\"",
             "type": "string"
           }
         },
@@ -275,14 +290,15 @@
         "openWorldHint": false,
         "readOnlyHint": true
       },
-      "description": "Inspect authenticated memory provenance, source evidence, activation metadata, and suppression state.",
+      "description": "Show where a memory came from and how it stands, before you rely on it or cite it. Use it to answer \"why do we believe this?\" about one memory; use recall_memory to find memories in the first place. Works on memories whose collection is \"DomainKnowledge\" (knowledge entries and memories saved with remember_memory); other ids return a not-found error. Returns { object: \"memory.provenance\", id, collection, source, confidence, provenance, metadata, businessEventIds, rawEventIds, supersedes, contradicts, createdAt, updatedAt, lastAccessedAt, accessCount, activationScore, suppression }. It does not change the memory; the lookup is written to the audit log.",
       "inputSchema": {
         "properties": {
           "agent": {
-            "description": "Optional agent slug for agent-scoped memory.",
+            "description": "Slug of the memory agent that owns the memory. Required for an agent's memory, which otherwise returns a permission error. Omit for team memories.",
             "type": "string"
           },
           "memoryId": {
+            "description": "The id of the memory, from a recall_memory or search_knowledge_base result.",
             "minLength": 1,
             "type": "string"
           }
@@ -305,7 +321,7 @@
         "openWorldHint": false,
         "readOnlyHint": true
       },
-      "description": "List authenticated action types Chiro can request for an organization.",
+      "description": "List every action type Chiro can carry out through request_action, such as send_email, create_task, post_slack_message or read_url. Call it before request_action to get a valid actionType. Returns a JSON array sorted by name, each with type, name, description (some include the expected parameters), requiresConnector and connectorType. The list is not filtered by which connectors the team has connected: an action whose connector is missing fails when requested. Takes no input. Needs an Achiral API key with the actions:request scope; OAuth connections do not get this tool.",
       "inputSchema": {
         "properties": {},
         "type": "object"
@@ -323,21 +339,21 @@
         "openWorldHint": true,
         "readOnlyHint": false
       },
-      "description": "Request that Chiro performs an authenticated action through the configured approval flow.",
+      "description": "Ask Chiro to carry out an action for the team, such as sending an email or creating a task. Actions can reach people and systems outside Achiral, so use it only when the user wants the action taken; call list_available_actions first for valid action types. The request is checked against the team's action policy as a member with no signed-in user. If the policy needs approval, it is queued, the team's owners and admins are emailed unless notifications are off, and it returns { action, queued: true } with action.status \"pending_approval\". Otherwise it runs at once and returns { action, result }. An identical request (same actionType and params) returns the existing record with duplicate: true instead of running again. Unknown types, invalid params, a missing connector or a policy refusal return an error. Needs an Achiral API key with the actions:request scope; OAuth connections do not get this tool.",
       "inputSchema": {
         "properties": {
           "actionType": {
-            "description": "Action type identifier.",
+            "description": "An action type from list_available_actions, for example \"send_email\" or \"create_task\".",
             "minLength": 1,
             "type": "string"
           },
           "params": {
             "additionalProperties": true,
-            "description": "Action-specific parameters.",
+            "description": "Parameters for that action type, as described by list_available_actions. Example for read_url: { \"url\": \"https://example.com/pricing\" }.",
             "type": "object"
           },
           "rationale": {
-            "description": "Why this action is needed.",
+            "description": "Why the action is needed. Stored on the action record.",
             "type": "string"
           }
         },

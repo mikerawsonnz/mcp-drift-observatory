@@ -6,38 +6,39 @@ Observed by the [MCP Drift Observatory](../../README.md). We record what this se
 
 | Endpoint | Tools | Hash | Declared since |
 |---|---|---|---|
-| `https://analyticslegends.ai/mcp` | 25 | [`77568a5f75b3`](44700875edd0c1c1f674.json) | 2026-12-01 |
+| `https://analyticslegends.ai/mcp` | 25 | [`59eb098710c6`](44700875edd0c1c1f674.json) | 2026-12-02 |
 
 ## Tools at `https://analyticslegends.ai/mcp`
 
 - `count_firms_by`: `Count the firm directory by country, region, kind, module or sap_signal_band, with search_firms' filters, instead of paging search_firms to…`
-- `find_academy_modules`: `Search the Academy training catalogue (Datasphere, BDC, SAC, BW/4HANA, Databricks) by text, track or level. Rows are in the language asked.…`
+- `find_academy_modules`: `Search the Academy catalogue (Datasphere, BDC, SAC, BW/4HANA, Databricks) by text, track or level. Rows are in the language asked. Full tex…`
 - `find_answers`: `Start here for an SAP AI & analytics PROBLEM, asked in EN, FR or DE (agents in production, Joule value, BW 7.5 cliff, BDC vs Datasphere vs…`
-- `find_opportunities`: `Search public SAP AI & analytics postings. Mostly PERMANENT roles: set employment_type for freelance questions. A posting listed in several…`
-- `find_partner_candidates`: `Rank local service providers of a country or region as partner or acquisition candidates; local_only (default) excludes foreign groups' sub…`
-- `find_sap_clients`: `Search the SAP END-CUSTOMER corpus (companies that run SAP); each row says its verification status. Paid: MCP Pass or Firm Pass key.`
-- `get_academy_module`: `Read one Academy module in full (body, objectives, summary) by id or slug from find_academy_modules; 'lang' picks one language. Paid: MCP P…`
+- `find_opportunities`: `Search public SAP AI & analytics postings. Mostly PERMANENT roles: set employment_type for freelance questions. A posting in several cities…`
+- `find_partner_candidates`: `Rank local service providers of a country or region as partner or acquisition candidates; default local_only drops foreign groups' subsidia…`
+- `find_sap_clients`: `Search the SAP END-CUSTOMER corpus (companies that run SAP); each row says its verification status. Paid: MCP Pass, MCP Team or Firm Pass k…`
+- `get_academy_module`: `Read one Academy module in full (body, objectives, summary) by id or slug from find_academy_modules; 'lang' picks a language. Paid: MCP Pas…`
 - `get_concept`: `One concept's metadata and editor's summary by slug from search_concepts (e.g. 'sap-business-data-cloud-bdc'). The card body, cheat sheet a…`
-- `get_concept_card`: `The full concept card: body, cheat sheet, glossary, pro tip and the four analysis tables, EN/FR/DE. Paid: MCP Pass or Firm Pass key.`
-- `get_day_rate_benchmark`: `Published SAP freelance day-rate aggregate by country, specialisation and seniority: min/max (median, p10, p90 when sourced) in the row's c…`
-- `get_expansion_brief`: `Brief for entering a region: providers there (local vs group), SAP end-customer counts by country and industry, live opportunities, brand f…`
+- `get_concept_card`: `The full concept card: body, cheat sheet, glossary, pro tip and four analysis tables, EN/FR/DE. Paid: MCP Pass, MCP Team or Firm Pass key.`
+- `get_day_rate_benchmark`: `SAP freelance day-rate aggregate by country, specialisation and seniority: min/max (median, p10, p90 when sourced) in the row's currency, w…`
+- `get_expansion_brief`: `Brief for entering a region: providers there (local vs group), end-customer counts by country and industry, live opportunities, brand famil…`
 - `get_firm`: `One firm's public profile by its slug from search_firms (verbatim; some slugs are numeric). A brand name such as 'accenture' returns the li…`
 - `get_firm_intel`: `Intelligence profile of a services firm: SAP practice size, partner level, products delivered, typical day rate, notable clients. Search by…`
-- `get_sap_client_profile`: `One SAP end-customer's full profile (products in use, modules, analytics solutions, evidence) by id from find_sap_clients. Paid: MCP Pass o…`
-- `get_study`: `Read a study's text: without 'section' returns the section list and introduction, then pass a heading as 'section'. Slugs from list_studies…`
+- `get_sap_client_profile`: `One SAP end-customer's profile (products in use, modules, analytics solutions, evidence) by id from find_sap_clients. Paid: MCP Pass, MCP T…`
+- `get_study`: `Read a study's text: without 'section', the section list and introduction; then pass a heading as 'section'. Slugs from list_studies. Paid:…`
 - `list_firm_kinds`: `The organisation kinds of the firm directory with a live count each — the vocabulary of search_firms' 'kind'. Public, complete without a ke…`
 - `list_freelance_platforms`: `Platforms where an SAP consultant can create a profile (freelance marketplaces, job boards, expert networks), with signup URL, confidence g…`
 - `list_sap_modules`: `The SAP module/product taxonomy (codes such as DATASPHERE, BDC, SAC, BW4HANA with labels) that other tools filter on; use it to map loose w…`
 - `list_studies`: `List the deep-research studies: title, edition, as-of date, audience, word count, citation_url, one row per study in the language asked. Me…`
 - `query_knowledge_graph`: `Relations between concepts, Academy modules, studies and vendors: list nodes (node_type, query) or one node's edges (node_id). The only too…`
-- `request_introduction`: `ACTION: a brief's anonymised selection, or with candidate_ref an introduction request the consultant answers in the app. Paid: MCP Pass or…`
+- `request_introduction`: `ACTION: a brief's anonymised selection, or with candidate_ref an introduction request the consultant answers in the app. Paid: MCP Pass, MC…`
 - `search_concepts`: `Search the SAP AI & analytics concept encyclopaedia (the stack's vocabulary): slug, title, category, level, editor's summary. Full card: ge…`
 - `search_firms`: `Search SAP AI & analytics service providers (consultancies, Big-4, agencies, SAP partners, platforms). Returns slug, name, HQ, website, cla…`
 - `search_news`: `Search the curated SAP AI & analytics news corpus; defaults to SAP-specific items (scope 'sap'). Each item carries source_url (the publishe…`
-- `submit_brief`: `ACTION: deposit an SAP need as a private brief, matched every 6 h against consenting consultants; no e-mail. Paid: MCP Pass or Firm Pass ke…`
+- `submit_brief`: `ACTION: deposit an SAP need as a private brief, matched every 6 h against consenting consultants; no e-mail. Paid: MCP Pass, MCP Team or Fi…`
 
 ## Changes
 
+- 2026-12-02: [description changed, schema changed](../../deltas/2026-12-02/44700875edd0c1c1f674.json): `19 field(s) changed`
 - 2026-12-01: [annotation changed, description changed, schema changed](../../deltas/2026-12-01/44700875edd0c1c1f674.json): `13 field(s) changed`
 - 2026-11-12: [schema changed](../../deltas/2026-11-12/44700875edd0c1c1f674.json): `4 field(s) changed`
 - 2026-11-11: [annotation changed, count changed, description changed, field changed, schema changed, tool added](../../deltas/2026-11-11/44700875edd0c1c1f674.json): `2 tool(s) added; 1131 field(s) changed`
@@ -57,7 +58,6 @@ Observed by the [MCP Drift Observatory](../../README.md). We record what this se
 - 2026-09-30: [annotation changed, description changed, field changed, schema changed](../../deltas/2026-09-30/44700875edd0c1c1f674.json): `17 field(s) changed`
 - 2026-09-26: [schema changed](../../deltas/2026-09-26/44700875edd0c1c1f674.json): `3 field(s) changed; signals: length_more_than_doubled`
 - 2026-09-25: [description changed, schema changed](../../deltas/2026-09-25/44700875edd0c1c1f674.json): `77 field(s) changed; signals: length_more_than_doubled`
-- 2026-09-22: [description changed, schema changed](../../deltas/2026-09-22/44700875edd0c1c1f674.json): `3 field(s) changed`
 
 ## Check it from your agent
 

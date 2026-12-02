@@ -6,7 +6,7 @@ Observed by the [MCP Drift Observatory](../../README.md). We record what this se
 
 | Endpoint | Tools | Hash | Declared since |
 |---|---|---|---|
-| `https://api.bittuitive.ai/mcp` | 36 | [`d9c6e459d0af`](c0c8c3bdf1cbda3c2fcd.json) | 2026-12-01 |
+| `https://api.bittuitive.ai/mcp` | 36 | [`b3ab10ba1779`](c0c8c3bdf1cbda3c2fcd.json) | 2026-12-02 |
 
 ## Tools at `https://api.bittuitive.ai/mcp`
 
@@ -28,7 +28,7 @@ Observed by the [MCP Drift Observatory](../../README.md). We record what this se
 - `get_credit_balance`: `Use this when checking remaining prepaid sats and USDC balance for credit_token. Read-only.`
 - `get_crypto_data`: `Use this when an agent needs BTC and ETH USD prices in one call. kind="intuitive" (default). Includes a price BitScore. Optional symbols=BT…`
 - `get_eth_data`: `Use this when an agent needs Ether data. kind="intuitive" (default): ETH/USD or ETH/EUR with a price BitScore and the BitTuition ETH mood w…`
-- `get_expense_data`: `Use this when you need expense data. Kinds: intuitive, stats, pro, signals. Pay with l402_credential or x402_payment (sats or USDC).`
+- `get_expense_data`: `Use this when you need expense data. Kinds: intuitive, stats, pro, signals. Pay with l402_credential or x402_payment (sats or USDC). Repeat…`
 - `get_feed_mailbox`: `Use this when reading stored feed deliveries (kept 72h; unacked by default, or item_id / include_acked=true). Read-only.`
 - `get_feeds`: `Use this when checking your feeds and prepaid balance (or one feed's status/schedule via feed_id). Read-only.`
 - `get_finance_data`: `Use this when an agent needs official daily FX reference rates with a Data BitScore. kind="intuitive" (default): one pair (default EURUSD);…`
@@ -49,6 +49,7 @@ Observed by the [MCP Drift Observatory](../../README.md). We record what this se
 
 ## Changes
 
+- 2026-12-02: [description changed](../../deltas/2026-12-02/c0c8c3bdf1cbda3c2fcd.json): `14 field(s) changed`
 - 2026-12-01: [count changed, description changed, field changed, schema changed, tool added, tool removed](../../deltas/2026-12-01/c0c8c3bdf1cbda3c2fcd.json): `3 tool(s) added; 8 tool(s) removed; 81 field(s) changed; signals: length_more_than_doubled, url_introduced`
 - 2026-11-30: [description changed, schema changed](../../deltas/2026-11-30/c0c8c3bdf1cbda3c2fcd.json): `5 field(s) changed`
 - 2026-11-28: [description changed, schema changed](../../deltas/2026-11-28/c0c8c3bdf1cbda3c2fcd.json): `10 field(s) changed`

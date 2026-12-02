@@ -6,17 +6,24 @@ Observed by the [MCP Drift Observatory](../../README.md). We record what this se
 
 | Endpoint | Tools | Hash | Declared since |
 |---|---|---|---|
-| `https://mcp.agentapigate.ai/mcp` | 4 | [`7aed399fd61f`](db2d4296f359addb82c6.json) | 2026-12-01 |
+| `https://mcp.agentapigate.ai/mcp` | 10 | [`1dc80594eb06`](db2d4296f359addb82c6.json) | 2026-12-02 |
 
 ## Tools at `https://mcp.agentapigate.ai/mcp`
 
-- `call_endpoint`: `Execute any endpoint (e.g. search.google.web, search.google.news, web.extract.markdown, youtube.video.transcript) and return compact LLM-re…`
-- `get_account_status`: `Inspect paid_usd, bonus_usd, rate limit, and active sub-key caps.`
-- `get_endpoint_schema`: `Get JSON input schema, price, and sample params for an endpoint_id.`
-- `search_endpoints`: `Search 300+ real-time APIs across x, search, social, commerce, b2b, finance, local, intel. Returns id, price_usd, p50_ms, summary.`
+- `extract_webpage_markdown`: `Fetch a public HTTP/HTTPS webpage or PDF document and extract its main readable content as clean structured Markdown with title, word count…`
+- `get_earnings_transcript`: `Retrieve quarterly GAAP revenue and diluted EPS XBRL series, recent SEC 8-K Item 2.02 earnings releases and 10-Q/10-K financial reports, an…`
+- `lookup_company_profile`: `Retrieve structured public company firmographics, headquarters, employee scale, funding summary, verified GLEIF Legal Entity Identifiers (L…`
+- `lookup_local_businesses`: `Search local businesses, offices, venues, and points of interest with ratings, review counts, street addresses, categories, and public webs…`
+- `search_academic_papers`: `Search peer-reviewed scientific publications and preprints across OpenAlex and arXiv with titles, authors, publication years, citation coun…`
+- `search_job_postings`: `Search live open job postings by role keyword and optional company across major ATS boards (Greenhouse, Ashby, Lever, SmartRecruiters) and…`
+- `search_news`: `Search recent news articles and publisher headlines with direct publisher URLs, publication timestamps, and outlet names.`
+- `search_sec_filings`: `Retrieve official US SEC EDGAR regulatory filings (10-K, 10-Q, 8-K, Form 4, S-1) by public stock ticker or 10-digit CIK with filing dates a…`
+- `search_web`: `Search real-time organic web results with ranked titles, canonical URLs, domains, and text snippets for current facts and documentation.`
+- `verify_domain_dns_mx`: `Inspect a public domain for DNS A, MX, NS, and TXT records, determine whether MX mail routing is configured, and retrieve RDAP registration…`
 
 ## Changes
 
+- 2026-12-02: [count changed, tool added, tool removed](../../deltas/2026-12-02/db2d4296f359addb82c6.json): `10 tool(s) added; 4 tool(s) removed`
 - 2026-12-01: [annotation changed, field changed, schema changed](../../deltas/2026-12-01/db2d4296f359addb82c6.json): `17 field(s) changed`
 - 2026-11-29: [description changed](../../deltas/2026-11-29/db2d4296f359addb82c6.json): `1 field(s) changed`
 - 2026-11-28: [description changed, schema changed](../../deltas/2026-11-28/db2d4296f359addb82c6.json): `5 field(s) changed`

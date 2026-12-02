@@ -6,23 +6,23 @@ Observed by the [MCP Drift Observatory](../../README.md). We record what this se
 
 | Endpoint | Tools | Hash | Declared since |
 |---|---|---|---|
-| `https://mcp.achiral.ai/mcp` | 9 | [`045b540d6bbb`](bd00e463865bbf9e027f.json) | 2026-12-01 |
+| `https://mcp.achiral.ai/mcp` | 9 | [`0e85d00ee793`](bd00e463865bbf9e027f.json) | 2026-12-02 |
 
 ## Tools at `https://mcp.achiral.ai/mcp`
 
-- `explain_memory`: `Inspect authenticated memory provenance, source evidence, activation metadata, and suppression state.`
-- `get_active_insights`: `Get authenticated operational insights such as stalled work, pending approvals, owner gaps, and recurring bottlenecks.`
-- `get_workflow_status`: `Get authenticated active workflows for tasks, approvals, deals, tickets, and projects.`
-- `list_available_actions`: `List authenticated action types Chiro can request for an organization.`
-- `recall_memory`: `Recall authenticated Achiral Memory API memories for an organization or allowed agent.`
-- `reinforce_memory`: `Reinforce an authenticated Achiral Memory API memory that was useful.`
-- `remember_memory`: `Write authenticated Achiral Memory API memory according to the organization write policy.`
-- `request_action`: `Request that Chiro performs an authenticated action through the configured approval flow.`
-- `search_knowledge_base`: `Search an authenticated organization knowledge base for relevant documents, policies, and information.`
+- `explain_memory`: `Show where a memory came from and how it stands, before you rely on it or cite it. Use it to answer "why do we believe this?" about one mem…`
+- `get_active_insights`: `List the problems Achiral has detected in the team's work and not yet resolved or dismissed: stalled work, pending approvals, owner gaps, r…`
+- `get_workflow_status`: `List the team's tracked workflows (tasks, approvals, deals, tickets and projects) built from its connected tools, most recent activity firs…`
+- `list_available_actions`: `List every action type Chiro can carry out through request_action, such as send_email, create_task, post_slack_message or read_url. Call it…`
+- `recall_memory`: `Recall what the team knows about a question from Chiro's shared memory. At team scope it searches knowledge entries together with decisions…`
+- `reinforce_memory`: `Record an extra use of a memory, which strengthens it for later recalls. recall_memory and search_knowledge_base already count one use for…`
+- `remember_memory`: `Save a fact, decision or note to Chiro's shared memory so the team (or one agent) can recall it later. Use it when something is worth keepi…`
+- `request_action`: `Ask Chiro to carry out an action for the team, such as sending an email or creating a task. Actions can reach people and systems outside Ac…`
+- `search_knowledge_base`: `Search the team's knowledge base: the policies, processes, terminology and reference notes stored as team knowledge, including memories sav…`
 
 ## Changes
 
-- None observed since we started watching.
+- 2026-12-02: [description changed, schema changed](../../deltas/2026-12-02/bd00e463865bbf9e027f.json): `40 field(s) changed; signals: imperative_language_introduced, length_more_than_doubled, url_introduced` **(notable)**
 
 ## Check it from your agent
 

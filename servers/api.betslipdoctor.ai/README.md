@@ -6,7 +6,7 @@ Observed by the [MCP Drift Observatory](../../README.md). We record what this se
 
 | Endpoint | Tools | Hash | Declared since |
 |---|---|---|---|
-| `https://api.betslipdoctor.ai/api/mcp` | 108 | [`7e540ee445b1`](f29327f2a9147dd897c0.json) | 2026-12-01 |
+| `https://api.betslipdoctor.ai/api/mcp` | 108 | [`44ae86804f38`](f29327f2a9147dd897c0.json) | 2026-12-02 |
 
 ## Tools at `https://api.betslipdoctor.ai/api/mcp`
 
@@ -74,6 +74,7 @@ Observed by the [MCP Drift Observatory](../../README.md). We record what this se
 
 ## Changes
 
+- 2026-12-02: [description changed, schema changed](../../deltas/2026-12-02/f29327f2a9147dd897c0.json): `35 field(s) changed; signals: length_more_than_doubled`
 - 2026-12-01: [count changed, schema changed, tool added](../../deltas/2026-12-01/f29327f2a9147dd897c0.json): `1 tool(s) added; 3 field(s) changed`
 - 2026-11-30: [count changed, description changed, field changed, schema changed, tool added](../../deltas/2026-11-30/f29327f2a9147dd897c0.json): `1 tool(s) added; 341 field(s) changed; signals: imperative_language_introduced, length_more_than_doubled` **(notable)**
 - 2026-11-29: [description changed](../../deltas/2026-11-29/f29327f2a9147dd897c0.json): `6 field(s) changed`
@@ -93,7 +94,6 @@ Observed by the [MCP Drift Observatory](../../README.md). We record what this se
 - 2026-11-01: [annotation changed, count changed, description changed, field changed, schema changed, tool added](../../deltas/2026-11-01/f29327f2a9147dd897c0.json): `11 tool(s) added; 201 field(s) changed; signals: imperative_language_introduced, length_more_than_doubled` **(notable)**
 - 2026-10-31: [description changed, schema changed](../../deltas/2026-10-31/f29327f2a9147dd897c0.json): `4 field(s) changed; signals: imperative_language_introduced` **(notable)**
 - 2026-10-29: [description changed](../../deltas/2026-10-29/f29327f2a9147dd897c0.json): `1 field(s) changed`
-- 2026-10-28: [description changed, schema changed](../../deltas/2026-10-28/f29327f2a9147dd897c0.json): `7 field(s) changed`
 
 ## Check it from your agent
 

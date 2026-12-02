@@ -6,7 +6,7 @@ Observed by the [MCP Drift Observatory](../../README.md). We record what this se
 
 | Endpoint | Tools | Hash | Declared since |
 |---|---|---|---|
-| `https://app.annsa.ai/mcp` | 8 | [`3df07fd279e1`](59d41e60a9e6430b00b0.json) | 2026-11-27 |
+| `https://app.annsa.ai/mcp` | 8 | [`b6cec9b884c1`](59d41e60a9e6430b00b0.json) | 2026-12-02 |
 
 ## Tools at `https://app.annsa.ai/mcp`
 
@@ -21,6 +21,7 @@ Observed by the [MCP Drift Observatory](../../README.md). We record what this se
 
 ## Changes
 
+- 2026-12-02: [schema changed](../../deltas/2026-12-02/59d41e60a9e6430b00b0.json): `1 field(s) changed`
 - 2026-11-27: [schema changed](../../deltas/2026-11-27/59d41e60a9e6430b00b0.json): `26 field(s) changed`
 - 2026-11-25: [schema changed](../../deltas/2026-11-25/59d41e60a9e6430b00b0.json): `1 field(s) changed`
 - 2026-11-23: [description changed, schema changed](../../deltas/2026-11-23/59d41e60a9e6430b00b0.json): `13 field(s) changed`
@@ -40,7 +41,6 @@ Observed by the [MCP Drift Observatory](../../README.md). We record what this se
 - 2026-11-01: [description changed, schema changed](../../deltas/2026-11-01/59d41e60a9e6430b00b0.json): `28 field(s) changed`
 - 2026-10-30: [description changed, schema changed](../../deltas/2026-10-30/59d41e60a9e6430b00b0.json): `21 field(s) changed`
 - 2026-10-29: [description changed, schema changed](../../deltas/2026-10-29/59d41e60a9e6430b00b0.json): `13 field(s) changed`
-- 2026-10-27: [description changed, schema changed](../../deltas/2026-10-27/59d41e60a9e6430b00b0.json): `163 field(s) changed; signals: imperative_language_introduced, length_more_than_doubled` **(notable)**
 
 ## Check it from your agent
 

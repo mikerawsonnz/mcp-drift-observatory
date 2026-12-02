@@ -1,8 +1,8 @@
 {
   "canon_version": "1",
-  "full_hash": "7e540ee445b1a3fab58d9a6e6f4f328416e087fcd14c91dab6938c3b586270ec",
+  "full_hash": "44ae86804f384b6492e329516e5111c6c1a124926cf57428d54dd7360b9b7a4c",
   "name": "ai.betslipdoctor/mcp",
-  "observed_at": "2026-12-01T02:03:38.861241Z",
+  "observed_at": "2026-12-02T02:02:57.370899Z",
   "sources": [
     "official"
   ],
@@ -2331,8 +2331,9 @@
             "type": "object"
           },
           "range": {
-            "description": "1y is a rolling calendar year; ytd is year to date.",
+            "description": "1d is today in the account timezone (midnight to now, by settlement time); 1y is a rolling calendar year; ytd is year to date.",
             "enum": [
+              "1d",
               "1w",
               "1m",
               "3m",
@@ -2385,6 +2386,11 @@
                       "current_response",
                       "recorded_before_placement"
                     ],
+                    "type": "string"
+                  },
+                  "asOf": {
+                    "format": "date-time",
+                    "pattern": "^(?:(?:\\d\\d[2468][048]|\\d\\d[13579][26]|\\d\\d0[48]|[02468][048]00|[13579][26]00)-02-29|\\d{4}-(?:(?:0[13578]|1[02])-(?:0[1-9]|[12]\\d|3[01])|(?:0[469]|11)-(?:0[1-9]|[12]\\d|30)|(?:02)-(?:0[1-9]|1\\d|2[0-8])))T(?:(?:[01]\\d|2[0-3]):[0-5]\\d:[0-5]\\d(?:\\.\\d+)?(?:Z|([+-](?:[01]\\d|2[0-3]):[0-5]\\d)))$",
                     "type": "string"
                   },
                   "basis": {
@@ -2443,6 +2449,7 @@
                   "range": {
                     "default": "all",
                     "enum": [
+                      "1d",
                       "1w",
                       "1m",
                       "3m",
@@ -2521,6 +2528,11 @@
                       "current_response",
                       "recorded_before_placement"
                     ],
+                    "type": "string"
+                  },
+                  "asOf": {
+                    "format": "date-time",
+                    "pattern": "^(?:(?:\\d\\d[2468][048]|\\d\\d[13579][26]|\\d\\d0[48]|[02468][048]00|[13579][26]00)-02-29|\\d{4}-(?:(?:0[13578]|1[02])-(?:0[1-9]|[12]\\d|3[01])|(?:0[469]|11)-(?:0[1-9]|[12]\\d|30)|(?:02)-(?:0[1-9]|1\\d|2[0-8])))T(?:(?:[01]\\d|2[0-3]):[0-5]\\d:[0-5]\\d(?:\\.\\d+)?(?:Z|([+-](?:[01]\\d|2[0-3]):[0-5]\\d)))$",
                     "type": "string"
                   },
                   "bookId": {
@@ -2623,6 +2635,12 @@
                   "search": {
                     "default": "",
                     "maxLength": 128,
+                    "type": "string"
+                  },
+                  "settledWithin": {
+                    "enum": [
+                      "1d"
+                    ],
                     "type": "string"
                   },
                   "sort": {
@@ -3559,6 +3577,7 @@
                     "properties": {
                       "advice": {},
                       "adviceBasis": {},
+                      "asOf": {},
                       "bookId": {},
                       "currency": {},
                       "graded": {},
@@ -3914,7 +3933,8 @@
                       "observedAt": {},
                       "placedAt": {},
                       "settledAt": {},
-                      "settledDate": {}
+                      "settledDate": {},
+                      "shownSettledAt": {}
                     },
                     "required": [
                       "placedAt",
@@ -4730,7 +4750,7 @@
         "readOnlyHint": true,
         "title": "Price-shop a slip"
       },
-      "description": "Compare books on a saved slip, exactly the app's Compare books (POST tickets/compare-books): each leg's current price at up to 5 books (books: book ids; default the slip's own book, DraftKings and FanDuel), the best price for the bettor and how much the slip's own price gives up (lineShop). comparison is the app answer unchanged. Save the slip first (track_slip, ticket_actions save_live, scan_slip). Every paid plan, as the app; a free account gets { locked: true, betterPriceExists } only (no book or price). Never places a wager. Every book (additive; with ticketId send allBooks: true): shop is the same slip at every bettable book from saved prices only (POST tickets/price-shop, bsd-price-shop-v1): per leg {verified, gameId, marketKey, selectionKey, lineKey, line, best {bookIds (equal payouts tie), oddsAmerican} or null}; per book {bookId, book, own, stateAvailable (on the state list for the bettor’s state: true, false or null unknown), legsAvailable, allLegsAvailable, wholeSlipQuote (always null: no whole-parlay price is ever made from leg odds), legs [{status available|not_offered|stale|closed|conflict|unverified|unknown, reason, price {oddsAmerican, line, confirmedAt, validUntil} or null, quoteKey, source}]}. Only available is a price; a stale or unknown book is never best. Unsaved draft: send legs instead of ticketId (no save needed): each leg is {gameId, marketKey, selectionKey, lineKey, line} or the slip’s own {provider, eventId, marketSelectionId, line, period, side}, optional oddsAmerican (the price held) and selectionId; the answer is { source, shop }.",
+      "description": "Compare books on a saved slip, exactly the app's Compare books (POST tickets/compare-books): each leg's current price at up to 5 books (books: book ids; default the slip's own book, DraftKings and FanDuel), the best price for the bettor and how much the slip's own price gives up (lineShop). comparison is the app answer unchanged. Save the slip first (track_slip, ticket_actions save_live, scan_slip). Every paid plan, as the app; a free account gets { locked: true, betterPriceExists } only (no book or price). Never places a wager. Every book (additive; with ticketId send allBooks: true): shop is the same slip at every bettable book from saved prices only (POST tickets/price-shop, bsd-price-shop-v1): per leg {verified, gameId, eventId (the leg’s own provider event when the server linked it to gameId, else null), marketKey, selectionKey, lineKey, line, best {bookIds (equal payouts tie), oddsAmerican} or null}; per book {bookId, book, own, stateAvailable (on the state list for the bettor’s state: true, false or null unknown), legsAvailable, allLegsAvailable, wholeSlipQuote (always null: no whole-parlay price is ever made from leg odds), legs [{status available|not_offered|stale|closed|conflict|unverified|unknown, reason, price {oddsAmerican, line, confirmedAt, validUntil} or null, quoteKey, source}]}. Only available is a price; a stale or unknown book is never best. Unsaved draft: send legs instead of ticketId (no save needed): each leg is {gameId, marketKey, selectionKey, lineKey, line} or the slip’s own {provider, eventId, marketSelectionId, line, period, side}, or just {eventId, marketSelectionId, line} (what saving the slip sends; the stored identity names the bet), optional oddsAmerican (the price held) and selectionId; the answer is { source, shop }.",
       "inputSchema": {
         "additionalProperties": false,
         "properties": {
@@ -4764,7 +4784,7 @@
             "type": "string"
           },
           "legs": {
-            "description": "An unsaved draft instead of ticketId: one object per leg, by canonical identity {gameId, marketKey, selectionKey, lineKey, line} or by the slip’s feed identity {provider, eventId, marketSelectionId, line, period, side}; optional oddsAmerican and selectionId.",
+            "description": "An unsaved draft instead of ticketId: one object per leg, by canonical identity {gameId, marketKey, selectionKey, lineKey, line} or by the slip’s feed identity {provider, eventId, marketSelectionId, line, period, side} or {eventId, marketSelectionId, line}; optional oddsAmerican and selectionId.",
             "items": {
               "type": "object"
             },
@@ -16233,6 +16253,11 @@
             ],
             "type": "string"
           },
+          "asOf": {
+            "format": "date-time",
+            "pattern": "^(?:(?:\\d\\d[2468][048]|\\d\\d[13579][26]|\\d\\d0[48]|[02468][048]00|[13579][26]00)-02-29|\\d{4}-(?:(?:0[13578]|1[02])-(?:0[1-9]|[12]\\d|3[01])|(?:0[469]|11)-(?:0[1-9]|[12]\\d|30)|(?:02)-(?:0[1-9]|1\\d|2[0-8])))T(?:(?:[01]\\d|2[0-3]):[0-5]\\d:[0-5]\\d(?:\\.\\d+)?(?:Z|([+-](?:[01]\\d|2[0-3]):[0-5]\\d)))$",
+            "type": "string"
+          },
           "bookId": {
             "maxLength": 200,
             "minLength": 1,
@@ -16292,6 +16317,7 @@
           "range": {
             "default": "all",
             "enum": [
+              "1d",
               "1w",
               "1m",
               "3m",

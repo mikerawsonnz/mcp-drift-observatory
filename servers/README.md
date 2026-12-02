@@ -1,6 +1,6 @@
 # Observed MCP servers
 
-498 hosts whose MCP tool declarations we have observed. Each page lists the declared tools, every observed change, and an Atom feed of changes to that server.
+499 hosts whose MCP tool declarations we have observed. Each page lists the declared tools, every observed change, and an Atom feed of changes to that server.
 
 Every crawl's changes across all servers, on Telegram: https://t.me/mcp_drift_alerts
 
@@ -33,12 +33,13 @@ Every crawl's changes across all servers, on Telegram: https://t.me/mcp_drift_al
 - [agents.avasis.ai](agents.avasis.ai/) (5 tools)
 - [agentsec.kernora.ai](agentsec.kernora.ai/) (2 tools)
 - [agentsindex.ai](agentsindex.ai/) (11 tools)
-- [agentsrank.ai](agentsrank.ai/) (34 tools)
+- [agentsrank.ai](agentsrank.ai/) (37 tools)
 - [ai-akari.ai](ai-akari.ai/) (7 tools)
 - [aibotoffice.ai](aibotoffice.ai/) (26 tools)
 - [aient.ai](aient.ai/) (2 tools)
 - [aiphotoanimator.ai](aiphotoanimator.ai/) (10 tools)
 - [airboxship.ai](airboxship.ai/) (3 tools)
+- [akinly.ai](akinly.ai/) (3 tools)
 - [alcock.ai](alcock.ai/) (9 tools)
 - [aldro.ai](aldro.ai/) (8 tools)
 - [alexeysound.ae](alexeysound.ae/) (3 tools)
@@ -139,7 +140,7 @@ Every crawl's changes across all servers, on Telegram: https://t.me/mcp_drift_al
 - [avioverse.aero](avioverse.aero/) (5 tools)
 - [awardcast.ai](awardcast.ai/) (8 tools)
 - [b4-index.vercel.app](b4-index.vercel.app/) (5 tools)
-- [bankrolled.ai](bankrolled.ai/) (5 tools)
+- [bankrolled.ai](bankrolled.ai/) (6 tools)
 - [baseedgelabs.ai](baseedgelabs.ai/) (4 tools)
 - [bcrypt-cryptography-langchain-cor-027cf2.getvda.ai](bcrypt-cryptography-langchain-cor-027cf2.getvda.ai/) (2 tools)
 - [bcrypt-langchain-core-mcp-25b8f1.getvda.ai](bcrypt-langchain-core-mcp-25b8f1.getvda.ai/) (2 tools)
@@ -322,10 +323,10 @@ Every crawl's changes across all servers, on Telegram: https://t.me/mcp_drift_al
 - [mcp.achiral.ai](mcp.achiral.ai/) (9 tools)
 - [mcp.adoraads.ai](mcp.adoraads.ai/) (6 tools)
 - [mcp.aetherya.ai](mcp.aetherya.ai/) (26 tools)
-- [mcp.agentapigate.ai](mcp.agentapigate.ai/) (4 tools)
+- [mcp.agentapigate.ai](mcp.agentapigate.ai/) (10 tools)
 - [mcp.agentgates.ai](mcp.agentgates.ai/) (3 tools)
 - [mcp.agenticterminal.ai](mcp.agenticterminal.ai/) (6 tools)
-- [mcp.ahel.ai](mcp.ahel.ai/) (11 tools)
+- [mcp.ahel.ai](mcp.ahel.ai/) (12 tools)
 - [mcp.airshelf.ai](mcp.airshelf.ai/) (8 tools)
 - [mcp.alchemyagent.ai](mcp.alchemyagent.ai/) (12 tools)
 - [mcp.alphacreek.ai](mcp.alphacreek.ai/) (5 tools)

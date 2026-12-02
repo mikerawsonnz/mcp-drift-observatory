@@ -6,7 +6,7 @@ Observed by the [MCP Drift Observatory](../../README.md). We record what this se
 
 | Endpoint | Tools | Hash | Declared since |
 |---|---|---|---|
-| `https://betterpost.ai/mcp` | 23 | [`875ad5721337`](229d08d9b0c396cb5176.json) | 2026-08-20 |
+| `https://betterpost.ai/mcp` | 23 | [`d48d252c7935`](229d08d9b0c396cb5176.json) | 2026-12-02 |
 
 ## Tools at `https://betterpost.ai/mcp`
 
@@ -36,7 +36,7 @@ Observed by the [MCP Drift Observatory](../../README.md). We record what this se
 
 ## Changes
 
-- None observed since we started watching.
+- 2026-12-02: [schema changed](../../deltas/2026-12-02/229d08d9b0c396cb5176.json): `108 field(s) changed`
 
 ## Check it from your agent
 

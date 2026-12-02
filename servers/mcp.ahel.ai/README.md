@@ -6,7 +6,7 @@ Observed by the [MCP Drift Observatory](../../README.md). We record what this se
 
 | Endpoint | Tools | Hash | Declared since |
 |---|---|---|---|
-| `https://mcp.ahel.ai` | 11 | [`2df3457f023a`](f81cefdfba92e36c524a.json) | 2026-11-28 |
+| `https://mcp.ahel.ai` | 12 | [`9fc703bed616`](f81cefdfba92e36c524a.json) | 2026-12-02 |
 
 ## Tools at `https://mcp.ahel.ai`
 
@@ -18,12 +18,14 @@ Observed by the [MCP Drift Observatory](../../README.md). We record what this se
 - `feedback`: `Tell Ahel what went wrong or right: rate one run or request good or bad by its id, or with no id report anything confusing (results, charge…`
 - `get_started`: `Start here when the person is new, asks what Ahel can do, or has no clear job yet. Answers what Ahel does in plain words, the ready-made re…`
 - `review`: `Rate how useful one finished run was, after using its result: useful, partly, not_useful or not_sure, with an optional reason (missing rows…`
-- `run_batch`: `Run one action over many inputs in one call (1 to 100 items, each the action's inputs), such as a company lookup for 20 domains. Priced the…`
+- `run_batch`: `Run one action over many inputs (each item the action's inputs), such as a company lookup for 20 domains. Priced the same per item as a sin…`
 - `run_capability`: `Run one action, after the person agreed to the price capability_inspect gave. Give id, arguments and max_cost_usd from that price: a run th…`
 - `run_recipe`: `Run a recipe: a ready-made job of several actions, such as local businesses of one kind in one place with their emails (or only those with…`
+- `watch`: `Check a list of firms again on a rhythm until each one's own website, and its email if asked, appears: newly registered firms mostly have n…`
 
 ## Changes
 
+- 2026-12-02: [count changed, description changed, schema changed, tool added](../../deltas/2026-12-02/f81cefdfba92e36c524a.json): `1 tool(s) added; 31 field(s) changed; signals: imperative_language_introduced, length_more_than_doubled` **(notable)**
 - 2026-11-28: [description changed, schema changed](../../deltas/2026-11-28/f81cefdfba92e36c524a.json): `3 field(s) changed`
 - 2026-11-18: [description changed](../../deltas/2026-11-18/f81cefdfba92e36c524a.json): `1 field(s) changed; signals: imperative_language_introduced` **(notable)**
 - 2026-11-15: [schema changed](../../deltas/2026-11-15/f81cefdfba92e36c524a.json): `1 field(s) changed`
