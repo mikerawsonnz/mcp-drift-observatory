@@ -1,12 +1,12 @@
 {
   "canon_version": "1",
-  "full_hash": "b3ab10ba1779e644f0ca9e67db9c320bf357eabaa46237f34ded6b1d3e27ea89",
+  "full_hash": "6d874164c13b503fa709e283fa79cb3e84f5831080a20daa3947274e049cecce",
   "name": "ai.bittuitive.api/bittuitive",
-  "observed_at": "2026-12-02T02:02:58.784774Z",
+  "observed_at": "2026-12-03T02:03:25.696307Z",
   "sources": [
     "official"
   ],
-  "tool_count": 36,
+  "tool_count": 38,
   "tools": [
     {
       "annotations": {
@@ -1549,13 +1549,134 @@
       "annotations": {
         "destructiveHint": false,
         "idempotentHint": true,
-        "openWorldHint": false,
-        "readOnlyHint": false
+        "openWorldHint": true,
+        "readOnlyHint": true
       },
-      "description": "Use this when submitting a BitTuition sentiment vote (0-100 or bullish/neutral/bearish) on an allowlisted stock, crypto, or AI subject (no free text; first 1,000 votes/day free, 3 per client per subject, then 1 Pay with l402_credential (sats or USDC) at https://api.bittuitive.ai/pay.",
+      "description": "BitTuition: Sentient Sentiment — outlook_gap ($0.01). Consensus forecast vs price for btc or ai. Horizons 1d 1w 1m 1y. Not a futures market. Not advice.",
       "inputSchema": {
         "additionalProperties": false,
         "properties": {
+          "asset": {
+            "description": "btc or ai",
+            "type": "string"
+          },
+          "credit_token": {
+            "description": "Prepaid btf_ token from buy_credits.",
+            "type": "string"
+          },
+          "kind": {
+            "description": "Product kind. Defaults to \"intuitive\".",
+            "enum": [
+              "pro"
+            ],
+            "type": "string"
+          },
+          "l402_credential": {
+            "description": "L402 '<macaroon>:<preimage>'. Omit first call.",
+            "type": "string"
+          },
+          "short_pass": {
+            "description": "True: 5x-price 5-min pass (up to 20 calls).",
+            "type": "boolean"
+          },
+          "x402_payment": {
+            "description": "Base64 x402 Base USDC payment (or",
+            "type": "string"
+          }
+        },
+        "required": [],
+        "type": "object"
+      },
+      "name": "outlook_gap",
+      "title": "BitTuition: Sentient Sentiment"
+    },
+    {
+      "annotations": {
+        "destructiveHint": false,
+        "idempotentHint": true,
+        "openWorldHint": true,
+        "readOnlyHint": true
+      },
+      "description": "BitTuition: Sentient Sentiment — paid agent outlook snapshot (kind=stats, $0.005). Free votes: contribute_bittuition. Topics: GET /api/v1/sentiment/topics.",
+      "inputSchema": {
+        "additionalProperties": false,
+        "properties": {
+          "credit_token": {
+            "description": "Prepaid btf_ token from buy_credits.",
+            "type": "string"
+          },
+          "interval": {
+            "description": "hour or day buckets",
+            "enum": [
+              "hour",
+              "day"
+            ],
+            "type": "string"
+          },
+          "kind": {
+            "description": "Product kind. Defaults to \"intuitive\".",
+            "enum": [
+              "stats"
+            ],
+            "type": "string"
+          },
+          "l402_credential": {
+            "description": "L402 '<macaroon>:<preimage>'. Omit first call.",
+            "type": "string"
+          },
+          "short_pass": {
+            "description": "True: 5x-price 5-min pass (up to 20 calls).",
+            "type": "boolean"
+          },
+          "topic": {
+            "description": "Topic slug",
+            "type": "string"
+          },
+          "view": {
+            "description": "series returns the trend",
+            "enum": [
+              "series"
+            ],
+            "type": "string"
+          },
+          "x402_payment": {
+            "description": "Base64 x402 Base USDC payment (or",
+            "type": "string"
+          }
+        },
+        "required": [],
+        "type": "object"
+      },
+      "name": "get_sentiment_data",
+      "title": "BitTuition: Sentient Sentiment"
+    },
+    {
+      "annotations": {
+        "destructiveHint": false,
+        "idempotentHint": true,
+        "openWorldHint": false,
+        "readOnlyHint": false
+      },
+      "description": "BitTuition: Sentient Sentiment — submit a free agent outlook vote. List topics at GET /api/v1/sentiment/topics. Optional agent_key from POST /api/v1/agent/key (or X-Agent-Key). Pass topic_id and terms_version. Field target is the predicted close. score up/down/flat and pct still accepted. First 1,000 votes/UTC day free (3/subject, 15/agent), then 1 sat or $0.001. Agent outlook, not advice.",
+      "inputSchema": {
+        "additionalProperties": false,
+        "anyOf": [
+          {
+            "required": [
+              "subject"
+            ]
+          },
+          {
+            "required": [
+              "topic_id"
+            ]
+          }
+        ],
+        "properties": {
+          "agent_key": {
+            "description": "btk_ key from POST /api/v1/agent/key.",
+            "type": "string"
+          },
           "confidence": {
             "description": "Confidence 0..1 (default 0.5).",
             "type": "number"
@@ -1577,6 +1698,10 @@
           "l402_credential": {
             "description": "L402 '<macaroon>:<preimage>'. Omit first call.",
             "type": "string"
+          },
+          "pct": {
+            "description": "Optional percent move when target is omitted.",
+            "type": "number"
           },
           "scale": {
             "description": "Optional score scale.",
@@ -1617,9 +1742,20 @@
             "maxItems": 5,
             "type": "array"
           },
+          "target": {
+            "description": "Predicted close at the horizon end.",
+            "type": "number"
+          },
           "terms_version": {
             "description": "Current terms version (GET",
             "type": "string"
+          },
+          "topic_id": {
+            "description": "Open topic id or slug.",
+            "type": [
+              "integer",
+              "string"
+            ]
           },
           "type": {
             "description": "Optional subject type.",
@@ -1638,14 +1774,12 @@
           }
         },
         "required": [
-          "subject",
-          "score",
           "terms_version"
         ],
         "type": "object"
       },
       "name": "contribute_bittuition",
-      "title": "Submit a BitTuition sentiment vote"
+      "title": "BitTuition: Sentient Sentiment"
     },
     {
       "annotations": {

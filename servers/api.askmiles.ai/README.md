@@ -6,7 +6,7 @@ Observed by the [MCP Drift Observatory](../../README.md). We record what this se
 
 | Endpoint | Tools | Hash | Declared since |
 |---|---|---|---|
-| `https://api.askmiles.ai/mcp` | 5 | [`c9ba78ffe776`](1102b75e3d77ee7a2424.json) | 2026-11-15 |
+| `https://api.askmiles.ai/mcp` | 5 | [`f43a8b6d29ce`](1102b75e3d77ee7a2424.json) | 2026-12-03 |
 
 ## Tools at `https://api.askmiles.ai/mcp`
 
@@ -18,6 +18,7 @@ Observed by the [MCP Drift Observatory](../../README.md). We record what this se
 
 ## Changes
 
+- 2026-12-03: [schema changed](../../deltas/2026-12-03/1102b75e3d77ee7a2424.json): `11 field(s) changed; signals: length_more_than_doubled`
 - 2026-11-15: [description changed, schema changed](../../deltas/2026-11-15/1102b75e3d77ee7a2424.json): `6 field(s) changed; signals: length_more_than_doubled`
 - 2026-10-17: [schema changed](../../deltas/2026-10-17/1102b75e3d77ee7a2424.json): `1 field(s) changed`
 - 2026-09-30: [schema changed](../../deltas/2026-09-30/1102b75e3d77ee7a2424.json): `9 field(s) changed; signals: length_more_than_doubled`

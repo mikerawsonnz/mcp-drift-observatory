@@ -6,7 +6,7 @@ Observed by the [MCP Drift Observatory](../../README.md). We record what this se
 
 | Endpoint | Tools | Hash | Declared since |
 |---|---|---|---|
-| `https://mcp.pantheon.ad/mcp` | 37 | [`f3416416f6c7`](c385e5b261a52bf286e2.json) | 2026-11-28 |
+| `https://mcp.pantheon.ad/mcp` | 38 | [`12cfc9ffcc72`](c385e5b261a52bf286e2.json) | 2026-12-03 |
 
 ## Tools at `https://mcp.pantheon.ad/mcp`
 
@@ -15,6 +15,7 @@ Observed by the [MCP Drift Observatory](../../README.md). We record what this se
 - `create_brand_voice`: `Create and save a Brand Voice from a public web page or a text written by the user (about 1 minute). Uses 1 Brand Voice credit.`
 - `create_offer_brief`: `Create and save an Offer Brief from a public sales page or a text describing the offer (about 1 minute). Uses 1 Offer Brief credit.`
 - `get_active_ads_copy`: `Get the copy (body text, caption and call to action) of the ads currently running on the Facebook pages the user follows. Use it to study w…`
+- `get_advertiser_ads`: `Every ad Pantheon has saved for one advertiser (a Facebook/Instagram page) in its public library, best first (active, running longest, wide…`
 - `get_competitor_active_ads`: `Get up to 20 ads currently running for a competitor the user analyzed with Competitor Spy, found by page name.`
 - `get_competitor_xray`: `Get the X-ray of a competitor page analyzed with the Competitor Spy: main angles, hooks that last, offer, gaps, style/structure/awareness m…`
 - `get_creative_analysis`: `Read the saved AI analysis of one ad (awareness level, hooks, mechanism, emotional triggers, landing page coherence). Only available after…`
@@ -50,6 +51,7 @@ Observed by the [MCP Drift Observatory](../../README.md). We record what this se
 
 ## Changes
 
+- 2026-12-03: [count changed, description changed, schema changed, tool added](../../deltas/2026-12-03/c385e5b261a52bf286e2.json): `1 tool(s) added; 2 field(s) changed`
 - 2026-11-28: [count changed, description changed, schema changed, tool removed](../../deltas/2026-11-28/c385e5b261a52bf286e2.json): `1 tool(s) removed; 3 field(s) changed`
 - 2026-11-22: [count changed, description changed, schema changed, tool added](../../deltas/2026-11-22/c385e5b261a52bf286e2.json): `1 tool(s) added; 28 field(s) changed; signals: length_more_than_doubled`
 - 2026-11-21: [count changed, description changed, field changed, schema changed, tool added](../../deltas/2026-11-21/c385e5b261a52bf286e2.json): `1 tool(s) added; 17 field(s) changed; signals: length_more_than_doubled`

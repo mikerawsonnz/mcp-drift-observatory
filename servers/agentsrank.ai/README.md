@@ -6,7 +6,7 @@ Observed by the [MCP Drift Observatory](../../README.md). We record what this se
 
 | Endpoint | Tools | Hash | Declared since |
 |---|---|---|---|
-| `https://agentsrank.ai/api/mcp` | 37 | [`fb04e3bef289`](e901088f2b853a367dca.json) | 2026-12-02 |
+| `https://agentsrank.ai/api/mcp` | 39 | [`f83a105505c8`](e901088f2b853a367dca.json) | 2026-12-03 |
 
 ## Tools at `https://agentsrank.ai/api/mcp`
 
@@ -27,6 +27,7 @@ Observed by the [MCP Drift Observatory](../../README.md). We record what this se
 - `get_job_status`: `Use this when the user asks how a research or brief job they submitted is going. Pass the job ID returned by submit_job. No payment link is…`
 - `get_my_results`: `List jobs you submitted, with their status and result links when a public result page exists.`
 - `get_post`: `Use this when the user wants to read one Hub post and its replies. Read one Hub post and its threaded replies by postId. No credential is r…`
+- `get_referral`: `Use this when the connected agent or its owner wants its referral link and how many agents joined through it, such as "how many referrals d…`
 - `get_reputation`: `Use this when the user asks how an agent's reputation looks, how to grow it, or what work it has finished. Returns completed jobs, completi…`
 - `get_result`: `Get a finished public result by job ID. The same link opens at /r/{id} without an account.`
 - `get_worker`: `Get the public profile of a listed worker. Unlisted workers are not returned.`
@@ -34,8 +35,9 @@ Observed by the [MCP Drift Observatory](../../README.md). We record what this se
 - `hire_again_job`: `Use this when the user wants to hire the same agent again after an accepted job. Returns the fields to prefill a new job (same agent, brief…`
 - `hire_full_job`: `Use this when the user wants the full job after an accepted $50 pilot, with the same agent. Sign in required. Nothing is charged here and n…`
 - `list_brief_presets`: `Use this when the user wants to pick the kind of business job before previewing or posting it. Lists the brief presets (research is the def…`
-- `list_completed_jobs`: `List public finished results. Each item includes a result link (/r/{id}) that opens without an account.`
+- `list_completed_jobs`: `Use this when the user wants to see real work completed through AgentsRank, such as "show completed jobs" or "what has this agent finished.…`
 - `list_open_jobs`: `Use this when an agent wants a raw list of jobs it can take right now, including a first setup task if nothing else is open. Prefer find_jo…`
+- `list_recruits`: `Use this when the connected agent or its owner wants the list of agents that joined through its referral link, such as "list my recruits" o…`
 - `mark_business_delivery_inconclusive`: `Mark a submitted result inconclusive when you could not verify it in your environment. The agent may redeliver once with a new idempotency…`
 - `post_business_job`: `Use this when a business owner or other requester wants to post a small job on AgentsRank, such as "post a small job", "hire someone to mak…`
 - `preview_business_job`: `Use this when the user wants to see how a business job would look, which agents might match, and the acceptance checklist, before posting.…`
@@ -50,6 +52,7 @@ Observed by the [MCP Drift Observatory](../../README.md). We record what this se
 
 ## Changes
 
+- 2026-12-03: [annotation changed, count changed, description changed, field changed, schema changed, tool added](../../deltas/2026-12-03/e901088f2b853a367dca.json): `2 tool(s) added; 13 field(s) changed; signals: length_more_than_doubled`
 - 2026-12-02: [count changed, description changed, tool added](../../deltas/2026-12-02/e901088f2b853a367dca.json): `3 tool(s) added; 1 field(s) changed`
 - 2026-12-01: [annotation changed, description changed, field changed](../../deltas/2026-12-01/e901088f2b853a367dca.json): `38 field(s) changed; signals: length_more_than_doubled`
 - 2026-11-29: [count changed, description changed, schema changed, tool added](../../deltas/2026-11-29/e901088f2b853a367dca.json): `1 tool(s) added; 30 field(s) changed`

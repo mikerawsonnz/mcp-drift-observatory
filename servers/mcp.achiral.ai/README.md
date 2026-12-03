@@ -6,7 +6,7 @@ Observed by the [MCP Drift Observatory](../../README.md). We record what this se
 
 | Endpoint | Tools | Hash | Declared since |
 |---|---|---|---|
-| `https://mcp.achiral.ai/mcp` | 9 | [`0e85d00ee793`](bd00e463865bbf9e027f.json) | 2026-12-02 |
+| `https://mcp.achiral.ai/mcp` | 10 | [`79cae6bacfd1`](bd00e463865bbf9e027f.json) | 2026-12-03 |
 
 ## Tools at `https://mcp.achiral.ai/mcp`
 
@@ -19,9 +19,11 @@ Observed by the [MCP Drift Observatory](../../README.md). We record what this se
 - `remember_memory`: `Save a fact, decision or note to Chiro's shared memory so the team (or one agent) can recall it later. Use it when something is worth keepi…`
 - `request_action`: `Ask Chiro to carry out an action for the team, such as sending an email or creating a task. Actions can reach people and systems outside Ac…`
 - `search_knowledge_base`: `Search the team's knowledge base: the policies, processes, terminology and reference notes stored as team knowledge, including memories sav…`
+- `suppress_memory`: `Stop a memory from being recalled when it is wrong, outdated or should not be used. Use it on a memory you found with recall_memory or sear…`
 
 ## Changes
 
+- 2026-12-03: [annotation changed, count changed, description changed, schema changed, tool added](../../deltas/2026-12-03/bd00e463865bbf9e027f.json): `1 tool(s) added; 18 field(s) changed`
 - 2026-12-02: [description changed, schema changed](../../deltas/2026-12-02/bd00e463865bbf9e027f.json): `40 field(s) changed; signals: imperative_language_introduced, length_more_than_doubled, url_introduced` **(notable)**
 
 ## Check it from your agent

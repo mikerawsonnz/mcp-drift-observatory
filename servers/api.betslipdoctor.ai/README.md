@@ -6,7 +6,7 @@ Observed by the [MCP Drift Observatory](../../README.md). We record what this se
 
 | Endpoint | Tools | Hash | Declared since |
 |---|---|---|---|
-| `https://api.betslipdoctor.ai/api/mcp` | 108 | [`44ae86804f38`](f29327f2a9147dd897c0.json) | 2026-12-02 |
+| `https://api.betslipdoctor.ai/api/mcp` | 108 | [`0168110623f6`](f29327f2a9147dd897c0.json) | 2026-12-03 |
 
 ## Tools at `https://api.betslipdoctor.ai/api/mcp`
 
@@ -64,7 +64,7 @@ Observed by the [MCP Drift Observatory](../../README.md). We record what this se
 - `get_todays_board`: `The app Live board (GET live/board): upcoming and in-play games, each with mainLines: its DraftKings game lines (slot, line, odds), optiona…`
 - `get_tracked_slips`: `Read the authenticated account's saved-ticket library: the same list the app shows (GET tickets), newest first, with optional search, limit…`
 - `grade_pickem_entry`: `Use action settlement with ticketId to read this owned entry’s result (history.read also required). Use bsd-pickem-grade-v2. check returns…`
-- `grade_settings`: `Read or save this account’s Grade risk preference, analysis depth and unit size. Saving requires the exact confirmed settings, current revi…`
+- `grade_settings`: `Read or save this account’s Grade risk preference and unit size. Saving requires the exact confirmed settings, current revision and a stabl…`
 - `grade_slip`: `Combined form of quote_grade, start_grade and cancel_grade (same fields, same answers): version bsd-agent-grade-v1, action quote, start or…`
 - `history_actions`: `Write this account's History as the app does. Record a bet only when the customer says they placed it. report_advice_response: POST history…`
 - `list_api_keys`: `List your active personal BetSlip Doctor API keys (name, display prefix, scopes, created, last used). Secrets are never returned.`
@@ -74,6 +74,7 @@ Observed by the [MCP Drift Observatory](../../README.md). We record what this se
 
 ## Changes
 
+- 2026-12-03: [description changed, schema changed](../../deltas/2026-12-03/f29327f2a9147dd897c0.json): `25 field(s) changed`
 - 2026-12-02: [description changed, schema changed](../../deltas/2026-12-02/f29327f2a9147dd897c0.json): `35 field(s) changed; signals: length_more_than_doubled`
 - 2026-12-01: [count changed, schema changed, tool added](../../deltas/2026-12-01/f29327f2a9147dd897c0.json): `1 tool(s) added; 3 field(s) changed`
 - 2026-11-30: [count changed, description changed, field changed, schema changed, tool added](../../deltas/2026-11-30/f29327f2a9147dd897c0.json): `1 tool(s) added; 341 field(s) changed; signals: imperative_language_introduced, length_more_than_doubled` **(notable)**
@@ -93,7 +94,6 @@ Observed by the [MCP Drift Observatory](../../README.md). We record what this se
 - 2026-11-03: [description changed](../../deltas/2026-11-03/f29327f2a9147dd897c0.json): `1 field(s) changed`
 - 2026-11-01: [annotation changed, count changed, description changed, field changed, schema changed, tool added](../../deltas/2026-11-01/f29327f2a9147dd897c0.json): `11 tool(s) added; 201 field(s) changed; signals: imperative_language_introduced, length_more_than_doubled` **(notable)**
 - 2026-10-31: [description changed, schema changed](../../deltas/2026-10-31/f29327f2a9147dd897c0.json): `4 field(s) changed; signals: imperative_language_introduced` **(notable)**
-- 2026-10-29: [description changed](../../deltas/2026-10-29/f29327f2a9147dd897c0.json): `1 field(s) changed`
 
 ## Check it from your agent
 

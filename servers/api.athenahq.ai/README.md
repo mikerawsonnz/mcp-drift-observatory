@@ -6,7 +6,7 @@ Observed by the [MCP Drift Observatory](../../README.md). We record what this se
 
 | Endpoint | Tools | Hash | Declared since |
 |---|---|---|---|
-| `https://api.athenahq.ai/api/mcp` | 132 | [`6c802674660f`](d1c9dc97b241abc09e4e.json) | 2026-11-25 |
+| `https://api.athenahq.ai/api/mcp` | 134 | [`4c84591918b7`](d1c9dc97b241abc09e4e.json) | 2026-12-03 |
 
 ## Tools at `https://api.athenahq.ai/api/mcp`
 
@@ -19,6 +19,7 @@ Observed by the [MCP Drift Observatory](../../README.md). We record what this se
 - `create_content`: `Generate an article or content brief in AthenaHQ. Fetches source URLs, sends source material to external AI providers, and consumes content…`
 - `create_location`: `Create a location for a website`
 - `create_pillar`: `Create a Knowledge Base pillar (a subject area that groups brand facts) from a name and optional description. Get-or-create semantics: if a…`
+- `create_pitch`: `Generate a shareable Pitch Workspace report for a prospect website. Uses one pitch allowance. Pass the text of any attached CSV files to us…`
 - `create_prompt_tag`: `Create a prompt tag on a website, or return the existing tag when its name matches case-insensitively. Trims surrounding whitespace and rej…`
 - `create_prompts`: `Create one or more prompts on a website`
 - `create_saved_view`: `Create a saved view (filter preset) for a website. Saved views appear in the dashboard filter bar for every member of the website. filters…`
@@ -69,11 +70,11 @@ Observed by the [MCP Drift Observatory](../../README.md). We record what this se
 - `get_oracle_findings`: `When grounding is present, use its complete team-confirmed statement and all supporting facts as joint evidence; the legacy fact ID/text ar…`
 - `get_personas`: `List personas configured for a website with per-persona prompt counts. Use it to resolve persona_id values returned by other tools to perso…`
 - `get_pillar_document`: `Fetch a pillar's synthesized markdown document from the Knowledge Base. Returns document: null when the pillar exists but has no synthesize…`
-- `get_pillars`: `List a website's Knowledge Base pillars (excluding archived ones) with approved-fact counts, whether a synthesized document exists, and whe…`
-- and 72 more in [d1c9dc97b241abc09e4e.json](d1c9dc97b241abc09e4e.json)
+- and 74 more in [d1c9dc97b241abc09e4e.json](d1c9dc97b241abc09e4e.json)
 
 ## Changes
 
+- 2026-12-03: [count changed, tool added](../../deltas/2026-12-03/d1c9dc97b241abc09e4e.json): `2 tool(s) added`
 - 2026-11-25: [description changed, schema changed](../../deltas/2026-11-25/d1c9dc97b241abc09e4e.json): `12 field(s) changed; signals: length_more_than_doubled`
 - 2026-11-18: [schema changed](../../deltas/2026-11-18/d1c9dc97b241abc09e4e.json): `1 field(s) changed`
 - 2026-11-17: [description changed, schema changed](../../deltas/2026-11-17/d1c9dc97b241abc09e4e.json): `15 field(s) changed`

@@ -1,12 +1,12 @@
 {
   "canon_version": "1",
-  "full_hash": "0e85d00ee79367ea979d229fe0583c99cde323fdf65a3db7e27f9f941081b1ee",
+  "full_hash": "79cae6bacfd1bd4b7e54466e0fa4d99f97c190f8783da9f0402e4355036619b5",
   "name": "ai.achiral/mcp",
-  "observed_at": "2026-12-02T02:02:42.296778Z",
+  "observed_at": "2026-12-03T02:03:12.835142Z",
   "sources": [
     "official"
   ],
-  "tool_count": 9,
+  "tool_count": 10,
   "tools": [
     {
       "_meta": {
@@ -14,11 +14,11 @@
       },
       "annotations": {
         "destructiveHint": false,
-        "idempotentHint": true,
+        "idempotentHint": false,
         "openWorldHint": false,
-        "readOnlyHint": true
+        "readOnlyHint": false
       },
-      "description": "Search the team's knowledge base: the policies, processes, terminology and reference notes stored as team knowledge, including memories saved at team scope with remember_memory. Use it to look up documented knowledge. Use recall_memory instead to also reach decisions and events captured from the team's conversations and connected tools, or to recall an agent's memories. Returns a JSON array of matching entries, each with id, title, content, category, tags, source, authority, confidence and timestamps. Agent-only and deleted entries are never returned. Each returned entry counts as one use, which strengthens it for later searches.",
+      "description": "Search the team's knowledge base: the policies, processes, terminology and reference notes stored as team knowledge, including memories saved at team scope with remember_memory. Use it to look up documented knowledge. Use recall_memory instead to also reach decisions and events captured from the team's conversations and connected tools, or to recall an agent's memories. Returns a JSON array of matching entries, each with id, title, content, category, tags, source, authority, confidence and timestamps. Agent-only and deleted entries are never returned. Each returned entry counts as one use, which strengthens it for later searches and makes a dormant entry active again.",
       "inputSchema": {
         "properties": {
           "category": {
@@ -109,7 +109,7 @@
             "type": "integer"
           },
           "status": {
-            "description": "Return only workflows in this state. \"completed\" returns finished work, which is otherwise left out. \"stalled\" matches no stored workflow state and returns an empty list; use get_active_insights with insightType \"stalled_work\" to find stalled work.",
+            "description": "Return only workflows in this state. \"completed\" returns finished work, which is otherwise left out. \"stalled\" returns open work with no activity within its stale threshold (72 hours by default), the rule get_active_insights uses for \"stalled_work\" insights.",
             "enum": [
               "active",
               "stalled",
@@ -141,11 +141,11 @@
       },
       "annotations": {
         "destructiveHint": false,
-        "idempotentHint": true,
+        "idempotentHint": false,
         "openWorldHint": false,
-        "readOnlyHint": true
+        "readOnlyHint": false
       },
-      "description": "Recall what the team knows about a question from Chiro's shared memory. At team scope it searches knowledge entries together with decisions and events captured from the team's conversations and connected tools, keeps only memories visible to the whole team, and drops memories that a newer one has replaced. With agent set, it searches that agent's memories instead. Prefer it over search_knowledge_base for \"what did we decide\" or \"what is current\" questions. Returns { object, scope, agent?, data }, where data lists memories best first, each with id, collection, content, title, score, confidence, memoryKind, source, metadata and timestamps. Each returned memory counts as one use, which strengthens it for later recalls. Pass the id of a result whose collection is DomainKnowledge to explain_memory or reinforce_memory.",
+      "description": "Recall what the team knows about a question from Chiro's shared memory. At team scope it searches knowledge entries together with decisions and events captured from the team's conversations and connected tools, keeps only memories visible to the whole team, and drops memories that a newer one has replaced. With agent set, it searches that agent's memories instead. Prefer it over search_knowledge_base for \"what did we decide\" or \"what is current\" questions. Returns { object, scope, agent?, data }, where data lists memories best first, each with id, collection, content, title, score, confidence, memoryKind, source, metadata and timestamps. Each returned memory counts as one use, which strengthens it for later recalls and makes a dormant memory active again. Pass the id and collection of a result to reinforce_memory, explain_memory or suppress_memory.",
       "inputSchema": {
         "properties": {
           "agent": {
@@ -255,11 +255,20 @@
         "openWorldHint": false,
         "readOnlyHint": false
       },
-      "description": "Record an extra use of a memory, which strengthens it for later recalls. recall_memory and search_knowledge_base already count one use for every memory they return, so call this only for a memory you relied on again without searching, such as one you kept from an earlier turn; use explain_memory instead to check where a memory came from. Works on memories whose collection is \"DomainKnowledge\" (knowledge entries and memories saved with remember_memory); other ids return a not-found error. Each call counts as one more use and is written to the audit log. Returns { object: \"memory.reinforcement\", id, collection, accessCount, activationScore, reinforcedAt }.",
+      "description": "Record an extra use of a memory, which strengthens it for later recalls. recall_memory and search_knowledge_base already count one use for every memory they return, so call this only for a memory you relied on again without searching, such as one you kept from an earlier turn; use explain_memory instead to check where a memory came from. Pass the collection that recall_memory returned with the id. Each call counts as one more use and is written to the audit log. Returns { object: \"memory.reinforcement\", id, collection, accessCount, activationScore, reinforcedAt }.",
       "inputSchema": {
         "properties": {
           "agent": {
             "description": "Slug of the memory agent that owns the memory. Required for an agent's memory, which otherwise returns a permission error. Omit for team memories.",
+            "type": "string"
+          },
+          "collection": {
+            "description": "The collection of the memory, as recall_memory returned it. Defaults to DomainKnowledge, which search_knowledge_base results and memories saved with remember_memory are in.",
+            "enum": [
+              "DomainKnowledge",
+              "ConversationMemory",
+              "TenantDocuments"
+            ],
             "type": "string"
           },
           "memoryId": {
@@ -290,11 +299,19 @@
         "openWorldHint": false,
         "readOnlyHint": true
       },
-      "description": "Show where a memory came from and how it stands, before you rely on it or cite it. Use it to answer \"why do we believe this?\" about one memory; use recall_memory to find memories in the first place. Works on memories whose collection is \"DomainKnowledge\" (knowledge entries and memories saved with remember_memory); other ids return a not-found error. Returns { object: \"memory.provenance\", id, collection, source, confidence, provenance, metadata, businessEventIds, rawEventIds, supersedes, contradicts, createdAt, updatedAt, lastAccessedAt, accessCount, activationScore, suppression }. It does not change the memory; the lookup is written to the audit log.",
+      "description": "Show where a memory came from and how it stands, before you rely on it or cite it. Use it to answer \"why do we believe this?\" about one memory; use recall_memory to find memories in the first place. Pass the collection that recall_memory returned with the id. It explains DomainKnowledge and TenantDocuments memories only; a ConversationMemory id answers \"Memory not found\". Returns { object: \"memory.provenance\", id, collection, source, confidence, provenance, metadata, businessEventIds, rawEventIds, supersedes, contradicts, createdAt, updatedAt, lastAccessedAt, accessCount, activationScore, suppression }. It does not change the memory; the lookup is written to the audit log.",
       "inputSchema": {
         "properties": {
           "agent": {
             "description": "Slug of the memory agent that owns the memory. Required for an agent's memory, which otherwise returns a permission error. Omit for team memories.",
+            "type": "string"
+          },
+          "collection": {
+            "description": "The collection of the memory, as recall_memory returned it. Defaults to DomainKnowledge, which search_knowledge_base results and memories saved with remember_memory are in.",
+            "enum": [
+              "DomainKnowledge",
+              "TenantDocuments"
+            ],
             "type": "string"
           },
           "memoryId": {
@@ -310,6 +327,49 @@
       },
       "name": "explain_memory",
       "title": "Explain Memory"
+    },
+    {
+      "_meta": {
+        "ai.achiral/requiredScope": "memory:control"
+      },
+      "annotations": {
+        "destructiveHint": true,
+        "idempotentHint": true,
+        "openWorldHint": false,
+        "readOnlyHint": false
+      },
+      "description": "Stop a memory from being recalled when it is wrong, outdated or should not be used. Use it on a memory you found with recall_memory or search_knowledge_base; use remember_memory to record the correct fact instead. Afterwards recall_memory, search_knowledge_base and Chiro's answers leave the memory out. It is not deleted: explain_memory still shows it, with its suppression. No MCP tool lifts a suppression. Pass the collection that recall_memory returned with the id. It suppresses DomainKnowledge and TenantDocuments memories only; a ConversationMemory id answers \"Memory not found\". The call is written to the audit log. Returns { object: \"memory.suppression\", id, collection, suppression: { state, reason, suppressedAt, suppressedBy } }.",
+      "inputSchema": {
+        "properties": {
+          "agent": {
+            "description": "Slug of the memory agent that owns the memory. Required for an agent's memory, which otherwise returns a permission error. Omit for team memories.",
+            "type": "string"
+          },
+          "collection": {
+            "description": "The collection of the memory, as recall_memory returned it. Defaults to DomainKnowledge, which search_knowledge_base results and memories saved with remember_memory are in.",
+            "enum": [
+              "DomainKnowledge",
+              "TenantDocuments"
+            ],
+            "type": "string"
+          },
+          "memoryId": {
+            "description": "The id of the memory, from a recall_memory or search_knowledge_base result.",
+            "minLength": 1,
+            "type": "string"
+          },
+          "reason": {
+            "description": "Why the memory should not be recalled, kept with the memory and in the audit log. Example: \"Superseded by the 2026 on-call rota.\"",
+            "type": "string"
+          }
+        },
+        "required": [
+          "memoryId"
+        ],
+        "type": "object"
+      },
+      "name": "suppress_memory",
+      "title": "Suppress Memory"
     },
     {
       "_meta": {
