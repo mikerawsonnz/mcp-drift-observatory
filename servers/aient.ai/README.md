@@ -6,7 +6,13 @@ Observed by the [MCP Drift Observatory](../../README.md). We record what this se
 
 | Endpoint | Tools | Hash | Declared since |
 |---|---|---|---|
+| `https://aient.ai/mcp/advisories` | 2 | [`f6ac58ba089c`](09f325a10f05d42c23d2.json) | 2026-12-04 |
 | `https://aient.ai/mcp` | 2 | [`abf25e7155f2`](7e1a6afbaa08fbb9992b.json) | 2026-09-18 |
+
+## Tools at `https://aient.ai/mcp/advisories`
+
+- `get_advisory`: `Get one vulnerability by an advisory ID or alias (GHSA-…, CVE-…, GO-…, RUSTSEC-…, PYSEC-…): every published record that names it or one of…`
+- `list_advisories`: `List the published security advisories for one package, newest first, from Aient's public advisory feed (OSV, GitHub Security Advisories, N…`
 
 ## Tools at `https://aient.ai/mcp`
 
@@ -22,7 +28,7 @@ Observed by the [MCP Drift Observatory](../../README.md). We record what this se
 Free, no key, over MCP (`https://drift.getvda.ai/mcp`) or A2A (`https://drift.getvda.ai/a2a/`): call `drift_check` with
 
 ```json
-{"action": "check", "url": "https://aient.ai/mcp"}
+{"action": "check", "url": "https://aient.ai/mcp/advisories"}
 ```
 
 It answers whether the declaration changed, when, and the Witness seal of our observation. Every crawl's changes across all servers: [the observatory's feed on the RSS-A board](https://hub.rssa.getvda.ai/network/@getvda-mcp-drift-observa-e131.atom?via=drift-page).

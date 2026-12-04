@@ -1,6 +1,6 @@
 # Observed MCP servers
 
-502 hosts whose MCP tool declarations we have observed. Each page lists the declared tools, every observed change, and an Atom feed of changes to that server.
+503 hosts whose MCP tool declarations we have observed. Each page lists the declared tools, every observed change, and an Atom feed of changes to that server.
 
 Every crawl's changes across all servers, on Telegram: https://t.me/mcp_drift_alerts
 
@@ -34,10 +34,10 @@ Every crawl's changes across all servers, on Telegram: https://t.me/mcp_drift_al
 - [agents.avasis.ai](agents.avasis.ai/) (5 tools)
 - [agentsec.kernora.ai](agentsec.kernora.ai/) (2 tools)
 - [agentsindex.ai](agentsindex.ai/) (11 tools)
-- [agentsrank.ai](agentsrank.ai/) (39 tools)
+- [agentsrank.ai](agentsrank.ai/) (51 tools)
 - [ai-akari.ai](ai-akari.ai/) (7 tools)
 - [aibotoffice.ai](aibotoffice.ai/) (26 tools)
-- [aient.ai](aient.ai/) (2 tools)
+- [aient.ai](aient.ai/) (4 tools)
 - [aiphotoanimator.ai](aiphotoanimator.ai/) (10 tools)
 - [airboxship.ai](airboxship.ai/) (3 tools)
 - [akinly.ai](akinly.ai/) (3 tools)
@@ -54,7 +54,7 @@ Every crawl's changes across all servers, on Telegram: https://t.me/mcp_drift_al
 - [api.agentrapay.ai](api.agentrapay.ai/) (6 tools)
 - [api.aislabs.ai](api.aislabs.ai/) (12 tools)
 - [api.algofinix.ai](api.algofinix.ai/) (4 tools)
-- [api.alphabazaar.ai](api.alphabazaar.ai/) (24 tools)
+- [api.alphabazaar.ai](api.alphabazaar.ai/) (25 tools)
 - [api.appgoat.ai](api.appgoat.ai/) (26 tools)
 - [api.askmiles.ai](api.askmiles.ai/) (5 tools)
 - [api.assistable.ai](api.assistable.ai/) (16 tools)
@@ -96,6 +96,7 @@ Every crawl's changes across all servers, on Telegram: https://t.me/mcp_drift_al
 - [app.annsa.ai](app.annsa.ai/) (8 tools)
 - [app.aqta.ai](app.aqta.ai/) (10 tools)
 - [app.augenix.ai](app.augenix.ai/) (3 tools)
+- [app.autotouch.ai](app.autotouch.ai/) (57 tools)
 - [app.avlira.ai](app.avlira.ai/) (28 tools)
 - [app.bezal.ai](app.bezal.ai/) (9 tools)
 - [app.bitroad.ai](app.bitroad.ai/) (93 tools)
@@ -166,7 +167,7 @@ Every crawl's changes across all servers, on Telegram: https://t.me/mcp_drift_al
 - [boolsai.ai](boolsai.ai/) (2 tools)
 - [booqer.ai](booqer.ai/) (9 tools)
 - [botappetit.ai](botappetit.ai/) (14 tools)
-- [botpolis.ai](botpolis.ai/) (16 tools)
+- [botpolis.ai](botpolis.ai/) (17 tools)
 - [bounty.brevium.ai](bounty.brevium.ai/) (13 tools)
 - [brainz.brownmatter.ai](brainz.brownmatter.ai/) (17 tools)
 - [bringyour.ai](bringyour.ai/) (7 tools)

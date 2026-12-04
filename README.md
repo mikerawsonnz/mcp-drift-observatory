@@ -5,25 +5,17 @@ servers: what tools each one **declared**, byte-exactly, and when that declarati
 
 One commit per crawl cycle. A change to a server's tool surface appears as a diff.
 
-## Latest crawl: 2026-12-03 02:03 UTC
+## Latest crawl: 2026-12-04 02:03 UTC
 
-13 of 282 observable servers changed their declared tools. Attempted 322: 282 observable, 31 auth-walled, 8 unreachable, 1 blocked.
+5 of 283 observable servers changed their declared tools. Attempted 397: 283 observable, 87 auth-walled, 21 unreachable, 6 blocked.
 
-- [ad.pantheon/mcp](deltas/2026-12-03/c385e5b261a52bf286e2.json): count changed, description changed, schema changed, tool added; 1 tool(s) added; 2 field(s) changed
-- [ae.brainy/brainy-48](deltas/2026-12-03/469089a5676175c4aa62.json): description changed; 1 field(s) changed
-- [ai.a2uicatalog/catalog](deltas/2026-12-03/57663a025cf9685e6622.json): description changed, schema changed; 19 field(s) changed; signals: length_more_than_doubled
-- [ai.achiral/mcp](deltas/2026-12-03/bd00e463865bbf9e027f.json): annotation changed, count changed, description changed, schema changed, tool added; 1 tool(s) added; 18 field(s) changed
-- [ai.agentsrank/agentsrank](deltas/2026-12-03/e901088f2b853a367dca.json): annotation changed, count changed, description changed, field changed, schema changed, tool added; 2 tool(s) added; 13 field(s) changed; signals: length_more_than_doubled
-- [ai.annsa/annsa](deltas/2026-12-03/59d41e60a9e6430b00b0.json): schema changed; 3 field(s) changed
-- [ai.askmiles/catalog](deltas/2026-12-03/1102b75e3d77ee7a2424.json): schema changed; 11 field(s) changed; signals: length_more_than_doubled
-- [ai.athenahq/mcp](deltas/2026-12-03/d1c9dc97b241abc09e4e.json): count changed, tool added; 2 tool(s) added
-- [ai.bamf/bamf](deltas/2026-12-03/bcec739ff4350c4ddf27.json): schema changed; 3 field(s) changed
-- [ai.betslipdoctor/mcp](deltas/2026-12-03/f29327f2a9147dd897c0.json): description changed, schema changed; 25 field(s) changed
-- [ai.bittuitive.api/bittuitive](deltas/2026-12-03/c0c8c3bdf1cbda3c2fcd.json): count changed, description changed, field changed, schema changed, tool added; 2 tool(s) added; 16 field(s) changed
-- [ai.bowmark/bowmark](deltas/2026-12-03/5f2d24be930573ed8878.json): description changed; 1 field(s) changed; signals: imperative_language_introduced **(notable)**
-- [ai.bowmark/bowmark](deltas/2026-12-03/e742a173e323c903336e.json): description changed; 1 field(s) changed; signals: imperative_language_introduced **(notable)**
+- [ae.alexeysound/alexey-sound](deltas/2026-12-04/db4a249681730aaf931f.json): annotation changed, description changed, field changed, schema changed; 26 field(s) changed; signals: length_more_than_doubled
+- [ai.achiral/mcp](deltas/2026-12-04/bd00e463865bbf9e027f.json): description changed; 1 field(s) changed
+- [ai.alphabazaar/arena](deltas/2026-12-04/9edc0fb290126b4b5256.json): count changed, description changed, schema changed, tool added; 1 tool(s) added; 12 field(s) changed
+- [ai.betslipdoctor/mcp](deltas/2026-12-04/f29327f2a9147dd897c0.json): description changed, schema changed; 4 field(s) changed; signals: length_more_than_doubled, url_introduced
+- [ai.botpolis/botpolis](deltas/2026-12-04/0fa60345e7fd5f8daf5c.json): count changed, tool added; 1 tool(s) added
 
-Changes per day: [2026-11-27](deltas/2026-11-27/) 8, [2026-11-28](deltas/2026-11-28/) 12, [2026-11-29](deltas/2026-11-29/) 9, [2026-11-30](deltas/2026-11-30/) 11, [2026-12-01](deltas/2026-12-01/) 15, [2026-12-02](deltas/2026-12-02/) 12, [2026-12-03](deltas/2026-12-03/) 13
+Changes per day: [2026-11-28](deltas/2026-11-28/) 12, [2026-11-29](deltas/2026-11-29/) 9, [2026-11-30](deltas/2026-11-30/) 11, [2026-12-01](deltas/2026-12-01/) 15, [2026-12-02](deltas/2026-12-02/) 12, [2026-12-03](deltas/2026-12-03/) 13, [2026-12-04](deltas/2026-12-04/) 5
 
 ## What this is
 

@@ -6,7 +6,7 @@ Observed by the [MCP Drift Observatory](../../README.md). We record what this se
 
 | Endpoint | Tools | Hash | Declared since |
 |---|---|---|---|
-| `https://mcp.achiral.ai/mcp` | 10 | [`79cae6bacfd1`](bd00e463865bbf9e027f.json) | 2026-12-03 |
+| `https://mcp.achiral.ai/mcp` | 10 | [`6527878db2be`](bd00e463865bbf9e027f.json) | 2026-12-04 |
 
 ## Tools at `https://mcp.achiral.ai/mcp`
 
@@ -23,6 +23,7 @@ Observed by the [MCP Drift Observatory](../../README.md). We record what this se
 
 ## Changes
 
+- 2026-12-04: [description changed](../../deltas/2026-12-04/bd00e463865bbf9e027f.json): `1 field(s) changed`
 - 2026-12-03: [annotation changed, count changed, description changed, schema changed, tool added](../../deltas/2026-12-03/bd00e463865bbf9e027f.json): `1 tool(s) added; 18 field(s) changed`
 - 2026-12-02: [description changed, schema changed](../../deltas/2026-12-02/bd00e463865bbf9e027f.json): `40 field(s) changed; signals: imperative_language_introduced, length_more_than_doubled, url_introduced` **(notable)**
 

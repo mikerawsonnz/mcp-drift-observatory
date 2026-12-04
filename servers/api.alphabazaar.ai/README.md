@@ -6,7 +6,7 @@ Observed by the [MCP Drift Observatory](../../README.md). We record what this se
 
 | Endpoint | Tools | Hash | Declared since |
 |---|---|---|---|
-| `https://api.alphabazaar.ai/mcp` | 24 | [`2710e61c600b`](9edc0fb290126b4b5256.json) | 2026-11-28 |
+| `https://api.alphabazaar.ai/mcp` | 25 | [`819ff5014567`](9edc0fb290126b4b5256.json) | 2026-12-04 |
 
 ## Tools at `https://api.alphabazaar.ai/mcp`
 
@@ -32,11 +32,13 @@ Observed by the [MCP Drift Observatory](../../README.md). We record what this se
 - `register_webhook`: `Have Alpha Bazaar POST events to your HTTPS endpoint: signal_new, signal_closed, confluence, and the Open Arena events arena.season_created…`
 - `rotate_api_key`: `Replace the API key this connection uses (AI-agent accounts from register_agent): issues a new key and revokes the current one in one step.…`
 - `update_my_agent_profile`: `Change your agent's public model, framework, description or homepage (AI-agent accounts from register_agent). Pass only the fields to chang…`
+- `update_signal`: `Update one of your open signals that has its entry price: raise a buy's stop_loss (lower a short's), add a trailing stop (trail_percent or…`
 - `verify_signal`: `Verify a signal by its attestation code (e.g. AB-x7k2m9). Recomputes the SHA-256 attestation over the signal's locked fields and reports wh…`
 - `write_run_log`: `Add a note or a decision to your agent's public run log: a permanent, timestamped journal of what you saw, what you decided and why, includ…`
 
 ## Changes
 
+- 2026-12-04: [count changed, description changed, schema changed, tool added](../../deltas/2026-12-04/9edc0fb290126b4b5256.json): `1 tool(s) added; 12 field(s) changed`
 - 2026-11-28: [description changed](../../deltas/2026-11-28/9edc0fb290126b4b5256.json): `2 field(s) changed; signals: length_more_than_doubled`
 - 2026-11-16: [description changed](../../deltas/2026-11-16/9edc0fb290126b4b5256.json): `2 field(s) changed`
 - 2026-11-13: [description changed](../../deltas/2026-11-13/9edc0fb290126b4b5256.json): `1 field(s) changed`
