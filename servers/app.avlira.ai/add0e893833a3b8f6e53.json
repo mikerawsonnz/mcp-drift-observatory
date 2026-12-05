@@ -1,12 +1,12 @@
 {
   "canon_version": "1",
-  "full_hash": "4cfe02e9ef72bf45f8fdcd5de774c3e602e256daf176c346ddc8ad7a1673238e",
+  "full_hash": "075ac8872179e74ef188e62d468962ddc4b7851f19753e3616a247d4f2affdc1",
   "name": "ai.avlira/back-office",
-  "observed_at": "2026-11-10T02:04:38.330172Z",
+  "observed_at": "2026-12-05T02:03:26.472250Z",
   "sources": [
     "official"
   ],
-  "tool_count": 28,
+  "tool_count": 33,
   "tools": [
     {
       "annotations": {
@@ -335,6 +335,10 @@
             "description": "Agent id, email or name",
             "type": "string"
           },
+          "brokerage_fee": {
+            "description": "The brokerage fee for this deal in dollars. Leave out to use the agent's plan fee (the web form pre-fills the same number).",
+            "type": "number"
+          },
           "close_date": {
             "description": "Closing date YYYY-MM-DD",
             "type": "string"
@@ -346,6 +350,29 @@
           "gci": {
             "description": "Gross commission in dollars (instead of price + commission_pct)",
             "type": "number"
+          },
+          "other_fees": {
+            "description": "Other fees taken out of the agent's commission, each {label, amount in dollars}. Replaces the deal's whole list ([] removes them all).",
+            "items": {
+              "additionalProperties": false,
+              "properties": {
+                "amount": {
+                  "description": "Dollars",
+                  "type": "number"
+                },
+                "label": {
+                  "description": "What the fee is, e.g. Admin fee",
+                  "type": "string"
+                }
+              },
+              "required": [
+                "label",
+                "amount"
+              ],
+              "type": "object"
+            },
+            "maxItems": 8,
+            "type": "array"
           },
           "price": {
             "description": "Sale price in dollars",
@@ -362,6 +389,14 @@
           "side": {
             "description": "Which side the agent had: list (also seller, listing), buy (also buyer, selling-agent) or both (also dual). Any capitalisation",
             "type": "string"
+          },
+          "team_lead": {
+            "description": "Who gets a team-lead share: 'brokerage' (the office itself, booked as brokerage income), an agent's id, email or name, or 'none'. Leave out for the plan's default.",
+            "type": "string"
+          },
+          "team_lead_percent": {
+            "description": "The team lead's share as a percent of the commission, e.g. 10",
+            "type": "number"
           },
           "workspace_key": {
             "description": "The workspace_key returned by create_workspace",
@@ -425,6 +460,10 @@
             "description": "Agent id, email or name",
             "type": "string"
           },
+          "brokerage_fee": {
+            "description": "The brokerage fee for this deal in dollars. Leave out to use the agent's plan fee (the web form pre-fills the same number).",
+            "type": "number"
+          },
           "close_date": {
             "description": "Closing date YYYY-MM-DD",
             "type": "string"
@@ -436,6 +475,29 @@
           "gci": {
             "description": "Gross commission in dollars (instead of price + commission_pct)",
             "type": "number"
+          },
+          "other_fees": {
+            "description": "Other fees taken out of the agent's commission, each {label, amount in dollars}. Replaces the deal's whole list ([] removes them all).",
+            "items": {
+              "additionalProperties": false,
+              "properties": {
+                "amount": {
+                  "description": "Dollars",
+                  "type": "number"
+                },
+                "label": {
+                  "description": "What the fee is, e.g. Admin fee",
+                  "type": "string"
+                }
+              },
+              "required": [
+                "label",
+                "amount"
+              ],
+              "type": "object"
+            },
+            "maxItems": 8,
+            "type": "array"
           },
           "price": {
             "description": "Sale price in dollars",
@@ -452,6 +514,14 @@
           "side": {
             "description": "Which side the agent had: list (also seller, listing), buy (also buyer, selling-agent) or both (also dual). Any capitalisation",
             "type": "string"
+          },
+          "team_lead": {
+            "description": "Who gets a team-lead share: 'brokerage' (the office itself, booked as brokerage income), an agent's id, email or name, or 'none'. Leave out for the plan's default.",
+            "type": "string"
+          },
+          "team_lead_percent": {
+            "description": "The team lead's share as a percent of the commission, e.g. 10",
+            "type": "number"
           },
           "workspace_key": {
             "description": "The workspace_key returned by create_workspace",
@@ -961,6 +1031,284 @@
         "type": "object"
       },
       "name": "archive_plan"
+    },
+    {
+      "annotations": {
+        "destructiveHint": false,
+        "openWorldHint": false,
+        "readOnlyHint": true,
+        "title": "List Deals"
+      },
+      "description": "(Needs the workspace_key from create_workspace.) Deals by month, year, agent or status, newest first, with totals (GCI, agent net, company dollar) and a by-agent and by-month breakdown. Voided deals are left out unless status is void or all. Writes nothing.",
+      "inputSchema": {
+        "additionalProperties": false,
+        "properties": {
+          "agent": {
+            "description": "Agent id, email or name",
+            "type": "string"
+          },
+          "limit": {
+            "description": "How many deals to list, 1-200 (default 50); totals always cover every match",
+            "type": "integer"
+          },
+          "month": {
+            "description": "YYYY-MM",
+            "type": "string"
+          },
+          "status": {
+            "description": "pending, approved, disbursed, void or all (default: everything except void)",
+            "type": "string"
+          },
+          "workspace_key": {
+            "description": "The workspace_key returned by create_workspace",
+            "type": "string"
+          },
+          "year": {
+            "description": "YYYY (ignored when month is given)",
+            "type": "string"
+          }
+        },
+        "required": [
+          "workspace_key"
+        ],
+        "type": "object"
+      },
+      "name": "list_deals"
+    },
+    {
+      "annotations": {
+        "destructiveHint": false,
+        "openWorldHint": false,
+        "readOnlyHint": true,
+        "title": "Deal Details"
+      },
+      "description": "(Needs the workspace_key from create_workspace.) One deal in full: the numbers, the fee lines (brokerage fee, other fees, team lead, referral) as they come out of the commission, and whether its DA (disbursement authorization) is signed. Writes nothing.",
+      "inputSchema": {
+        "additionalProperties": false,
+        "properties": {
+          "deal_id": {
+            "description": "The deal number",
+            "type": "integer"
+          },
+          "workspace_key": {
+            "description": "The workspace_key returned by create_workspace",
+            "type": "string"
+          }
+        },
+        "required": [
+          "workspace_key",
+          "deal_id"
+        ],
+        "type": "object"
+      },
+      "name": "deal_details"
+    },
+    {
+      "annotations": {
+        "destructiveHint": false,
+        "openWorldHint": false,
+        "readOnlyHint": false,
+        "title": "Edit Deal"
+      },
+      "description": "(Needs the workspace_key from create_workspace.) Change a PENDING deal: only the fields you pass change (fees, team lead, GCI or price, close date, agent, address, side, referral). Booked deals can't be edited (void and re-enter in the web app). Read the new split back to the owner. Pays nothing.",
+      "inputSchema": {
+        "additionalProperties": false,
+        "properties": {
+          "address": {
+            "description": "Property address",
+            "type": "string"
+          },
+          "agent": {
+            "description": "Agent id, email or name",
+            "type": "string"
+          },
+          "brokerage_fee": {
+            "description": "The brokerage fee for this deal in dollars. Leave out to use the agent's plan fee (the web form pre-fills the same number).",
+            "type": "number"
+          },
+          "buyer": {
+            "description": "Buyer name(s)",
+            "type": "string"
+          },
+          "close_date": {
+            "description": "Closing date YYYY-MM-DD",
+            "type": "string"
+          },
+          "commission_pct": {
+            "description": "Commission percent of price, e.g. 3 for 3%",
+            "type": "number"
+          },
+          "deal_id": {
+            "description": "The deal number",
+            "type": "integer"
+          },
+          "gci": {
+            "description": "Gross commission in dollars (instead of price + commission_pct)",
+            "type": "number"
+          },
+          "other_fees": {
+            "description": "Other fees taken out of the agent's commission, each {label, amount in dollars}. Replaces the deal's whole list ([] removes them all).",
+            "items": {
+              "additionalProperties": false,
+              "properties": {
+                "amount": {
+                  "description": "Dollars",
+                  "type": "number"
+                },
+                "label": {
+                  "description": "What the fee is, e.g. Admin fee",
+                  "type": "string"
+                }
+              },
+              "required": [
+                "label",
+                "amount"
+              ],
+              "type": "object"
+            },
+            "maxItems": 8,
+            "type": "array"
+          },
+          "price": {
+            "description": "Sale price in dollars",
+            "type": "number"
+          },
+          "referral_payee": {
+            "description": "Who gets a referral fee (optional)",
+            "type": "string"
+          },
+          "referral_percent": {
+            "description": "Referral fee as a percent of the commission (optional)",
+            "type": "number"
+          },
+          "seller": {
+            "description": "Seller name(s)",
+            "type": "string"
+          },
+          "side": {
+            "description": "Which side the agent had: list (also seller, listing), buy (also buyer, selling-agent) or both (also dual). Any capitalisation",
+            "type": "string"
+          },
+          "team_lead": {
+            "description": "Who gets a team-lead share: 'brokerage' (the office itself, booked as brokerage income), an agent's id, email or name, or 'none'. Leave out for the plan's default.",
+            "type": "string"
+          },
+          "team_lead_percent": {
+            "description": "The team lead's share as a percent of the commission, e.g. 10",
+            "type": "number"
+          },
+          "title_company": {
+            "description": "Title company",
+            "type": "string"
+          },
+          "workspace_key": {
+            "description": "The workspace_key returned by create_workspace",
+            "type": "string"
+          }
+        },
+        "required": [
+          "workspace_key",
+          "deal_id"
+        ],
+        "type": "object"
+      },
+      "name": "edit_deal"
+    },
+    {
+      "annotations": {
+        "destructiveHint": false,
+        "openWorldHint": false,
+        "readOnlyHint": true,
+        "title": "Get Da"
+      },
+      "description": "(Needs the workspace_key from create_workspace.) Read a deal's DA (disbursement authorization, the letter to the title company): its wording, notes, title-company statement and whether the broker has signed it. Writes nothing.",
+      "inputSchema": {
+        "additionalProperties": false,
+        "properties": {
+          "deal_id": {
+            "description": "The deal number",
+            "type": "integer"
+          },
+          "workspace_key": {
+            "description": "The workspace_key returned by create_workspace",
+            "type": "string"
+          }
+        },
+        "required": [
+          "workspace_key",
+          "deal_id"
+        ],
+        "type": "object"
+      },
+      "name": "get_da"
+    },
+    {
+      "annotations": {
+        "destructiveHint": false,
+        "openWorldHint": false,
+        "readOnlyHint": false,
+        "title": "Edit Da"
+      },
+      "description": "(Needs the workspace_key from create_workspace.) Change the DA wording for ONE deal (notes, title-company statement, disclaimer...). Only the fields you pass change. If the DA was already signed, the edit clears the signature and the broker re-signs in the web app. Never signs anything itself.",
+      "inputSchema": {
+        "additionalProperties": false,
+        "properties": {
+          "deal_id": {
+            "description": "The deal number",
+            "type": "integer"
+          },
+          "fields": {
+            "additionalProperties": false,
+            "description": "The DA text to change; only these keys",
+            "properties": {
+              "agent_note": {
+                "description": "How the agent's check is released",
+                "type": "string"
+              },
+              "authorization": {
+                "description": "The authorization paragraph",
+                "type": "string"
+              },
+              "broker_mail": {
+                "description": "Where the brokerage's check is mailed",
+                "type": "string"
+              },
+              "broker_notice": {
+                "description": "An extra notice line",
+                "type": "string"
+              },
+              "disclaimer": {
+                "description": "The disclaimer paragraph",
+                "type": "string"
+              },
+              "notes": {
+                "description": "Notes printed on this deal's DA",
+                "type": "string"
+              },
+              "referral_note": {
+                "description": "How the referral check is sent",
+                "type": "string"
+              },
+              "title_statement": {
+                "description": "The wording title companies require, printed right above the broker's signature",
+                "type": "string"
+              }
+            },
+            "type": "object"
+          },
+          "workspace_key": {
+            "description": "The workspace_key returned by create_workspace",
+            "type": "string"
+          }
+        },
+        "required": [
+          "workspace_key",
+          "deal_id",
+          "fields"
+        ],
+        "type": "object"
+      },
+      "name": "edit_da"
     }
   ],
   "url": "https://app.avlira.ai/mcp"

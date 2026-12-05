@@ -6,7 +6,7 @@ Observed by the [MCP Drift Observatory](../../README.md). We record what this se
 
 | Endpoint | Tools | Hash | Declared since |
 |---|---|---|---|
-| `https://api.assistable.ai/mcp` | 16 | [`108950d59712`](3fd8dc5dfbb162dc18d8.json) | 2026-11-21 |
+| `https://api.assistable.ai/mcp` | 16 | [`e57468894d8d`](3fd8dc5dfbb162dc18d8.json) | 2026-12-05 |
 
 ## Tools at `https://api.assistable.ai/mcp`
 
@@ -29,6 +29,7 @@ Observed by the [MCP Drift Observatory](../../README.md). We record what this se
 
 ## Changes
 
+- 2026-12-05: [schema changed](../../deltas/2026-12-05/3fd8dc5dfbb162dc18d8.json): `30 field(s) changed`
 - 2026-11-21: [description changed, schema changed](../../deltas/2026-11-21/3fd8dc5dfbb162dc18d8.json): `208 field(s) changed; signals: length_more_than_doubled`
 - 2026-10-31: [count changed, tool removed](../../deltas/2026-10-31/3fd8dc5dfbb162dc18d8.json): `2 tool(s) removed`
 - 2026-10-30: [count changed, tool removed](../../deltas/2026-10-30/3fd8dc5dfbb162dc18d8.json): `2 tool(s) removed`

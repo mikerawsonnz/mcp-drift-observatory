@@ -6,7 +6,7 @@ Observed by the [MCP Drift Observatory](../../README.md). We record what this se
 
 | Endpoint | Tools | Hash | Declared since |
 |---|---|---|---|
-| `https://api.betslipdoctor.ai/api/mcp` | 108 | [`da57a72c9ddc`](f29327f2a9147dd897c0.json) | 2026-12-04 |
+| `https://api.betslipdoctor.ai/api/mcp` | 108 | [`8d527ec86dc3`](f29327f2a9147dd897c0.json) | 2026-12-05 |
 
 ## Tools at `https://api.betslipdoctor.ai/api/mcp`
 
@@ -33,7 +33,7 @@ Observed by the [MCP Drift Observatory](../../README.md). We record what this se
 - `get_bettor_profile`: `Read this authenticated account’s bettor model, optionally filtered by topic: confirmed notes and revisions, separately attributed Honcho i…`
 - `get_box_score`: `Read the in-play or final score and box score for one game (eventId from search_markets or the board), the same read as the app’s Live game…`
 - `get_crowd_parlay`: `Read the crowd parlay (the app’s Heat Check card): the one parlay bettors are on most right now, built in code, 2 to 4 legs on different ga…`
-- `get_desk`: `v1.7 rules (every plan; only while the Desk runs them, otherwise these keys are absent): rules.ruleSet is the tag of the rule set new picks…`
+- `get_desk`: `Free view past picks (additive, only while the Desk trial is switched on): a free plan’s answer also carries past, up to 20 Desk picks whos…`
 - `get_desk_arbitrage`: `The Desk’s open sure-win pairs (GET desk/arbitrage): two bets on the two sides of the same bet at the same line at two different books whos…`
 - `get_desk_evidence`: `One Desk pick’s number and the evidence that moved its Grade (GET desk/evidence): {pickId, label, book, oddsAmerican, fairPct (the Desk’s o…`
 - `get_desk_expired`: `Desk picks that left the Queue because their edge is gone (expiredWhy "edge") or because their Grade came back D or F (expiredWhy "grade"),…`
@@ -74,6 +74,7 @@ Observed by the [MCP Drift Observatory](../../README.md). We record what this se
 
 ## Changes
 
+- 2026-12-05: [description changed](../../deltas/2026-12-05/f29327f2a9147dd897c0.json): `2 field(s) changed`
 - 2026-12-04: [description changed, schema changed](../../deltas/2026-12-04/f29327f2a9147dd897c0.json): `4 field(s) changed; signals: length_more_than_doubled, url_introduced`
 - 2026-12-03: [description changed, schema changed](../../deltas/2026-12-03/f29327f2a9147dd897c0.json): `25 field(s) changed`
 - 2026-12-02: [description changed, schema changed](../../deltas/2026-12-02/f29327f2a9147dd897c0.json): `35 field(s) changed; signals: length_more_than_doubled`
@@ -93,7 +94,6 @@ Observed by the [MCP Drift Observatory](../../README.md). We record what this se
 - 2026-11-07: [description changed, schema changed](../../deltas/2026-11-07/f29327f2a9147dd897c0.json): `661 field(s) changed; signals: length_more_than_doubled, url_introduced`
 - 2026-11-06: [annotation changed, description changed, field changed, schema changed](../../deltas/2026-11-06/f29327f2a9147dd897c0.json): `2136 field(s) changed; signals: length_more_than_doubled`
 - 2026-11-03: [description changed](../../deltas/2026-11-03/f29327f2a9147dd897c0.json): `1 field(s) changed`
-- 2026-11-01: [annotation changed, count changed, description changed, field changed, schema changed, tool added](../../deltas/2026-11-01/f29327f2a9147dd897c0.json): `11 tool(s) added; 201 field(s) changed; signals: imperative_language_introduced, length_more_than_doubled` **(notable)**
 
 ## Check it from your agent
 

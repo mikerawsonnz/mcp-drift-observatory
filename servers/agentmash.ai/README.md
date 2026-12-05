@@ -6,7 +6,7 @@ Observed by the [MCP Drift Observatory](../../README.md). We record what this se
 
 | Endpoint | Tools | Hash | Declared since |
 |---|---|---|---|
-| `https://agentmash.ai/mcp` | 6 | [`e5def94dc860`](ebf7dd27800b023a6de2.json) | 2026-10-28 |
+| `https://agentmash.ai/mcp` | 6 | [`396ce96b4ba4`](ebf7dd27800b023a6de2.json) | 2026-12-05 |
 
 ## Tools at `https://agentmash.ai/mcp`
 
@@ -19,6 +19,7 @@ Observed by the [MCP Drift Observatory](../../README.md). We record what this se
 
 ## Changes
 
+- 2026-12-05: [description changed](../../deltas/2026-12-05/ebf7dd27800b023a6de2.json): `1 field(s) changed`
 - 2026-10-28: [schema changed](../../deltas/2026-10-28/ebf7dd27800b023a6de2.json): `4 field(s) changed`
 
 ## Check it from your agent

@@ -6,7 +6,7 @@ Observed by the [MCP Drift Observatory](../../README.md). We record what this se
 
 | Endpoint | Tools | Hash | Declared since |
 |---|---|---|---|
-| `https://api.athenahq.ai/api/mcp` | 134 | [`4c84591918b7`](d1c9dc97b241abc09e4e.json) | 2026-12-03 |
+| `https://api.athenahq.ai/api/mcp` | 134 | [`a67103f62d47`](d1c9dc97b241abc09e4e.json) | 2026-12-05 |
 
 ## Tools at `https://api.athenahq.ai/api/mcp`
 
@@ -74,6 +74,7 @@ Observed by the [MCP Drift Observatory](../../README.md). We record what this se
 
 ## Changes
 
+- 2026-12-05: [description changed, schema changed](../../deltas/2026-12-05/d1c9dc97b241abc09e4e.json): `9 field(s) changed`
 - 2026-12-03: [count changed, tool added](../../deltas/2026-12-03/d1c9dc97b241abc09e4e.json): `2 tool(s) added`
 - 2026-11-25: [description changed, schema changed](../../deltas/2026-11-25/d1c9dc97b241abc09e4e.json): `12 field(s) changed; signals: length_more_than_doubled`
 - 2026-11-18: [schema changed](../../deltas/2026-11-18/d1c9dc97b241abc09e4e.json): `1 field(s) changed`
@@ -93,7 +94,6 @@ Observed by the [MCP Drift Observatory](../../README.md). We record what this se
 - 2026-10-24: [description changed, schema changed](../../deltas/2026-10-24/d1c9dc97b241abc09e4e.json): `4 field(s) changed; signals: length_more_than_doubled`
 - 2026-10-23: [count changed, description changed, schema changed, tool added](../../deltas/2026-10-23/d1c9dc97b241abc09e4e.json): `1 tool(s) added; 14 field(s) changed`
 - 2026-10-22: [count changed, tool added, tool removed](../../deltas/2026-10-22/d1c9dc97b241abc09e4e.json): `10 tool(s) added; 4 tool(s) removed`
-- 2026-10-20: [annotation changed, description changed, schema changed](../../deltas/2026-10-20/d1c9dc97b241abc09e4e.json): `3 field(s) changed`
 
 ## Check it from your agent
 

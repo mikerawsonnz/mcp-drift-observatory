@@ -6,7 +6,7 @@ Observed by the [MCP Drift Observatory](../../README.md). We record what this se
 
 | Endpoint | Tools | Hash | Declared since |
 |---|---|---|---|
-| `https://mcp.bamf.ai` | 180 | [`e4af6a44ac06`](bcec739ff4350c4ddf27.json) | 2026-12-03 |
+| `https://mcp.bamf.ai` | 183 | [`64949bf36c6b`](bcec739ff4350c4ddf27.json) | 2026-12-05 |
 
 ## Tools at `https://mcp.bamf.ai`
 
@@ -26,6 +26,7 @@ Observed by the [MCP Drift Observatory](../../README.md). We record what this se
 - `bamf.cancel_outreach_discovery`: `Request cancellation of one scoped outreach discovery session. This cancels discovery only and never mutates a provider campaign.`
 - `bamf.check_linkedin_session`: `Check a client's LinkedIn login status in BAMF Connect and Multilogin. Agency staff keys only. Read-only.`
 - `bamf.create_client_access_link`: `Create a one-time client access link (7 days) plus a short ready-to-paste message for SMS, WhatsApp, email or Slack. The client opens it to…`
+- `bamf.create_client_task`: `Create a shared client task (agency team or its bots only). It shows in the client's Asks and syncs to the BAMF OS Notion Tasks database. P…`
 - `bamf.create_idea`: `Create a content idea for a creator space.`
 - `bamf.create_interview_link`: `Create a secure hosted content-interview link for a creator. It returns ready-to-share copy for BAMF.ai, Slack, WhatsApp, or another connec…`
 - `bamf.create_interview_transcript`: `Save an interview transcript as a BAMF knowledge document and optionally queue interview-specific knowledge processing.`
@@ -69,11 +70,11 @@ Observed by the [MCP Drift Observatory](../../README.md). We record what this se
 - `bamf.get_client_totp_code`: `Get the current 6-digit LinkedIn authenticator code for a client from their BAMF Vault key, so nobody relays PINs. Agency owner/admin only;…`
 - `bamf.get_creator_analytics_report`: `Build a native, interactive LinkedIn analytics report across every creator space the signed-in BAMF account can access. Use for creator por…`
 - `bamf.get_creator_context`: `Return the comprehensive creator context bundle for one creator space: knowledge docs, voice profile, AI analyses, integrations, interviews…`
-- `bamf.get_design`: `Read a design's status, image, matched reference, template and layers (likeness, art, text). Poll after bamf.design_post. Read-only.`
-- and 120 more in [bcec739ff4350c4ddf27.json](bcec739ff4350c4ddf27.json)
+- and 123 more in [bcec739ff4350c4ddf27.json](bcec739ff4350c4ddf27.json)
 
 ## Changes
 
+- 2026-12-05: [count changed, tool added](../../deltas/2026-12-05/bcec739ff4350c4ddf27.json): `3 tool(s) added`
 - 2026-12-03: [schema changed](../../deltas/2026-12-03/bcec739ff4350c4ddf27.json): `3 field(s) changed`
 - 2026-11-22: [description changed](../../deltas/2026-11-22/bcec739ff4350c4ddf27.json): `1 field(s) changed`
 - 2026-11-21: [count changed, description changed, schema changed, tool added](../../deltas/2026-11-21/bcec739ff4350c4ddf27.json): `1 tool(s) added; 19 field(s) changed; signals: length_more_than_doubled`

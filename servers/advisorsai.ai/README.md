@@ -6,7 +6,7 @@ Observed by the [MCP Drift Observatory](../../README.md). We record what this se
 
 | Endpoint | Tools | Hash | Declared since |
 |---|---|---|---|
-| `https://advisorsai.ai/mcp` | 5 | [`3e5ddde0d7db`](528242ffe9b9a056287e.json) | 2026-10-15 |
+| `https://advisorsai.ai/mcp` | 5 | [`f4d26da20769`](528242ffe9b9a056287e.json) | 2026-12-05 |
 | `https://advisorsai.ai/store-readiness-mcp` | 1 | [`92d8bde324f8`](d75b451c7d299bd2fa03.json) | 2026-08-25 |
 
 ## Tools at `https://advisorsai.ai/mcp`
@@ -23,6 +23,7 @@ Observed by the [MCP Drift Observatory](../../README.md). We record what this se
 
 ## Changes
 
+- 2026-12-05: [schema changed](../../deltas/2026-12-05/528242ffe9b9a056287e.json): `2 field(s) changed`
 - 2026-10-15: [schema changed](../../deltas/2026-10-15/528242ffe9b9a056287e.json): `20 field(s) changed`
 - 2026-08-25: [description changed, schema changed](../../deltas/2026-08-25/d75b451c7d299bd2fa03.json): `49 field(s) changed`
 

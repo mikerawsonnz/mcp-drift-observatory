@@ -6,7 +6,7 @@ Observed by the [MCP Drift Observatory](../../README.md). We record what this se
 
 | Endpoint | Tools | Hash | Declared since |
 |---|---|---|---|
-| `https://airboxship.ai/mcp-public` | 3 | [`c5dd0a91a673`](af5c793e229b96d143a5.json) | 2026-11-14 |
+| `https://airboxship.ai/mcp-public` | 3 | [`2319e30166c5`](af5c793e229b96d143a5.json) | 2026-12-05 |
 
 ## Tools at `https://airboxship.ai/mcp-public`
 
@@ -16,7 +16,7 @@ Observed by the [MCP Drift Observatory](../../README.md). We record what this se
 
 ## Changes
 
-- None observed since we started watching.
+- 2026-12-05: [description changed](../../deltas/2026-12-05/af5c793e229b96d143a5.json): `1 field(s) changed`
 
 ## Check it from your agent
 

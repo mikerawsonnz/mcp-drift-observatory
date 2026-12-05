@@ -6,7 +6,7 @@ Observed by the [MCP Drift Observatory](../../README.md). We record what this se
 
 | Endpoint | Tools | Hash | Declared since |
 |---|---|---|---|
-| `https://app.bezal.ai/api/mcp` | 9 | [`036fc2c4f0be`](4cca1c526a32cc31d3b0.json) | 2026-11-22 |
+| `https://app.bezal.ai/api/mcp` | 9 | [`646a58578b8b`](4cca1c526a32cc31d3b0.json) | 2026-12-05 |
 
 ## Tools at `https://app.bezal.ai/api/mcp`
 
@@ -22,6 +22,7 @@ Observed by the [MCP Drift Observatory](../../README.md). We record what this se
 
 ## Changes
 
+- 2026-12-05: [description changed](../../deltas/2026-12-05/4cca1c526a32cc31d3b0.json): `5 field(s) changed`
 - 2026-11-22: [description changed, schema changed](../../deltas/2026-11-22/4cca1c526a32cc31d3b0.json): `6 field(s) changed; signals: length_more_than_doubled`
 - 2026-11-14: [schema changed](../../deltas/2026-11-14/4cca1c526a32cc31d3b0.json): `1 field(s) changed`
 - 2026-11-12: [description changed](../../deltas/2026-11-12/4cca1c526a32cc31d3b0.json): `1 field(s) changed`

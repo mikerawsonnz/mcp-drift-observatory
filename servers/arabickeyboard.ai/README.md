@@ -6,15 +6,16 @@ Observed by the [MCP Drift Observatory](../../README.md). We record what this se
 
 | Endpoint | Tools | Hash | Declared since |
 |---|---|---|---|
-| `https://arabickeyboard.ai/mcp` | 1 | [`90e3baffbdd9`](9e6c7f4e52474f114ac3.json) | 2026-10-12 |
+| `https://arabickeyboard.ai/mcp` | 2 | [`10db3848f83b`](9e6c7f4e52474f114ac3.json) | 2026-12-05 |
 
 ## Tools at `https://arabickeyboard.ai/mcp`
 
+- `render_arabic_handwriting`: `Animates Arabic text as handwriting: in a widget, a blue ballpoint pen writes it stroke by stroke, with pause and replay and a PNG or anima…`
 - `write_name_in_arabic`: `Writes a first name or full name in Arabic script and shows it in six Arabic calligraphy styles (Naskh, Ruqʿah, Kufi, Modern, Bold display,…`
 
 ## Changes
 
-- None observed since we started watching.
+- 2026-12-05: [count changed, tool added](../../deltas/2026-12-05/9e6c7f4e52474f114ac3.json): `1 tool(s) added`
 
 ## Check it from your agent
 

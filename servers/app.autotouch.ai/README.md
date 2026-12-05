@@ -6,7 +6,7 @@ Observed by the [MCP Drift Observatory](../../README.md). We record what this se
 
 | Endpoint | Tools | Hash | Declared since |
 |---|---|---|---|
-| `https://app.autotouch.ai/api/connected-apps/mcp` | 57 | [`e0213b567e3d`](0060f3d0506a65e6e698.json) | 2026-12-04 |
+| `https://app.autotouch.ai/api/connected-apps/mcp` | 213 | [`ebb1463e6be7`](0060f3d0506a65e6e698.json) | 2026-12-05 |
 
 ## Tools at `https://app.autotouch.ai/api/connected-apps/mcp`
 
@@ -15,62 +15,66 @@ Observed by the [MCP Drift Observatory](../../README.md). We record what this se
 - `actions_get`: `Read one action with its plan, state and people, and the plan's version (plan_updated_at, message_edits_rev) an approval must name. Reads o…`
 - `actions_get_plan`: `Read one Actions proposal's plan, senders and the options a revision may use. Reads only; changes nothing. Runs as the signed-in user with…`
 - `actions_list`: `Read the Actions queue (open or completed), the caller's or the organization's, with filters. Reads only; changes nothing. Runs as the sign…`
+- `actions_personas_accept`: `Make a persona suggestion live for the whole organization (any member may approve). Changes data in this workspace. Runs as the signed-in u…`
+- `actions_personas_dismiss`: `Dismiss a persona suggestion; it is kept with the date it stopped counting. Changes data in this workspace. Runs as the signed-in user with…`
+- `actions_personas_edit`: `Edit a persona suggestion before accepting it. Changes data in this workspace. Runs as the signed-in user with their Autotouch permissions.`
+- `actions_personas_list`: `Read the Library people personas (ids, who each applies to) and the persona suggestions waiting to be accepted. Reads only; changes nothing…`
+- `actions_personas_propose`: `Suggest a NEW people persona (who to contact at accounts like these). Changes data in this workspace. Runs as the signed-in user with their…`
+- `actions_personas_propose_retire`: `Suggest retiring a persona (never the Default one); it stays until approved. Changes data in this workspace. Runs as the signed-in user wit…`
+- `actions_personas_propose_update`: `Suggest adding or removing titles, other size bands or a new label for an existing persona. Changes data in this workspace. Runs as the sig…`
+- `actions_personas_resolve`: `Read which persona and role a job title lands on, and the angle the draft writer would use. Reads only; changes nothing. Runs as the signed…`
+- `actions_personas_roles_preview`: `Read how a persona role's titles are understood and what they would match among the organization's leads. Reads only; changes nothing. Runs…`
+- `actions_personas_suggest_role`: `Suggest adding, changing or retiring one role (a kind of person) of a persona, by persona id. Changes data in this workspace. Runs as the s…`
 - `actions_plan`: `Ask Autotouch's planning agent to plan one action by id, optionally with a note for it and a pinned sequence; the plan appears on the actio…`
-- `autotouch_ui_read`: `Data channel of the Autotouch views shown inside the conversation (tables, sequences, tasks). It reads only the fixed set of pages those vi…`
-- `autotouch_ui_request`: `Data channel of the Autotouch views shown inside the conversation. It reads what those views display and, in the sequence view, saves the p…`
+- `actions_plays_activate`: `Make a proposed play live (approval-bound). Changes data in this workspace. Runs as the signed-in user with their Autotouch permissions.`
+- `actions_plays_get`: `Read one play with its evidence, shadow and provenance. Reads only; changes nothing. Runs as the signed-in user with their Autotouch permis…`
+- `actions_plays_list`: `Read the rep's and the organization's plays; in an action's chat also the ones that match that action and why. Reads only; changes nothing.…`
+- `actions_plays_promote`: `An admin copies a personal play to the organization as a new proposed play. Changes data in this workspace. Runs as the signed-in user with…`
+- `actions_plays_propose`: `Propose a play when the rep says 'always'/'never' do X for accounts like <industry, size, signal>. A candidate only: the rep approves its a…`
+- `actions_plays_propose_update`: `Propose a tighter condition, an exclusion or another preference for an existing play (by id), as a new version a person must confirm. Chang…`
+- `actions_plays_retire`: `A person retires an active play or dismisses a proposed one. Changes data in this workspace. Runs as the signed-in user with their Autotouc…`
+- `actions_plays_shadow`: `Recompute how a play would have done on the last 20 approved plans. A read that the product treats as a user action (it can start or record…`
+- `autotouch_ui_read`: `Read data for Autotouch pages in the conversation through approved product routes.`
+- `autotouch_ui_request`: `Data channel for Autotouch pages in the conversation. Reads approved product data and submits edits through registered product endpoints us…`
+- `calendar_agenda`: `Search your primary Google/Outlook calendar by text, attendee email or domain without CRM matching. Ranges up to 90 days per query, includi…`
+- `calendar_connections`: `Read the signed-in user's connected Google and Outlook calendar accounts before choosing a provider. Returns status and email without crede…`
+- `calendar_delete_event`: `Cancel and delete one existing CRM Lead meeting organized by the signed-in user. Review the exact event before sending cancellation notices…`
+- `calendar_get_agenda_event`: `Read one exact event from the caller's connected primary calendar, including its description, without requiring a CRM Lead. Read-only evide…`
+- `calendar_get_event`: `Read one exact CRM Lead meeting by provider and event ID, including its version, organizer, times and attendees, to prepare an update or ca…`
+- `calendar_list_events`: `Find meetings matched to one CRM Lead in the caller's primary Google or Outlook calendar within a timezone-aware range of at most 90 days.…`
+- `calendar_send_lead_invite`: `Invite one existing CRM Lead plus reviewed workspace teammates or guest emails from the signed-in SDR's connected Google or Outlook calenda…`
+- `calendar_update_event`: `Edit the title, description or times of one existing CRM Lead meeting organized by the signed-in user. Review the exact event and changes b…`
+- `calls_query`: `Read or group the team's calls by outcome, rep, company or lead. Rows: rep, lead, company, outcome, connected, duration, talk time, recordi…`
+- `capacity_read_overview`: `Read the dashboard capacity model for LinkedIn, provider email, personal email, and call queues before planning outreach or diagnosing bloc…`
+- `companies_custom_fields_bulk_set`: `Bulk update organization-defined company custom field values. Changes data in this workspace. Runs as the signed-in user with their Autotou…`
+- `companies_custom_fields_set`: `Update organization-defined company custom field values. Changes data in this workspace. Runs as the signed-in user with their Autotouch pe…`
+- `companies_get`: `Read one company record by ID, optionally with its custom fields, field sources and related records. Reading it starts no background work.…`
+- `companies_import_csv`: `Import target accounts from a CSV file into the Companies workspace, with column mappings, fixed values and a policy for empty values. Larg…`
+- `companies_import_status`: `Read the progress and result of a company CSV import by its task ID. A read that the product treats as a user action (it can start or recor…`
 - `companies_list`: `List companies in the Companies workspace, with optional search, filters, sort and paging. Changes nothing in this workspace. Runs as the s…`
+- `companies_promote`: `Add one company the organization already knows about (a saved company record not yet in the Companies workspace) to the Companies workspace…`
+- `companies_refresh_firmographics`: `Refresh the firmographics (industry, size, location and similar facts) of one saved company record from our company data, keeping user cust…`
+- `companies_update`: `Update a company's standard fields, such as name, industry, size, location and links. Custom fields are set separately. Changes data in thi…`
 - `count_tasks`: `Count the tasks that match a filter or search.`
+- `crm_connected_import_create`: `Import the records of one list from a connected CRM into a Research Table. It runs in the background and returns a task ID. Changes data in…`
+- `crm_connected_import_status`: `Read the progress and result of a connected CRM list import by its task ID. A read that the product treats as a user action (it can start o…`
 - `crm_create_companies`: `Create or promote organization-scoped company/account records. Changes data in this workspace. Runs as the signed-in user with their Autoto…`
+- `crm_create_custom_field`: `Create an organization-scoped Lead, Company, or Deal custom-field definition. Changes data in this workspace. Runs as the signed-in user wi…`
+- `crm_create_research_table_from_companies`: `Copy existing CRM companies into a new Research Table. Changes data in this workspace. Runs as the signed-in user with their Autotouch perm…`
+- `crm_create_research_table_from_leads`: `Copy existing CRM leads into a new Research Table. Changes data in this workspace. Runs as the signed-in user with their Autotouch permissi…`
+- `crm_delete_companies`: `Remove selected company records from the Companies workspace, chosen by explicit IDs or a filter selection. Deletes data or cannot be undon…`
+- `crm_delete_leads`: `Delete selected lead records, chosen by explicit IDs or a filter selection. Deletes data or cannot be undone. Writes to a connected third-p…`
+- `crm_enroll_company_signals`: `Enable recurring Company Signals monitoring for selected promoted Companies workspace accounts, including daily LinkedIn posts with broad t…`
+- `crm_exit_leads_from_sequences`: `Exit active sequence enrollments for selected CRM leads, optionally scoped to specific sequences. Deletes data or cannot be undone. Writes…`
+- `crm_fields_list`: `List the standard and organization-defined Lead, Company and Deal fields and where each can be used (filters, sorts, lists, saved views and…`
 - `crm_find_lead_emails`: `Find and save missing work emails for one CRM lead or a filter selection of leads. Can spend workspace credits. Writes to a connected third…`
 - `crm_find_lead_mobile_numbers`: `Find and save missing mobile numbers for one CRM lead or a filter selection of leads. Can spend workspace credits. Runs as the signed-in us…`
-- `deals_create`: `Create one deal linked to its company and lead contacts, with owner, amount, pipeline stage, expected close date, next step and custom fiel…`
-- `deals_list`: `Read paginated existing Deals by company, lead, owner, pipeline, stage, state, or literal name search. Archived Deals are excluded unless r…`
-- `deals_update`: `Edit one active deal's fields, links, owner, amount, stage, next step or custom values. Deal amount is usually annualized contract value. A…`
-- `get_profile`: `Return the currently linked Autotouch account profile.`
-- `get_task`: `Read one task by its ID.`
-- `leads_create`: `Create one lead and link it to a matching company when one exists. Writes to a connected third-party system. Runs as the signed-in user wit…`
-- `leads_query`: `Read a page of leads that match a filter, search or selection, optionally with research values and a total count. Changes nothing in this w…`
-- `leads_update`: `Update an existing lead's standard fields and contact details. Custom fields are set separately. Can reach people outside the workspace (a…`
-- `list_research_tables`: `List Research Tables in the linked Autotouch workspace, with IDs to open. Use nextOffset to read more when hasMore is true; search matches…`
-- `list_sequences`: `List sequences in the linked Autotouch workspace, with IDs to open. Optionally filter to a Research Table source. Page with nextOffset unti…`
-- `lists_create`: `Start a list build of companies, people, jobs, local businesses, similar companies, similar people or LinkedIn post engagers, chosen by its…`
-- `notes_create`: `Save one independent note linked to exact lead, company, or deal IDs. For daily research, create a new dated research_update in a journal,…`
-- `open_research_tables`: `Open the existing Research Tables workspace beside the conversation.`
-- `open_sequences`: `Open the existing Sequence Builder workspace beside the conversation.`
-- `open_tasks`: `Open the existing Tasks workspace beside the conversation.`
-- `query_table_rows`: `Read the rows that match explicit Research Table filters, using current column keys, with the exact matchedCount. Results are paginated; pr…`
-- `query_tasks`: `Read a page of tasks that match a filter, search or sort, with a cursor for the next page.`
-- `read_research_coverage`: `Read how far research has filled the given output columns for explicit row IDs. Counts cover every requested row, including missing, failed…`
-- `read_table_column`: `Read exact saved column details, nested field catalogue, and model-safe configuration for explicit current column IDs or keys. Private sett…`
-- `read_table_schema`: `Read the exact saved Research Table identity, current column keys, types, and nested field catalogue. Requires access to the linked organiz…`
-- `read_table_synced_leads`: `Read the unique Lead IDs that Sync to Leads recorded for explicitly filtered source rows. Only those rows' current sync results count, not…`
-- `research_table_create_table_from_rows`: `Create a new Research Table from an existing Research Table (snapshot scopes) or from caller-supplied rows with no source table (scope expl…`
-- `research_table_enrich_and_score_execute`: `Start Enrich & Score on a table from a reviewed plan: it enriches the chosen rows and scores their fit in the background. The plan ID and v…`
-- `research_table_enrich_and_score_preflight`: `Work out an Enrich & Score plan for a table without running it: the rows, the enrichment steps and the expected cost. The plan is not saved…`
-- `research_table_jobs_add_to_sequence`: `Enroll the leads from a Research Table in an active sequence, which then emails or messages them on its schedule. The rows must already be…`
-- `research_table_jobs_classify`: `Sort every row of a Research Table into your categories, or answer yes or no, from the row's existing values, and store the answer in a new…`
-- `research_table_jobs_find_emails`: `Find a work email for each person in a Research Table and store it in an email column. It reads each row's LinkedIn URL, or name with compa…`
-- `research_table_jobs_find_phones`: `Find a mobile phone number for each person in a Research Table and store it in a phone column. It reads each row's LinkedIn URL, email, or…`
-- `research_table_jobs_fit_analysis`: `Score each company or person in a Research Table against the workspace's saved ideal customer profile and store the score in a fit column.…`
-- `research_table_jobs_research`: `Answer one research prompt for every row of a Research Table and store the answers in a new column. Web mode searches the internet for each…`
-- `research_table_jobs_sync_to_leads`: `Create or update a lead in your Leads list for each person in a Research Table, matching table columns to lead fields by their meaning. It…`
-- `research_table_jobs_validate_emails`: `Check whether each email address in a Research Table column can receive mail, and store the result in a new column. It uses the table's ema…`
-- `search_companies`: `Run a bounded semantic company search and return normalized company records without creating a list-build job or Research Table. Changes no…`
-- `search_local_businesses`: `Immediate search, no list-build job. Find physical operating sites by activity and location, including factories, workshops, shops and bran…`
-- `search_people`: `Find bounded professional-profile candidates for one company or a responsibility. Each person carries employment status at the target compa…`
-- `sequences_enroll`: `Enroll exact CRM Lead IDs in a sequence; its LinkedIn connection steps send from the sender's connected account when AUTOMATED or create re…`
-- `sequences_set_status`: `Set a sequence's status: activate it so it starts sending to enrolled leads, pause it, or archive it. Can reach people outside the workspac…`
-- `sequences_stats`: `Read a sequence's enrollment and step statistics. Changes nothing in this workspace. Runs as the signed-in user with their Autotouch permis…`
-- `signals_query`: `Query saved company/person signal observations with feed scope, text, type, time, company, category, promotion, job-ad, exact-topic and num…`
-- `tasks_generate_draft`: `Write an AI draft of a task's message for review. Nothing is sent. Changes data in this workspace. Runs as the signed-in user with their Au…`
-- `tasks_update`: `Update one task, for example its status, due date, assignee or content. Completing or skipping a task moves its sequence on, which can queu…`
-- `view_research_table`: `Read a page of Research Table rows by table ID and open the existing table workspace. Cursor pages are incomplete until hasMore is false.`
-- `view_sequence`: `Read a sequence and its saved draft, and open the existing sequence review pane. This does not publish, enroll, or activate it.`
-- `view_tasks`: `Read the linked user's task queue and open the existing Tasks workspace with its Assist panel. Optionally scope it to a sequence or Researc…`
+- `crm_promote_companies`: `Add up to 5,000 saved company records the organization already knows about to the Companies workspace, in the background. Changes data in t…`
+- and 153 more in [0060f3d0506a65e6e698.json](0060f3d0506a65e6e698.json)
 
 ## Changes
 
-- None observed since we started watching.
+- 2026-12-05: [count changed, description changed, field changed, schema changed, tool added](../../deltas/2026-12-05/0060f3d0506a65e6e698.json): `156 tool(s) added; 859 field(s) changed; signals: length_more_than_doubled`
 
 ## Check it from your agent
 

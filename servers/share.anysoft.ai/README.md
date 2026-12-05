@@ -6,7 +6,7 @@ Observed by the [MCP Drift Observatory](../../README.md). We record what this se
 
 | Endpoint | Tools | Hash | Declared since |
 |---|---|---|---|
-| `https://share.anysoft.ai/mcp` | 12 | [`6f0a5c7f85c5`](f412367e14dd9920cd56.json) | 2026-11-30 |
+| `https://share.anysoft.ai/mcp` | 12 | [`81b2ae45f60e`](f412367e14dd9920cd56.json) | 2026-12-05 |
 
 ## Tools at `https://share.anysoft.ai/mcp`
 
@@ -25,7 +25,7 @@ Observed by the [MCP Drift Observatory](../../README.md). We record what this se
 
 ## Changes
 
-- None observed since we started watching.
+- 2026-12-05: [schema changed](../../deltas/2026-12-05/f412367e14dd9920cd56.json): `8 field(s) changed`
 
 ## Check it from your agent
 

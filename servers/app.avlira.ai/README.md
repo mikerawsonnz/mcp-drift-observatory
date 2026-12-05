@@ -6,7 +6,7 @@ Observed by the [MCP Drift Observatory](../../README.md). We record what this se
 
 | Endpoint | Tools | Hash | Declared since |
 |---|---|---|---|
-| `https://app.avlira.ai/mcp` | 28 | [`4cfe02e9ef72`](add0e893833a3b8f6e53.json) | 2026-11-10 |
+| `https://app.avlira.ai/mcp` | 33 | [`075ac8872179`](add0e893833a3b8f6e53.json) | 2026-12-05 |
 
 ## Tools at `https://app.avlira.ai/mcp`
 
@@ -20,13 +20,18 @@ Observed by the [MCP Drift Observatory](../../README.md). We record what this se
 - `contact_avlira_support`: `(Needs the workspace_key from create_workspace.) Send a support ticket to the people at Avlira. ONLY when get_help and diagnose did not sol…`
 - `create_plan`: `(Needs the workspace_key from create_workspace.) Create a commission plan: a flat monthly fee (flat_dues) and/or a split with an annual cap…`
 - `create_workspace`: `Create a new private Avlira Back Office workspace for a brokerage (Free plan: up to 10 agents, forever, no card). Returns the workspace URL…`
+- `deal_details`: `(Needs the workspace_key from create_workspace.) One deal in full: the numbers, the fee lines (brokerage fee, other fees, team lead, referr…`
 - `diagnose`: `(Needs the workspace_key from create_workspace.) A plain-English health check of THIS back office: plan and limits, agents missing email or…`
+- `edit_da`: `(Needs the workspace_key from create_workspace.) Change the DA wording for ONE deal (notes, title-company statement, disclaimer...). Only t…`
+- `edit_deal`: `(Needs the workspace_key from create_workspace.) Change a PENDING deal: only the fields you pass change (fees, team lead, GCI or price, clo…`
 - `florida_license_lookup`: `Look up a Florida real-estate licensee in the public DBPR weekly file: by license number (exact) or by name (up to 10 matches). Returns onl…`
 - `get_branding`: `(Needs the workspace_key from create_workspace.) Read how the back office looks now (display name, colors, tagline, logo) and what the plan…`
+- `get_da`: `(Needs the workspace_key from create_workspace.) Read a deal's DA (disbursement authorization, the letter to the title company): its wordin…`
 - `get_help`: `(Needs the workspace_key from create_workspace.) Tech support for using Avlira: answers from the built-in help for a question (sign-in trou…`
 - `get_started`: `A plain-English script for setting up a brokerage with a non-technical owner: what to ask, in what order. Call this right after about_avlir…`
 - `import_roster_csv`: `(Needs the workspace_key from create_workspace.) Import agents from a roster CSV (columns: Name, Email, Plan, Join Date; Phone and License…`
 - `list_agents`: `(Needs the workspace_key from create_workspace.) Every agent on the roster with plan and status.`
+- `list_deals`: `(Needs the workspace_key from create_workspace.) Deals by month, year, agent or status, newest first, with totals (GCI, agent net, company…`
 - `list_message_templates`: `(Needs the workspace_key from create_workspace.) Read the wording used on Collect and pay-day reminders (friendly, followup, final, card_ex…`
 - `list_plans`: `(Needs the workspace_key from create_workspace.) The commission plans agents can be on.`
 - `record_deal`: `(Needs the workspace_key from create_workspace.) Enter a closed or closing deal as PENDING. Nothing is paid; the owner approves it in the a…`
@@ -41,7 +46,7 @@ Observed by the [MCP Drift Observatory](../../README.md). We record what this se
 
 ## Changes
 
-- None observed since we started watching.
+- 2026-12-05: [count changed, schema changed, tool added](../../deltas/2026-12-05/add0e893833a3b8f6e53.json): `5 tool(s) added; 34 field(s) changed`
 
 ## Check it from your agent
 
