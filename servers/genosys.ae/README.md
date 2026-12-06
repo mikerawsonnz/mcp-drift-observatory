@@ -6,7 +6,7 @@ Observed by the [MCP Drift Observatory](../../README.md). We record what this se
 
 | Endpoint | Tools | Hash | Declared since |
 |---|---|---|---|
-| `https://genosys.ae/mcp` | 11 | [`9248b9bafac7`](888eb89ee5853bde30c3.json) | 2026-10-13 |
+| `https://genosys.ae/mcp` | 11 | [`559cdd2f4a86`](888eb89ee5853bde30c3.json) | 2026-12-06 |
 
 ## Tools at `https://genosys.ae/mcp`
 
@@ -24,7 +24,7 @@ Observed by the [MCP Drift Observatory](../../README.md). We record what this se
 
 ## Changes
 
-- None observed since we started watching.
+- 2026-12-06: [schema changed](../../deltas/2026-12-06/888eb89ee5853bde30c3.json): `2 field(s) changed`
 
 ## Check it from your agent
 

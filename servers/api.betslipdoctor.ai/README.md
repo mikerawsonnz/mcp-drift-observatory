@@ -6,7 +6,7 @@ Observed by the [MCP Drift Observatory](../../README.md). We record what this se
 
 | Endpoint | Tools | Hash | Declared since |
 |---|---|---|---|
-| `https://api.betslipdoctor.ai/api/mcp` | 108 | [`8d527ec86dc3`](f29327f2a9147dd897c0.json) | 2026-12-05 |
+| `https://api.betslipdoctor.ai/api/mcp` | 108 | [`a29298a0093e`](f29327f2a9147dd897c0.json) | 2026-12-06 |
 
 ## Tools at `https://api.betslipdoctor.ai/api/mcp`
 
@@ -45,7 +45,7 @@ Observed by the [MCP Drift Observatory](../../README.md). We record what this se
 - `get_doctor_parlays`: `Read the Doctor’s posted parlays for one league (e.g. LGUE_nfl): 2-3 legs on different games, each B+ or better when posted. Upcoming first…`
 - `get_doctor_picks`: `Read today’s saved Doctor picks and recent settled WON/LOST/PUSH results. Each item carries league (first leg’s league id), sport (first le…`
 - `get_doctor_quota`: `Read this account’s current app consult allowance, held and used amounts, and reset information. Does not reserve a consult.`
-- `get_doctor_record`: `The Doctor’s one record for a History pill (GET desk/record), the answer the app’s Desk Record and the Doctor’s Tail profile History draw:…`
+- `get_doctor_record`: `The Doctor’s one record for a History pill (GET desk/record), the answer the app’s Picks Record and the Doctor’s Tail profile History draw:…`
 - `get_game_file`: `Read the shared game file by event key, or by league and team for the next game on the slate.`
 - `get_grade_catalog`: `Read this account’s Grade research options and available capabilities, including in-play eligibility when enabled. Does not start a Grade.`
 - `get_grade_evidence`: `Return the evidence behind an owned completed Grade jobId: each claim checked (price, injury and lineup, matchup, form, line move, situatio…`
@@ -74,6 +74,7 @@ Observed by the [MCP Drift Observatory](../../README.md). We record what this se
 
 ## Changes
 
+- 2026-12-06: [annotation changed, description changed, field changed, schema changed](../../deltas/2026-12-06/f29327f2a9147dd897c0.json): `22 field(s) changed`
 - 2026-12-05: [description changed](../../deltas/2026-12-05/f29327f2a9147dd897c0.json): `2 field(s) changed`
 - 2026-12-04: [description changed, schema changed](../../deltas/2026-12-04/f29327f2a9147dd897c0.json): `4 field(s) changed; signals: length_more_than_doubled, url_introduced`
 - 2026-12-03: [description changed, schema changed](../../deltas/2026-12-03/f29327f2a9147dd897c0.json): `25 field(s) changed`
@@ -93,7 +94,6 @@ Observed by the [MCP Drift Observatory](../../README.md). We record what this se
 - 2026-11-08: [count changed, description changed, schema changed, tool added](../../deltas/2026-11-08/f29327f2a9147dd897c0.json): `2 tool(s) added; 2370 field(s) changed; signals: length_more_than_doubled, url_introduced`
 - 2026-11-07: [description changed, schema changed](../../deltas/2026-11-07/f29327f2a9147dd897c0.json): `661 field(s) changed; signals: length_more_than_doubled, url_introduced`
 - 2026-11-06: [annotation changed, description changed, field changed, schema changed](../../deltas/2026-11-06/f29327f2a9147dd897c0.json): `2136 field(s) changed; signals: length_more_than_doubled`
-- 2026-11-03: [description changed](../../deltas/2026-11-03/f29327f2a9147dd897c0.json): `1 field(s) changed`
 
 ## Check it from your agent
 

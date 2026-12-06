@@ -5,28 +5,21 @@ servers: what tools each one **declared**, byte-exactly, and when that declarati
 
 One commit per crawl cycle. A change to a server's tool surface appears as a diff.
 
-## Latest crawl: 2026-12-05 02:03 UTC
+## Latest crawl: 2026-12-06 02:03 UTC
 
-16 of 284 observable servers changed their declared tools. Attempted 319: 284 observable, 27 auth-walled, 8 unreachable, 0 blocked.
+9 of 286 observable servers changed their declared tools. Attempted 319: 286 observable, 25 auth-walled, 5 unreachable, 3 blocked.
 
-- [agency.zoll/ausfuhr](deltas/2026-12-05/4a6b54c7b92fc67af28d.json): schema changed; 3 field(s) changed
-- [ai.advisorsai/service-navigator](deltas/2026-12-05/528242ffe9b9a056287e.json): schema changed; 2 field(s) changed
-- [ai.agentmash/agentmash](deltas/2026-12-05/ebf7dd27800b023a6de2.json): description changed; 1 field(s) changed
-- [ai.airboxship/shipping-public](deltas/2026-12-05/af5c793e229b96d143a5.json): description changed; 1 field(s) changed
-- [ai.annsa/annsa](deltas/2026-12-05/59d41e60a9e6430b00b0.json): schema changed; 2 field(s) changed
-- [ai.anysoft.share/anyshare](deltas/2026-12-05/f412367e14dd9920cd56.json): schema changed; 8 field(s) changed
-- [ai.arabickeyboard/name-calligraphy](deltas/2026-12-05/9e6c7f4e52474f114ac3.json): count changed, tool added; 1 tool(s) added
-- [ai.assistable/assistable](deltas/2026-12-05/3fd8dc5dfbb162dc18d8.json): schema changed; 30 field(s) changed
-- [ai.athenahq/mcp](deltas/2026-12-05/d1c9dc97b241abc09e4e.json): description changed, schema changed; 9 field(s) changed
-- [ai.autotouch/autotouch](deltas/2026-12-05/0060f3d0506a65e6e698.json): count changed, description changed, field changed, schema changed, tool added; 156 tool(s) added; 859 field(s) changed; signals: length_more_than_doubled
-- [ai.avlira/back-office](deltas/2026-12-05/add0e893833a3b8f6e53.json): count changed, schema changed, tool added; 5 tool(s) added; 34 field(s) changed
-- [ai.bamf/bamf](deltas/2026-12-05/bcec739ff4350c4ddf27.json): count changed, tool added; 3 tool(s) added
-- [ai.betslipdoctor/mcp](deltas/2026-12-05/f29327f2a9147dd897c0.json): description changed; 2 field(s) changed
-- [ai.bezal/local-commerce](deltas/2026-12-05/4cca1c526a32cc31d3b0.json): description changed; 5 field(s) changed
-- [ai.bizmoon/regulatory](deltas/2026-12-05/60513f782b423d70a731.json): count changed, tool added; 1 tool(s) added
-- [ai.botpolis/botpolis](deltas/2026-12-05/0fa60345e7fd5f8daf5c.json): count changed, tool added; 5 tool(s) added
+- [ae.genosys/genosys](deltas/2026-12-06/888eb89ee5853bde30c3.json): schema changed; 2 field(s) changed
+- [ai.aldro/tax](deltas/2026-12-06/e2b5a9da07e20c62109e.json): description changed; 1 field(s) changed
+- [ai.annsa/annsa](deltas/2026-12-06/59d41e60a9e6430b00b0.json): schema changed; 5 field(s) changed
+- [ai.aqta/seal](deltas/2026-12-06/93d7e519637ecfb275e1.json): count changed, schema changed, tool added; 2 tool(s) added; 1 field(s) changed
+- [ai.arcreport/ask](deltas/2026-12-06/5990de195db11012fcfb.json): schema changed; 2 field(s) changed
+- [ai.arcreport/mcp](deltas/2026-12-06/5b7f6412bf3c3e91b70c.json): description changed, schema changed; 8 field(s) changed
+- [ai.autotouch/autotouch](deltas/2026-12-06/0060f3d0506a65e6e698.json): schema changed; 18 field(s) changed
+- [ai.betslipdoctor/mcp](deltas/2026-12-06/f29327f2a9147dd897c0.json): annotation changed, description changed, field changed, schema changed; 22 field(s) changed
+- [ai.bittuitive.api/bittuitive](deltas/2026-12-06/c0c8c3bdf1cbda3c2fcd.json): description changed; 1 field(s) changed
 
-Changes per day: [2026-11-29](deltas/2026-11-29/) 9, [2026-11-30](deltas/2026-11-30/) 11, [2026-12-01](deltas/2026-12-01/) 15, [2026-12-02](deltas/2026-12-02/) 12, [2026-12-03](deltas/2026-12-03/) 13, [2026-12-04](deltas/2026-12-04/) 5, [2026-12-05](deltas/2026-12-05/) 16
+Changes per day: [2026-11-30](deltas/2026-11-30/) 11, [2026-12-01](deltas/2026-12-01/) 15, [2026-12-02](deltas/2026-12-02/) 12, [2026-12-03](deltas/2026-12-03/) 13, [2026-12-04](deltas/2026-12-04/) 5, [2026-12-05](deltas/2026-12-05/) 16, [2026-12-06](deltas/2026-12-06/) 9
 
 ## What this is
 

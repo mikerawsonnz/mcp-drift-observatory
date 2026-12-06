@@ -1,6 +1,6 @@
 # Observed MCP servers
 
-503 hosts whose MCP tool declarations we have observed. Each page lists the declared tools, every observed change, and an Atom feed of changes to that server.
+504 hosts whose MCP tool declarations we have observed. Each page lists the declared tools, every observed change, and an Atom feed of changes to that server.
 
 Every crawl's changes across all servers, on Telegram: https://t.me/mcp_drift_alerts
 
@@ -94,7 +94,7 @@ Every crawl's changes across all servers, on Telegram: https://t.me/mcp_drift_al
 - [apir.ai](apir.ai/) (3 tools)
 - [app-emailwarmup.bobwork.ai](app-emailwarmup.bobwork.ai/) (46 tools)
 - [app.annsa.ai](app.annsa.ai/) (8 tools)
-- [app.aqta.ai](app.aqta.ai/) (10 tools)
+- [app.aqta.ai](app.aqta.ai/) (12 tools)
 - [app.augenix.ai](app.augenix.ai/) (3 tools)
 - [app.autotouch.ai](app.autotouch.ai/) (213 tools)
 - [app.avlira.ai](app.avlira.ai/) (33 tools)
@@ -168,6 +168,7 @@ Every crawl's changes across all servers, on Telegram: https://t.me/mcp_drift_al
 - [booqer.ai](booqer.ai/) (9 tools)
 - [botappetit.ai](botappetit.ai/) (14 tools)
 - [botpolis.ai](botpolis.ai/) (22 tools)
+- [bougietrip.ai](bougietrip.ai/) (4 tools)
 - [bounty.brevium.ai](bounty.brevium.ai/) (13 tools)
 - [brainz.brownmatter.ai](brainz.brownmatter.ai/) (17 tools)
 - [bringyour.ai](bringyour.ai/) (7 tools)

@@ -1,12 +1,12 @@
 {
   "canon_version": "1",
-  "full_hash": "848f6080bd63d1f5d86cbdb5e46c24e8469a573da2034f41b10ac13b2d905d20",
+  "full_hash": "99f08ce6c0e27b78da8ccef5f616df9ee9caf36352bb782fb6d15b03eb7fab01",
   "name": "ai.aqta/seal",
-  "observed_at": "2026-10-23T02:04:25.384648Z",
+  "observed_at": "2026-12-06T02:02:40.363035Z",
   "sources": [
     "official"
   ],
-  "tool_count": 10,
+  "tool_count": 12,
   "tools": [
     {
       "_meta": {
@@ -24,7 +24,7 @@
       "inputSchema": {
         "properties": {
           "profile": {
-            "description": "Usually omit this. The record's own signed version tag selects the format, and ATTESTATION-v1 is the default. Pass 'ACTION-v1' only to force an agent-action record to be checked as one.",
+            "description": "Usually omit this. The record's own signed version tag selects the format, and ATTESTATION-v1 is the default. Pass 'action-1' (also accepted: 'action', 'action-v1', 'ACTION-v1') only to force an agent-action record to be checked as one.",
             "type": "string"
           },
           "public_key": {
@@ -179,6 +179,68 @@
       },
       "name": "explain_attestation_format",
       "title": "Explain the receipt format"
+    },
+    {
+      "annotations": {
+        "destructiveHint": false,
+        "idempotentHint": true,
+        "openWorldHint": false,
+        "readOnlyHint": true,
+        "title": "Try a payment check (sample records)"
+      },
+      "description": "No key needed. Walks one sample supplier payment through three cases: approved; the same payment to a changed bank account, refused; the approval used a second time, refused. Returns the decisions and the pre-signed SAMPLE records behind them, each signature checked now with the published verifier. These are sample records signed in advance, not a live check; for a live decision use authorize_action with a sandbox key.",
+      "inputSchema": {
+        "properties": {},
+        "type": "object"
+      },
+      "name": "try_payment_check",
+      "title": "Try a payment check (sample records)"
+    },
+    {
+      "annotations": {
+        "destructiveHint": false,
+        "idempotentHint": false,
+        "openWorldHint": true,
+        "readOnlyHint": false,
+        "title": "Authorise an agent action (sandbox)"
+      },
+      "description": "Ask Seal Sandbox whether an agent may take an action, before it runs. Sends tool, args and an optional signed approval (GRANT-v1) to POST /v1/actions/authorize and returns ALLOWED or BLOCKED with the signed ACTION-v1 record either way. Needs a Seal Sandbox key (aqta_sbx_...), as the api_key argument or a Bearer header; get one at app.aqta.ai/try. Sandbox records use the sandbox key and never enter the public log. A used approval is spent, so a repeat call can be refused.",
+      "inputSchema": {
+        "properties": {
+          "agent": {
+            "description": "Optional caller-asserted agent name, recorded as declared and never verified.",
+            "type": "string"
+          },
+          "api_key": {
+            "description": "Your Seal Sandbox key (aqta_sbx_...). Prefer an Authorization header from your MCP client so the key stays out of the conversation.",
+            "type": "string"
+          },
+          "aqta_grant": {
+            "description": "Optional GRANT-v1 approval signed by your sandbox approver key. Sent as args.aqta_grant.",
+            "type": [
+              "object",
+              "string"
+            ]
+          },
+          "args": {
+            "description": "The exact arguments, e.g. {\"payee\": \"...\", \"payee_account\": \"...\", \"amount_cents\": \"480000\", \"currency\": \"EUR\", \"invoice\": \"...\"}. Matched as exact values; the record carries their hash, not the values.",
+            "type": [
+              "object",
+              "string"
+            ]
+          },
+          "tool": {
+            "description": "The action the agent wants to take, e.g. \"payments.transfer\".",
+            "type": "string"
+          }
+        },
+        "required": [
+          "tool"
+        ],
+        "type": "object"
+      },
+      "name": "authorize_action",
+      "title": "Authorise an agent action (sandbox)"
     },
     {
       "annotations": {
