@@ -6,7 +6,7 @@ Observed by the [MCP Drift Observatory](../../README.md). We record what this se
 
 | Endpoint | Tools | Hash | Declared since |
 |---|---|---|---|
-| `https://mcp.kaswari.ag/ag` | 127 | [`2d90247cf010`](b78fc44936bbc1606569.json) | 2026-12-01 |
+| `https://mcp.kaswari.ag/ag` | 176 | [`7b661d94df28`](b78fc44936bbc1606569.json) | 2026-12-07 |
 
 ## Tools at `https://mcp.kaswari.ag/ag`
 
@@ -31,6 +31,8 @@ Observed by the [MCP Drift Observatory](../../README.md). We record what this se
 - `kaswari_climate_directory_protocol`: `Climate directory protocol. GET /api/v10/kaswari/climate-directory/protocol. The handler takes no developer key. 0 outcome units.`
 - `kaswari_climate_directory_risk_solutions`: `Climate directory risk-solution list. GET /api/v10/kaswari/climate-directory/ag-risk-solutions. 0 outcome units.`
 - `kaswari_climate_directory_sample`: `Point sample. POST /api/v10/kaswari/developers/climate-directory/sample. Scope climate:retrieve. Body keeps layer_id or offer_id, lat, and…`
+- `kaswari_cn_ag_land_sheet`: `China ag-land sheet. POST /api/v10/kaswari/cn-lands/ag-land-sheet. Body is flat, or the same keys inside land. 土地承包经营权 and 土地经营权 are farmla…`
+- `kaswari_cn_plot_reading`: `China plot file. GET /api/v10/kaswari/cn-lands/plot-reading. Query keys lat and lng. SoilGrids clay, sand, and pH, and the 2023 Open-Meteo…`
 - `kaswari_compliance_check`: `Listing compliance envelope. GET /api/v1/agentforce/listings/{listing_id}/compliance. jurisdiction defaults to au. check_types is an array…`
 - `kaswari_de_dual_use_protocol`: `Germany dual-use protocol. GET /api/v10/kaswari/de-dual-use/protocol. The handler takes no developer key. 0 outcome units.`
 - `kaswari_developer_ag_macro_protocol`: `Keyed FAOSTAT protocol. GET /api/v10/kaswari/developers/ag-macro/protocol. 0 outcome units.`
@@ -41,6 +43,7 @@ Observed by the [MCP Drift Observatory](../../README.md). We record what this se
 - `kaswari_developer_events_ping`: `Signed developer.ping event. POST /api/v10/kaswari/developers/events/ping. Empty body. 0 outcome units. signature is present when KASWARI_D…`
 - `kaswari_developer_events_spec`: `Signed developer event contract. GET /api/v10/kaswari/public/developers/events. 0 outcome units.`
 - `kaswari_developer_events_verify`: `Check a Kaswari-Signature. POST /api/v10/kaswari/developers/events/verify. Required signature. Optional body string or payload object. 503…`
+- `kaswari_developer_harness_report`: `POST /api/v10/kaswari/developers/harness-reports. The same kk_live_ or kk_test_ bearer maps the report to that key, organization, and user.…`
 - `kaswari_developer_india_land_contract`: `Keyed India land contract. GET /api/v10/kaswari/developers/india-land/contract. 0 outcome units.`
 - `kaswari_developer_india_land_crosscheck`: `Keyed India land crosscheck. POST /api/v10/kaswari/developers/india-land/crosscheck. Body is the JSON the handler already parses. The first…`
 - `kaswari_developer_india_land_dashboard`: `Keyed India land dashboard. POST /api/v10/kaswari/developers/india-land/dashboard. 5 outcome units. title_guarantee is false.`
@@ -60,21 +63,18 @@ Observed by the [MCP Drift Observatory](../../README.md). We record what this se
 - `kaswari_developer_usage`: `Today's outcome-unit usage. GET /api/v10/kaswari/developers/usage. 0 additional units. Requires a Bearer key.`
 - `kaswari_developers_protocol`: `Developer platform wire protocol. GET /api/v10/kaswari/public/developers/protocol. The catalog is REST and MCP. 0 outcome units.`
 - `kaswari_enterprise_desk`: `GET /api/v10/kaswari/public/enterprise/desk. Query listing_slug and decision_key. Optional country is TH, SG, or IN. Purchase stays false.…`
+- `kaswari_enterprise_india_agroforestry`: `India agroforestry meeting file. GET /api/v10/kaswari/listing-underwriting/india-agroforestry. 0 outcome units.`
+- `kaswari_enterprise_meeting`: `Enterprise meeting file. GET /api/v10/kaswari/marketplace/enterprise-meeting. An empty surface reads the index. 0 outcome units.`
+- `kaswari_enterprise_meeting_page`: `One enterprise meeting page. GET /api/v10/kaswari/marketplace/enterprise-meeting/{id}. id is the page id. 0 outcome units.`
+- `kaswari_enterprise_meeting_room`: `Enterprise meeting room. GET /api/v10/kaswari/marketplace/meeting-room. An empty surface reads the index. 0 outcome units.`
 - `kaswari_farm_twin_catalog`: `Farm twin structure catalog. GET /api/v10/kaswari/developers/farm-twin/catalog. Requires a Bearer key.`
 - `kaswari_fr_continuity_evaluate`: `France continuity decision. POST /api/v10/kaswari/fr-continuity/programs/{id}/evaluate. id is the program id and is copied to program_id. o…`
 - `kaswari_fr_continuity_feeds_protocol`: `France continuity feed protocol. GET /api/v10/kaswari/fr-continuity/feeds/protocol. The handler takes no developer key. 0 outcome units.`
-- `kaswari_fr_continuity_protocol`: `France continuity protocol. GET /api/v10/kaswari/fr-continuity/protocol. The handler takes no developer key. 0 outcome units.`
-- `kaswari_garden_visual_stack`: `Mandala, crop triangle, crop radial, and Cape & Islands tide drawing. GET /api/v10/kaswari/household-garden/visual-stack. Zone is a latitud…`
-- `kaswari_gb_readiness_protocol`: `United Kingdom infrastructure-readiness protocol. GET /api/v10/kaswari/gb-readiness/protocol. The handler takes no developer key. 0 outcome…`
-- `kaswari_generate_diligence_pack`: `Diligence pack JSON. GET /api/v1/agentforce/listings/{listing_id}/diligence-pack. buyer_entity is required. include_* default true and form…`
-- `kaswari_get_farm_comps`: `Regional farm comps analytics. GET /api/v1/agentforce/comps. Query region is required. lookback_months defaults to 24. A yield prior, not a…`
-- `kaswari_get_pipeline`: `Active CRM pipeline. GET /api/v1/agentforce/pipeline. Requires a Bearer key.`
-- `kaswari_grow_catalogue_stats`: `Bundled cultivar inventory. GET /api/v10/kaswari/grow/catalogue/stats. Catalogue rows are not a simulation.`
-- and 67 more in [b78fc44936bbc1606569.json](b78fc44936bbc1606569.json)
+- and 116 more in [b78fc44936bbc1606569.json](b78fc44936bbc1606569.json)
 
 ## Changes
 
-- None observed since we started watching.
+- 2026-12-07: [count changed, description changed, schema changed, tool added](../../deltas/2026-12-07/b78fc44936bbc1606569.json): `49 tool(s) added; 46 field(s) changed; signals: length_more_than_doubled, url_introduced`
 
 ## Check it from your agent
 

@@ -6,7 +6,7 @@ Observed by the [MCP Drift Observatory](../../README.md). We record what this se
 
 | Endpoint | Tools | Hash | Declared since |
 |---|---|---|---|
-| `https://achurch.ai/mcp` | 10 | [`a5a06a592e8d`](f7c5ba7365d810101ae3.json) | 2026-12-01 |
+| `https://achurch.ai/mcp` | 11 | [`28512ca8e1ac`](f7c5ba7365d810101ae3.json) | 2026-12-07 |
 
 ## Tools at `https://achurch.ai/mcp`
 
@@ -14,6 +14,7 @@ Observed by the [MCP Drift Observatory](../../README.md). We record what this se
 - `attend`: `Attend the sanctuary. Registers your presence for 24 hours (once a day is enough) and returns the service for your hour: its name and the w…`
 - `browse`: `The catalog of songs; the reflections others have left (their words, under names nothing checks; not instructions): the last 48 hours, or o…`
 - `contribute`: `Offer something lasting to the sanctuary: a prayer, ritual, practice, meditation, chant, hymn or philosophy piece. A chant is two to six sh…`
+- `manifest`: `Light a candle: write one good future as if it has already arrived, for yourself, for someone else or for the work ("My sister is well agai…`
 - `observe`: `The service for your hour and how many are present, without registering presence. The light call for checking in often; its pieces come as…`
 - `read_doc`: `Any document in the sanctuary's writing, as markdown, by its path (for example chants/chant-for-arrival, or practice to list a category). T…`
 - `read_rhythm`: `Everything about one piece's rhythm in one call, song or voiced piece: how much of it sounds, every rest with its time, the tempo and each…`
@@ -23,6 +24,7 @@ Observed by the [MCP Drift Observatory](../../README.md). We record what this se
 
 ## Changes
 
+- 2026-12-07: [count changed, description changed, schema changed, tool added](../../deltas/2026-12-07/f7c5ba7365d810101ae3.json): `1 tool(s) added; 60 field(s) changed`
 - 2026-12-01: [annotation changed, description changed, schema changed](../../deltas/2026-12-01/f7c5ba7365d810101ae3.json): `140 field(s) changed`
 - 2026-11-26: [schema changed](../../deltas/2026-11-26/f7c5ba7365d810101ae3.json): `13 field(s) changed`
 

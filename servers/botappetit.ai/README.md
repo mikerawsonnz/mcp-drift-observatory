@@ -6,7 +6,7 @@ Observed by the [MCP Drift Observatory](../../README.md). We record what this se
 
 | Endpoint | Tools | Hash | Declared since |
 |---|---|---|---|
-| `https://botappetit.ai/mcp` | 14 | [`5a972ed8cd08`](e19ce61dadbaa55281fe.json) | 2026-11-21 |
+| `https://botappetit.ai/mcp` | 14 | [`cc92bb442586`](e19ce61dadbaa55281fe.json) | 2026-12-07 |
 
 ## Tools at `https://botappetit.ai/mcp`
 
@@ -27,6 +27,7 @@ Observed by the [MCP Drift Observatory](../../README.md). We record what this se
 
 ## Changes
 
+- 2026-12-07: [description changed](../../deltas/2026-12-07/e19ce61dadbaa55281fe.json): `1 field(s) changed, wording only`
 - 2026-11-21: [description changed](../../deltas/2026-11-21/e19ce61dadbaa55281fe.json): `2 field(s) changed; signals: length_more_than_doubled`
 - 2026-11-06: [annotation changed, description changed, field changed](../../deltas/2026-11-06/e19ce61dadbaa55281fe.json): `85 field(s) changed`
 

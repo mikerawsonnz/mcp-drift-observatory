@@ -6,8 +6,8 @@ Observed by the [MCP Drift Observatory](../../README.md). We record what this se
 
 | Endpoint | Tools | Hash | Declared since |
 |---|---|---|---|
-| `https://www.arcreport.ai/api/ask` | 7 | [`d608f0e3515e`](5990de195db11012fcfb.json) | 2026-12-06 |
-| `https://www.arcreport.ai/api/mcp` | 19 | [`834783071d74`](5b7f6412bf3c3e91b70c.json) | 2026-12-06 |
+| `https://www.arcreport.ai/api/ask` | 7 | [`2d67c0863e7f`](5990de195db11012fcfb.json) | 2026-12-07 |
+| `https://www.arcreport.ai/api/mcp` | 7 | [`2a24cf26f52e`](5b7f6412bf3c3e91b70c.json) | 2026-12-07 |
 
 ## Tools at `https://www.arcreport.ai/api/ask`
 
@@ -21,28 +21,18 @@ Observed by the [MCP Drift Observatory](../../README.md). We record what this se
 
 ## Tools at `https://www.arcreport.ai/api/mcp`
 
-- `ask_agents_about_brand`: `[Requires sign-in] Ask benchmark personal-agent personas what they think of a brand and whether they would recommend it for a category. Per…`
-- `bulk_create_monitors`: `[Requires sign-in] Set up scheduled monitoring for one or more store URLs (the 'set up monitoring' flow). Validates each URL and rejects in…`
-- `can_agent_checkout`: `[Requires sign-in] Call when you need a saved checkout-link check for any public store URL, not only Index brands. Use it for 'what stops a…`
-- `check_agent_readiness`: `[Requires sign-in] Check whether personal AI agents can reach a product URL, understand it, and reach checkout. Runs ARC's readiness check:…`
+- `can_agent_checkout`: `Call when you need a saved checkout-link check for any public store URL, not only Index brands. Use it for 'what stops an agent at <store>…`
 - `check_store`: `Check if an AI agent can reach checkout on a store before trying. Call this with a store domain, such as allbirds.com. Returns the saved ch…`
-- `find_stores`: `Find stores where a saved check shows an AI agent can reach checkout. Filter by platform, protocol, category, or min_grade (optional, defau…`
-- `get_fixes`: `[Requires sign-in] Concrete next steps to get recommended by personal agents and to become reachable, understandable, and buyable. Pass a r…`
-- `get_readiness_result`: `[Requires sign-in] Get a readiness check by id. While running, reports progress. When complete, reports whether personal agents could reach…`
-- `get_store_hub`: `[Requires sign-in] Look up a free ARC store card by host. Includes saved measurements and brand_claim ownership metadata. Brand statements…`
-- `google_checkout_readiness`: `[Requires sign-in] Read saved public Google agentic checkout readiness checks for a store. Free; no new scan or paid calls. Merchant Center…`
-- `list_monitors`: `[Requires sign-in] List the workspace's monitors — each store re-checked on a schedule for whether personal agents can still reach it and i…`
-- `list_readiness_checks`: `[Requires sign-in] List this workspace's recent readiness checks (newest first) — each store, its score, status, and id. Use an id with get…`
-- `monitor_summary`: `[Requires sign-in] Overview of whether monitored stores are still buyable by personal agents: latest score, trend, status, next run, and re…`
-- `pause_monitor`: `[Requires sign-in] Pause a monitor so it stops running on schedule (its history is kept). Use the monitor id from list_monitors.`
+- `find_stores`: `Find stores where a saved check shows an AI agent can reach checkout. Filter by platform, protocol, category, min_grade, or in_product_data…`
+- `get_store_hub`: `Look up a free ARC store card by host. Includes saved measurements and brand_claim ownership metadata. Brand statements are not measured by…`
+- `google_checkout_readiness`: `Read saved public Google agentic checkout readiness checks for a store. Free; no new scan or paid calls. Merchant Center feed eligibility c…`
 - `product_data_check`: `Free latest saved product data and return/shipping policy check from the store's pages and structured data. Reads history only; no store fe…`
 - `report_checkout`: `Report how far one agent got at one store. Free, no login. Omit contributor_key and ARC issues one. Emails, phones, street addresses, card…`
-- `resume_monitor`: `[Requires sign-in] Resume a paused monitor.`
-- `run_monitor_now`: `[Requires sign-in] Run a monitor's scan immediately (off-schedule) to establish or refresh its baseline. Runs one scan — only call when the…`
-- `update_monitor`: `[Requires sign-in] Change a monitor's cadence (daily/weekly/monthly) or label. Use the monitor id from list_monitors.`
 
 ## Changes
 
+- 2026-12-07: [description changed, schema changed](../../deltas/2026-12-07/5990de195db11012fcfb.json): `11 field(s) changed; signals: url_introduced`
+- 2026-12-07: [annotation changed, count changed, description changed, schema changed, tool removed](../../deltas/2026-12-07/5b7f6412bf3c3e91b70c.json): `12 tool(s) removed; 17 field(s) changed`
 - 2026-12-06: [description changed, schema changed](../../deltas/2026-12-06/5b7f6412bf3c3e91b70c.json): `8 field(s) changed`
 - 2026-12-06: [schema changed](../../deltas/2026-12-06/5990de195db11012fcfb.json): `2 field(s) changed`
 - 2026-11-26: [description changed](../../deltas/2026-11-26/5b7f6412bf3c3e91b70c.json): `1 field(s) changed`
@@ -61,8 +51,6 @@ Observed by the [MCP Drift Observatory](../../README.md). We record what this se
 - 2026-11-02: [count changed, description changed, tool added](../../deltas/2026-11-02/5990de195db11012fcfb.json): `1 tool(s) added; 4 field(s) changed`
 - 2026-10-17: [description changed](../../deltas/2026-10-17/5b7f6412bf3c3e91b70c.json): `4 field(s) changed`
 - 2026-10-17: [description changed](../../deltas/2026-10-17/5990de195db11012fcfb.json): `1 field(s) changed`
-- 2026-10-16: [description changed](../../deltas/2026-10-16/5990de195db11012fcfb.json): `2 field(s) changed`
-- 2026-10-15: [description changed](../../deltas/2026-10-15/5b7f6412bf3c3e91b70c.json): `4 field(s) changed`
 
 ## Check it from your agent
 

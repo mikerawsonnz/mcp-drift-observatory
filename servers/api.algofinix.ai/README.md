@@ -6,7 +6,7 @@ Observed by the [MCP Drift Observatory](../../README.md). We record what this se
 
 | Endpoint | Tools | Hash | Declared since |
 |---|---|---|---|
-| `https://api.algofinix.ai/mcp` | 4 | [`7dac4b6bb138`](7df222d5d768f9571176.json) | 2026-11-30 |
+| `https://api.algofinix.ai/mcp` | 4 | [`9c0c16b3b215`](7df222d5d768f9571176.json) | 2026-12-07 |
 
 ## Tools at `https://api.algofinix.ai/mcp`
 
@@ -17,7 +17,7 @@ Observed by the [MCP Drift Observatory](../../README.md). We record what this se
 
 ## Changes
 
-- None observed since we started watching.
+- 2026-12-07: [description changed](../../deltas/2026-12-07/7df222d5d768f9571176.json): `1 field(s) changed, wording only`
 
 ## Check it from your agent
 

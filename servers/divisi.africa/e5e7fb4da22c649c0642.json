@@ -1,8 +1,8 @@
 {
   "canon_version": "1",
-  "full_hash": "66feabf32290e4130aa8a488e1320b286ead3a31e92c483d2e174f010a72c3e6",
+  "full_hash": "f6f7019bab6e150bc82b5216cf41a66c1e8844454ae6240e6e8910c1c8b0a694",
   "name": "africa.divisi/divisi",
-  "observed_at": "2026-12-01T02:03:25.220286Z",
+  "observed_at": "2026-12-07T02:02:14.917135Z",
   "sources": [
     "official"
   ],
@@ -34,7 +34,7 @@
         "readOnlyHint": true,
         "title": "Find crops for a place"
       },
-      "description": "Crops that suit a place, best first, with when to plant each. Give a\ntown or district name (\"Murewa\", \"Nakuru\"). The list is in\nDivisi's agronomy order: planting window, then suitability. Each crop links to its guide and its planting page, and lists the services the person can ask Divisi for about it (seed, cover, a loan).",
+      "description": "Crops that suit a place, best first, with when to plant each. Give a\ntown or district name (\"Murewa\", \"Nakuru\"). The list comes in two\nsections: \"This season\" (crops that pay this season), then \"Long-term\"\n(trees and perennials that take years to the first harvest, even\ngrafted, each with how long). Never present a long-term crop as best for\nthis season. Within each, Divisi's agronomy order: planting window,\nsuitability, earliest harvest, then this season's risk. Each crop links to its guide and its planting page, and lists the services the person can ask Divisi for about it (seed, cover, a loan).",
       "inputSchema": {
         "properties": {
           "farm_id": {
@@ -52,7 +52,7 @@
           },
           "limit": {
             "default": 10,
-            "description": "How many crops to return, at most 30.",
+            "description": "How many crops to return under each heading, at most 30.",
             "maximum": 30,
             "minimum": 1,
             "title": "Limit",
@@ -89,6 +89,23 @@
                 "title": "Crop Ref",
                 "type": "string"
               },
+              "earliest_harvest": {
+                "anyOf": [
+                  {
+                    "type": "string"
+                  },
+                  {
+                    "type": "null"
+                  }
+                ],
+                "default": null,
+                "title": "Earliest Harvest"
+              },
+              "first_harvest": {
+                "default": "",
+                "title": "First Harvest",
+                "type": "string"
+              },
               "fit": {
                 "anyOf": [
                   {
@@ -104,6 +121,15 @@
               "guide": {
                 "default": "",
                 "title": "Guide",
+                "type": "string"
+              },
+              "horizon": {
+                "default": "SEASON",
+                "enum": [
+                  "SEASON",
+                  "LONG_TERM"
+                ],
+                "title": "Horizon",
                 "type": "string"
               },
               "offers": {
@@ -141,6 +167,16 @@
                 "title": "Rank",
                 "type": "integer"
               },
+              "seed_advice": {
+                "default": "",
+                "title": "Seed Advice",
+                "type": "string"
+              },
+              "sow_late": {
+                "default": false,
+                "title": "Sow Late",
+                "type": "boolean"
+              },
               "when_to_plant": {
                 "default": "",
                 "title": "When To Plant",
@@ -165,6 +201,34 @@
               "crop"
             ],
             "title": "CropFit",
+            "type": "object"
+          },
+          "CropSection": {
+            "description": "A heading over the crop list: the next `count` crops sit under it.",
+            "properties": {
+              "count": {
+                "title": "Count",
+                "type": "integer"
+              },
+              "heading": {
+                "title": "Heading",
+                "type": "string"
+              },
+              "key": {
+                "enum": [
+                  "SEASON",
+                  "LONG_TERM"
+                ],
+                "title": "Key",
+                "type": "string"
+              }
+            },
+            "required": [
+              "key",
+              "heading",
+              "count"
+            ],
+            "title": "CropSection",
             "type": "object"
           },
           "Offer": {
@@ -217,6 +281,18 @@
                 ],
                 "default": null,
                 "title": "Closes"
+              },
+              "late_closes": {
+                "anyOf": [
+                  {
+                    "type": "string"
+                  },
+                  {
+                    "type": "null"
+                  }
+                ],
+                "default": null,
+                "title": "Late Closes"
               },
               "opens": {
                 "anyOf": [
@@ -272,6 +348,14 @@
             "title": "Place",
             "type": "string"
           },
+          "sections": {
+            "default": [],
+            "items": {
+              "$ref": "#/$defs/CropSection"
+            },
+            "title": "Sections",
+            "type": "array"
+          },
           "summary": {
             "title": "Summary",
             "type": "string"
@@ -325,7 +409,7 @@
         "readOnlyHint": true,
         "title": "When to plant a crop"
       },
-      "description": "When to plant one crop at one place: the planting window open now or\nnext, the other seasons in the year, when harvest falls, and the services\nthe person can ask Divisi for about it. `crop` is a\nname in any language (\"maize\", \"chibage\"); give a town or district name.",
+      "description": "When to plant one crop at one place: the planting window open now or\nnext, the other seasons in the year, when harvest falls (for a long-term\ncrop, the years to its first harvest), and the services\nthe person can ask Divisi for about it. `crop` is a\nname in any language (\"maize\", \"chibage\"); give a town or district name.",
       "inputSchema": {
         "properties": {
           "crop": {
@@ -420,6 +504,18 @@
                 "default": null,
                 "title": "Closes"
               },
+              "late_closes": {
+                "anyOf": [
+                  {
+                    "type": "string"
+                  },
+                  {
+                    "type": "null"
+                  }
+                ],
+                "default": null,
+                "title": "Late Closes"
+              },
               "opens": {
                 "anyOf": [
                   {
@@ -444,6 +540,11 @@
           },
           "crop_ref": {
             "title": "Crop Ref",
+            "type": "string"
+          },
+          "first_harvest": {
+            "default": "",
+            "title": "First Harvest",
             "type": "string"
           },
           "fit": {
@@ -486,6 +587,15 @@
             ],
             "default": null,
             "title": "Harvest To"
+          },
+          "horizon": {
+            "default": "SEASON",
+            "enum": [
+              "SEASON",
+              "LONG_TERM"
+            ],
+            "title": "Horizon",
+            "type": "string"
           },
           "link": {
             "default": "",
@@ -5154,7 +5264,7 @@
         ]
       },
       "annotations": {
-        "destructiveHint": false,
+        "destructiveHint": true,
         "idempotentHint": false,
         "openWorldHint": false,
         "readOnlyHint": false,
@@ -6941,7 +7051,7 @@
       "annotations": {
         "destructiveHint": true,
         "idempotentHint": false,
-        "openWorldHint": false,
+        "openWorldHint": true,
         "readOnlyHint": false,
         "title": "Keep a listing up"
       },
@@ -8459,7 +8569,7 @@
         "idempotentHint": true,
         "openWorldHint": false,
         "readOnlyHint": true,
-        "title": "Pay for a deal"
+        "title": "Payment page for a deal"
       },
       "description": "What paying for one of the person's deals through Divisi takes, and\nthe page in Divisi where they pay it themselves: how much comes from\ntheir Credit, how much by card (and in which currency the card is\ncharged), whether their balance covers it, and the fee. The assistant\nnever pays; give the person the link. Divisi holds the money until they\nhave the goods and gives it all back if the deal falls through.",
       "inputSchema": {
@@ -8473,10 +8583,10 @@
         "required": [
           "deal_id"
         ],
-        "title": "pay_dealArguments",
+        "title": "payment_pageArguments",
         "type": "object"
       },
-      "name": "pay_deal",
+      "name": "payment_page",
       "outputSchema": {
         "$defs": {
           "Money": {
@@ -8599,7 +8709,7 @@
           "what",
           "link"
         ],
-        "title": "PayDeal",
+        "title": "PaymentPage",
         "type": "object"
       },
       "securitySchemes": [
@@ -8610,7 +8720,7 @@
           "type": "oauth2"
         }
       ],
-      "title": "Pay for a deal"
+      "title": "Payment page for a deal"
     },
     {
       "_meta": {
@@ -8626,7 +8736,7 @@
       "annotations": {
         "destructiveHint": false,
         "idempotentHint": false,
-        "openWorldHint": false,
+        "openWorldHint": true,
         "readOnlyHint": false,
         "title": "Rate a deal"
       },
@@ -8741,7 +8851,7 @@
       "annotations": {
         "destructiveHint": false,
         "idempotentHint": false,
-        "openWorldHint": false,
+        "openWorldHint": true,
         "readOnlyHint": false,
         "title": "Answer a rating"
       },

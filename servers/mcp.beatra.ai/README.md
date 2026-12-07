@@ -6,7 +6,7 @@ Observed by the [MCP Drift Observatory](../../README.md). We record what this se
 
 | Endpoint | Tools | Hash | Declared since |
 |---|---|---|---|
-| `https://mcp.beatra.ai/mcp` | 47 | [`f17aec4cdc76`](4f93d616eb97e76f800a.json) | 2026-12-02 |
+| `https://mcp.beatra.ai/mcp` | 51 | [`020a45cf8c36`](4f93d616eb97e76f800a.json) | 2026-12-07 |
 
 ## Tools at `https://mcp.beatra.ai/mcp`
 
@@ -14,8 +14,12 @@ Observed by the [MCP Drift Observatory](../../README.md). We record what this se
 - `beatra.audio.generate_sfx`: `Generate sound effects, foley, or looping ambient beds from a text prompt (0.5 to 30 seconds). This billable call consumes Beatra credits a…`
 - `beatra.audio.process`: `Process one audio file: trim, loop to a length, fade, normalize loudness, convert format, split into stems (vocals and accompaniment, or si…`
 - `beatra.audio.transcribe`: `Transcribe an audio file into timed text, speaker-labeled segments, detected audio events, and downloadable JSON, SRT, and VTT subtitle art…`
+- `beatra.avatars.delete`: `Soft-delete one saved avatar from this account and clear it as the default if it was default. The underlying image artifact remains in the…`
 - `beatra.avatars.list`: `List the portraits this account saved as avatars for talking-presenter videos, the default first, each with its image artifact and paired v…`
 - `beatra.avatars.save`: `Save one image already in this account as a named avatar the user can reuse in later sessions. Call only after the user agreed to save it a…`
+- `beatra.avatars.update`: `Update an existing saved avatar in this account (display_name, purpose, paired voice_id, kind, or default status via make_default=true/fals…`
+- `beatra.casts.list`: `List the multi-speaker voice cast presets saved in this account, default first, each with its ordered role-to-voice assignments. This call…`
+- `beatra.casts.save`: `Create a new multi-speaker voice cast preset in this account, or update an existing one when cast_id is provided. Optionally set is_default…`
 - `beatra.images.edit`: `Edit images[0] as the base image; later images are ordered references and optional regions use normalized coordinates. Omit model unless th…`
 - `beatra.images.generate`: `Generate one to four images from text without source images. Omit model unless the user explicitly requests one; call beatra.models.list be…`
 - `beatra.images.transform`: `Transform one to four ordered reference images with a prompt; when canvas aspect is source, the last reference anchors the ratio. Omit mode…`
@@ -60,6 +64,7 @@ Observed by the [MCP Drift Observatory](../../README.md). We record what this se
 
 ## Changes
 
+- 2026-12-07: [count changed, schema changed, tool added](../../deltas/2026-12-07/4f93d616eb97e76f800a.json): `4 tool(s) added; 22 field(s) changed`
 - 2026-12-02: [schema changed](../../deltas/2026-12-02/4f93d616eb97e76f800a.json): `12 field(s) changed`
 - 2026-11-28: [description changed, schema changed](../../deltas/2026-11-28/4f93d616eb97e76f800a.json): `10 field(s) changed; signals: length_more_than_doubled`
 - 2026-11-27: [schema changed](../../deltas/2026-11-27/4f93d616eb97e76f800a.json): `2 field(s) changed`

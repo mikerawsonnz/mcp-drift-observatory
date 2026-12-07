@@ -1,12 +1,12 @@
 {
   "canon_version": "1",
-  "full_hash": "2d90247cf0102a5faa7b6a0ce60f95efdfcf6a23224e5e63d1572a6699173594",
+  "full_hash": "7b661d94df286b5c62868eaff1f4467820492779e0f8269205d9d9075f29cdff",
   "name": "ag.kaswari/kaswari-ag",
-  "observed_at": "2026-12-01T02:03:25.552755Z",
+  "observed_at": "2026-12-07T02:02:14.994064Z",
   "sources": [
     "official"
   ],
-  "tool_count": 127,
+  "tool_count": 176,
   "tools": [
     {
       "annotations": {
@@ -361,10 +361,13 @@
         "readOnlyHint": true,
         "title": "Ranked crops"
       },
-      "description": "Full ranked catalogue for a zone. GET /api/v10/kaswari/grow/crops/ranked. Prints every crops[] row. Not a plot-level estimator. yield_tier is a catalogue score, not a measured yield and not CSIRO APSIM. Pass elevation_m or the coconut and coffee altitude lines stay unchecked. soil, flood, and land_use do not move the score. Same zone, rainfall, month, and jieqi repeat the catalogue vector. truncated is false.",
+      "description": "Full ranked catalogue for a zone. GET /api/v10/kaswari/grow/crops/ranked. A Thailand lat/lng, or a province_name and district_name that resolve a district centroid, attaches plot_reading and replaces crops[] with plot_reading.crops. When plot_reading is present, the Thailand rank is plot_reading.crops. climate_catalogue keeps the zone vector. yield_tier on climate_catalogue is a catalogue score, not the Thailand rank, not the Australia rank, not a measured yield, and not CSIRO APSIM. catalogue_order_is_plot_advice is false. Soil, flood, land use, annual rain, slope, and a named irrigation project move the Thailand plot file. They do not move climate_catalogue. Pass elevation_m or the coconut and coffee altitude lines stay unchecked. The Thailand plot file reads LDD soil, GISTDA flood years, and land use. An Australian pin's printed rank is plot_reading from the named district, the ASRIS order, and the Open-Meteo 2023 rain total. Yield tonnes stay null. Flood years stay absent unless the caller supplied them. A missing source stays absent. A lat/lng inside the South Africa reference box attaches the South Africa plot file. On that file, iSDA clay, sand, and pH plus the 2023 Open-Meteo rain, elevation, slope, and frost-day count move the score. Flood years and a named irrigation project are not on that file. Kilograms and rand stay absent. The Deeds Office is not read. thailand_farm_plot.staples stays the zone file and does not emit kilograms per rai. A Japan prefecture pin attaches kaswari.jp_plot_reading.v1 and replaces crops[] with plot_reading.crops. The prefecture order, 田, 畑, 山林, soil, and flood move that file. They do not move climate_catalogue. Kilograms stay absent. Yen stays absent. 農林水産省. A lat/lng inside Indonesia attaches kaswari.id_plot_reading.v1 when the Japan pin is absent. When that file's crops are nonempty, crops[] is plot_reading.crops. A cited SPBN class, kawasan lindung, taman nasional, InaRISK flood_10yr true, DEMNAS elevation above 900 m, and DEMNAS slope above 15 percent move that file. They do not move climate_catalogue. An uncited land-cover label is not kebun. Kilograms and rupiah stay absent. BPN is not read. NJOP stays absent. A lat/lng whose nearest provincial seat is inside China attaches kaswari.cn_plot_reading.v1 and replaces crops[] with plot_reading.crops. The provincial belt, SoilGrids clay, sand, and pH, and the Open-Meteo 2023 rain, frost-day count, elevation, and slope move that file. They do not move climate_catalogue. A counted flood of five years or more moves that file. Kilograms per mu stay absent. Yuan stays absent. The 自然资源部 register is not read. The MNR land-use layer is not read. A lat/lng inside a United States or territory reference extent attaches kaswari.us_plot_reading.v1. SSURGO drainage, clay, sand, and pH, the Open-Meteo 2023 rain total, elevation, and slope, and a parsed FEMA NFHL zone move that file. A missing row stays absent. NASS kilograms and dollars stay absent. The assessor is not read. The recorder is not read. Toronto, Mexico City, and Havana are outside. Guam, the Northern Mariana Islands, and American Samoa are inside. truncated is false.",
       "inputSchema": {
         "additionalProperties": true,
         "properties": {
+          "district_name": {
+            "type": "string"
+          },
           "elevation_m": {
             "type": "number"
           },
@@ -388,6 +391,12 @@
           },
           "month": {
             "type": "number"
+          },
+          "prefecture_name": {
+            "type": "string"
+          },
+          "province_name": {
+            "type": "string"
           },
           "rainfall_mm": {
             "type": "number"
@@ -548,7 +557,7 @@
         "readOnlyHint": true,
         "title": "HomeView room"
       },
-      "description": "Spoken HomeView turn. POST /api/v10/kaswari/public/ask/room. device and utterance are required. A Vineyard pin attaches the garden visual stack and the cached Martha's Vineyard operating picture. Unfetched ferry status stays unfetched. Drawings are catalogue scores and a harmonic tide, not a gauge or a measured yield.",
+      "description": "Spoken HomeView turn. POST /api/v10/kaswari/public/ask/room. device and utterance are required. Listing vineyard-life-1180850079. 21101 m. 1651 s. 1823 s. A listing pin in the Vineyard box attaches the garden visual stack. An island utterance attaches the operating picture. Hunter Valley, Murray Valley, Barossa, Napa, and Sonoma are not listing vineyard-life-1180850079. Unfetched ferry status stays unfetched. Drawings are catalogue scores and a harmonic tide, not a gauge or a measured yield.",
       "inputSchema": {
         "additionalProperties": true,
         "properties": {
@@ -613,7 +622,7 @@
         "readOnlyHint": true,
         "title": "Vineyard operating picture"
       },
-      "description": "Martha's Vineyard ferry, road, and shore sentences. GET /api/v10/kaswari/household-garden/mv-mobility. An unfetched status page yields zero crossings and does not invent an on-time boat.",
+      "description": "Listing vineyard-life-1180850079. 21101 m. Traffic duration 1651 s. Typical duration 1823 s. GET /api/v10/kaswari/household-garden/mv-mobility. An unfetched status page yields zero crossings and does not invent an on-time boat.",
       "inputSchema": {
         "additionalProperties": true,
         "properties": {
@@ -626,6 +635,187 @@
       },
       "name": "kaswari_mv_mobility",
       "title": "Vineyard operating picture"
+    },
+    {
+      "annotations": {
+        "destructiveHint": false,
+        "idempotentHint": true,
+        "openWorldHint": false,
+        "readOnlyHint": true,
+        "title": "HomeView room protocol"
+      },
+      "description": "HomeView room protocol. GET /api/v10/kaswari/public/ask/room/protocol. Schema kaswari.homeview_room.v1. 0 outcome units.",
+      "inputSchema": {
+        "additionalProperties": true,
+        "properties": {},
+        "required": [],
+        "type": "object"
+      },
+      "name": "kaswari_homeview_protocol",
+      "title": "HomeView room protocol"
+    },
+    {
+      "annotations": {
+        "destructiveHint": false,
+        "idempotentHint": true,
+        "openWorldHint": false,
+        "readOnlyHint": true,
+        "title": "Household garden protocol"
+      },
+      "description": "Household garden protocol. GET /api/v10/kaswari/household-garden/protocol. GardenView is the mark on the visual stack. 0 outcome units.",
+      "inputSchema": {
+        "additionalProperties": true,
+        "properties": {},
+        "required": [],
+        "type": "object"
+      },
+      "name": "kaswari_garden_protocol",
+      "title": "Household garden protocol"
+    },
+    {
+      "annotations": {
+        "destructiveHint": false,
+        "idempotentHint": true,
+        "openWorldHint": false,
+        "readOnlyHint": true,
+        "title": "Garden property tour"
+      },
+      "description": "Property tour for one listing slug. GET /api/v10/kaswari/household-garden/property-tour. slug is required. lat and lng are optional. 0 outcome units.",
+      "inputSchema": {
+        "additionalProperties": true,
+        "properties": {
+          "lat": {
+            "type": "number"
+          },
+          "lng": {
+            "type": "number"
+          },
+          "slug": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "slug"
+        ],
+        "type": "object"
+      },
+      "name": "kaswari_garden_property_tour",
+      "title": "Garden property tour"
+    },
+    {
+      "annotations": {
+        "destructiveHint": false,
+        "idempotentHint": true,
+        "openWorldHint": false,
+        "readOnlyHint": true,
+        "title": "Garden public sentence"
+      },
+      "description": "Public garden sentence for one bind token. GET /api/v10/kaswari/household-garden/public. bind_token is required. 0 outcome units.",
+      "inputSchema": {
+        "additionalProperties": true,
+        "properties": {
+          "bind_token": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "bind_token"
+        ],
+        "type": "object"
+      },
+      "name": "kaswari_garden_public",
+      "title": "Garden public sentence"
+    },
+    {
+      "annotations": {
+        "destructiveHint": false,
+        "idempotentHint": true,
+        "openWorldHint": false,
+        "readOnlyHint": true,
+        "title": "Household garden audit"
+      },
+      "description": "Household garden gap file. GET /api/v10/kaswari/household-garden/audit. 0 outcome units.",
+      "inputSchema": {
+        "additionalProperties": true,
+        "properties": {},
+        "required": [],
+        "type": "object"
+      },
+      "name": "kaswari_garden_audit",
+      "title": "Household garden audit"
+    },
+    {
+      "annotations": {
+        "destructiveHint": false,
+        "idempotentHint": true,
+        "openWorldHint": false,
+        "readOnlyHint": true,
+        "title": "Garden edition index"
+      },
+      "description": "Garden edition index. GET /api/v10/kaswari/household-garden/editions. Optional date is YYYY-MM-DD. 0 outcome units.",
+      "inputSchema": {
+        "additionalProperties": true,
+        "properties": {
+          "date": {
+            "type": "string"
+          }
+        },
+        "required": [],
+        "type": "object"
+      },
+      "name": "kaswari_garden_editions",
+      "title": "Garden edition index"
+    },
+    {
+      "annotations": {
+        "destructiveHint": false,
+        "idempotentHint": true,
+        "openWorldHint": false,
+        "readOnlyHint": true,
+        "title": "Garden edition"
+      },
+      "description": "One garden edition. GET /api/v10/kaswari/household-garden/editions/{id}. id is the edition id. Optional date is YYYY-MM-DD. 0 outcome units.",
+      "inputSchema": {
+        "additionalProperties": true,
+        "properties": {
+          "date": {
+            "type": "string"
+          },
+          "id": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "id"
+        ],
+        "type": "object"
+      },
+      "name": "kaswari_garden_edition",
+      "title": "Garden edition"
+    },
+    {
+      "annotations": {
+        "destructiveHint": false,
+        "idempotentHint": true,
+        "openWorldHint": false,
+        "readOnlyHint": false,
+        "title": "Garden grade door"
+      },
+      "description": "Garden grade door. POST /api/v10/kaswari/household-garden/grades/{id}/run. id is the grade id. The handler returns pending_model when the vision model is off. pixel_classify stays false. 0 outcome units.",
+      "inputSchema": {
+        "additionalProperties": true,
+        "properties": {
+          "id": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "id"
+        ],
+        "type": "object"
+      },
+      "name": "kaswari_garden_grade_run",
+      "title": "Garden grade door"
     },
     {
       "annotations": {
@@ -800,7 +990,7 @@
         "readOnlyHint": true,
         "title": "Diligence pack"
       },
-      "description": "Diligence pack JSON. GET /api/v1/agentforce/listings/{listing_id}/diligence-pack. buyer_entity is required. include_* default true and format defaults to pdf, matching the stdio tool. Not a checkout. A kk_ key debits outcome units. An Agentforce token does not increment the kk daily table.",
+      "description": "Diligence pack JSON. GET /api/v1/agentforce/listings/{listing_id}/diligence-pack. buyer_entity is required. include_* default true and format defaults to pdf, matching the stdio tool. The tool returns the screen. Property Proof checkout is kaswari_property_proof_quote. A kk_ key debits outcome units. An Agentforce token does not increment the kk daily table.",
       "inputSchema": {
         "additionalProperties": true,
         "properties": {
@@ -828,7 +1018,7 @@
         "readOnlyHint": true,
         "title": "Diligence pack"
       },
-      "description": "Alias of kaswari_generate_diligence_pack. buyer_entity is required. format defaults to json, matching the stdio alias. Not a checkout and not a valuation.",
+      "description": "Alias of kaswari_generate_diligence_pack. buyer_entity is required. format defaults to json, matching the stdio alias. The tool returns the screen. Not a valuation. Checkout is kaswari_property_proof_quote.",
       "inputSchema": {
         "additionalProperties": true,
         "properties": {
@@ -847,6 +1037,24 @@
       },
       "name": "run_property_proof_request",
       "title": "Diligence pack"
+    },
+    {
+      "annotations": {
+        "destructiveHint": false,
+        "idempotentHint": true,
+        "openWorldHint": false,
+        "readOnlyHint": false,
+        "title": "Property Proof quote"
+      },
+      "description": "Property Proof is US$57.85. Quantity is 1 to 25 diligence_pack screens. purchase_confirmed true and content_license_accepted true POST /api/v10/kaswari/marketplace/checkout/sku. The hosted Checkout page takes the card. MCP does not charge the card. Autobill is unlock_pack_monthly. stripe_customer_id (cus_) shows a saved card on that page.",
+      "inputSchema": {
+        "additionalProperties": true,
+        "properties": {},
+        "required": [],
+        "type": "object"
+      },
+      "name": "kaswari_property_proof_quote",
+      "title": "Property Proof quote"
     },
     {
       "annotations": {
@@ -2180,6 +2388,52 @@
     {
       "annotations": {
         "destructiveHint": false,
+        "idempotentHint": false,
+        "openWorldHint": false,
+        "readOnlyHint": false,
+        "title": "File a harness error"
+      },
+      "description": "POST /api/v10/kaswari/developers/harness-reports. The same kk_live_ or kk_test_ bearer maps the report to that key, organization, and user. 0 outcome units. Zed, Cursor, Codex, Claude, and other harnesses file errors the server did not see. The server also stores keyed MCP tool errors on this table.",
+      "inputSchema": {
+        "additionalProperties": true,
+        "properties": {
+          "client_report_id": {
+            "type": "string"
+          },
+          "detail": {
+            "type": "object"
+          },
+          "error_code": {
+            "type": "string"
+          },
+          "harness": {
+            "type": "string"
+          },
+          "http_status": {
+            "type": "number"
+          },
+          "message": {
+            "type": "string"
+          },
+          "protocol_version": {
+            "type": "string"
+          },
+          "tool_name": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "harness",
+          "message"
+        ],
+        "type": "object"
+      },
+      "name": "kaswari_developer_harness_report",
+      "title": "File a harness error"
+    },
+    {
+      "annotations": {
+        "destructiveHint": false,
         "idempotentHint": true,
         "openWorldHint": false,
         "readOnlyHint": true,
@@ -2194,6 +2448,186 @@
       },
       "name": "kaswari_parcel_evidence_protocol",
       "title": "Parcel evidence protocol"
+    },
+    {
+      "annotations": {
+        "destructiveHint": false,
+        "idempotentHint": true,
+        "openWorldHint": false,
+        "readOnlyHint": true,
+        "title": "GeoNeMo stack protocol"
+      },
+      "description": "Kaswari GeoNeMo honesty rail. GET /api/v10/kaswari/geonemo-stack/protocol. geonemo_server_in_monolith stays false. GKB stays off the default Ask path. 0 outcome units.",
+      "inputSchema": {
+        "additionalProperties": true,
+        "properties": {},
+        "required": [],
+        "type": "object"
+      },
+      "name": "kaswari_geonemo_stack_protocol",
+      "title": "GeoNeMo stack protocol"
+    },
+    {
+      "annotations": {
+        "destructiveHint": false,
+        "idempotentHint": true,
+        "openWorldHint": false,
+        "readOnlyHint": true,
+        "title": "GeoNeMo sidecar probe"
+      },
+      "description": "Sidecar liveness via GET /v1/discovery when CIRCADIAN_GEONEMO_BASE_URL is set. GET /api/v10/kaswari/geonemo-stack/sidecar/probe. No in-monolith CUDA. 0 outcome units.",
+      "inputSchema": {
+        "additionalProperties": true,
+        "properties": {},
+        "required": [],
+        "type": "object"
+      },
+      "name": "kaswari_geonemo_stack_probe",
+      "title": "GeoNeMo sidecar probe"
+    },
+    {
+      "annotations": {
+        "destructiveHint": false,
+        "idempotentHint": true,
+        "openWorldHint": false,
+        "readOnlyHint": true,
+        "title": "GeoNeMo MCP contract"
+      },
+      "description": "Vendored tools-v1.json envelope. GET /api/v10/kaswari/geonemo-stack/mcp/contract. Live Ask auto-registration stays off. 0 outcome units.",
+      "inputSchema": {
+        "additionalProperties": true,
+        "properties": {},
+        "required": [],
+        "type": "object"
+      },
+      "name": "kaswari_geonemo_stack_mcp_contract",
+      "title": "GeoNeMo MCP contract"
+    },
+    {
+      "annotations": {
+        "destructiveHint": false,
+        "idempotentHint": true,
+        "openWorldHint": false,
+        "readOnlyHint": true,
+        "title": "GeoNeMo MCP bridge gate"
+      },
+      "description": "Operator gate for live MCP catalog (CIRCADIAN_GEONEMO_MCP_BRIDGE + discovery_ok). GET /api/v10/kaswari/geonemo-stack/mcp/gate. 0 outcome units.",
+      "inputSchema": {
+        "additionalProperties": true,
+        "properties": {},
+        "required": [],
+        "type": "object"
+      },
+      "name": "kaswari_geonemo_stack_mcp_gate",
+      "title": "GeoNeMo MCP bridge gate"
+    },
+    {
+      "annotations": {
+        "destructiveHint": false,
+        "idempotentHint": true,
+        "openWorldHint": false,
+        "readOnlyHint": true,
+        "title": "SimilarChips gate"
+      },
+      "description": "SimilarChips eligibility from sidecar discovery_ok. GET /api/v10/kaswari/geonemo-stack/similar-chips/gate. Search is POST on sidecar path. 0 outcome units.",
+      "inputSchema": {
+        "additionalProperties": true,
+        "properties": {},
+        "required": [],
+        "type": "object"
+      },
+      "name": "kaswari_geonemo_stack_similar_chips_gate",
+      "title": "SimilarChips gate"
+    },
+    {
+      "annotations": {
+        "destructiveHint": false,
+        "idempotentHint": true,
+        "openWorldHint": false,
+        "readOnlyHint": true,
+        "title": "GeoNeMo MCP catalog"
+      },
+      "description": "Live MCP tool catalog when CIRCADIAN_GEONEMO_MCP_BRIDGE=1 and discovery_ok. GET /api/v10/kaswari/geonemo-stack/mcp/catalog. auto_register_ask_on_boot stays false. 0 outcome units.",
+      "inputSchema": {
+        "additionalProperties": true,
+        "properties": {},
+        "required": [],
+        "type": "object"
+      },
+      "name": "kaswari_geonemo_stack_mcp_catalog",
+      "title": "GeoNeMo MCP catalog"
+    },
+    {
+      "annotations": {
+        "destructiveHint": false,
+        "idempotentHint": true,
+        "openWorldHint": false,
+        "readOnlyHint": true,
+        "title": "SimilarChips search"
+      },
+      "description": "Whitelisted sidecar POST /v1/catalog/search. POST /api/v10/kaswari/geonemo-stack/similar-chips/search. Requires CIRCADIAN_GEONEMO_BASE_URL and discovery_ok. JSON body is forwarded verbatim. 0 outcome units.",
+      "inputSchema": {
+        "additionalProperties": true,
+        "properties": {},
+        "required": [],
+        "type": "object"
+      },
+      "name": "kaswari_geonemo_stack_similar_chips_search",
+      "title": "SimilarChips search"
+    },
+    {
+      "annotations": {
+        "destructiveHint": false,
+        "idempotentHint": true,
+        "openWorldHint": false,
+        "readOnlyHint": true,
+        "title": "Kaswari imagery workflow"
+      },
+      "description": "Scene date and scene count for a Kaswari pin, caller box, or listing slug. GET /api/v10/kaswari/geonemo-stack/workflow. Query keys lat, lng, or west, south, east, north. A partial box is refused. listing_slug loads stored ag_intelligence_facets when the page exists. collection_layers_list and collection_layer_read stay uninvoked. Their fields are band, polarization, and media_role. The buyer question stays open. Standing question rows cite that file through generate_next_questions. NDVI is not replaced. Waterlogging is not asserted. Title and chip ranks stay unread. 0 outcome units.",
+      "inputSchema": {
+        "additionalProperties": true,
+        "properties": {},
+        "required": [],
+        "type": "object"
+      },
+      "name": "kaswari_geonemo_stack_imagery_workflow",
+      "title": "Kaswari imagery workflow"
+    },
+    {
+      "annotations": {
+        "destructiveHint": false,
+        "idempotentHint": true,
+        "openWorldHint": false,
+        "readOnlyHint": true,
+        "title": "Kaswari imagery layer view"
+      },
+      "description": "Scene count and scene time from the imagery workflow, plus two fold lanes and the reasoning panel. GET /api/v10/kaswari/geonemo-stack/layer-view. Same query keys as the workflow. Fold model calls: 0. Panel model calls: 0. Viewpoint rows are cite notes. Viewpoint model calls: 0. The vagus whole names geonemo, maximalist-2, kaswari-mcp, mapscale, and shadowbroker. Mapscale rows are the solution slugs. full_solutions_parity stays false. Origin HTML stays unserved. Shadowbroker rows are the public-layer ids. fetched stays false. vagus.executed stays false. Elite client rows are catalog names. sampled stays false. Titler rows are parcel-evidence protocol paths and the title-plant route. deed_read stays false. TiTiler rows are the STAC, COG, and elevation templates. reached stays false. Buyer question stays open. listing_slug loads stored ag_intelligence_facets when the page exists. Standing question rows cite that file through generate_next_questions. collection_layers_list and collection_layer_read stay uninvoked. NDVI is not replaced. Waterlogging is not asserted. Title and chip ranks stay unread. 0 outcome units.",
+      "inputSchema": {
+        "additionalProperties": true,
+        "properties": {},
+        "required": [],
+        "type": "object"
+      },
+      "name": "kaswari_geonemo_stack_layer_view",
+      "title": "Kaswari imagery layer view"
+    },
+    {
+      "annotations": {
+        "destructiveHint": false,
+        "idempotentHint": true,
+        "openWorldHint": false,
+        "readOnlyHint": true,
+        "title": "Kaswari bar anatomy"
+      },
+      "description": "Bar anatomy of every supplied layer histogram. POST /api/v10/kaswari/geonemo-stack/bar-anatomy. Body layers[].histogram is the TiTiler edge list and count list. Similarity is 1 minus total variation of the 16 occupied index bars, and the count-index centroids stay inside 0.15. A pair is listed at or above 0.75, in layer-id order. Each layer also publishes the finite moments already on the row, the crop file already on ag_intelligence_facets, and the other stored fields. A missing row key stays missing. The crop file is not a yield and is not a function of the bars. A row with band, polarization, or media_role is a collection layer and does not receive the crop file. collection_layers_list and collection_layer_read are not called. Any other layer id that build_layer_summary_from_facets can read from ag_intelligence_facets is that facet summary. Facet values are not replaced. This call does not reach TiTiler. Chip ranks stay unpublished. The buyer question stays open. A moment object carries at, range_start, range_end, latitude, longitude, and crop_id. An ordered range uses temporal_cite_for_window. A crop with an instant and a WGS84 point uses project_planting_calendar. One kilometre due north is destination_point measured by haversine_distance_meters. Layer index is not time. Count mass is not market value. treasury_fetched and yield_model_ran stay false. A listing_slug or listing_id maps each similar pair, each layer detail, and each area onto details, space, time, energy, matter, and intelligence through the existing listing tools. Count mass is not energy and is not matter. Space, energy, and matter open from the facet summary. A histogram under that layer id leaves the dimension closed. falsehoods_of reads the published dimensions. A pair dimension is present when both layers carry it. An area publishes space. The moment clock stays on the temporal block. A partial box publishes no area. This call does not fetch a listing row. 0 outcome units.",
+      "inputSchema": {
+        "additionalProperties": true,
+        "properties": {},
+        "required": [],
+        "type": "object"
+      },
+      "name": "kaswari_geonemo_stack_bar_anatomy",
+      "title": "Kaswari bar anatomy"
     },
     {
       "annotations": {
@@ -2521,6 +2955,34 @@
         "idempotentHint": true,
         "openWorldHint": false,
         "readOnlyHint": true,
+        "title": "South Africa plot reading"
+      },
+      "description": "South Africa plot file. GET /api/v10/kaswari/za-readiness/plot-reading. Query keys lat and lng. iSDA clay, sand, and pH, plus the 2023 Open-Meteo rain, elevation, slope, and frost-day count, move the strategy weight when the sample is present. Flood years and a named irrigation project are not on this file. Kilograms per hectare and rand stay absent. The Deeds Office is not read. 0 outcome units.",
+      "inputSchema": {
+        "additionalProperties": true,
+        "properties": {
+          "lat": {
+            "type": "number"
+          },
+          "lng": {
+            "type": "number"
+          }
+        },
+        "required": [
+          "lat",
+          "lng"
+        ],
+        "type": "object"
+      },
+      "name": "kaswari_za_plot_reading",
+      "title": "South Africa plot reading"
+    },
+    {
+      "annotations": {
+        "destructiveHint": false,
+        "idempotentHint": true,
+        "openWorldHint": false,
+        "readOnlyHint": true,
         "title": "Thailand operating lines"
       },
       "description": "Thailand operating lines. GET /api/v10/kaswari/th-landsmaps/operating-strategy. The handler takes no developer key. 0 outcome units.",
@@ -2541,7 +3003,7 @@
         "readOnlyHint": true,
         "title": "Thailand assessed capital"
       },
-      "description": "Published Treasury assessed capital. GET /api/v10/kaswari/th-landsmaps/assessed-capital. Query keys chanod_no, land_no, prov_code, condo_name, condo_id. is_market_value stays false. 0 outcome units.",
+      "description": "Published Treasury assessed capital. GET /api/v10/kaswari/th-landsmaps/assessed-capital. Query keys chanod_no, deed_number, deed_no, chanote_no, land_no, prov_code, province_name, province, district_name, amphur_code, condo_name, condo_id. deed_number, deed_no, and chanote_no fill chanod_no when it is empty. province_name and province resolve to the published changwat code before the Treasury call. Lop Buri, Lopburi, and ลพบุรี are 16. district_name resolves through the landsmaps fabric to AMPHUR_CODE when amphur_code is empty. Tha Wung in Lop Buri is 1605. An unresolved district leaves AMPHUR_CODE empty. A miss on 1605 is read again as 05, then with AMPHUR_CODE empty. A caller amphur_code is kept. The retry does not invent a row. The first token among prov_code, province_name, and province that is a changwat is the Treasury code. A district name in prov_code yields to a later province name. A district name alone is 400 province_unresolved, not 404. Thai digits fold to ASCII. is_market_value stays false. A chanod_no or land_no that is not digits is 400 key_not_a_chanod. A chanod_no or land_no without a province is 400 province_required. An empty chanod account retries the same digits as land_no once. 404 no_assessed_row is an empty Treasury body or a no-hit message after that retry. The 404 body echoes prov_code, amphur_code, chanod_no, land_no, and district_name with price_invented false. A Treasury body with success false and a fault message is 502. A body that carries EVAPRICE is the assessed account. 0 outcome units.",
       "inputSchema": {
         "additionalProperties": true,
         "properties": {
@@ -2551,16 +3013,34 @@
           "chanod_no": {
             "type": "string"
           },
+          "chanote_no": {
+            "type": "string"
+          },
           "condo_id": {
             "type": "string"
           },
           "condo_name": {
             "type": "string"
           },
+          "deed_no": {
+            "type": "string"
+          },
+          "deed_number": {
+            "type": "string"
+          },
+          "district_name": {
+            "type": "string"
+          },
           "land_no": {
             "type": "string"
           },
           "prov_code": {
+            "type": "string"
+          },
+          "province": {
+            "type": "string"
+          },
+          "province_name": {
             "type": "string"
           },
           "rawang": {
@@ -2584,18 +3064,305 @@
         "destructiveHint": false,
         "idempotentHint": true,
         "openWorldHint": false,
+        "readOnlyHint": true,
+        "title": "Thailand plot reading"
+      },
+      "description": "Thai plot file. GET /api/v10/kaswari/th-landsmaps/plot-reading. Query keys lat and lng. Rice, durian, and oil palm scores move with LDD drainage, GISTDA flood years, land use, annual rain, slope, and a named irrigation project. Office of Agricultural Economics yield is kilograms per rai when that province row exists. Price and cost stay absent. A missing GISTDA key is gistda_annual_extents_key_absent. 0 outcome units.",
+      "inputSchema": {
+        "additionalProperties": true,
+        "properties": {
+          "lat": {
+            "type": "number"
+          },
+          "lng": {
+            "type": "number"
+          }
+        },
+        "required": [
+          "lat",
+          "lng"
+        ],
+        "type": "object"
+      },
+      "name": "kaswari_th_plot_reading",
+      "title": "Thailand plot reading"
+    },
+    {
+      "annotations": {
+        "destructiveHint": false,
+        "idempotentHint": true,
+        "openWorldHint": false,
         "readOnlyHint": false,
         "title": "Thailand ag land sheet"
       },
-      "description": "Thai ag-land sheet. POST /api/v10/kaswari/th-landsmaps/ag-land-sheet. Body fields match AgLandSheetInput and all have defaults. Not a loan and not an appraisal. 0 outcome units.",
+      "description": "Thai ag-land sheet. POST /api/v10/kaswari/th-landsmaps/ag-land-sheet. Body is flat AgLandSheetInput, or the same keys inside land. deed_label admits chanote in any ASCII case. A digit deed_label is a chanod number, not a deed class. Thai digits fold to ASCII. district_name with province_name fills plot_file from the landsmaps fabric. plot_file.place_sources is the pin file when lat/lng is the caller point, and the district file when the point is the fabric centroid. plot_file.zone_id is the zone. plot_file.staples are that zone's crop ids. Flood, irrigation, kilograms, and baht on that file stay present false. plot_reading is the parcel file when lat/lng or the district centroid is inside Thailand. Treasury numbers the caller did not send are read from assessprice when the sheet chanod (chanod_no, or a digit deed_label) and a province are present. treasury_origin and deed.chanod_status are then treasury_assessprice. Caller numbers stay treasury_origin caller and chanod_status caller. A miss leaves the numbers absent and chanod_status not_fetched_on_this_sheet. Not a loan and not an appraisal. 0 outcome units.",
+      "inputSchema": {
+        "additionalProperties": true,
+        "properties": {
+          "area_rai": {
+            "type": "number"
+          },
+          "area_risk_gate_admitted": {
+            "type": "boolean"
+          },
+          "asking_price_thb": {
+            "type": "number"
+          },
+          "chanod_no": {
+            "type": "string"
+          },
+          "chor2_condo": {
+            "type": "boolean"
+          },
+          "collateral_product": {
+            "type": "string"
+          },
+          "crop": {
+            "type": "string"
+          },
+          "deed_label": {
+            "type": "string"
+          },
+          "district_name": {
+            "type": "string"
+          },
+          "gist_hazard_present": {
+            "type": "boolean"
+          },
+          "land": {
+            "type": "object"
+          },
+          "landlocked": {
+            "type": "boolean"
+          },
+          "lat": {
+            "type": "number"
+          },
+          "lng": {
+            "type": "number"
+          },
+          "price_thb_per_tonne": {
+            "type": "number"
+          },
+          "province_code": {
+            "type": "string"
+          },
+          "province_name": {
+            "type": "string"
+          },
+          "reserved_forest_or_alro": {
+            "type": "boolean"
+          },
+          "treasury_parcel_total_baht": {
+            "type": "number"
+          },
+          "treasury_unit_baht_per_sq_wah": {
+            "type": "number"
+          }
+        },
+        "required": [],
+        "type": "object"
+      },
+      "name": "kaswari_th_ag_land_sheet",
+      "title": "Thailand ag land sheet"
+    },
+    {
+      "annotations": {
+        "destructiveHint": false,
+        "idempotentHint": true,
+        "openWorldHint": false,
+        "readOnlyHint": true,
+        "title": "China plot reading"
+      },
+      "description": "China plot file. GET /api/v10/kaswari/cn-lands/plot-reading. Query keys lat and lng. SoilGrids clay, sand, and pH, and the 2023 Open-Meteo rain, elevation, slope, and frost-day count, move the strategy weight when the sample is present. Kilograms per mu and yuan stay absent. Flood years and a named irrigation project stay absent unless the caller supplied a year count. The 自然资源部 real-estate register is not read. The MNR land-use layer is not read. 0 outcome units.",
+      "inputSchema": {
+        "additionalProperties": true,
+        "properties": {
+          "flood": {
+            "type": "string"
+          },
+          "land_use": {
+            "type": "string"
+          },
+          "lat": {
+            "type": "number"
+          },
+          "lng": {
+            "type": "number"
+          },
+          "province_name": {
+            "type": "string"
+          },
+          "rainfall_mm": {
+            "type": "number"
+          },
+          "soil": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "lat",
+          "lng"
+        ],
+        "type": "object"
+      },
+      "name": "kaswari_cn_plot_reading",
+      "title": "China plot reading"
+    },
+    {
+      "annotations": {
+        "destructiveHint": false,
+        "idempotentHint": true,
+        "openWorldHint": false,
+        "readOnlyHint": false,
+        "title": "China ag land sheet"
+      },
+      "description": "China ag-land sheet. POST /api/v10/kaswari/cn-lands/ag-land-sheet. Body is flat, or the same keys inside land. 土地承包经营权 and 土地经营权 are farmland use rights. 宅基地使用权 and 国有建设用地使用权 stop as not_contracted_farmland. 集体土地所有权 stops as ownership_is_the_collective. A 28-digit 不动产单元号 is an identifier. The 自然资源部 real-estate register is not read, so a well-formed unit returns with the price absent. A non-empty unit key that is not 28 digits is 400 key_not_a_unit_code. chanote, chanod, Nor Sor 4 Jor, and NS4 are right_label_unread. 0 outcome units.",
+      "inputSchema": {
+        "additionalProperties": true,
+        "properties": {
+          "area_mu": {
+            "type": "number"
+          },
+          "benchmark": {
+            "type": "number"
+          },
+          "budongchan_unit": {
+            "type": "string"
+          },
+          "deed_label": {
+            "type": "string"
+          },
+          "flood": {
+            "type": "string"
+          },
+          "land": {
+            "type": "object"
+          },
+          "land_use": {
+            "type": "string"
+          },
+          "lat": {
+            "type": "number"
+          },
+          "lng": {
+            "type": "number"
+          },
+          "province_name": {
+            "type": "string"
+          },
+          "rainfall_mm": {
+            "type": "number"
+          },
+          "right_label": {
+            "type": "string"
+          },
+          "soil": {
+            "type": "string"
+          },
+          "unit_code": {
+            "type": "string"
+          }
+        },
+        "required": [],
+        "type": "object"
+      },
+      "name": "kaswari_cn_ag_land_sheet",
+      "title": "China ag land sheet"
+    },
+    {
+      "annotations": {
+        "destructiveHint": false,
+        "idempotentHint": true,
+        "openWorldHint": false,
+        "readOnlyHint": true,
+        "title": "Global ag-risk sources"
+      },
+      "description": "Global ag-risk API catalog. GET /api/v10/kaswari/th-landsmaps/global-ag-risk-sources. The catalog is every key in the public layer file. Offered APIs are service_enabled. key_enabled is false on this catalog. A key opens one API at GET /api/v10/kaswari/th-landsmaps/global-ag-risk-sources/{id} when the key carries ag-risk:{id}, ag-risk:*, *, or kaswari:*. Earthquakes use the USGS 2.5-day global summary at https://earthquake.usgs.gov/earthquakes/feed/v1.0/summary/2.5_day.geojson, cap 50, fields id, mag, lat, lng, place. FIRMS uses https://firms.modaps.eosdis.nasa.gov/data/active_fire/noaa-20-viirs-c2/csv/J1_VIIRS_C2_Global_24h.csv, top 5000 by frp. food_security.questions holds 30 levels. Level n has factor_log10 6*n. The catalog count is unmeasured because the catalog carries no body. A caller body is parsed by interpret. The parsed count is the row count. A star key still receives api_not_enabled for military, cameras, scanners, malware, frontlines, and Ukraine alerts. fetched stays false. 0 outcome units.",
       "inputSchema": {
         "additionalProperties": true,
         "properties": {},
         "required": [],
         "type": "object"
       },
-      "name": "kaswari_th_ag_land_sheet",
-      "title": "Thailand ag land sheet"
+      "name": "kaswari_global_ag_risk_sources",
+      "title": "Global ag-risk sources"
+    },
+    {
+      "annotations": {
+        "destructiveHint": false,
+        "idempotentHint": true,
+        "openWorldHint": false,
+        "readOnlyHint": true,
+        "title": "One global ag-risk API"
+      },
+      "description": "One global ag-risk API for this key. GET /api/v10/kaswari/th-landsmaps/global-ag-risk-sources/{id}. id is the API id. Requires Bearer kk_live_ or kk_test_. Scope ag-risk:{id}, ag-risk:*, *, or kaswari:*. 403 insufficient_scope when the API is offered and missing on the key. 403 api_not_enabled when the API is not offered. realization.fetched stays false. realization does not carry a body. fetched stays false. 0 outcome units.",
+      "inputSchema": {
+        "additionalProperties": true,
+        "properties": {
+          "id": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "id"
+        ],
+        "type": "object"
+      },
+      "name": "kaswari_global_ag_risk_source",
+      "title": "One global ag-risk API"
+    },
+    {
+      "annotations": {
+        "destructiveHint": false,
+        "idempotentHint": true,
+        "openWorldHint": false,
+        "readOnlyHint": true,
+        "title": "Place source file"
+      },
+      "description": "Pin, listing slug, boundary, or province source file. GET /api/v10/kaswari/th-landsmaps/place-source-file. Query keys lat, lng, province_name, district_name, listing_slug, chanod_no, west, south, east, north, iso. A complete box is scope boundary. A caller lat/lng on that box stays the pin. A box without a pin uses the centroid. Without a box, lat/lng is a pin. A listing_slug without a box or a pin is a listing, including when a province name is set. A province name alone is a province. Every public atlas feed is a row. Inside the Thailand reference box the status is national_feed. Outside that box the status is not_applicable. Catalog layers that are not a public feed stay catalog_ledger, native_empty, native_scenario, or external_host. Flood years, the irrigation project, and kilograms per rai are fields on GET /api/v10/kaswari/th-landsmaps/plot-reading. This file points at that route and does not copy a year or a kilogram. Cameras stay rights_withheld. Military aircraft stay excluded. An isochrone row without a pin is needs_pin. Insurance address check, climate directory, Treasury assessed capital, geocode, reverse, and admin-areas reverse are native reads. A chanod_no of digits is appended to the Treasury read. 0 outcome units.",
+      "inputSchema": {
+        "additionalProperties": true,
+        "properties": {
+          "chanod_no": {
+            "type": "string"
+          },
+          "district_name": {
+            "type": "string"
+          },
+          "east": {
+            "type": "number"
+          },
+          "iso": {
+            "type": "string"
+          },
+          "lat": {
+            "type": "number"
+          },
+          "listing_slug": {
+            "type": "string"
+          },
+          "lng": {
+            "type": "number"
+          },
+          "north": {
+            "type": "number"
+          },
+          "province_name": {
+            "type": "string"
+          },
+          "south": {
+            "type": "number"
+          },
+          "west": {
+            "type": "number"
+          }
+        },
+        "required": [],
+        "type": "object"
+      },
+      "name": "kaswari_place_source_file",
+      "title": "Place source file"
     },
     {
       "annotations": {
@@ -2608,7 +3375,14 @@
       "description": "Published Thai land-lender workflows. POST /api/v10/kaswari/th-landsmaps/lender-workflows. Body is LenderWorkflowRequest. Not an offer. 0 outcome units.",
       "inputSchema": {
         "additionalProperties": true,
-        "properties": {},
+        "properties": {
+          "borrower": {
+            "type": "object"
+          },
+          "land": {
+            "type": "object"
+          }
+        },
         "required": [],
         "type": "object"
       },
@@ -2650,6 +3424,101 @@
       },
       "name": "kaswari_id_eligibility_protocol",
       "title": "Indonesia plot eligibility protocol"
+    },
+    {
+      "annotations": {
+        "destructiveHint": false,
+        "idempotentHint": true,
+        "openWorldHint": false,
+        "readOnlyHint": true,
+        "title": "Indonesia plot reading"
+      },
+      "description": "Indonesia plot file. GET /api/v10/kaswari/id-plot/plot-reading. Query keys lat, lng, land_use, flood, soil. A cited SPBN class, kawasan lindung, taman nasional, InaRISK flood_10yr true, DEMNAS elevation above 900 m, and DEMNAS slope above 15 percent move the scores. An uncited land-cover label is not kebun. Kilograms and rupiah stay absent. BPN is not read. NJOP stays absent. Soil does not move the score. 0 outcome units.",
+      "inputSchema": {
+        "additionalProperties": true,
+        "properties": {
+          "flood": {
+            "type": "string"
+          },
+          "land_use": {
+            "type": "string"
+          },
+          "lat": {
+            "type": "number"
+          },
+          "lng": {
+            "type": "number"
+          },
+          "soil": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "lat",
+          "lng"
+        ],
+        "type": "object"
+      },
+      "name": "kaswari_id_plot_reading",
+      "title": "Indonesia plot reading"
+    },
+    {
+      "annotations": {
+        "destructiveHint": false,
+        "idempotentHint": true,
+        "openWorldHint": false,
+        "readOnlyHint": false,
+        "title": "Indonesia ag land sheet"
+      },
+      "description": "Indonesia ag-land sheet. POST /api/v10/kaswari/id-plot/ag-land-sheet. Body is flat IdAgLandSheetInput, or the same keys inside land. deed_label uses bpn_client TenureClass. SHM and HGU admit as cultivation_certificate. HGB, Hak Pakai, and HMSRS are not_a_cultivation_certificate. Girik, Letter C, and Hak Adat stop as requires_upgrade_before_transfer. A Nomor Identifikasi Bidang is nib_is_not_a_class. An unmatched label is deed_label_not_a_class. BPN status is not_fetched_on_this_sheet. NJOP stays absent unless the caller sent it. is_market_value stays false. Not an appraisal. A lat/lng inside Indonesia attaches the plot file. 0 outcome units.",
+      "inputSchema": {
+        "additionalProperties": true,
+        "properties": {
+          "deed_label": {
+            "type": "string"
+          },
+          "flood": {
+            "type": "string"
+          },
+          "kabupaten_name": {
+            "type": "string"
+          },
+          "kecamatan_name": {
+            "type": "string"
+          },
+          "land": {
+            "type": "object"
+          },
+          "land_use": {
+            "type": "string"
+          },
+          "lat": {
+            "type": "number"
+          },
+          "lng": {
+            "type": "number"
+          },
+          "luas_sqm": {
+            "type": "number"
+          },
+          "nib": {
+            "type": "string"
+          },
+          "njop": {
+            "type": "number"
+          },
+          "province_name": {
+            "type": "string"
+          },
+          "soil": {
+            "type": "string"
+          }
+        },
+        "required": [],
+        "type": "object"
+      },
+      "name": "kaswari_id_ag_land_sheet",
+      "title": "Indonesia ag land sheet"
     },
     {
       "annotations": {
@@ -2808,6 +3677,30 @@
         "idempotentHint": true,
         "openWorldHint": false,
         "readOnlyHint": true,
+        "title": "Listing site context"
+      },
+      "description": "Listing site context. GET /api/v10/kaswari/listing/{listing_slug}/terrarium/site-context. The parcel ring is copied from the listing file. OpenStreetMap buildings, roads, and water stay role context. not_cadastral_substitute stays true on those features. A missing Overpass body returns the parcel ring and context_status upstream_absent. The packed terrarium document is not this route. 0 outcome units.",
+      "inputSchema": {
+        "additionalProperties": true,
+        "properties": {
+          "listing_slug": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "listing_slug"
+        ],
+        "type": "object"
+      },
+      "name": "kaswari_listing_site_context",
+      "title": "Listing site context"
+    },
+    {
+      "annotations": {
+        "destructiveHint": false,
+        "idempotentHint": true,
+        "openWorldHint": false,
+        "readOnlyHint": true,
         "title": "Japan succession decision"
       },
       "description": "Japan succession decision. POST /api/v10/kaswari/jp-succession/programs/{id}/evaluate. id is the program id and is copied to program_id. organization_id is dropped. The call computes and does not persist. REST with organization_id still writes. 0 outcome units.",
@@ -2858,7 +3751,7 @@
         "readOnlyHint": true,
         "title": "ISIC workflow catalog"
       },
-      "description": "ISIC Rev. 5 section grades and the Kaswari sequences that already exist. GET /api/v10/kaswari/public/workflow-catalog. Reads the vendored structure. Does not call the other tools and does not persist. 0 outcome units.",
+      "description": "ISIC Rev. 5 section grades and the Kaswari sequences that already exist. GET /api/v10/kaswari/public/workflow-catalog. The MCP call returns that catalog in process from the vendored structure. Does not call the other tools and does not persist. 0 outcome units.",
       "inputSchema": {
         "additionalProperties": true,
         "properties": {},
@@ -2867,6 +3760,256 @@
       },
       "name": "kaswari_workflow_catalog",
       "title": "ISIC workflow catalog"
+    },
+    {
+      "annotations": {
+        "destructiveHint": false,
+        "idempotentHint": true,
+        "openWorldHint": false,
+        "readOnlyHint": true,
+        "title": "Mapscale solution workflows"
+      },
+      "description": "Twenty-one Mapscale solution URLs. match_grade is read_path when matched_path is one of that page's reads, not_the_read when the scroll names a different file, sentence_only when no file is named. places_named false. whole_sentence false. full_solutions_parity false. page_cloned false. Kaswari does not serve the origin HTML. farm_land_edge is the five plots on farm-land.html: ten levels, width 100^(ordinal-1), closed false while measurement cells stay under that width. farm-land.html stays outside the 21 solutions. mapscale_solutions is 25 levels and cardinality 1500^level. Level 24 has 77 digits. kaswari_workflows is 30 levels and cardinality 1000000^level. Level 29 has 175 digits. same_data serves that one handler document at every level of an axis that contains the level. invented_rows stays 0. Not a quote. GET /api/v10/kaswari/public/mapscale-solution-workflows. The MCP call returns that document in process. 0 outcome units.",
+      "inputSchema": {
+        "additionalProperties": true,
+        "properties": {},
+        "required": [],
+        "type": "object"
+      },
+      "name": "kaswari_mapscale_solution_workflows",
+      "title": "Mapscale solution workflows"
+    },
+    {
+      "annotations": {
+        "destructiveHint": false,
+        "idempotentHint": true,
+        "openWorldHint": false,
+        "readOnlyHint": true,
+        "title": "Mapscale solution question"
+      },
+      "description": "One question on two axes. mapscale_solutions is level 0 through 24. Cardinality is 1500^level as a decimal string. Level 24 has 77 digits. kaswari_workflows is level 0 through 29. Cardinality is 1000000^level as a decimal string. Level 29 has 175 digits. same_data serves that one handler document at every level of an axis that contains the level. A level outside an axis is level_out_of_range on that axis. A sequence or ISIC code keeps one path set at every level. invented_rows stays 0. A level outside 0 through 29 is level_out_of_range. slug farm-land is unknown_slug. The five farm-land.html plots are farm_land_edge on the workflows document. places_named false. whole_sentence false. full_solutions_parity false. The file catalog is not each answer. Not a quote. Optional slug, subject, question, q, and level. GET /api/v10/kaswari/public/mapscale-solution-workflows/question. The Rust MCP returns that document in process. The stdio server forwards the same GET. 0 outcome units.",
+      "inputSchema": {
+        "additionalProperties": true,
+        "properties": {
+          "level": {
+            "type": "number"
+          },
+          "q": {
+            "type": "string"
+          },
+          "question": {
+            "type": "string"
+          },
+          "slug": {
+            "type": "string"
+          },
+          "subject": {
+            "type": "string"
+          }
+        },
+        "required": [],
+        "type": "object"
+      },
+      "name": "kaswari_mapscale_solution_question",
+      "title": "Mapscale solution question"
+    },
+    {
+      "annotations": {
+        "destructiveHint": false,
+        "idempotentHint": true,
+        "openWorldHint": false,
+        "readOnlyHint": true,
+        "title": "Listing address check"
+      },
+      "description": "Listing address check. GET /api/v10/kaswari/climate-directory/insurance-address-check. Same step ids on every portal-matrix ISO except XX. Not a quote. The Rust MCP returns address_check_query in process. 0 outcome units.",
+      "inputSchema": {
+        "additionalProperties": true,
+        "properties": {},
+        "required": [],
+        "type": "object"
+      },
+      "name": "kaswari_insurance_address_check",
+      "title": "Listing address check"
+    },
+    {
+      "annotations": {
+        "destructiveHint": false,
+        "idempotentHint": true,
+        "openWorldHint": false,
+        "readOnlyHint": true,
+        "title": "Mapscale address parse"
+      },
+      "description": "One address line through the MapScale parser the solution pages name. GET /v1/address/parse. Empty q returns q required. One line per call. Batch POST /v1/address/parse/batch holds at most 50 lines. Not a place list. Not origin HTML. The Rust MCP returns parse_with_target in process. 0 outcome units.",
+      "inputSchema": {
+        "additionalProperties": true,
+        "properties": {},
+        "required": [],
+        "type": "object"
+      },
+      "name": "kaswari_mapscale_address_parse",
+      "title": "Mapscale address parse"
+    },
+    {
+      "annotations": {
+        "destructiveHint": false,
+        "idempotentHint": true,
+        "openWorldHint": false,
+        "readOnlyHint": true,
+        "title": "Mapscale route"
+      },
+      "description": "One route through the MapScale route handler. GET /v1/route. Empty coordinates returns coordinates required. One route document per call. alternatives is the string true or false. The MCP call forwards to that route. 0 outcome units.",
+      "inputSchema": {
+        "additionalProperties": true,
+        "properties": {},
+        "required": [],
+        "type": "object"
+      },
+      "name": "kaswari_mapscale_route",
+      "title": "Mapscale route"
+    },
+    {
+      "annotations": {
+        "destructiveHint": false,
+        "idempotentHint": true,
+        "openWorldHint": false,
+        "readOnlyHint": true,
+        "title": "Mapscale isochrone"
+      },
+      "description": "One isochrone through the MapScale isochrone handler. GET /v1/isochrone. Empty point returns point required. Empty contours returns contours required. One isochrone document per call. The MCP call forwards to that route. 0 outcome units.",
+      "inputSchema": {
+        "additionalProperties": true,
+        "properties": {},
+        "required": [],
+        "type": "object"
+      },
+      "name": "kaswari_mapscale_isochrone",
+      "title": "Mapscale isochrone"
+    },
+    {
+      "annotations": {
+        "destructiveHint": false,
+        "idempotentHint": true,
+        "openWorldHint": false,
+        "readOnlyHint": true,
+        "title": "Mapscale geocode"
+      },
+      "description": "Forward geocode. GET /v1/geocode. Empty q returns q required. limit is at most 50. Not a place list from a solution scroll. The MCP call forwards to that route. 0 outcome units.",
+      "inputSchema": {
+        "additionalProperties": true,
+        "properties": {},
+        "required": [],
+        "type": "object"
+      },
+      "name": "kaswari_mapscale_geocode",
+      "title": "Mapscale geocode"
+    },
+    {
+      "annotations": {
+        "destructiveHint": false,
+        "idempotentHint": true,
+        "openWorldHint": false,
+        "readOnlyHint": true,
+        "title": "Mapscale reverse"
+      },
+      "description": "Reverse geocode. GET /v1/reverse. point, lang, zoom, and vendor are optional. The handler accepts a call with no point. One reverse document per call. The MCP call forwards to that route. 0 outcome units.",
+      "inputSchema": {
+        "additionalProperties": true,
+        "properties": {},
+        "required": [],
+        "type": "object"
+      },
+      "name": "kaswari_mapscale_reverse",
+      "title": "Mapscale reverse"
+    },
+    {
+      "annotations": {
+        "destructiveHint": false,
+        "idempotentHint": true,
+        "openWorldHint": false,
+        "readOnlyHint": true,
+        "title": "Mapscale OpenAPI"
+      },
+      "description": "MapScale OpenAPI document. GET /api/v10/mapscale/openapi.json. The same bytes the MapScale route serves. 0 outcome units.",
+      "inputSchema": {
+        "additionalProperties": true,
+        "properties": {},
+        "required": [],
+        "type": "object"
+      },
+      "name": "kaswari_mapscale_openapi",
+      "title": "Mapscale OpenAPI"
+    },
+    {
+      "annotations": {
+        "destructiveHint": false,
+        "idempotentHint": true,
+        "openWorldHint": false,
+        "readOnlyHint": true,
+        "title": "Mapscale address schemas"
+      },
+      "description": "Address schema document. GET /v1/address/schemas. The same document the portal surface returns. The Rust MCP returns schemas_json in process. 0 outcome units.",
+      "inputSchema": {
+        "additionalProperties": true,
+        "properties": {},
+        "required": [],
+        "type": "object"
+      },
+      "name": "kaswari_mapscale_address_schemas",
+      "title": "Mapscale address schemas"
+    },
+    {
+      "annotations": {
+        "destructiveHint": false,
+        "idempotentHint": true,
+        "openWorldHint": false,
+        "readOnlyHint": true,
+        "title": "Mapscale portal surface"
+      },
+      "description": "Portal surface document. GET /api/v10/mapscale/portal-surface. The same document address schemas returns. The Rust MCP returns coverage_json in process. 0 outcome units.",
+      "inputSchema": {
+        "additionalProperties": true,
+        "properties": {},
+        "required": [],
+        "type": "object"
+      },
+      "name": "kaswari_mapscale_portal_surface",
+      "title": "Mapscale portal surface"
+    },
+    {
+      "annotations": {
+        "destructiveHint": false,
+        "idempotentHint": true,
+        "openWorldHint": false,
+        "readOnlyHint": true,
+        "title": "Mapscale coverage"
+      },
+      "description": "Coverage matrix. GET /api/v10/mapscale/coverage. The Rust MCP returns coverage_matrix in process. isError is true when strict is set and gap_pct is not 0. The body stays in the result. 0 outcome units.",
+      "inputSchema": {
+        "additionalProperties": true,
+        "properties": {},
+        "required": [],
+        "type": "object"
+      },
+      "name": "kaswari_mapscale_coverage",
+      "title": "Mapscale coverage"
+    },
+    {
+      "annotations": {
+        "destructiveHint": false,
+        "idempotentHint": true,
+        "openWorldHint": false,
+        "readOnlyHint": true,
+        "title": "Mapscale admin reverse"
+      },
+      "description": "Admin-area reverse. GET /v1/admin-areas/reverse. point and lang are optional. The MCP call forwards to that route. 0 outcome units.",
+      "inputSchema": {
+        "additionalProperties": true,
+        "properties": {},
+        "required": [],
+        "type": "object"
+      },
+      "name": "kaswari_mapscale_admin_reverse",
+      "title": "Mapscale admin reverse"
     },
     {
       "annotations": {
@@ -2951,6 +4094,190 @@
         "idempotentHint": true,
         "openWorldHint": false,
         "readOnlyHint": false,
+        "title": "Singapore capital turn"
+      },
+      "description": "Singapore capital desk turn. POST /api/v10/kaswari/sg-capital-desk/turn. sentence is the turn text. Purchase stays false. Not an offer. 0 outcome units.",
+      "inputSchema": {
+        "additionalProperties": true,
+        "properties": {
+          "sentence": {
+            "type": "string"
+          }
+        },
+        "required": [],
+        "type": "object"
+      },
+      "name": "kaswari_sg_capital_turn",
+      "title": "Singapore capital turn"
+    },
+    {
+      "annotations": {
+        "destructiveHint": false,
+        "idempotentHint": true,
+        "openWorldHint": false,
+        "readOnlyHint": true,
+        "title": "Enterprise meeting file"
+      },
+      "description": "Enterprise meeting file. GET /api/v10/kaswari/marketplace/enterprise-meeting. An empty surface reads the index. 0 outcome units.",
+      "inputSchema": {
+        "additionalProperties": true,
+        "properties": {
+          "country": {
+            "type": "string"
+          },
+          "decision_key": {
+            "type": "string"
+          },
+          "id": {
+            "type": "string"
+          },
+          "listing_slug": {
+            "type": "string"
+          },
+          "sentence": {
+            "type": "string"
+          },
+          "step": {
+            "type": "string"
+          },
+          "surface": {
+            "type": "string"
+          }
+        },
+        "required": [],
+        "type": "object"
+      },
+      "name": "kaswari_enterprise_meeting",
+      "title": "Enterprise meeting file"
+    },
+    {
+      "annotations": {
+        "destructiveHint": false,
+        "idempotentHint": true,
+        "openWorldHint": false,
+        "readOnlyHint": true,
+        "title": "Enterprise meeting page"
+      },
+      "description": "One enterprise meeting page. GET /api/v10/kaswari/marketplace/enterprise-meeting/{id}. id is the page id. 0 outcome units.",
+      "inputSchema": {
+        "additionalProperties": true,
+        "properties": {
+          "country": {
+            "type": "string"
+          },
+          "decision_key": {
+            "type": "string"
+          },
+          "id": {
+            "type": "string"
+          },
+          "listing_slug": {
+            "type": "string"
+          },
+          "sentence": {
+            "type": "string"
+          },
+          "step": {
+            "type": "string"
+          },
+          "surface": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "id"
+        ],
+        "type": "object"
+      },
+      "name": "kaswari_enterprise_meeting_page",
+      "title": "Enterprise meeting page"
+    },
+    {
+      "annotations": {
+        "destructiveHint": false,
+        "idempotentHint": true,
+        "openWorldHint": false,
+        "readOnlyHint": true,
+        "title": "Enterprise meeting room"
+      },
+      "description": "Enterprise meeting room. GET /api/v10/kaswari/marketplace/meeting-room. An empty surface reads the index. 0 outcome units.",
+      "inputSchema": {
+        "additionalProperties": true,
+        "properties": {
+          "country": {
+            "type": "string"
+          },
+          "decision_key": {
+            "type": "string"
+          },
+          "id": {
+            "type": "string"
+          },
+          "listing_slug": {
+            "type": "string"
+          },
+          "sentence": {
+            "type": "string"
+          },
+          "step": {
+            "type": "string"
+          },
+          "surface": {
+            "type": "string"
+          }
+        },
+        "required": [],
+        "type": "object"
+      },
+      "name": "kaswari_enterprise_meeting_room",
+      "title": "Enterprise meeting room"
+    },
+    {
+      "annotations": {
+        "destructiveHint": false,
+        "idempotentHint": true,
+        "openWorldHint": false,
+        "readOnlyHint": true,
+        "title": "India agroforestry file"
+      },
+      "description": "India agroforestry meeting file. GET /api/v10/kaswari/listing-underwriting/india-agroforestry. 0 outcome units.",
+      "inputSchema": {
+        "additionalProperties": true,
+        "properties": {
+          "country": {
+            "type": "string"
+          },
+          "decision_key": {
+            "type": "string"
+          },
+          "id": {
+            "type": "string"
+          },
+          "listing_slug": {
+            "type": "string"
+          },
+          "sentence": {
+            "type": "string"
+          },
+          "step": {
+            "type": "string"
+          },
+          "surface": {
+            "type": "string"
+          }
+        },
+        "required": [],
+        "type": "object"
+      },
+      "name": "kaswari_enterprise_india_agroforestry",
+      "title": "India agroforestry file"
+    },
+    {
+      "annotations": {
+        "destructiveHint": false,
+        "idempotentHint": true,
+        "openWorldHint": false,
+        "readOnlyHint": false,
         "title": "Crop formation job"
       },
       "description": "Any crop the caller names. POST /api/v10/research/crop-formation/job. Returns the live Grow, APSIM, ORYZA, and DSSAT record plus the typed circadian.kaswari_crop_profiles row. confirm true inserts that row when the slug is absent and does not write ui_metadata. The same user and crop repeat. A different crop is a different job. A prompt rides on the job and is not the profile key. subprocess_apsim and io_equivalent stay false. 0 outcome units.",
@@ -3013,11 +4340,20 @@
         "readOnlyHint": true,
         "title": "What can I grow"
       },
-      "description": "Zone plus the full ranked crop vector. Pass lat and lng, or address for a Google Maps pin (I live at …). Not a plot-level estimator. truncated is false. yield_tier is a catalogue score, not a measured yield and not CSIRO APSIM. Pass elevation_m or the coconut and coffee altitude lines stay unchecked. soil, flood, and land_use do not move the score. 146 is the registry floor, not how many crops fit the pin. A missed address invents no pin.",
+      "description": "Zone plus the full ranked crop vector. Pass lat and lng, address, or province_name plus district_name. A named district uses the published district centroid. crops is the printed rank. When plot_reading is present, crops is plot_reading.crops. climate_catalogue keeps the zone vector. yield_tier on climate_catalogue is a catalogue score, not the Thailand rank, not the Australia rank, not a measured yield, and not CSIRO APSIM. Soil, flood, land use, annual rain, slope, and a named irrigation project move the Thailand plot file. They do not move climate_catalogue. On the South Africa plot file, iSDA clay, sand, and pH plus the 2023 Open-Meteo rain, elevation, slope, and frost-day count move the score. Flood years and a named irrigation project are not on that file. Kilograms and rand stay absent. The Deeds Office is not read. truncated is false. 146 is the registry floor, not how many crops fit the pin. A missed address invents no pin. A private-island place is kaswari_private_island_file. This crop vector is not that file. An Australian pin's printed rank is plot_reading from the named district, the ASRIS order, and the Open-Meteo 2023 rain total. Yield tonnes stay null. Flood years stay absent unless the caller supplied them. A prefecture_name, or a province_name with an empty district, resolves a Japan prefecture bbox center. crops is plot_reading.crops. The prefecture order, 田, 畑, 山林, soil, and flood move that file. They do not move climate_catalogue. Kilograms stay absent. Yen stays absent. 農林水産省. A lat/lng inside Indonesia attaches kaswari.id_plot_reading.v1 when the Japan pin is absent. When that file's crops are nonempty, crops[] is plot_reading.crops. A cited SPBN class, kawasan lindung, taman nasional, InaRISK flood_10yr true, DEMNAS elevation above 900 m, and DEMNAS slope above 15 percent move that file. They do not move climate_catalogue. An uncited land-cover label is not kebun. Kilograms and rupiah stay absent. BPN is not read. NJOP stays absent. A lat/lng whose nearest provincial seat is inside China attaches kaswari.cn_plot_reading.v1 and replaces crops[] with plot_reading.crops. The provincial belt, SoilGrids clay, sand, and pH, and the Open-Meteo 2023 rain, frost-day count, elevation, and slope move that file. They do not move climate_catalogue. A counted flood of five years or more moves that file. Kilograms per mu stay absent. Yuan stays absent. The 自然资源部 register is not read. The MNR land-use layer is not read. A lat/lng inside a United States or territory reference extent attaches kaswari.us_plot_reading.v1. SSURGO drainage, clay, sand, and pH, the Open-Meteo 2023 rain total, elevation, and slope, and a parsed FEMA NFHL zone move that file. A missing row stays absent. NASS kilograms and dollars stay absent. The assessor is not read. The recorder is not read.",
       "inputSchema": {
         "additionalProperties": false,
         "properties": {
           "address": {
+            "type": "string"
+          },
+          "district_name": {
+            "type": "string"
+          },
+          "flood": {
+            "type": "string"
+          },
+          "land_use": {
             "type": "string"
           },
           "lat": {
@@ -3025,12 +4361,66 @@
           },
           "lng": {
             "type": "number"
+          },
+          "prefecture_name": {
+            "type": "string"
+          },
+          "province_name": {
+            "type": "string"
+          },
+          "soil": {
+            "type": "string"
           }
         },
         "type": "object"
       },
       "name": "kaswari_what_can_i_grow",
       "title": "What can I grow"
+    },
+    {
+      "annotations": {
+        "destructiveHint": false,
+        "idempotentHint": true,
+        "openWorldHint": false,
+        "readOnlyHint": true,
+        "title": "Private island file"
+      },
+      "description": "One named private-island place. Belize, Maldives, Fiji, and the other island clusters. Martha's Vineyard is the Vineyard office, not Maldives. The file is the tenure hypothesis and the fatal-constraint screen. A climate crop list is not this file. Listing counts are not inventory. Text is not a title.",
+      "inputSchema": {
+        "additionalProperties": true,
+        "properties": {
+          "area_ha": {
+            "type": "number"
+          },
+          "availability": {
+            "type": "string"
+          },
+          "country": {
+            "type": "string"
+          },
+          "island": {
+            "type": "object"
+          },
+          "lat": {
+            "type": "number"
+          },
+          "lng": {
+            "type": "number"
+          },
+          "ownership": {
+            "type": "string"
+          },
+          "place": {
+            "type": "string"
+          },
+          "question": {
+            "type": "string"
+          }
+        },
+        "type": "object"
+      },
+      "name": "kaswari_private_island_file",
+      "title": "Private island file"
     },
     {
       "annotations": {

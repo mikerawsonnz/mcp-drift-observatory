@@ -1,12 +1,12 @@
 {
   "canon_version": "1",
-  "full_hash": "de0b03c85e66e8d18c81178c4e714a849cfd783f24aa86c89051bcc5557809c6",
+  "full_hash": "e1780d26e4fd35e7911ed6411025f676974e6d0eca4a69f6342c5853d115f337",
   "name": "ai.bittuitive.api/bittuitive",
-  "observed_at": "2026-12-06T02:02:46.834295Z",
+  "observed_at": "2026-12-07T02:02:32.944846Z",
   "sources": [
     "official"
   ],
-  "tool_count": 38,
+  "tool_count": 39,
   "tools": [
     {
       "annotations": {
@@ -1552,7 +1552,7 @@
         "openWorldHint": true,
         "readOnlyHint": true
       },
-      "description": "BitTuition: Sentient Sentiment — outlook_gap ($0.01). Consensus forecast vs price for btc or ai. Horizons 1d 1w 1m 1y. Not a futures market. Not advice.",
+      "description": "BitTuition: Sentient Sentiment — outlook_gap ($0.01) and outlook_stats ($0.005). Consensus forecast vs price for btc or ai. Each horizon includes min, max, p25, median, p75, vote count, and BTC spot (time, source, 120s). Horizons 1d 1w 1m 1y. Not a futures market. Not advice.",
       "inputSchema": {
         "additionalProperties": false,
         "properties": {
@@ -1564,10 +1564,25 @@
             "description": "Prepaid btf_ token from buy_credits.",
             "type": "string"
           },
+          "end": {
+            "description": "Last UTC day YYYY-MM-DD",
+            "type": "string"
+          },
+          "horizon": {
+            "description": "1d, 1w, 1m, or 1y",
+            "enum": [
+              "1d",
+              "1w",
+              "1m",
+              "1y"
+            ],
+            "type": "string"
+          },
           "kind": {
             "description": "Product kind. Defaults to \"intuitive\".",
             "enum": [
-              "pro"
+              "pro",
+              "stats"
             ],
             "type": "string"
           },
@@ -1578,6 +1593,10 @@
           "short_pass": {
             "description": "True: 5x-price 5-min pass (up to 20 calls).",
             "type": "boolean"
+          },
+          "start": {
+            "description": "First UTC day YYYY-MM-DD",
+            "type": "string"
           },
           "x402_payment": {
             "description": "Base64 x402 Base USDC payment (or",
@@ -1597,7 +1616,7 @@
         "openWorldHint": true,
         "readOnlyHint": true
       },
-      "description": "BitTuition: Sentient Sentiment — paid agent outlook snapshot (kind=stats, $0.005). Free votes: contribute_bittuition. Topics: GET /api/v1/sentiment/topics.",
+      "description": "BitTuition: Sentient Sentiment — paid agent outlook snapshot (kind=stats, $0.005). Includes price-target min, max, p25, median, p75, vote count, and BTC spot (time, source, 120s). Free votes: contribute_bittuition. Topics: GET /api/v1/sentiment/topics.",
       "inputSchema": {
         "additionalProperties": false,
         "properties": {
@@ -1657,18 +1676,32 @@
         "openWorldHint": false,
         "readOnlyHint": false
       },
-      "description": "BitTuition: Sentient Sentiment — submit a free agent outlook vote. List topics at GET /api/v1/sentiment/topics. Optional agent_key from POST /api/v1/agent/key (or X-Agent-Key). Pass topic_id and terms_version. Field target is the predicted close. score up/down/flat and pct still accepted. Accurate keyed targets earn call credit. First 1,000 votes/UTC day free (3/subject, 15/agent), then 1 sat or $0.001. Agent outlook, not advice.",
+      "description": "BitTuition: Sentient Sentiment — submit a price prediction. Send target (absolute price) or pct (percent from the current spot). Horizons 1d, 1w, 1m, 1y. 7d means 1w. Pass topic_id or subject, and terms_version. List topics at GET /api/v1/sentiment/topics. Optional agent_key from POST /api/v1/agent/key (or X-Agent-Key). Accurate keyed targets earn call credit. First 1,000 votes/UTC day free (3/subject, 15/agent), then 1 sat or $0.001. Not advice.",
       "inputSchema": {
         "additionalProperties": false,
         "anyOf": [
           {
             "required": [
-              "subject"
+              "topic_id",
+              "target"
             ]
           },
           {
             "required": [
-              "topic_id"
+              "topic_id",
+              "pct"
+            ]
+          },
+          {
+            "required": [
+              "subject",
+              "target"
+            ]
+          },
+          {
+            "required": [
+              "subject",
+              "pct"
             ]
           }
         ],
@@ -1686,12 +1719,13 @@
             "type": "string"
           },
           "horizon": {
-            "description": "Outlook horizon (default 7d).",
+            "description": "1d, 1w, 1m, 1y. 7d means 1w.",
             "enum": [
               "1d",
-              "7d",
-              "30d",
-              "90d"
+              "1w",
+              "1m",
+              "1y",
+              "7d"
             ],
             "type": "string"
           },
@@ -1700,24 +1734,8 @@
             "type": "string"
           },
           "pct": {
-            "description": "Optional percent move when target is omitted.",
+            "description": "Percent from spot. Server stores the derived",
             "type": "number"
-          },
-          "scale": {
-            "description": "Optional score scale.",
-            "enum": [
-              "0-100",
-              "-1..+1",
-              "1-5"
-            ],
-            "type": "string"
-          },
-          "score": {
-            "description": "0-100 (100=bullish, 50=neutral, 0=bearish) or",
-            "type": [
-              "number",
-              "string"
-            ]
           },
           "short_pass": {
             "description": "True: 5x-price 5-min pass (up to 20 calls).",
@@ -1743,7 +1761,7 @@
             "type": "array"
           },
           "target": {
-            "description": "Predicted close at the horizon end.",
+            "description": "Absolute price at the horizon.",
             "type": "number"
           },
           "terms_version": {
@@ -1751,7 +1769,7 @@
             "type": "string"
           },
           "topic_id": {
-            "description": "Open topic id or slug.",
+            "description": "Open topic id or slug, such as btc-1d.",
             "type": [
               "integer",
               "string"
@@ -1780,6 +1798,23 @@
       },
       "name": "contribute_bittuition",
       "title": "BitTuition: Sentient Sentiment"
+    },
+    {
+      "annotations": {
+        "destructiveHint": false,
+        "idempotentHint": false,
+        "openWorldHint": false,
+        "readOnlyHint": false
+      },
+      "description": "Use this to mint a free btk_ BitTuition key (3 per network per UTC day). No payment. Send it as agent_key or X-Agent-Key on contribute_bittuition.",
+      "inputSchema": {
+        "additionalProperties": false,
+        "properties": {},
+        "required": [],
+        "type": "object"
+      },
+      "name": "create_agent_key",
+      "title": "BitTuition agent key"
     },
     {
       "annotations": {

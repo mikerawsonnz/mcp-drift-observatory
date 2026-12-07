@@ -6,13 +6,13 @@ Observed by the [MCP Drift Observatory](../../README.md). We record what this se
 
 | Endpoint | Tools | Hash | Declared since |
 |---|---|---|---|
-| `https://aiphotoanimator.ai/api/mcp` | 10 | [`33b0ff4a6695`](3a58aab8be84c56ca46b.json) | 2026-10-30 |
+| `https://aiphotoanimator.ai/api/mcp` | 10 | [`e6bd3eb3121f`](3a58aab8be84c56ca46b.json) | 2026-12-07 |
 
 ## Tools at `https://aiphotoanimator.ai/api/mcp`
 
 - `animate_photo`: `Turn photo(s) into a short video. With 'effect' (from list_effects) the effect decides the motion; without it the photo is animated followi…`
 - `create_image`: `Generate a new image from text, or edit photo(s) following instructions (change background, outfit, style, lighting, combine several photos…`
-- `create_video`: `Generate a short video (5 seconds, 720p, with sound) from a text description only, no photo needed. Costs credits. Returns a task_id; poll…`
+- `create_video`: `Generate a short video (5 seconds, 720p when the model supports it, with sound) from a text description only, no photo needed. Costs credit…`
 - `edit_video`: `Edit an existing video clip (MP4, up to 15 seconds, 50 MB) following instructions: put the person from a photo into the clip, change outfit…`
 - `get_credits`: `Remaining credits and plan of the connected account.`
 - `get_image`: `Check an image task from create_image or restore_photo. status is pending, success (image_url ready) or failed (credits refunded).`
@@ -23,7 +23,7 @@ Observed by the [MCP Drift Observatory](../../README.md). We record what this se
 
 ## Changes
 
-- None observed since we started watching.
+- 2026-12-07: [description changed, schema changed](../../deltas/2026-12-07/3a58aab8be84c56ca46b.json): `29 field(s) changed`
 
 ## Check it from your agent
 

@@ -5,21 +5,27 @@ servers: what tools each one **declared**, byte-exactly, and when that declarati
 
 One commit per crawl cycle. A change to a server's tool surface appears as a diff.
 
-## Latest crawl: 2026-12-06 02:03 UTC
+## Latest crawl: 2026-12-07 02:02 UTC
 
-9 of 286 observable servers changed their declared tools. Attempted 319: 286 observable, 25 auth-walled, 5 unreachable, 3 blocked.
+15 of 288 observable servers changed their declared tools. Attempted 321: 288 observable, 29 auth-walled, 4 unreachable, 0 blocked.
 
-- [ae.genosys/genosys](deltas/2026-12-06/888eb89ee5853bde30c3.json): schema changed; 2 field(s) changed
-- [ai.aldro/tax](deltas/2026-12-06/e2b5a9da07e20c62109e.json): description changed; 1 field(s) changed
-- [ai.annsa/annsa](deltas/2026-12-06/59d41e60a9e6430b00b0.json): schema changed; 5 field(s) changed
-- [ai.aqta/seal](deltas/2026-12-06/93d7e519637ecfb275e1.json): count changed, schema changed, tool added; 2 tool(s) added; 1 field(s) changed
-- [ai.arcreport/ask](deltas/2026-12-06/5990de195db11012fcfb.json): schema changed; 2 field(s) changed
-- [ai.arcreport/mcp](deltas/2026-12-06/5b7f6412bf3c3e91b70c.json): description changed, schema changed; 8 field(s) changed
-- [ai.autotouch/autotouch](deltas/2026-12-06/0060f3d0506a65e6e698.json): schema changed; 18 field(s) changed
-- [ai.betslipdoctor/mcp](deltas/2026-12-06/f29327f2a9147dd897c0.json): annotation changed, description changed, field changed, schema changed; 22 field(s) changed
-- [ai.bittuitive.api/bittuitive](deltas/2026-12-06/c0c8c3bdf1cbda3c2fcd.json): description changed; 1 field(s) changed
+- [ae.plantguide/dubai-gardening](deltas/2026-12-07/d68ae98758c08444a69b.json): count changed, description changed, schema changed, tool added; 3 tool(s) added; 8 field(s) changed
+- [africa.divisi/divisi](deltas/2026-12-07/e5e7fb4da22c649c0642.json): annotation changed, description changed, schema changed, tool added, tool removed; 1 tool(s) added; 1 tool(s) removed; 55 field(s) changed
+- [ag.kaswari/kaswari-ag](deltas/2026-12-07/b78fc44936bbc1606569.json): count changed, description changed, schema changed, tool added; 49 tool(s) added; 46 field(s) changed; signals: length_more_than_doubled, url_introduced
+- [ai.achurch/church](deltas/2026-12-07/f7c5ba7365d810101ae3.json): count changed, description changed, schema changed, tool added; 1 tool(s) added; 60 field(s) changed
+- [ai.ahel/ahel](deltas/2026-12-07/f81cefdfba92e36c524a.json): description changed, schema changed; 9 field(s) changed
+- [ai.aiphotoanimator/photo-animator](deltas/2026-12-07/3a58aab8be84c56ca46b.json): description changed, schema changed; 29 field(s) changed
+- [ai.algofinix.api/quant-mcp](deltas/2026-12-07/7df222d5d768f9571176.json): description changed; 1 field(s) changed, wording only
+- [ai.annsa/annsa](deltas/2026-12-07/59d41e60a9e6430b00b0.json): schema changed; 2 field(s) changed
+- [ai.arcangel/trademark-search](deltas/2026-12-07/51dbd3b220397cebf7d7.json): count changed, description changed, schema changed, tool added; 8 tool(s) added; 159 field(s) changed
+- [ai.arcreport/ask](deltas/2026-12-07/5990de195db11012fcfb.json): description changed, schema changed; 11 field(s) changed; signals: url_introduced
+- [ai.arcreport/mcp](deltas/2026-12-07/5b7f6412bf3c3e91b70c.json): annotation changed, count changed, description changed, schema changed, tool removed; 12 tool(s) removed; 17 field(s) changed
+- [ai.beatra/beatra](deltas/2026-12-07/4f93d616eb97e76f800a.json): count changed, schema changed, tool added; 4 tool(s) added; 22 field(s) changed
+- [ai.betslipdoctor/mcp](deltas/2026-12-07/f29327f2a9147dd897c0.json): description changed, schema changed; 13 field(s) changed
+- [ai.bittuitive.api/bittuitive](deltas/2026-12-07/c0c8c3bdf1cbda3c2fcd.json): count changed, description changed, schema changed, tool added; 1 tool(s) added; 37 field(s) changed
+- [ai.botappetit/bot-appetit](deltas/2026-12-07/e19ce61dadbaa55281fe.json): description changed; 1 field(s) changed, wording only
 
-Changes per day: [2026-11-30](deltas/2026-11-30/) 11, [2026-12-01](deltas/2026-12-01/) 15, [2026-12-02](deltas/2026-12-02/) 12, [2026-12-03](deltas/2026-12-03/) 13, [2026-12-04](deltas/2026-12-04/) 5, [2026-12-05](deltas/2026-12-05/) 16, [2026-12-06](deltas/2026-12-06/) 9
+Changes per day: [2026-12-01](deltas/2026-12-01/) 15, [2026-12-02](deltas/2026-12-02/) 12, [2026-12-03](deltas/2026-12-03/) 13, [2026-12-04](deltas/2026-12-04/) 5, [2026-12-05](deltas/2026-12-05/) 16, [2026-12-06](deltas/2026-12-06/) 9, [2026-12-07](deltas/2026-12-07/) 15
 
 ## What this is
 

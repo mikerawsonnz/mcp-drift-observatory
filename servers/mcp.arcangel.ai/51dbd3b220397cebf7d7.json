@@ -1,12 +1,12 @@
 {
   "canon_version": "1",
-  "full_hash": "f256832a9aad902761d596d0fc90d4fe6f3e2b9583851ca144fa9e0a1b909de8",
+  "full_hash": "64788ed0d3e092850237aa50ed9a285c107e59fe048aeb26caf0eeb498e24375",
   "name": "ai.arcangel/trademark-search",
-  "observed_at": "2026-11-18T02:02:38.245142Z",
+  "observed_at": "2026-12-07T02:02:25.545188Z",
   "sources": [
     "official"
   ],
-  "tool_count": 9,
+  "tool_count": 17,
   "tools": [
     {
       "_meta": {
@@ -33,7 +33,7 @@
         "readOnlyHint": true,
         "title": "Check trademark availability"
       },
-      "description": "Check whether a brand, product or company name is available as a trademark. Searches the USPTO register and scores similar marks by conflict risk. Free, no account needed. Signed-in Arcangel users can set full_report for a full clearance search (US + EU/WIPO, dead marks, domains, common-law). Results include a link to file the trademark with Arcangel AI.",
+      "description": "Check whether a brand, product or company name is available as a trademark. Searches the USPTO register and scores similar marks by conflict risk. Free, no account needed. Signed-in Arcangel users can set full_report for a full clearance search (US + EU/WIPO, dead marks, domains, common-law). Results include a link to file the trademark with Arcangel AI. Use this for a name before any application draft exists; once a draft is saved, check_trademark_conflicts screens that draft.",
       "icons": [
         {
           "mimeType": "image/png",
@@ -654,6 +654,47 @@
             "description": "Whether the reviewing attorney should sign the application directly.",
             "type": "boolean"
           },
+          "brand_consistency": {
+            "description": "Usage and risks step: same = used the same way everywhere, variants = older or alternate versions in use.",
+            "enum": [
+              "same",
+              "variants",
+              "not_sure",
+              null
+            ],
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "brand_one_liner": {
+            "description": "What the brand is used for, in one line (the wizard question \"What do you sell under it?\").",
+            "maxLength": 300,
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "brand_social_accounts": {
+            "description": "The brand's social media accounts or links, used by the website infringement check.",
+            "items": {
+              "maxLength": 200,
+              "type": "string"
+            },
+            "maxItems": 10,
+            "type": [
+              "array",
+              "null"
+            ]
+          },
+          "brand_website": {
+            "description": "The brand's website address, used by the website infringement check.",
+            "maxLength": 300,
+            "type": [
+              "string",
+              "null"
+            ]
+          },
           "city": {
             "description": "Owner city.",
             "maxLength": 100,
@@ -705,10 +746,93 @@
             "pattern": "^\\d{4}-\\d{2}-\\d{2}$",
             "type": "string"
           },
+          "goods_by_class": {
+            "description": "Goods and services per Nice class, saved as the wizard saves them on the Nice classes step. Replaces the whole list; null clears it. Each item is a plain wording or an ID Manual entry from suggest_trademark_goods. Classes missing from nice_classes are added.",
+            "items": {
+              "properties": {
+                "class": {
+                  "maximum": 45,
+                  "minimum": 1,
+                  "type": "integer"
+                },
+                "items": {
+                  "items": {
+                    "oneOf": [
+                      {
+                        "description": "Goods or services wording, for example \"Coffee beans\".",
+                        "maxLength": 600,
+                        "type": "string"
+                      },
+                      {
+                        "properties": {
+                          "blank_value": {
+                            "description": "What fills the {blank}, if the wording has one.",
+                            "type": "string"
+                          },
+                          "term_id": {
+                            "description": "ID Manual entry id from suggest_trademark_goods.",
+                            "type": "string"
+                          },
+                          "text": {
+                            "description": "The ID Manual wording, with any {blank} left in.",
+                            "type": "string"
+                          }
+                        },
+                        "required": [
+                          "term_id",
+                          "text"
+                        ],
+                        "type": "object"
+                      }
+                    ]
+                  },
+                  "maxItems": 60,
+                  "type": "array"
+                }
+              },
+              "required": [
+                "class",
+                "items"
+              ],
+              "type": "object"
+            },
+            "type": [
+              "array",
+              "null"
+            ]
+          },
           "goods_services": {
             "description": "The goods or services the mark is used for, in plain words.",
             "maxLength": 2000,
             "type": "string"
+          },
+          "has_foreign_meaning": {
+            "description": "Whether the mark has a meaning in another language. true needs translation, translation_language and transliteration.",
+            "type": [
+              "boolean",
+              "null"
+            ]
+          },
+          "has_portrait": {
+            "description": "Whether the mark includes a living person's name, portrait or signature. true needs portrait_signature.",
+            "type": [
+              "boolean",
+              "null"
+            ]
+          },
+          "has_prior_registrations": {
+            "description": "Whether the owner has prior US or foreign registrations for this mark. true needs prior_registrations.",
+            "type": [
+              "boolean",
+              "null"
+            ]
+          },
+          "is_acronym": {
+            "description": "Whether the mark is an acronym. true needs acronym_meaning (what it stands for).",
+            "type": [
+              "boolean",
+              "null"
+            ]
           },
           "mark": {
             "description": "The mark to apply for, e.g. \"Lumora\".",
@@ -730,6 +854,13 @@
             ],
             "type": "string"
           },
+          "needs_disclaimer": {
+            "description": "Whether part of the mark needs a disclaimer. true needs disclaimer (the wording to disclaim).",
+            "type": [
+              "boolean",
+              "null"
+            ]
+          },
           "nice_classes": {
             "description": "Nice classes (1-45) to file in.",
             "items": {
@@ -740,9 +871,20 @@
             "maxItems": 10,
             "type": "array"
           },
+          "nice_classes_confirmed": {
+            "description": "true confirms the Nice classes, like the Confirm button on the website. Only allowed when nice_classes exist and goods_by_class covers every class. The user still ticks \"my list is complete\" on the website. false reopens them for editing.",
+            "type": "boolean"
+          },
           "non_latin_characters": {
             "description": "Whether the mark contains non-Latin characters (e.g. Chinese or Arabic script).",
             "type": "boolean"
+          },
+          "objections_reported": {
+            "description": "Usage and risks step: whether anyone has objected to or complained about the brand.",
+            "type": [
+              "boolean",
+              "null"
+            ]
           },
           "owner_citizenship": {
             "description": "Citizenship of an individual owner, e.g. United States.",
@@ -807,6 +949,14 @@
             "maxLength": 100,
             "type": "string"
           },
+          "similar_brands": {
+            "description": "Usage and risks step: similar brands already known to the owner. null or empty: none.",
+            "maxLength": 2000,
+            "type": [
+              "string",
+              "null"
+            ]
+          },
           "slogans": {
             "maxLength": 500,
             "type": "string"
@@ -830,6 +980,24 @@
             "description": "Transliteration of any non-Latin characters in the mark.",
             "maxLength": 300,
             "type": "string"
+          },
+          "where_brand_appears": {
+            "description": "Usage and risks step: where customers see the mark.",
+            "enum": [
+              "packaging",
+              "website",
+              "app",
+              "labels",
+              "advertising",
+              "store",
+              "multiple",
+              "other",
+              null
+            ],
+            "type": [
+              "string",
+              "null"
+            ]
           }
         },
         "required": [
@@ -868,7 +1036,7 @@
         "readOnlyHint": false,
         "title": "Update a trademark application"
       },
-      "description": "Fill in or change fields on a trademark application draft (owner, address, mark details, classes, use dates, statements). Only fields passed are changed. Returns what the draft still needs, as text. The Arcangel card already in the chat refreshes itself, so there is no need to call get_trademark_application afterwards. Requires Sign in with Arcangel.",
+      "description": "Fill in or change fields on a trademark application draft (owner, address, mark details, classes, goods and services per class, yes/no answers, usage and risks, use dates, statements). Only fields passed are changed. Returns what the draft still needs, as text. The Arcangel card already in the chat refreshes itself, so there is no need to call get_trademark_application afterwards. Requires Sign in with Arcangel.",
       "icons": [
         {
           "mimeType": "image/png",
@@ -904,6 +1072,47 @@
           "attorney_signs": {
             "description": "Whether the reviewing attorney should sign the application directly.",
             "type": "boolean"
+          },
+          "brand_consistency": {
+            "description": "Usage and risks step: same = used the same way everywhere, variants = older or alternate versions in use.",
+            "enum": [
+              "same",
+              "variants",
+              "not_sure",
+              null
+            ],
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "brand_one_liner": {
+            "description": "What the brand is used for, in one line (the wizard question \"What do you sell under it?\").",
+            "maxLength": 300,
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "brand_social_accounts": {
+            "description": "The brand's social media accounts or links, used by the website infringement check.",
+            "items": {
+              "maxLength": 200,
+              "type": "string"
+            },
+            "maxItems": 10,
+            "type": [
+              "array",
+              "null"
+            ]
+          },
+          "brand_website": {
+            "description": "The brand's website address, used by the website infringement check.",
+            "maxLength": 300,
+            "type": [
+              "string",
+              "null"
+            ]
           },
           "city": {
             "description": "Owner city.",
@@ -956,16 +1165,99 @@
             "pattern": "^\\d{4}-\\d{2}-\\d{2}$",
             "type": "string"
           },
+          "goods_by_class": {
+            "description": "Goods and services per Nice class, saved as the wizard saves them on the Nice classes step. Replaces the whole list; null clears it. Each item is a plain wording or an ID Manual entry from suggest_trademark_goods. Classes missing from nice_classes are added.",
+            "items": {
+              "properties": {
+                "class": {
+                  "maximum": 45,
+                  "minimum": 1,
+                  "type": "integer"
+                },
+                "items": {
+                  "items": {
+                    "oneOf": [
+                      {
+                        "description": "Goods or services wording, for example \"Coffee beans\".",
+                        "maxLength": 600,
+                        "type": "string"
+                      },
+                      {
+                        "properties": {
+                          "blank_value": {
+                            "description": "What fills the {blank}, if the wording has one.",
+                            "type": "string"
+                          },
+                          "term_id": {
+                            "description": "ID Manual entry id from suggest_trademark_goods.",
+                            "type": "string"
+                          },
+                          "text": {
+                            "description": "The ID Manual wording, with any {blank} left in.",
+                            "type": "string"
+                          }
+                        },
+                        "required": [
+                          "term_id",
+                          "text"
+                        ],
+                        "type": "object"
+                      }
+                    ]
+                  },
+                  "maxItems": 60,
+                  "type": "array"
+                }
+              },
+              "required": [
+                "class",
+                "items"
+              ],
+              "type": "object"
+            },
+            "type": [
+              "array",
+              "null"
+            ]
+          },
           "goods_services": {
             "description": "The goods or services the mark is used for, in plain words.",
             "maxLength": 2000,
             "type": "string"
+          },
+          "has_foreign_meaning": {
+            "description": "Whether the mark has a meaning in another language. true needs translation, translation_language and transliteration.",
+            "type": [
+              "boolean",
+              "null"
+            ]
+          },
+          "has_portrait": {
+            "description": "Whether the mark includes a living person's name, portrait or signature. true needs portrait_signature.",
+            "type": [
+              "boolean",
+              "null"
+            ]
+          },
+          "has_prior_registrations": {
+            "description": "Whether the owner has prior US or foreign registrations for this mark. true needs prior_registrations.",
+            "type": [
+              "boolean",
+              "null"
+            ]
           },
           "id": {
             "description": "Application id from start_trademark_application.",
             "maxLength": 100,
             "minLength": 1,
             "type": "string"
+          },
+          "is_acronym": {
+            "description": "Whether the mark is an acronym. true needs acronym_meaning (what it stands for).",
+            "type": [
+              "boolean",
+              "null"
+            ]
           },
           "mark": {
             "description": "Change the mark text.",
@@ -987,6 +1279,13 @@
             ],
             "type": "string"
           },
+          "needs_disclaimer": {
+            "description": "Whether part of the mark needs a disclaimer. true needs disclaimer (the wording to disclaim).",
+            "type": [
+              "boolean",
+              "null"
+            ]
+          },
           "nice_classes": {
             "description": "Nice classes (1-45) to file in.",
             "items": {
@@ -997,9 +1296,20 @@
             "maxItems": 10,
             "type": "array"
           },
+          "nice_classes_confirmed": {
+            "description": "true confirms the Nice classes, like the Confirm button on the website. Only allowed when nice_classes exist and goods_by_class covers every class. The user still ticks \"my list is complete\" on the website. false reopens them for editing.",
+            "type": "boolean"
+          },
           "non_latin_characters": {
             "description": "Whether the mark contains non-Latin characters (e.g. Chinese or Arabic script).",
             "type": "boolean"
+          },
+          "objections_reported": {
+            "description": "Usage and risks step: whether anyone has objected to or complained about the brand.",
+            "type": [
+              "boolean",
+              "null"
+            ]
           },
           "owner_citizenship": {
             "description": "Citizenship of an individual owner, e.g. United States.",
@@ -1064,6 +1374,14 @@
             "maxLength": 100,
             "type": "string"
           },
+          "similar_brands": {
+            "description": "Usage and risks step: similar brands already known to the owner. null or empty: none.",
+            "maxLength": 2000,
+            "type": [
+              "string",
+              "null"
+            ]
+          },
           "slogans": {
             "maxLength": 500,
             "type": "string"
@@ -1087,6 +1405,24 @@
             "description": "Transliteration of any non-Latin characters in the mark.",
             "maxLength": 300,
             "type": "string"
+          },
+          "where_brand_appears": {
+            "description": "Usage and risks step: where customers see the mark.",
+            "enum": [
+              "packaging",
+              "website",
+              "app",
+              "labels",
+              "advertising",
+              "store",
+              "multiple",
+              "other",
+              null
+            ],
+            "type": [
+              "string",
+              "null"
+            ]
           }
         },
         "required": [
@@ -1128,7 +1464,7 @@
         "readOnlyHint": true,
         "title": "Check a trademark application"
       },
-      "description": "Show what a trademark application draft still needs before it can be signed and paid for: missing fields, files to upload (logo, specimens) with upload links, and the link to finish on arcangel.ai.",
+      "description": "Show what a trademark application draft still needs before it can be signed and paid for: missing fields, files still to upload (logo, specimens), and the link to finish on arcangel.ai. Files can be added with upload_trademark_logo and upload_trademark_specimen.",
       "icons": [
         {
           "mimeType": "image/png",
@@ -1435,6 +1771,565 @@
         }
       ],
       "title": "Edit a saved company"
+    },
+    {
+      "_meta": {
+        "securitySchemes": [
+          {
+            "scopes": [
+              "bot:read"
+            ],
+            "type": "oauth2"
+          }
+        ]
+      },
+      "annotations": {
+        "destructiveHint": false,
+        "idempotentHint": true,
+        "openWorldHint": true,
+        "readOnlyHint": true,
+        "title": "Check a saved draft for conflicts"
+      },
+      "description": "Free quick screen of live US federal trademarks for names that look or sound like the mark of a SAVED trademark application draft, in the draft's classes. Use it once a draft exists (it uses the draft's mark, classes and goods); use check_trademark instead to test a name before any draft exists. Pass id, or a mark with optional classes and goods. Takes up to about 30 seconds, shows at most 3 closest marks with risk levels, and uses no credits. It is a screen, not legal advice or a clearance. The full paid clearance report can only be started on arcangel.ai. Requires Sign in with Arcangel.",
+      "icons": [
+        {
+          "mimeType": "image/png",
+          "sizes": [
+            "750x750"
+          ],
+          "src": "https://www.arcangel.ai/apple-touch-icon.png"
+        }
+      ],
+      "inputSchema": {
+        "additionalProperties": false,
+        "properties": {
+          "classes": {
+            "description": "Nice class numbers, comma separated, for example 9,35.",
+            "maxLength": 100,
+            "type": "string"
+          },
+          "goods": {
+            "description": "Plain description of the goods or services.",
+            "maxLength": 2000,
+            "type": "string"
+          },
+          "id": {
+            "description": "Trademark draft id; its mark, classes and goods are used unless overridden.",
+            "maxLength": 100,
+            "minLength": 1,
+            "type": "string"
+          },
+          "mark": {
+            "description": "The mark to check (required when id is not given).",
+            "maxLength": 120,
+            "type": "string"
+          }
+        },
+        "type": "object"
+      },
+      "name": "check_trademark_conflicts",
+      "securitySchemes": [
+        {
+          "scopes": [
+            "bot:read"
+          ],
+          "type": "oauth2"
+        }
+      ],
+      "title": "Check a saved draft for conflicts"
+    },
+    {
+      "_meta": {
+        "securitySchemes": [
+          {
+            "scopes": [
+              "bot:read"
+            ],
+            "type": "oauth2"
+          }
+        ]
+      },
+      "annotations": {
+        "destructiveHint": false,
+        "idempotentHint": true,
+        "openWorldHint": false,
+        "readOnlyHint": true,
+        "title": "Suggest goods and services wording"
+      },
+      "description": "Suggest USPTO ID Manual goods and services entries for a Nice class. Pass description (what the business sells) to get suggestions, or query to search the class by words; pass query without class to search every class. Each entry returns its ID Manual term id, its exact wording, and filing_good in the format the website stores. Entries with needs_blank true contain a {blank} the applicant must fill in. Show the entries to the user, then pass the ones they choose into goods_by_class with update_trademark_application ({ class, items: [{ term_id, text, blank_value? }] }). Requires Sign in with Arcangel.",
+      "icons": [
+        {
+          "mimeType": "image/png",
+          "sizes": [
+            "750x750"
+          ],
+          "src": "https://www.arcangel.ai/apple-touch-icon.png"
+        }
+      ],
+      "inputSchema": {
+        "additionalProperties": false,
+        "properties": {
+          "class": {
+            "description": "Nice class number.",
+            "maximum": 45,
+            "minimum": 1,
+            "type": "integer"
+          },
+          "description": {
+            "description": "What the business sells or does, in plain words.",
+            "maxLength": 500,
+            "type": "string"
+          },
+          "query": {
+            "description": "Words to search the ID Manual for.",
+            "maxLength": 200,
+            "type": "string"
+          }
+        },
+        "type": "object"
+      },
+      "name": "suggest_trademark_goods",
+      "securitySchemes": [
+        {
+          "scopes": [
+            "bot:read"
+          ],
+          "type": "oauth2"
+        }
+      ],
+      "title": "Suggest goods and services wording"
+    },
+    {
+      "_meta": {
+        "securitySchemes": [
+          {
+            "scopes": [
+              "bot:read"
+            ],
+            "type": "oauth2"
+          }
+        ]
+      },
+      "annotations": {
+        "destructiveHint": false,
+        "idempotentHint": true,
+        "openWorldHint": false,
+        "readOnlyHint": true,
+        "title": "Quote trademark filing fees"
+      },
+      "description": "Quote what the Fees step on arcangel.ai shows: Arcangel fee, USPTO fee per class, the total in USD and Halo Credits, and what is due at payment versus at submission. Give a draft id (uses its classes and mark type) or class_count. The independent attorney charges a separate fee that is not included. This only quotes: it does not charge anything. Requires Sign in with Arcangel.",
+      "icons": [
+        {
+          "mimeType": "image/png",
+          "sizes": [
+            "750x750"
+          ],
+          "src": "https://www.arcangel.ai/apple-touch-icon.png"
+        }
+      ],
+      "inputSchema": {
+        "additionalProperties": false,
+        "properties": {
+          "class_count": {
+            "description": "Number of Nice classes (required when id is not given).",
+            "maximum": 45,
+            "minimum": 1,
+            "type": "integer"
+          },
+          "id": {
+            "description": "Trademark draft id; its confirmed classes and mark type are used.",
+            "maxLength": 100,
+            "minLength": 1,
+            "type": "string"
+          },
+          "mark_type": {
+            "description": "Mark type; defaults to the draft or word.",
+            "enum": [
+              "word",
+              "design",
+              "composite"
+            ],
+            "type": "string"
+          }
+        },
+        "type": "object"
+      },
+      "name": "quote_trademark_fees",
+      "securitySchemes": [
+        {
+          "scopes": [
+            "bot:read"
+          ],
+          "type": "oauth2"
+        }
+      ],
+      "title": "Quote trademark filing fees"
+    },
+    {
+      "_meta": {
+        "securitySchemes": [
+          {
+            "scopes": [
+              "bot:read"
+            ],
+            "type": "oauth2"
+          }
+        ]
+      },
+      "annotations": {
+        "destructiveHint": false,
+        "idempotentHint": true,
+        "openWorldHint": false,
+        "readOnlyHint": true,
+        "title": "Get a trademark filing status"
+      },
+      "description": "Get the stored USPTO status of a trademark in the signed-in account: serial number, status, whether an office action is outstanding, filing and registration dates, and upcoming deadlines (office action response, Section 8, renewal). Returns what Arcangel has stored and does not query the USPTO live. A draft that was never filed returns filed_with_uspto false. Requires Sign in with Arcangel.",
+      "icons": [
+        {
+          "mimeType": "image/png",
+          "sizes": [
+            "750x750"
+          ],
+          "src": "https://www.arcangel.ai/apple-touch-icon.png"
+        }
+      ],
+      "inputSchema": {
+        "additionalProperties": false,
+        "properties": {
+          "id": {
+            "description": "Trademark id.",
+            "maxLength": 100,
+            "minLength": 1,
+            "type": "string"
+          }
+        },
+        "required": [
+          "id"
+        ],
+        "type": "object"
+      },
+      "name": "get_trademark_status",
+      "securitySchemes": [
+        {
+          "scopes": [
+            "bot:read"
+          ],
+          "type": "oauth2"
+        }
+      ],
+      "title": "Get a trademark filing status"
+    },
+    {
+      "_meta": {
+        "securitySchemes": [
+          {
+            "scopes": [
+              "bot:read",
+              "bot:write"
+            ],
+            "type": "oauth2"
+          }
+        ]
+      },
+      "annotations": {
+        "destructiveHint": false,
+        "idempotentHint": false,
+        "openWorldHint": false,
+        "readOnlyHint": false,
+        "title": "Upload a logo to a trademark draft"
+      },
+      "description": "Add a logo image to a draft for a design or composite (logo plus words) mark. This does not take the file itself: it lists the file on the draft and returns a single-use signed upload URL (valid 2 hours). Then send the image bytes in a PUT request to upload.url with the Content-Type header from upload.headers, from a client that can reach the file; if you cannot, tell the user to upload it on arcangel.ai. Until that PUT succeeds the draft lists a file that is missing. Use kind combined_image for the exact image of logo and name locked together. Not allowed after payment or a signed power of attorney, and not on submitted drafts. Requires Sign in with Arcangel.",
+      "icons": [
+        {
+          "mimeType": "image/png",
+          "sizes": [
+            "750x750"
+          ],
+          "src": "https://www.arcangel.ai/apple-touch-icon.png"
+        }
+      ],
+      "inputSchema": {
+        "additionalProperties": false,
+        "properties": {
+          "content_type": {
+            "description": "Optional MIME type; must match the extension (image/png for .png).",
+            "maxLength": 100,
+            "type": "string"
+          },
+          "filename": {
+            "description": "File name with extension: jpg, jpeg, png, gif, webp.",
+            "maxLength": 150,
+            "type": "string"
+          },
+          "id": {
+            "description": "Trademark draft id.",
+            "maxLength": 100,
+            "minLength": 1,
+            "type": "string"
+          },
+          "kind": {
+            "description": "logo (default) for the standalone logo; combined_image for logo and name locked together.",
+            "enum": [
+              "logo",
+              "combined_image"
+            ],
+            "type": "string"
+          },
+          "size": {
+            "description": "Optional file size in bytes, shown on the application.",
+            "minimum": 1,
+            "type": "integer"
+          }
+        },
+        "required": [
+          "id",
+          "filename"
+        ],
+        "type": "object"
+      },
+      "name": "upload_trademark_logo",
+      "securitySchemes": [
+        {
+          "scopes": [
+            "bot:read",
+            "bot:write"
+          ],
+          "type": "oauth2"
+        }
+      ],
+      "title": "Upload a logo to a trademark draft"
+    },
+    {
+      "_meta": {
+        "securitySchemes": [
+          {
+            "scopes": [
+              "bot:read",
+              "bot:write"
+            ],
+            "type": "oauth2"
+          }
+        ]
+      },
+      "annotations": {
+        "destructiveHint": false,
+        "idempotentHint": false,
+        "openWorldHint": false,
+        "readOnlyHint": false,
+        "title": "Upload a specimen to a trademark draft"
+      },
+      "description": "Add proof of use (a specimen) to a draft. Needed for use-in-commerce (1(a)) filings: a photo of the mark on goods or packaging, a website or marketplace listing with an order path, a service offer page, or an invoice. This does not take the file itself: it lists the specimen on the draft and returns a single-use signed upload URL (valid 2 hours). Then send the bytes in a PUT request to upload.url with the Content-Type header from upload.headers; if you cannot reach the file, tell the user to upload it on arcangel.ai. Files must be jpg or jpeg or pdf (convert PNG first). Pass class_number, proof_type and good_labels so the specimen counts toward a class; website and marketplace proof also need page_url and url_accessed_date. Not allowed on submitted drafts. Requires Sign in with Arcangel.",
+      "icons": [
+        {
+          "mimeType": "image/png",
+          "sizes": [
+            "750x750"
+          ],
+          "src": "https://www.arcangel.ai/apple-touch-icon.png"
+        }
+      ],
+      "inputSchema": {
+        "additionalProperties": false,
+        "properties": {
+          "class_number": {
+            "description": "Nice class this specimen proves use for.",
+            "maximum": 45,
+            "minimum": 1,
+            "type": "integer"
+          },
+          "content_type": {
+            "description": "Optional MIME type; must match the extension.",
+            "maxLength": 100,
+            "type": "string"
+          },
+          "filename": {
+            "description": "File name with extension: jpg, jpeg, pdf.",
+            "maxLength": 150,
+            "type": "string"
+          },
+          "good_labels": {
+            "description": "Names of the goods or services this specimen shows.",
+            "items": {
+              "type": "string"
+            },
+            "type": "array"
+          },
+          "id": {
+            "description": "Trademark draft id.",
+            "maxLength": 100,
+            "minLength": 1,
+            "type": "string"
+          },
+          "page_url": {
+            "description": "Web address of the page, for website, marketplace or service-offer proof.",
+            "maxLength": 500,
+            "type": "string"
+          },
+          "proof_type": {
+            "description": "What kind of proof this file is.",
+            "enum": [
+              "product_photo",
+              "website_listing",
+              "marketplace_listing",
+              "service_offer",
+              "purchase_order",
+              "other"
+            ],
+            "type": "string"
+          },
+          "size": {
+            "description": "Optional file size in bytes.",
+            "minimum": 1,
+            "type": "integer"
+          },
+          "url_accessed_date": {
+            "description": "Date the page was captured, YYYY-MM-DD.",
+            "pattern": "^\\d{4}-\\d{2}-\\d{2}$",
+            "type": "string"
+          }
+        },
+        "required": [
+          "id",
+          "filename"
+        ],
+        "type": "object"
+      },
+      "name": "upload_trademark_specimen",
+      "securitySchemes": [
+        {
+          "scopes": [
+            "bot:read",
+            "bot:write"
+          ],
+          "type": "oauth2"
+        }
+      ],
+      "title": "Upload a specimen to a trademark draft"
+    },
+    {
+      "_meta": {
+        "securitySchemes": [
+          {
+            "scopes": [
+              "bot:read",
+              "bot:write"
+            ],
+            "type": "oauth2"
+          }
+        ]
+      },
+      "annotations": {
+        "destructiveHint": true,
+        "idempotentHint": true,
+        "openWorldHint": false,
+        "readOnlyHint": false,
+        "title": "Delete a trademark draft"
+      },
+      "description": "Permanently delete a trademark draft and its uploaded logo and specimen files, as the Delete button on the Trademarks page does. Cannot be undone. Refused for anything submitted, paid, with a signed power of attorney, imported, or filed with the USPTO. Always confirm with the user before calling. Requires Sign in with Arcangel.",
+      "icons": [
+        {
+          "mimeType": "image/png",
+          "sizes": [
+            "750x750"
+          ],
+          "src": "https://www.arcangel.ai/apple-touch-icon.png"
+        }
+      ],
+      "inputSchema": {
+        "additionalProperties": false,
+        "properties": {
+          "id": {
+            "description": "Trademark draft id.",
+            "maxLength": 100,
+            "minLength": 1,
+            "type": "string"
+          }
+        },
+        "required": [
+          "id"
+        ],
+        "type": "object"
+      },
+      "name": "delete_trademark",
+      "securitySchemes": [
+        {
+          "scopes": [
+            "bot:read",
+            "bot:write"
+          ],
+          "type": "oauth2"
+        }
+      ],
+      "title": "Delete a trademark draft"
+    },
+    {
+      "_meta": {
+        "securitySchemes": [
+          {
+            "scopes": [
+              "bot:read",
+              "bot:write"
+            ],
+            "type": "oauth2"
+          }
+        ]
+      },
+      "annotations": {
+        "destructiveHint": false,
+        "idempotentHint": false,
+        "openWorldHint": false,
+        "readOnlyHint": false,
+        "title": "Duplicate a trademark draft"
+      },
+      "description": "Create a new draft from an existing one, to file another mark for the same owner. copy owner (default) carries over the owner, company link, signatory, address and contact answers. copy all_answers also carries the other general answers. The mark itself (name, type, logo, classes, goods and services, specimens, dates) and all payment, power of attorney and submission state are never copied: fill those in with update_trademark_application. Works on any draft in the account, including submitted ones. Requires Sign in with Arcangel.",
+      "icons": [
+        {
+          "mimeType": "image/png",
+          "sizes": [
+            "750x750"
+          ],
+          "src": "https://www.arcangel.ai/apple-touch-icon.png"
+        }
+      ],
+      "inputSchema": {
+        "additionalProperties": false,
+        "properties": {
+          "copy": {
+            "description": "owner (default) or all_answers.",
+            "enum": [
+              "owner",
+              "all_answers"
+            ],
+            "type": "string"
+          },
+          "id": {
+            "description": "Trademark draft id to copy from.",
+            "maxLength": 100,
+            "minLength": 1,
+            "type": "string"
+          },
+          "title": {
+            "description": "Title of the new draft; defaults to \"Copy of <old title>\".",
+            "maxLength": 200,
+            "type": "string"
+          }
+        },
+        "required": [
+          "id"
+        ],
+        "type": "object"
+      },
+      "name": "duplicate_trademark",
+      "securitySchemes": [
+        {
+          "scopes": [
+            "bot:read",
+            "bot:write"
+          ],
+          "type": "oauth2"
+        }
+      ],
+      "title": "Duplicate a trademark draft"
     }
   ],
   "url": "https://mcp.arcangel.ai/trademark"

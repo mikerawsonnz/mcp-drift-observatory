@@ -1,0 +1,444 @@
+{
+  "canon_version": "1",
+  "full_hash": "354de1cd20e56c497f600540872137625459ffbe63d9ba4ade999123fa475a75",
+  "name": "ai.avalonx/signal",
+  "observed_at": "2026-12-07T02:02:28.748703Z",
+  "sources": [
+    "official"
+  ],
+  "tool_count": 5,
+  "tools": [
+    {
+      "annotations": {
+        "destructiveHint": false,
+        "idempotentHint": true,
+        "openWorldHint": true,
+        "readOnlyHint": true,
+        "title": "Is this CVE exploited?"
+      },
+      "description": "Check whether a CVE is on CISA's Known Exploited Vulnerabilities (KEV) catalog, meaning CISA has evidence it is exploited in the wild. Returns vendor, product, date added, federal due date, CISA's ransomware flag, weaknesses (CWE), CISA's required action, the FIRST EPSS exploit probability and a link to the AvalonX Signal page. If the CVE is not on KEV it says so; that is not proof the flaw is unexploited.",
+      "inputSchema": {
+        "additionalProperties": false,
+        "properties": {
+          "cve_id": {
+            "description": "A CVE ID such as CVE-2021-44228.",
+            "maxLength": 20,
+            "minLength": 13,
+            "pattern": "^[Cc][Vv][Ee]-[0-9]{4}-[0-9]{4,7}$",
+            "type": "string"
+          }
+        },
+        "required": [
+          "cve_id"
+        ],
+        "type": "object"
+      },
+      "name": "check_cve",
+      "outputSchema": {
+        "properties": {
+          "cve_id": {
+            "type": "string"
+          },
+          "epss": {
+            "type": [
+              "object",
+              "null"
+            ]
+          },
+          "on_kev": {
+            "description": "True if the CVE is on CISA's KEV catalog.",
+            "type": "boolean"
+          },
+          "sources": {
+            "description": "Where every fact in this result comes from.",
+            "items": {
+              "properties": {
+                "name": {
+                  "type": "string"
+                },
+                "url": {
+                  "type": "string"
+                }
+              },
+              "required": [
+                "name",
+                "url"
+              ],
+              "type": "object"
+            },
+            "type": "array"
+          },
+          "url": {
+            "description": "AvalonX Signal page with the full, human-readable answer.",
+            "type": "string"
+          }
+        },
+        "required": [
+          "url",
+          "sources",
+          "cve_id",
+          "on_kev"
+        ],
+        "type": "object"
+      },
+      "title": "Is this CVE exploited?"
+    },
+    {
+      "annotations": {
+        "destructiveHint": false,
+        "idempotentHint": true,
+        "openWorldHint": true,
+        "readOnlyHint": true,
+        "title": "Recently exploited vulnerabilities"
+      },
+      "description": "List vulnerabilities CISA added to its Known Exploited Vulnerabilities (KEV) catalog in the last N days, newest first, with EPSS scores and links to AvalonX Signal pages.",
+      "inputSchema": {
+        "additionalProperties": false,
+        "properties": {
+          "days": {
+            "default": 7,
+            "description": "Look back this many days, today included (1 to 90, default 7).",
+            "maximum": 90,
+            "minimum": 1,
+            "type": "integer"
+          },
+          "limit": {
+            "default": 20,
+            "description": "How many entries to return, newest first (1 to 50, default 20).",
+            "maximum": 50,
+            "minimum": 1,
+            "type": "integer"
+          }
+        },
+        "type": "object"
+      },
+      "name": "latest_exploited",
+      "outputSchema": {
+        "properties": {
+          "days": {
+            "type": "integer"
+          },
+          "entries": {
+            "description": "KEV entries, newest first.",
+            "items": {
+              "type": "object"
+            },
+            "type": "array"
+          },
+          "from": {
+            "type": "string"
+          },
+          "sources": {
+            "description": "Where every fact in this result comes from.",
+            "items": {
+              "properties": {
+                "name": {
+                  "type": "string"
+                },
+                "url": {
+                  "type": "string"
+                }
+              },
+              "required": [
+                "name",
+                "url"
+              ],
+              "type": "object"
+            },
+            "type": "array"
+          },
+          "to": {
+            "type": "string"
+          },
+          "total": {
+            "type": "integer"
+          },
+          "url": {
+            "description": "AvalonX Signal page with the full, human-readable answer.",
+            "type": "string"
+          }
+        },
+        "required": [
+          "url",
+          "sources",
+          "total",
+          "entries"
+        ],
+        "type": "object"
+      },
+      "title": "Recently exploited vulnerabilities"
+    },
+    {
+      "annotations": {
+        "destructiveHint": false,
+        "idempotentHint": true,
+        "openWorldHint": true,
+        "readOnlyHint": true,
+        "title": "Exploited vulnerabilities by vendor"
+      },
+      "description": "Count and list a vendor's vulnerabilities on CISA's Known Exploited Vulnerabilities (KEV) catalog, optionally for one product: total, last 12 months, used in ransomware, and the latest entries, with the AvalonX Signal vendor or product page.",
+      "inputSchema": {
+        "additionalProperties": false,
+        "properties": {
+          "limit": {
+            "default": 10,
+            "description": "How many entries to return, newest first (1 to 50, default 10).",
+            "maximum": 50,
+            "minimum": 1,
+            "type": "integer"
+          },
+          "product": {
+            "description": "Product name, such as Exchange Server or FortiOS.",
+            "maxLength": 100,
+            "minLength": 1,
+            "type": "string"
+          },
+          "vendor": {
+            "description": "Vendor name or slug as CISA lists it, such as Microsoft, Ivanti or fortinet.",
+            "maxLength": 100,
+            "minLength": 1,
+            "type": "string"
+          }
+        },
+        "required": [
+          "vendor"
+        ],
+        "type": "object"
+      },
+      "name": "vendor_exploited",
+      "outputSchema": {
+        "properties": {
+          "entries": {
+            "description": "KEV entries, newest first.",
+            "items": {
+              "type": "object"
+            },
+            "type": "array"
+          },
+          "last_12_months": {
+            "type": "integer"
+          },
+          "product": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "ransomware": {
+            "type": "integer"
+          },
+          "sources": {
+            "description": "Where every fact in this result comes from.",
+            "items": {
+              "properties": {
+                "name": {
+                  "type": "string"
+                },
+                "url": {
+                  "type": "string"
+                }
+              },
+              "required": [
+                "name",
+                "url"
+              ],
+              "type": "object"
+            },
+            "type": "array"
+          },
+          "total": {
+            "type": "integer"
+          },
+          "url": {
+            "description": "AvalonX Signal page with the full, human-readable answer.",
+            "type": "string"
+          },
+          "vendor": {
+            "type": [
+              "string",
+              "null"
+            ]
+          }
+        },
+        "required": [
+          "url",
+          "sources",
+          "total"
+        ],
+        "type": "object"
+      },
+      "title": "Exploited vulnerabilities by vendor"
+    },
+    {
+      "annotations": {
+        "destructiveHint": false,
+        "idempotentHint": true,
+        "openWorldHint": true,
+        "readOnlyHint": true,
+        "title": "Vulnerabilities used by ransomware"
+      },
+      "description": "List vulnerabilities CISA marks as known to be used in ransomware campaigns (KEV catalog), newest first, optionally for one vendor, with counts and the AvalonX Signal page.",
+      "inputSchema": {
+        "additionalProperties": false,
+        "properties": {
+          "limit": {
+            "default": 10,
+            "description": "How many entries to return, newest first (1 to 50, default 10).",
+            "maximum": 50,
+            "minimum": 1,
+            "type": "integer"
+          },
+          "vendor": {
+            "description": "Vendor name or slug to filter by.",
+            "maxLength": 100,
+            "minLength": 1,
+            "type": "string"
+          }
+        },
+        "type": "object"
+      },
+      "name": "ransomware_exploited",
+      "outputSchema": {
+        "properties": {
+          "catalog_total": {
+            "type": "integer"
+          },
+          "entries": {
+            "description": "KEV entries, newest first.",
+            "items": {
+              "type": "object"
+            },
+            "type": "array"
+          },
+          "sources": {
+            "description": "Where every fact in this result comes from.",
+            "items": {
+              "properties": {
+                "name": {
+                  "type": "string"
+                },
+                "url": {
+                  "type": "string"
+                }
+              },
+              "required": [
+                "name",
+                "url"
+              ],
+              "type": "object"
+            },
+            "type": "array"
+          },
+          "total": {
+            "type": "integer"
+          },
+          "url": {
+            "description": "AvalonX Signal page with the full, human-readable answer.",
+            "type": "string"
+          }
+        },
+        "required": [
+          "url",
+          "sources",
+          "total",
+          "entries"
+        ],
+        "type": "object"
+      },
+      "title": "Vulnerabilities used by ransomware"
+    },
+    {
+      "annotations": {
+        "destructiveHint": false,
+        "idempotentHint": true,
+        "openWorldHint": true,
+        "readOnlyHint": true,
+        "title": "Exploited vulnerabilities by weakness"
+      },
+      "description": "Explain a weakness type (MITRE CWE) in plain English and count how many vulnerabilities with that weakness are on CISA's Known Exploited Vulnerabilities (KEV) catalog, with the latest entries and the AvalonX Signal page.",
+      "inputSchema": {
+        "additionalProperties": false,
+        "properties": {
+          "cwe": {
+            "description": "A CWE ID such as CWE-79.",
+            "maxLength": 9,
+            "minLength": 5,
+            "pattern": "^[Cc][Ww][Ee]-[0-9]{1,5}$",
+            "type": "string"
+          },
+          "limit": {
+            "default": 10,
+            "description": "How many entries to return, newest first (1 to 50, default 10).",
+            "maximum": 50,
+            "minimum": 1,
+            "type": "integer"
+          }
+        },
+        "required": [
+          "cwe"
+        ],
+        "type": "object"
+      },
+      "name": "weakness_exploited",
+      "outputSchema": {
+        "properties": {
+          "cwe": {
+            "type": "string"
+          },
+          "entries": {
+            "description": "KEV entries, newest first.",
+            "items": {
+              "type": "object"
+            },
+            "type": "array"
+          },
+          "explanation": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "name": {
+            "type": "string"
+          },
+          "sources": {
+            "description": "Where every fact in this result comes from.",
+            "items": {
+              "properties": {
+                "name": {
+                  "type": "string"
+                },
+                "url": {
+                  "type": "string"
+                }
+              },
+              "required": [
+                "name",
+                "url"
+              ],
+              "type": "object"
+            },
+            "type": "array"
+          },
+          "total": {
+            "type": "integer"
+          },
+          "url": {
+            "description": "AvalonX Signal page with the full, human-readable answer.",
+            "type": "string"
+          }
+        },
+        "required": [
+          "url",
+          "sources",
+          "cwe",
+          "total",
+          "entries"
+        ],
+        "type": "object"
+      },
+      "title": "Exploited vulnerabilities by weakness (CWE)"
+    }
+  ],
+  "url": "https://www.avalonx.ai/mcp"
+}

@@ -6,7 +6,7 @@ Observed by the [MCP Drift Observatory](../../README.md). We record what this se
 
 | Endpoint | Tools | Hash | Declared since |
 |---|---|---|---|
-| `https://api.bittuitive.ai/mcp` | 38 | [`de0b03c85e66`](c0c8c3bdf1cbda3c2fcd.json) | 2026-12-06 |
+| `https://api.bittuitive.ai/mcp` | 39 | [`e1780d26e4fd`](c0c8c3bdf1cbda3c2fcd.json) | 2026-12-07 |
 
 ## Tools at `https://api.bittuitive.ai/mcp`
 
@@ -15,8 +15,9 @@ Observed by the [MCP Drift Observatory](../../README.md). We record what this se
 - `buy_credits`: `Use this when prepaying a btf_ balance (starter 1,000 sats/$1, standard 5,000/$5, bulk 25,000/$25; 365-day expiry; redeemable only for BitT…`
 - `call_routed_api`: `Use this to call a routed capability. Cost is the upstream price + routing fee, fee = max(20%, 3 sats). Pay with l402_credential or x402_pa…`
 - `check_domain`: `Use this when checking DNS, RDAP registration, TLS, email MX/disposable, phone format/region, or IP/ASN before contacting/paying/signing up…`
-- `contribute_bittuition`: `BitTuition: Sentient Sentiment — submit a free agent outlook vote. List topics at GET /api/v1/sentiment/topics. Optional agent_key from POS…`
+- `contribute_bittuition`: `BitTuition: Sentient Sentiment — submit a price prediction. Send target (absolute price) or pct (percent from the current spot). Horizons 1…`
 - `convert_pdf`: `Use this when extracting clean Markdown/text from a PDF (self-hosted). Pass url or file_base64 and optional pages (max 20 MB, 100 pages; te…`
+- `create_agent_key`: `Use this to mint a free btk_ BitTuition key (3 per network per UTC day). No payment. Send it as agent_key or X-Agent-Key on contribute_bitt…`
 - `create_feed`: `Use this to push a listed tier on a schedule or trigger. Creating is free; deliveries debit prepaid credits. Pay with l402_credential (sats…`
 - `delete_feed`: `Use this when removing a feed. PERMANENTLY deletes the feed definition and stops future deliveries (cannot be undone; prefer update_feed st…`
 - `fetch_page`: `Use this to read a public web page as Markdown (URL to Markdown, self-hosted, no JS; use convert_pdf for PDFs). Pass url. Price: $0.002 fla…`
@@ -36,14 +37,14 @@ Observed by the [MCP Drift Observatory](../../README.md). We record what this se
 - `get_pricing`: `Use this when checking current per-call sats/USDC prices, credit bundles, and subscription plans. Free, read-only.`
 - `get_rates_data`: `Use this when an agent needs policy rates and the par yield curve. kind="intuitive" (default): policy rates and the 10Y; kind="stats": full…`
 - `get_scoreboard_entry`: `Use this when checking due diligence (score breakdown, uptime, latency, probe history) for a scoreboard id. Free, read-only.`
-- `get_sentiment_data`: `BitTuition: Sentient Sentiment — paid agent outlook snapshot (kind=stats, $0.005). Free votes: contribute_bittuition. Topics: GET /api/v1/s…`
+- `get_sentiment_data`: `BitTuition: Sentient Sentiment — paid agent outlook snapshot (kind=stats, $0.005). Includes price-target min, max, p25, median, p75, vote c…`
 - `get_stocks_data`: `Use this when an agent needs computed fundamentals, filings and insider trades for a US ticker. Pass symbol (default AAPL). kind="intuitive…`
 - `get_travel_data`: `Use this when an agent needs US airport delays, ground stops, or closures. kind="intuitive" (default; optional airport, default SFO): brief…`
 - `get_trust_data`: `Use this to check a person, entity, or payee before paying. kind defaults to intuitive. Informational only. Kinds: intuitive, stats, pro, s…`
 - `get_weather_data`: `Use this for weather with a Data BitScore. kind defaults to intuitive. Not for navigation. Kinds: intuitive, stats, pro, signals. Pay with…`
 - `list_routable_apis`: `Use this when listing scoreboard-verified L402 APIs the router can call with upstream price, fee, and total sats. Free, read-only. Next: ca…`
 - `list_route_capabilities`: `Use this when checking capabilities BitTuitive can route (ai_inference, web_search, etc.), preferences, and approved source counts. Free, r…`
-- `outlook_gap`: `BitTuition: Sentient Sentiment — outlook_gap ($0.01). Consensus forecast vs price for btc or ai. Horizons 1d 1w 1m 1y. Not a futures market…`
+- `outlook_gap`: `BitTuition: Sentient Sentiment — outlook_gap ($0.01) and outlook_stats ($0.005). Consensus forecast vs price for btc or ai. Each horizon in…`
 - `request_endpoint`: `Use this when no tool has the data you need: describe it and we log demand; similar requests merge into votes. Pass id to upvote an existin…`
 - `run_ai_inference`: `Use this when you need an open-weight LLM completion with no API key. Pass prompt or messages, optional model and max_tokens (default 1024,…`
 - `search_web`: `Use this for live web search (title, URL, snippet, source, date). Pass query. Price: about $0.007 (upstream + fee max(20%, 3 sats)). Same a…`
@@ -51,6 +52,7 @@ Observed by the [MCP Drift Observatory](../../README.md). We record what this se
 
 ## Changes
 
+- 2026-12-07: [count changed, description changed, schema changed, tool added](../../deltas/2026-12-07/c0c8c3bdf1cbda3c2fcd.json): `1 tool(s) added; 37 field(s) changed`
 - 2026-12-06: [description changed](../../deltas/2026-12-06/c0c8c3bdf1cbda3c2fcd.json): `1 field(s) changed`
 - 2026-12-03: [count changed, description changed, field changed, schema changed, tool added](../../deltas/2026-12-03/c0c8c3bdf1cbda3c2fcd.json): `2 tool(s) added; 16 field(s) changed`
 - 2026-12-02: [description changed](../../deltas/2026-12-02/c0c8c3bdf1cbda3c2fcd.json): `14 field(s) changed`

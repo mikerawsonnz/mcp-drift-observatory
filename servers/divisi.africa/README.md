@@ -6,7 +6,7 @@ Observed by the [MCP Drift Observatory](../../README.md). We record what this se
 
 | Endpoint | Tools | Hash | Declared since |
 |---|---|---|---|
-| `https://divisi.africa/mcp` | 47 | [`66feabf32290`](e5e7fb4da22c649c0642.json) | 2026-12-01 |
+| `https://divisi.africa/mcp` | 47 | [`f6f7019bab6e`](e5e7fb4da22c649c0642.json) | 2026-12-07 |
 
 ## Tools at `https://divisi.africa/mcp`
 
@@ -23,7 +23,7 @@ Observed by the [MCP Drift Observatory](../../README.md). We record what this se
 - `express_interest`: `Tell Divisi the person needs a service where they farm, so they are told when it arrives there. 'need': inputs (seed and fertiliser), finan…`
 - `farm_money`: `Money in, money out and what is left, worked out: per crop or batch, for costs of the whole farm, and in total, with the totals by heading…`
 - `farm_report`: `How the person's farms are doing and what needs them. Per farm: the weather now, the days ahead and any warning; every crop, flock, herd, p…`
-- `find_crops`: `Crops that suit a place, best first, with when to plant each. Give a town or district name ("Murewa", "Nakuru"). The list is in Divisi's ag…`
+- `find_crops`: `Crops that suit a place, best first, with when to plant each. Give a town or district name ("Murewa", "Nakuru"). The list comes in two sect…`
 - `find_events`: `Upcoming field days, trainings and meetups, soonest first: near a town, district (within 'radius_km', at most 200), or online. 'search' mat…`
 - `find_experts`: `Verified agronomists, vets and advisers on Divisi, best first: who they are, what they know, where they are, whether they visit farms near…`
 - `find_market`: `Where a market is and when it runs. Give a market's 'name' ("Mbare Musika", "Mile 12", "Wakulima"; spelling and the word market do not matt…`
@@ -39,7 +39,7 @@ Observed by the [MCP Drift Observatory](../../README.md). We record what this se
 - `my_deals`: `The person's Market deals that are still going, as buyer and seller, most recently changed first ('include_finished' adds closed ones): wha…`
 - `my_money`: `The person's money in Divisi: what is theirs to spend or withdraw, what is coming from sales (held until each buyer has the goods, with the…`
 - `my_requests`: `The services the person has asked Divisi for and still wants, newest first: waiting, reminders set, and what has reached their area (with w…`
-- `pay_deal`: `What paying for one of the person's deals through Divisi takes, and the page in Divisi where they pay it themselves: how much comes from th…`
+- `payment_page`: `What paying for one of the person's deals through Divisi takes, and the page in Divisi where they pay it themselves: how much comes from th…`
 - `plan_season`: `Write the person's own season plan for one crop or batch ('unit', a name or id): the jobs they want and when. Divisi turns each into a task…`
 - `read_guide`: `The summary of Divisi's guide to one crop, pest or disease, named in any language: for a crop, its overview, key facts, season stages and t…`
 - `read_thread`: `The messages in one of the person's conversations, newest first, 30 a page. Only conversations they are in can be read.`
@@ -55,11 +55,12 @@ Observed by the [MCP Drift Observatory](../../README.md). We record what this se
 - `update_deal`: `Move one of the person's deals on. A seller: 'handed_over' with the 4-digit 'code' the buyer shows them (ask the seller for it; never guess…`
 - `update_farm`: `Rename a farm, change its description, or move it (give a town or district as 'place'). Only what is passed changes. Only farm owners and m…`
 - `update_task`: `Look after a task: mark it done ('done', with an optional 'note' of what was done and the 'day', today if left out), move it to another 'du…`
-- `when_to_plant`: `When to plant one crop at one place: the planting window open now or next, the other seasons in the year, when harvest falls, and the servi…`
+- `when_to_plant`: `When to plant one crop at one place: the planting window open now or next, the other seasons in the year, when harvest falls (for a long-te…`
 - `withdraw_interest`: `Take a service request off the person's list: they no longer need it and will not be told when it arrives.`
 
 ## Changes
 
+- 2026-12-07: [annotation changed, description changed, schema changed, tool added, tool removed](../../deltas/2026-12-07/e5e7fb4da22c649c0642.json): `1 tool(s) added; 1 tool(s) removed; 55 field(s) changed`
 - 2026-12-01: [annotation changed, description changed, schema changed](../../deltas/2026-12-01/e5e7fb4da22c649c0642.json): `383 field(s) changed; signals: imperative_language_introduced, length_more_than_doubled` **(notable)**
 
 ## Check it from your agent

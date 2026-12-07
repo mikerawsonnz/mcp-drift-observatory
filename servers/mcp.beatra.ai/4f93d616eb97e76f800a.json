@@ -1,12 +1,12 @@
 {
   "canon_version": "1",
-  "full_hash": "f17aec4cdc767fffb35710c0450fcd94c6edc70264704483f0718380417c6b13",
+  "full_hash": "020a45cf8c362b63db5e08911c14cfc943e9ab6ec6547599b4ed202d4d2770ff",
   "name": "ai.beatra/beatra",
-  "observed_at": "2026-12-02T02:02:56.379595Z",
+  "observed_at": "2026-12-07T02:02:31.422692Z",
   "sources": [
     "official"
   ],
-  "tool_count": 47,
+  "tool_count": 51,
   "tools": [
     {
       "annotations": {
@@ -20996,7 +20996,25 @@
       },
       "description": "List the portraits this account saved as avatars for talking-presenter videos, the default first, each with its image artifact and paired voice. Pass image.artifact_id as the portrait to beatra.videos.animate after checking the image against the live model card. This call is read-only and does not charge.",
       "inputSchema": {
-        "properties": {},
+        "properties": {
+          "kind": {
+            "anyOf": [
+              {
+                "enum": [
+                  "presenter",
+                  "character"
+                ],
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "default": null,
+            "description": "Optional filter: 'presenter' for talking-presenter portraits or 'character' for character sheets. Omit to list all.",
+            "title": "Kind"
+          }
+        },
         "title": "AvatarListInput",
         "type": "object"
       },
@@ -21025,6 +21043,15 @@
                 "default": false,
                 "title": "Is Default",
                 "type": "boolean"
+              },
+              "kind": {
+                "default": "presenter",
+                "enum": [
+                  "presenter",
+                  "character"
+                ],
+                "title": "Kind",
+                "type": "string"
               },
               "purpose": {
                 "anyOf": [
@@ -21285,6 +21312,23 @@
             "title": "Display Name",
             "type": "string"
           },
+          "kind": {
+            "anyOf": [
+              {
+                "enum": [
+                  "presenter",
+                  "character"
+                ],
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "default": null,
+            "description": "Optional avatar kind: 'presenter' (default) for talking-presenter portraits or 'character' for character sheets.",
+            "title": "Kind"
+          },
           "make_default": {
             "default": false,
             "description": "Also make this the account's default avatar.",
@@ -21355,6 +21399,15 @@
                 "default": false,
                 "title": "Is Default",
                 "type": "boolean"
+              },
+              "kind": {
+                "default": "presenter",
+                "enum": [
+                  "presenter",
+                  "character"
+                ],
+                "title": "Kind",
+                "type": "string"
               },
               "purpose": {
                 "anyOf": [
@@ -21579,6 +21632,1143 @@
         "type": "object"
       },
       "title": "Save Avatar"
+    },
+    {
+      "annotations": {
+        "destructiveHint": false,
+        "idempotentHint": true,
+        "openWorldHint": false,
+        "readOnlyHint": false
+      },
+      "description": "Update an existing saved avatar in this account (display_name, purpose, paired voice_id, kind, or default status via make_default=true/false). Pass null for purpose or voice_id to clear them. This call is non-billable and cannot delete anything.",
+      "inputSchema": {
+        "properties": {
+          "avatar_id": {
+            "description": "The avatar_id to update, from beatra.avatars.list.",
+            "maxLength": 64,
+            "minLength": 1,
+            "title": "Avatar Id",
+            "type": "string"
+          },
+          "display_name": {
+            "anyOf": [
+              {
+                "maxLength": 40,
+                "minLength": 1,
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "default": null,
+            "description": "New name for this avatar.",
+            "title": "Display Name"
+          },
+          "kind": {
+            "anyOf": [
+              {
+                "enum": [
+                  "presenter",
+                  "character"
+                ],
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "default": null,
+            "description": "Change avatar kind: 'presenter' or 'character'.",
+            "title": "Kind"
+          },
+          "make_default": {
+            "anyOf": [
+              {
+                "type": "boolean"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "default": null,
+            "description": "Set true to make this the account's default avatar, or false to clear it if currently default.",
+            "title": "Make Default"
+          },
+          "purpose": {
+            "anyOf": [
+              {
+                "maxLength": 60,
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "default": null,
+            "description": "New use description, or null to clear.",
+            "title": "Purpose"
+          },
+          "voice_id": {
+            "anyOf": [
+              {
+                "maxLength": 64,
+                "minLength": 1,
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "default": null,
+            "description": "New paired voice_id, or null to clear.",
+            "title": "Voice Id"
+          }
+        },
+        "required": [
+          "avatar_id"
+        ],
+        "title": "AvatarUpdateInput",
+        "type": "object"
+      },
+      "name": "beatra.avatars.update",
+      "outputSchema": {
+        "$defs": {
+          "PresenterAvatar": {
+            "additionalProperties": false,
+            "properties": {
+              "avatar_id": {
+                "title": "Avatar Id",
+                "type": "string"
+              },
+              "created_at": {
+                "title": "Created At",
+                "type": "string"
+              },
+              "display_name": {
+                "title": "Display Name",
+                "type": "string"
+              },
+              "image": {
+                "$ref": "#/$defs/PresenterAvatarImage"
+              },
+              "is_default": {
+                "default": false,
+                "title": "Is Default",
+                "type": "boolean"
+              },
+              "kind": {
+                "default": "presenter",
+                "enum": [
+                  "presenter",
+                  "character"
+                ],
+                "title": "Kind",
+                "type": "string"
+              },
+              "purpose": {
+                "anyOf": [
+                  {
+                    "type": "string"
+                  },
+                  {
+                    "type": "null"
+                  }
+                ],
+                "default": null,
+                "title": "Purpose"
+              },
+              "voice": {
+                "anyOf": [
+                  {
+                    "$ref": "#/$defs/PresenterAvatarVoice"
+                  },
+                  {
+                    "type": "null"
+                  }
+                ],
+                "default": null
+              }
+            },
+            "required": [
+              "avatar_id",
+              "display_name",
+              "image",
+              "created_at"
+            ],
+            "title": "PresenterAvatar",
+            "type": "object"
+          },
+          "PresenterAvatarImage": {
+            "additionalProperties": false,
+            "properties": {
+              "artifact_id": {
+                "title": "Artifact Id",
+                "type": "string"
+              },
+              "height": {
+                "anyOf": [
+                  {
+                    "type": "integer"
+                  },
+                  {
+                    "type": "null"
+                  }
+                ],
+                "default": null,
+                "title": "Height"
+              },
+              "mime_type": {
+                "title": "Mime Type",
+                "type": "string"
+              },
+              "url": {
+                "anyOf": [
+                  {
+                    "type": "string"
+                  },
+                  {
+                    "type": "null"
+                  }
+                ],
+                "default": null,
+                "title": "Url"
+              },
+              "width": {
+                "anyOf": [
+                  {
+                    "type": "integer"
+                  },
+                  {
+                    "type": "null"
+                  }
+                ],
+                "default": null,
+                "title": "Width"
+              }
+            },
+            "required": [
+              "artifact_id",
+              "mime_type"
+            ],
+            "title": "PresenterAvatarImage",
+            "type": "object"
+          },
+          "PresenterAvatarVoice": {
+            "additionalProperties": false,
+            "properties": {
+              "display_name": {
+                "title": "Display Name",
+                "type": "string"
+              },
+              "voice_id": {
+                "title": "Voice Id",
+                "type": "string"
+              }
+            },
+            "required": [
+              "voice_id",
+              "display_name"
+            ],
+            "title": "PresenterAvatarVoice",
+            "type": "object"
+          },
+          "ToolError": {
+            "additionalProperties": true,
+            "description": "Stable MCP tool-error envelope embedded in structuredContent.\n\nSame branching vocabulary as the REST error envelope: `code` is a registry\nerror code (plus the OAuth-standard `insufficient_scope`), `retryable`\ntells the agent whether an identical retry can succeed, `param` is a JSON\nPointer to the offending argument, and `details` carries correction facts.",
+            "properties": {
+              "code": {
+                "title": "Code",
+                "type": "string"
+              },
+              "details": {
+                "anyOf": [
+                  {
+                    "additionalProperties": true,
+                    "type": "object"
+                  },
+                  {
+                    "type": "null"
+                  }
+                ],
+                "default": null,
+                "title": "Details"
+              },
+              "jsonrpc_code": {
+                "title": "Jsonrpc Code",
+                "type": "integer"
+              },
+              "message": {
+                "title": "Message",
+                "type": "string"
+              },
+              "param": {
+                "anyOf": [
+                  {
+                    "type": "string"
+                  },
+                  {
+                    "type": "null"
+                  }
+                ],
+                "default": null,
+                "title": "Param"
+              },
+              "retryable": {
+                "anyOf": [
+                  {
+                    "type": "boolean"
+                  },
+                  {
+                    "type": "null"
+                  }
+                ],
+                "default": null,
+                "title": "Retryable"
+              },
+              "type": {
+                "anyOf": [
+                  {
+                    "type": "string"
+                  },
+                  {
+                    "type": "null"
+                  }
+                ],
+                "default": null,
+                "title": "Type"
+              }
+            },
+            "required": [
+              "code",
+              "jsonrpc_code",
+              "message"
+            ],
+            "title": "ToolError",
+            "type": "object"
+          }
+        },
+        "additionalProperties": false,
+        "properties": {
+          "avatar": {
+            "anyOf": [
+              {
+                "$ref": "#/$defs/PresenterAvatar"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "default": null
+          },
+          "default_avatar_id": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "default": null,
+            "title": "Default Avatar Id"
+          },
+          "error": {
+            "anyOf": [
+              {
+                "$ref": "#/$defs/ToolError"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "default": null
+          }
+        },
+        "title": "AvatarUpdateOutput",
+        "type": "object"
+      },
+      "title": "Update Saved Avatar"
+    },
+    {
+      "annotations": {
+        "destructiveHint": true,
+        "idempotentHint": true,
+        "openWorldHint": false,
+        "readOnlyHint": false
+      },
+      "description": "Soft-delete one saved avatar from this account and clear it as the default if it was default. The underlying image artifact remains in the account library and existing works are untouched. This call is non-billable.",
+      "inputSchema": {
+        "properties": {
+          "avatar_id": {
+            "description": "The avatar_id to delete, from beatra.avatars.list.",
+            "maxLength": 64,
+            "minLength": 1,
+            "title": "Avatar Id",
+            "type": "string"
+          }
+        },
+        "required": [
+          "avatar_id"
+        ],
+        "title": "AvatarDeleteInput",
+        "type": "object"
+      },
+      "name": "beatra.avatars.delete",
+      "outputSchema": {
+        "$defs": {
+          "ToolError": {
+            "additionalProperties": true,
+            "description": "Stable MCP tool-error envelope embedded in structuredContent.\n\nSame branching vocabulary as the REST error envelope: `code` is a registry\nerror code (plus the OAuth-standard `insufficient_scope`), `retryable`\ntells the agent whether an identical retry can succeed, `param` is a JSON\nPointer to the offending argument, and `details` carries correction facts.",
+            "properties": {
+              "code": {
+                "title": "Code",
+                "type": "string"
+              },
+              "details": {
+                "anyOf": [
+                  {
+                    "additionalProperties": true,
+                    "type": "object"
+                  },
+                  {
+                    "type": "null"
+                  }
+                ],
+                "default": null,
+                "title": "Details"
+              },
+              "jsonrpc_code": {
+                "title": "Jsonrpc Code",
+                "type": "integer"
+              },
+              "message": {
+                "title": "Message",
+                "type": "string"
+              },
+              "param": {
+                "anyOf": [
+                  {
+                    "type": "string"
+                  },
+                  {
+                    "type": "null"
+                  }
+                ],
+                "default": null,
+                "title": "Param"
+              },
+              "retryable": {
+                "anyOf": [
+                  {
+                    "type": "boolean"
+                  },
+                  {
+                    "type": "null"
+                  }
+                ],
+                "default": null,
+                "title": "Retryable"
+              },
+              "type": {
+                "anyOf": [
+                  {
+                    "type": "string"
+                  },
+                  {
+                    "type": "null"
+                  }
+                ],
+                "default": null,
+                "title": "Type"
+              }
+            },
+            "required": [
+              "code",
+              "jsonrpc_code",
+              "message"
+            ],
+            "title": "ToolError",
+            "type": "object"
+          }
+        },
+        "additionalProperties": false,
+        "properties": {
+          "avatar_id": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "default": null,
+            "title": "Avatar Id"
+          },
+          "default_avatar_id": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "default": null,
+            "title": "Default Avatar Id"
+          },
+          "deleted": {
+            "default": false,
+            "title": "Deleted",
+            "type": "boolean"
+          },
+          "error": {
+            "anyOf": [
+              {
+                "$ref": "#/$defs/ToolError"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "default": null
+          }
+        },
+        "title": "AvatarDeleteOutput",
+        "type": "object"
+      },
+      "title": "Delete Saved Avatar"
+    },
+    {
+      "annotations": {
+        "destructiveHint": false,
+        "idempotentHint": true,
+        "openWorldHint": false,
+        "readOnlyHint": true
+      },
+      "description": "List the multi-speaker voice cast presets saved in this account, default first, each with its ordered role-to-voice assignments. This call is read-only and does not charge.",
+      "inputSchema": {
+        "properties": {},
+        "title": "CastListInput",
+        "type": "object"
+      },
+      "name": "beatra.casts.list",
+      "outputSchema": {
+        "$defs": {
+          "CastRoleInput": {
+            "additionalProperties": false,
+            "properties": {
+              "instructions": {
+                "anyOf": [
+                  {
+                    "maxLength": 500,
+                    "type": "string"
+                  },
+                  {
+                    "type": "null"
+                  }
+                ],
+                "default": null,
+                "description": "Optional delivery instructions for this role.",
+                "title": "Instructions"
+              },
+              "role": {
+                "description": "Speaker role name, e.g. 'host', 'guest', 'narrator'.",
+                "maxLength": 80,
+                "minLength": 1,
+                "title": "Role",
+                "type": "string"
+              },
+              "speed": {
+                "anyOf": [
+                  {
+                    "maximum": 2.0,
+                    "minimum": 0.5,
+                    "type": "number"
+                  },
+                  {
+                    "type": "null"
+                  }
+                ],
+                "default": null,
+                "description": "Optional playback speed (0.5 to 2.0).",
+                "title": "Speed"
+              },
+              "voice_id": {
+                "description": "Beatra voice_id from beatra.voices.list.",
+                "maxLength": 64,
+                "minLength": 1,
+                "title": "Voice Id",
+                "type": "string"
+              },
+              "voice_name": {
+                "anyOf": [
+                  {
+                    "maxLength": 120,
+                    "type": "string"
+                  },
+                  {
+                    "type": "null"
+                  }
+                ],
+                "default": null,
+                "description": "Optional display name of the voice.",
+                "title": "Voice Name"
+              }
+            },
+            "required": [
+              "role",
+              "voice_id"
+            ],
+            "title": "CastRoleInput",
+            "type": "object"
+          },
+          "ToolError": {
+            "additionalProperties": true,
+            "description": "Stable MCP tool-error envelope embedded in structuredContent.\n\nSame branching vocabulary as the REST error envelope: `code` is a registry\nerror code (plus the OAuth-standard `insufficient_scope`), `retryable`\ntells the agent whether an identical retry can succeed, `param` is a JSON\nPointer to the offending argument, and `details` carries correction facts.",
+            "properties": {
+              "code": {
+                "title": "Code",
+                "type": "string"
+              },
+              "details": {
+                "anyOf": [
+                  {
+                    "additionalProperties": true,
+                    "type": "object"
+                  },
+                  {
+                    "type": "null"
+                  }
+                ],
+                "default": null,
+                "title": "Details"
+              },
+              "jsonrpc_code": {
+                "title": "Jsonrpc Code",
+                "type": "integer"
+              },
+              "message": {
+                "title": "Message",
+                "type": "string"
+              },
+              "param": {
+                "anyOf": [
+                  {
+                    "type": "string"
+                  },
+                  {
+                    "type": "null"
+                  }
+                ],
+                "default": null,
+                "title": "Param"
+              },
+              "retryable": {
+                "anyOf": [
+                  {
+                    "type": "boolean"
+                  },
+                  {
+                    "type": "null"
+                  }
+                ],
+                "default": null,
+                "title": "Retryable"
+              },
+              "type": {
+                "anyOf": [
+                  {
+                    "type": "string"
+                  },
+                  {
+                    "type": "null"
+                  }
+                ],
+                "default": null,
+                "title": "Type"
+              }
+            },
+            "required": [
+              "code",
+              "jsonrpc_code",
+              "message"
+            ],
+            "title": "ToolError",
+            "type": "object"
+          },
+          "VoiceCastItemOutput": {
+            "additionalProperties": false,
+            "properties": {
+              "created_at": {
+                "title": "Created At",
+                "type": "string"
+              },
+              "description": {
+                "anyOf": [
+                  {
+                    "type": "string"
+                  },
+                  {
+                    "type": "null"
+                  }
+                ],
+                "default": null,
+                "title": "Description"
+              },
+              "id": {
+                "title": "Id",
+                "type": "string"
+              },
+              "is_default": {
+                "default": false,
+                "title": "Is Default",
+                "type": "boolean"
+              },
+              "name": {
+                "title": "Name",
+                "type": "string"
+              },
+              "roles": {
+                "items": {
+                  "$ref": "#/$defs/CastRoleInput"
+                },
+                "title": "Roles",
+                "type": "array"
+              },
+              "updated_at": {
+                "title": "Updated At",
+                "type": "string"
+              }
+            },
+            "required": [
+              "id",
+              "name",
+              "created_at",
+              "updated_at"
+            ],
+            "title": "VoiceCastItemOutput",
+            "type": "object"
+          }
+        },
+        "additionalProperties": false,
+        "properties": {
+          "casts": {
+            "items": {
+              "$ref": "#/$defs/VoiceCastItemOutput"
+            },
+            "title": "Casts",
+            "type": "array"
+          },
+          "default_cast_id": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "default": null,
+            "title": "Default Cast Id"
+          },
+          "error": {
+            "anyOf": [
+              {
+                "$ref": "#/$defs/ToolError"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "default": null
+          }
+        },
+        "title": "CastListOutput",
+        "type": "object"
+      },
+      "title": "List Voice Casts"
+    },
+    {
+      "annotations": {
+        "destructiveHint": false,
+        "idempotentHint": false,
+        "openWorldHint": false,
+        "readOnlyHint": false
+      },
+      "description": "Create a new multi-speaker voice cast preset in this account, or update an existing one when cast_id is provided. Optionally set is_default=true to make it the account default. This call is non-billable and cannot delete anything.",
+      "inputSchema": {
+        "$defs": {
+          "CastRoleInput": {
+            "properties": {
+              "instructions": {
+                "anyOf": [
+                  {
+                    "maxLength": 500,
+                    "type": "string"
+                  },
+                  {
+                    "type": "null"
+                  }
+                ],
+                "default": null,
+                "description": "Optional delivery instructions for this role.",
+                "title": "Instructions"
+              },
+              "role": {
+                "description": "Speaker role name, e.g. 'host', 'guest', 'narrator'.",
+                "maxLength": 80,
+                "minLength": 1,
+                "title": "Role",
+                "type": "string"
+              },
+              "speed": {
+                "anyOf": [
+                  {
+                    "maximum": 2.0,
+                    "minimum": 0.5,
+                    "type": "number"
+                  },
+                  {
+                    "type": "null"
+                  }
+                ],
+                "default": null,
+                "description": "Optional playback speed (0.5 to 2.0).",
+                "title": "Speed"
+              },
+              "voice_id": {
+                "description": "Beatra voice_id from beatra.voices.list.",
+                "maxLength": 64,
+                "minLength": 1,
+                "title": "Voice Id",
+                "type": "string"
+              },
+              "voice_name": {
+                "anyOf": [
+                  {
+                    "maxLength": 120,
+                    "type": "string"
+                  },
+                  {
+                    "type": "null"
+                  }
+                ],
+                "default": null,
+                "description": "Optional display name of the voice.",
+                "title": "Voice Name"
+              }
+            },
+            "required": [
+              "role",
+              "voice_id"
+            ],
+            "title": "CastRoleInput",
+            "type": "object"
+          }
+        },
+        "properties": {
+          "cast_id": {
+            "anyOf": [
+              {
+                "maxLength": 64,
+                "minLength": 1,
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "default": null,
+            "description": "Optional existing cast id to update in place. Omit to create a new voice cast.",
+            "title": "Cast Id"
+          },
+          "description": {
+            "anyOf": [
+              {
+                "maxLength": 500,
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "default": null,
+            "description": "Optional description of this cast.",
+            "title": "Description"
+          },
+          "is_default": {
+            "default": false,
+            "description": "Also make this the account's default voice cast.",
+            "title": "Is Default",
+            "type": "boolean"
+          },
+          "name": {
+            "description": "Display name for this voice cast.",
+            "maxLength": 120,
+            "minLength": 1,
+            "title": "Name",
+            "type": "string"
+          },
+          "roles": {
+            "description": "Ordered list of speaker roles and their Beatra voice_id.",
+            "items": {
+              "$ref": "#/$defs/CastRoleInput"
+            },
+            "maxItems": 32,
+            "minItems": 1,
+            "title": "Roles",
+            "type": "array"
+          }
+        },
+        "required": [
+          "name",
+          "roles"
+        ],
+        "title": "CastSaveInput",
+        "type": "object"
+      },
+      "name": "beatra.casts.save",
+      "outputSchema": {
+        "$defs": {
+          "CastRoleInput": {
+            "additionalProperties": false,
+            "properties": {
+              "instructions": {
+                "anyOf": [
+                  {
+                    "maxLength": 500,
+                    "type": "string"
+                  },
+                  {
+                    "type": "null"
+                  }
+                ],
+                "default": null,
+                "description": "Optional delivery instructions for this role.",
+                "title": "Instructions"
+              },
+              "role": {
+                "description": "Speaker role name, e.g. 'host', 'guest', 'narrator'.",
+                "maxLength": 80,
+                "minLength": 1,
+                "title": "Role",
+                "type": "string"
+              },
+              "speed": {
+                "anyOf": [
+                  {
+                    "maximum": 2.0,
+                    "minimum": 0.5,
+                    "type": "number"
+                  },
+                  {
+                    "type": "null"
+                  }
+                ],
+                "default": null,
+                "description": "Optional playback speed (0.5 to 2.0).",
+                "title": "Speed"
+              },
+              "voice_id": {
+                "description": "Beatra voice_id from beatra.voices.list.",
+                "maxLength": 64,
+                "minLength": 1,
+                "title": "Voice Id",
+                "type": "string"
+              },
+              "voice_name": {
+                "anyOf": [
+                  {
+                    "maxLength": 120,
+                    "type": "string"
+                  },
+                  {
+                    "type": "null"
+                  }
+                ],
+                "default": null,
+                "description": "Optional display name of the voice.",
+                "title": "Voice Name"
+              }
+            },
+            "required": [
+              "role",
+              "voice_id"
+            ],
+            "title": "CastRoleInput",
+            "type": "object"
+          },
+          "ToolError": {
+            "additionalProperties": true,
+            "description": "Stable MCP tool-error envelope embedded in structuredContent.\n\nSame branching vocabulary as the REST error envelope: `code` is a registry\nerror code (plus the OAuth-standard `insufficient_scope`), `retryable`\ntells the agent whether an identical retry can succeed, `param` is a JSON\nPointer to the offending argument, and `details` carries correction facts.",
+            "properties": {
+              "code": {
+                "title": "Code",
+                "type": "string"
+              },
+              "details": {
+                "anyOf": [
+                  {
+                    "additionalProperties": true,
+                    "type": "object"
+                  },
+                  {
+                    "type": "null"
+                  }
+                ],
+                "default": null,
+                "title": "Details"
+              },
+              "jsonrpc_code": {
+                "title": "Jsonrpc Code",
+                "type": "integer"
+              },
+              "message": {
+                "title": "Message",
+                "type": "string"
+              },
+              "param": {
+                "anyOf": [
+                  {
+                    "type": "string"
+                  },
+                  {
+                    "type": "null"
+                  }
+                ],
+                "default": null,
+                "title": "Param"
+              },
+              "retryable": {
+                "anyOf": [
+                  {
+                    "type": "boolean"
+                  },
+                  {
+                    "type": "null"
+                  }
+                ],
+                "default": null,
+                "title": "Retryable"
+              },
+              "type": {
+                "anyOf": [
+                  {
+                    "type": "string"
+                  },
+                  {
+                    "type": "null"
+                  }
+                ],
+                "default": null,
+                "title": "Type"
+              }
+            },
+            "required": [
+              "code",
+              "jsonrpc_code",
+              "message"
+            ],
+            "title": "ToolError",
+            "type": "object"
+          },
+          "VoiceCastItemOutput": {
+            "additionalProperties": false,
+            "properties": {
+              "created_at": {
+                "title": "Created At",
+                "type": "string"
+              },
+              "description": {
+                "anyOf": [
+                  {
+                    "type": "string"
+                  },
+                  {
+                    "type": "null"
+                  }
+                ],
+                "default": null,
+                "title": "Description"
+              },
+              "id": {
+                "title": "Id",
+                "type": "string"
+              },
+              "is_default": {
+                "default": false,
+                "title": "Is Default",
+                "type": "boolean"
+              },
+              "name": {
+                "title": "Name",
+                "type": "string"
+              },
+              "roles": {
+                "items": {
+                  "$ref": "#/$defs/CastRoleInput"
+                },
+                "title": "Roles",
+                "type": "array"
+              },
+              "updated_at": {
+                "title": "Updated At",
+                "type": "string"
+              }
+            },
+            "required": [
+              "id",
+              "name",
+              "created_at",
+              "updated_at"
+            ],
+            "title": "VoiceCastItemOutput",
+            "type": "object"
+          }
+        },
+        "additionalProperties": false,
+        "properties": {
+          "cast": {
+            "anyOf": [
+              {
+                "$ref": "#/$defs/VoiceCastItemOutput"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "default": null
+          },
+          "default_cast_id": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "default": null,
+            "title": "Default Cast Id"
+          },
+          "error": {
+            "anyOf": [
+              {
+                "$ref": "#/$defs/ToolError"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "default": null
+          }
+        },
+        "title": "CastSaveOutput",
+        "type": "object"
+      },
+      "title": "Save Voice Cast"
     },
     {
       "annotations": {
