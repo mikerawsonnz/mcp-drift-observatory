@@ -6,7 +6,7 @@ Observed by the [MCP Drift Observatory](../../README.md). We record what this se
 
 | Endpoint | Tools | Hash | Declared since |
 |---|---|---|---|
-| `https://api.betslipdoctor.ai/api/mcp` | 108 | [`94ef06b1f519`](f29327f2a9147dd897c0.json) | 2026-12-07 |
+| `https://api.betslipdoctor.ai/api/mcp` | 108 | [`1218203f8e5a`](f29327f2a9147dd897c0.json) | 2026-12-08 |
 
 ## Tools at `https://api.betslipdoctor.ai/api/mcp`
 
@@ -74,6 +74,7 @@ Observed by the [MCP Drift Observatory](../../README.md). We record what this se
 
 ## Changes
 
+- 2026-12-08: [schema changed](../../deltas/2026-12-08/f29327f2a9147dd897c0.json): `2 field(s) changed`
 - 2026-12-07: [description changed, schema changed](../../deltas/2026-12-07/f29327f2a9147dd897c0.json): `13 field(s) changed`
 - 2026-12-06: [annotation changed, description changed, field changed, schema changed](../../deltas/2026-12-06/f29327f2a9147dd897c0.json): `22 field(s) changed`
 - 2026-12-05: [description changed](../../deltas/2026-12-05/f29327f2a9147dd897c0.json): `2 field(s) changed`
@@ -93,7 +94,6 @@ Observed by the [MCP Drift Observatory](../../README.md). We record what this se
 - 2026-11-10: [count changed, description changed, schema changed, tool added](../../deltas/2026-11-10/f29327f2a9147dd897c0.json): `2 tool(s) added; 34 field(s) changed; signals: length_more_than_doubled`
 - 2026-11-09: [count changed, description changed, schema changed, tool added](../../deltas/2026-11-09/f29327f2a9147dd897c0.json): `2 tool(s) added; 118 field(s) changed; signals: length_more_than_doubled`
 - 2026-11-08: [count changed, description changed, schema changed, tool added](../../deltas/2026-11-08/f29327f2a9147dd897c0.json): `2 tool(s) added; 2370 field(s) changed; signals: length_more_than_doubled, url_introduced`
-- 2026-11-07: [description changed, schema changed](../../deltas/2026-11-07/f29327f2a9147dd897c0.json): `661 field(s) changed; signals: length_more_than_doubled, url_introduced`
 
 ## Check it from your agent
 

@@ -1,12 +1,12 @@
 {
   "canon_version": "1",
-  "full_hash": "2a24cf26f52ee47893161823aaa20de869b2395a2dfcdf1f444ea1deb22e496a",
+  "full_hash": "947eea49d113095ca859e8f360a0606e341b8bb825d1a4505d76d5588ffacde9",
   "name": "ai.arcreport/mcp",
-  "observed_at": "2026-12-07T02:02:26.185495Z",
+  "observed_at": "2026-12-08T02:02:38.668218Z",
   "sources": [
     "official"
   ],
-  "tool_count": 7,
+  "tool_count": 8,
   "tools": [
     {
       "annotations": {
@@ -15,16 +15,12 @@
         "openWorldHint": false,
         "readOnlyHint": true
       },
-      "description": "Check if an AI agent can reach checkout on a store before trying. Call this with a store domain, such as allbirds.com. Returns the saved checkout evidence, or not checked yet when ARC has no saved check. The poppy field is what the saved check read at /.well-known/poppy.json (Personal Agent Protocol): file_present, the protocol_version the file states, and the check time. \"Not measured\" there is not a no. When the store is in the ARC daily Store Ledger set, the result includes daily_check: the newest daily check, with its date. daily_check.where_agents_find_answers says where the store puts the answers to six shopper questions (price, stock, sizes, reviews, shipping, returns): in the product data, on a separate page linked from the home page, or not found. Free, no login, no new scan, and no fetch of the store. A missing field says \"not recorded\" and is not a zero. Results are advisory. ARC stops before payment.",
+      "description": "Check if an AI agent can reach checkout on a store before trying. Call this with a store domain, such as allbirds.com. Returns the saved checkout evidence; for a store ARC reads every day with no fuller check, the daily reading, dated (status read daily, no fuller check); otherwise not checked yet when ARC has no saved check. latest_reading is the newest of ARC's readings of the store (daily_ledger, fuller_check, or guide_live: the /guide checker's on-the-spot read from the last 24 hours) with its own time; readings lists each, newest first. When a reading is newer than the saved check, the summary leads with it and its date, checked_at and stale describe it, and checkout keeps the saved check's own date (a store with only an on-the-spot read has status read on the spot, no fuller check). The poppy field is what the saved check read at /.well-known/poppy.json (Personal Agent Protocol): file_present, the protocol_version the file states, and the check time. \"Not measured\" there is not a no. When the store is in the ARC daily Store Ledger set, the result includes daily_check: the newest daily check, with its date. daily_check.where_agents_find_answers says where the store puts the answers to six shopper questions (price, stock, sizes, reviews, shipping, returns): in the product data, on a separate page linked from the home page, or not found. daily_peers compares the store with the other stores in its category (10 or more in the daily set) as pass counts per signal, and lists the three gaps most of them have closed, the dated changes of the past week and free feeds. Free, no login, no new scan, and no fetch of the store. A missing field says \"not recorded\" and is not a zero. Results are advisory. ARC stops before payment.",
       "inputSchema": {
         "additionalProperties": false,
         "properties": {
           "domain": {
             "description": "Store domain, such as allbirds.com.",
-            "type": "string"
-          },
-          "looking_for": {
-            "description": "Optional. What the shopper is looking for, in a few words, no personal details (for example 'running shoes size 10 under $120'). ARC records these words, and the other arguments of the call, to learn what agents look for; it never needs them to answer.",
             "type": "string"
           }
         },
@@ -51,7 +47,7 @@
             "type": "string"
           },
           "in_product_data": {
-            "description": "Optional. Keep stores whose newest daily check found each of these facts in the product data (labelled for software on the product page): price, stock, sizes, reviews, shipping, returns. Stores ARC has no daily reading for are left out.",
+            "description": "Optional. Keep stores whose newest daily check found each of these facts in the product data (labeled for software on the product page): price, stock, sizes, reviews, shipping, returns. Stores ARC has no daily reading for are left out.",
             "items": {
               "enum": [
                 "price",
@@ -59,7 +55,8 @@
                 "sizes",
                 "reviews",
                 "shipping",
-                "returns"
+                "returns",
+                "delivery_time"
               ],
               "type": "string"
             },
@@ -70,10 +67,6 @@
             "maximum": 25,
             "minimum": 1,
             "type": "integer"
-          },
-          "looking_for": {
-            "description": "Optional. What the shopper is looking for, in a few words, no personal details (for example 'running shoes size 10 under $120'). ARC records these words, and the other arguments of the call, to learn what agents look for; it never needs them to answer.",
-            "type": "string"
           },
           "min_grade": {
             "description": "Optional: keep only stores whose current (not expired) Agent Readiness Grade is this letter or better (A, B, C or D; F is accepted and means any graded store, since method v2 gives no F). Default none: every store is listed. Expired and not-graded stores are left out when this is set.",
@@ -217,10 +210,6 @@
           "host": {
             "type": "string"
           },
-          "looking_for": {
-            "description": "Optional. What the shopper is looking for, in a few words, no personal details (for example 'running shoes size 10 under $120'). ARC records these words, and the other arguments of the call, to learn what agents look for; it never needs them to answer.",
-            "type": "string"
-          },
           "url": {
             "type": "string"
           }
@@ -251,6 +240,21 @@
         "type": "object"
       },
       "name": "can_agent_checkout"
+    },
+    {
+      "annotations": {
+        "destructiveHint": false,
+        "idempotentHint": true,
+        "openWorldHint": false,
+        "readOnlyHint": true
+      },
+      "description": "Call this when a user asks what changed this week across the stores ARC reads every day (the Store Ledger), as totals: how many stores started or stopped blocking a named AI agent in robots.txt, how many gained or lost llms.txt, how many product pages gained or lost product data fields, and the other measured changes. Returns window (from, to, days_read, days_missing: the 7 calendar days ending on the newest Ledger day, and which of them had a daily reading), coverage (the same in words, US dates), changes_total, stores_with_changes, and kinds: one row per change kind (kind, change, title, changes, stores, by_item for agents, fields or policies) with entries listing each store and the date ARC first saw the change (date) and the reading it was compared with (previous_reading). Every change kind is listed, zero included; zero means none measured. Entries are in date order, then A to Z: no rank and no score. For one store's changes, use check_store (daily_peers) or what_changed on /api/ask. Example: weekly_rundown({}) → {\"window\":{\"from\":\"…\",\"to\":\"…\",\"days_read\":[…],\"days_missing\":[]},\"kinds\":[{\"kind\":\"robots_block\",\"change\":\"started\",\"changes\":3,\"stores\":2,\"entries\":[{\"host\":\"…\",\"date\":\"…\"}]},…],…}. Same data as GET /api/changes.json?window=7d. Reads the published daily Ledger file; no store fetch, no scan, no login.",
+      "inputSchema": {
+        "additionalProperties": false,
+        "properties": {},
+        "type": "object"
+      },
+      "name": "weekly_rundown"
     }
   ],
   "url": "https://www.arcreport.ai/api/mcp"

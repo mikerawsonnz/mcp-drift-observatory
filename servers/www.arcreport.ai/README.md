@@ -6,8 +6,8 @@ Observed by the [MCP Drift Observatory](../../README.md). We record what this se
 
 | Endpoint | Tools | Hash | Declared since |
 |---|---|---|---|
-| `https://www.arcreport.ai/api/ask` | 7 | [`2d67c0863e7f`](5990de195db11012fcfb.json) | 2026-12-07 |
-| `https://www.arcreport.ai/api/mcp` | 7 | [`2a24cf26f52e`](5b7f6412bf3c3e91b70c.json) | 2026-12-07 |
+| `https://www.arcreport.ai/api/ask` | 7 | [`ab83af7f06c2`](5990de195db11012fcfb.json) | 2026-12-08 |
+| `https://www.arcreport.ai/api/mcp` | 8 | [`947eea49d113`](5b7f6412bf3c3e91b70c.json) | 2026-12-08 |
 
 ## Tools at `https://www.arcreport.ai/api/ask`
 
@@ -28,9 +28,12 @@ Observed by the [MCP Drift Observatory](../../README.md). We record what this se
 - `google_checkout_readiness`: `Read saved public Google agentic checkout readiness checks for a store. Free; no new scan or paid calls. Merchant Center feed eligibility c…`
 - `product_data_check`: `Free latest saved product data and return/shipping policy check from the store's pages and structured data. Reads history only; no store fe…`
 - `report_checkout`: `Report how far one agent got at one store. Free, no login. Omit contributor_key and ARC issues one. Emails, phones, street addresses, card…`
+- `weekly_rundown`: `Call this when a user asks what changed this week across the stores ARC reads every day (the Store Ledger), as totals: how many stores star…`
 
 ## Changes
 
+- 2026-12-08: [annotation changed, description changed, field changed, instructions changed, schema changed](../../deltas/2026-12-08/5990de195db11012fcfb.json): `server instructions changed; 9 field(s) changed`
+- 2026-12-08: [count changed, description changed, instructions changed, schema changed, tool added](../../deltas/2026-12-08/5b7f6412bf3c3e91b70c.json): `1 tool(s) added; server instructions changed; 9 field(s) changed`
 - 2026-12-07: [description changed, schema changed](../../deltas/2026-12-07/5990de195db11012fcfb.json): `11 field(s) changed; signals: url_introduced`
 - 2026-12-07: [annotation changed, count changed, description changed, schema changed, tool removed](../../deltas/2026-12-07/5b7f6412bf3c3e91b70c.json): `12 tool(s) removed; 17 field(s) changed`
 - 2026-12-06: [description changed, schema changed](../../deltas/2026-12-06/5b7f6412bf3c3e91b70c.json): `8 field(s) changed`
@@ -49,8 +52,6 @@ Observed by the [MCP Drift Observatory](../../README.md). We record what this se
 - 2026-11-03: [count changed, description changed, tool added](../../deltas/2026-11-03/5990de195db11012fcfb.json): `1 tool(s) added; 1 field(s) changed`
 - 2026-11-02: [description changed](../../deltas/2026-11-02/5b7f6412bf3c3e91b70c.json): `1 field(s) changed`
 - 2026-11-02: [count changed, description changed, tool added](../../deltas/2026-11-02/5990de195db11012fcfb.json): `1 tool(s) added; 4 field(s) changed`
-- 2026-10-17: [description changed](../../deltas/2026-10-17/5b7f6412bf3c3e91b70c.json): `4 field(s) changed`
-- 2026-10-17: [description changed](../../deltas/2026-10-17/5990de195db11012fcfb.json): `1 field(s) changed`
 
 ## Check it from your agent
 

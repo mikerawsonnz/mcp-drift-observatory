@@ -6,7 +6,7 @@ Observed by the [MCP Drift Observatory](../../README.md). We record what this se
 
 | Endpoint | Tools | Hash | Declared since |
 |---|---|---|---|
-| `https://app.autotouch.ai/api/connected-apps/mcp` | 213 | [`5967229fe8d8`](0060f3d0506a65e6e698.json) | 2026-12-06 |
+| `https://app.autotouch.ai/api/connected-apps/mcp` | 213 | [`34ca7751ca4e`](0060f3d0506a65e6e698.json) | 2026-12-08 |
 
 ## Tools at `https://app.autotouch.ai/api/connected-apps/mcp`
 
@@ -74,6 +74,7 @@ Observed by the [MCP Drift Observatory](../../README.md). We record what this se
 
 ## Changes
 
+- 2026-12-08: [field changed, schema changed](../../deltas/2026-12-08/0060f3d0506a65e6e698.json): `71 field(s) changed`
 - 2026-12-06: [schema changed](../../deltas/2026-12-06/0060f3d0506a65e6e698.json): `18 field(s) changed`
 - 2026-12-05: [count changed, description changed, field changed, schema changed, tool added](../../deltas/2026-12-05/0060f3d0506a65e6e698.json): `156 tool(s) added; 859 field(s) changed; signals: length_more_than_doubled`
 

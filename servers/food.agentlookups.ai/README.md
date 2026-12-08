@@ -6,7 +6,7 @@ Observed by the [MCP Drift Observatory](../../README.md). We record what this se
 
 | Endpoint | Tools | Hash | Declared since |
 |---|---|---|---|
-| `https://food.agentlookups.ai/mcp` | 6 | [`2c80a1d4e515`](72c9802eb6cf77d035cc.json) | 2026-10-13 |
+| `https://food.agentlookups.ai/mcp` | 6 | [`7ae913b1da70`](72c9802eb6cf77d035cc.json) | 2026-12-08 |
 
 ## Tools at `https://food.agentlookups.ai/mcp`
 
@@ -19,6 +19,7 @@ Observed by the [MCP Drift Observatory](../../README.md). We record what this se
 
 ## Changes
 
+- 2026-12-08: [description changed, instructions changed](../../deltas/2026-12-08/72c9802eb6cf77d035cc.json): `server instructions changed; 1 field(s) changed`
 - 2026-10-13: [description changed](../../deltas/2026-10-13/72c9802eb6cf77d035cc.json): `1 field(s) changed`
 
 ## Check it from your agent

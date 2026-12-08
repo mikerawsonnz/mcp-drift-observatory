@@ -6,11 +6,11 @@ Observed by the [MCP Drift Observatory](../../README.md). We record what this se
 
 | Endpoint | Tools | Hash | Declared since |
 |---|---|---|---|
-| `https://mcp.ahel.ai` | 12 | [`ed765c4b120c`](f81cefdfba92e36c524a.json) | 2026-12-07 |
+| `https://mcp.ahel.ai` | 12 | [`d5f105e8e19b`](f81cefdfba92e36c524a.json) | 2026-12-08 |
 
 ## Tools at `https://mcp.ahel.ai`
 
-- `balance`: `The workspace's prepaid balance, what running jobs have set aside, spending today and this month (for the Owner), any daily cap on this con…`
+- `balance`: `The workspace's balance, what running jobs have set aside, spending today and this month (for the Owner), any daily cap on this connection'…`
 - `capability_inspect`: `One action by its id: its inputs, what it gives and its price rule. With arguments (the person's real inputs) it also prices that exact run…`
 - `capability_run_status`: `Read a run that was still going: give execution_id from run_capability and results true for its rows. Answers the result in plain words, th…`
 - `capability_search`: `Find the action for a job, by the person's own words ("work email of a person", "dentists in a city") or by an action id. Use it first for…`
@@ -25,6 +25,7 @@ Observed by the [MCP Drift Observatory](../../README.md). We record what this se
 
 ## Changes
 
+- 2026-12-08: [annotation changed, description changed, field changed, instructions changed](../../deltas/2026-12-08/f81cefdfba92e36c524a.json): `server instructions changed; 4 field(s) changed`
 - 2026-12-07: [description changed, schema changed](../../deltas/2026-12-07/f81cefdfba92e36c524a.json): `9 field(s) changed`
 - 2026-12-02: [count changed, description changed, schema changed, tool added](../../deltas/2026-12-02/f81cefdfba92e36c524a.json): `1 tool(s) added; 31 field(s) changed; signals: imperative_language_introduced, length_more_than_doubled` **(notable)**
 - 2026-11-28: [description changed, schema changed](../../deltas/2026-11-28/f81cefdfba92e36c524a.json): `3 field(s) changed`
