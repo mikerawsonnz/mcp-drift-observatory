@@ -7,7 +7,7 @@ Observed by the [MCP Drift Observatory](../../README.md). We record what this se
 | Endpoint | Tools | Hash | Declared since |
 |---|---|---|---|
 | `https://www.arcreport.ai/api/ask` | 7 | [`ab83af7f06c2`](5990de195db11012fcfb.json) | 2026-12-08 |
-| `https://www.arcreport.ai/api/mcp` | 8 | [`947eea49d113`](5b7f6412bf3c3e91b70c.json) | 2026-12-08 |
+| `https://www.arcreport.ai/api/mcp` | 8 | [`947eea49d113`](5b7f6412bf3c3e91b70c.json) | 2026-12-09 |
 
 ## Tools at `https://www.arcreport.ai/api/ask`
 
@@ -32,6 +32,7 @@ Observed by the [MCP Drift Observatory](../../README.md). We record what this se
 
 ## Changes
 
+- 2026-12-09: [instructions changed](../../deltas/2026-12-09/5b7f6412bf3c3e91b70c.json): `server instructions changed`
 - 2026-12-08: [annotation changed, description changed, field changed, instructions changed, schema changed](../../deltas/2026-12-08/5990de195db11012fcfb.json): `server instructions changed; 9 field(s) changed`
 - 2026-12-08: [count changed, description changed, instructions changed, schema changed, tool added](../../deltas/2026-12-08/5b7f6412bf3c3e91b70c.json): `1 tool(s) added; server instructions changed; 9 field(s) changed`
 - 2026-12-07: [description changed, schema changed](../../deltas/2026-12-07/5990de195db11012fcfb.json): `11 field(s) changed; signals: url_introduced`
@@ -51,7 +52,6 @@ Observed by the [MCP Drift Observatory](../../README.md). We record what this se
 - 2026-11-06: [description changed](../../deltas/2026-11-06/5b7f6412bf3c3e91b70c.json): `1 field(s) changed`
 - 2026-11-03: [count changed, description changed, tool added](../../deltas/2026-11-03/5990de195db11012fcfb.json): `1 tool(s) added; 1 field(s) changed`
 - 2026-11-02: [description changed](../../deltas/2026-11-02/5b7f6412bf3c3e91b70c.json): `1 field(s) changed`
-- 2026-11-02: [count changed, description changed, tool added](../../deltas/2026-11-02/5990de195db11012fcfb.json): `1 tool(s) added; 4 field(s) changed`
 
 ## Check it from your agent
 

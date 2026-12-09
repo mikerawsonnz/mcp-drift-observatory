@@ -6,7 +6,7 @@ Observed by the [MCP Drift Observatory](../../README.md). We record what this se
 
 | Endpoint | Tools | Hash | Declared since |
 |---|---|---|---|
-| `https://1alexander.ai/ai-visibility-tracker/api/mcp` | 57 | [`0ab0ac8e5158`](493ec4556eb754bc2406.json) | 2026-12-01 |
+| `https://1alexander.ai/ai-visibility-tracker/api/mcp` | 57 | [`8f9cf1d22eb3`](493ec4556eb754bc2406.json) | 2026-12-09 |
 
 ## Tools at `https://1alexander.ai/ai-visibility-tracker/api/mcp`
 
@@ -70,6 +70,7 @@ Observed by the [MCP Drift Observatory](../../README.md). We record what this se
 
 ## Changes
 
+- 2026-12-09: [schema changed](../../deltas/2026-12-09/493ec4556eb754bc2406.json): `4 field(s) changed`
 - 2026-12-01: [count changed, description changed, tool added](../../deltas/2026-12-01/493ec4556eb754bc2406.json): `11 tool(s) added; 1 field(s) changed`
 - 2026-11-30: [count changed, tool added](../../deltas/2026-11-30/493ec4556eb754bc2406.json): `29 tool(s) added`
 - 2026-11-29: [annotation changed, description changed, schema changed](../../deltas/2026-11-29/493ec4556eb754bc2406.json): `61 field(s) changed; signals: length_more_than_doubled`

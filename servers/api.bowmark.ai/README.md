@@ -6,8 +6,8 @@ Observed by the [MCP Drift Observatory](../../README.md). We record what this se
 
 | Endpoint | Tools | Hash | Declared since |
 |---|---|---|---|
-| `https://api.bowmark.ai/mcp` | 29 | [`dd397a540df3`](5f2d24be930573ed8878.json) | 2026-12-03 |
-| `https://api.bowmark.ai/mcp/registry` | 29 | [`dd397a540df3`](e742a173e323c903336e.json) | 2026-12-03 |
+| `https://api.bowmark.ai/mcp` | 28 | [`bc8546e0ed2f`](5f2d24be930573ed8878.json) | 2026-12-09 |
+| `https://api.bowmark.ai/mcp/registry` | 28 | [`bc8546e0ed2f`](e742a173e323c903336e.json) | 2026-12-09 |
 
 ## Tools at `https://api.bowmark.ai/mcp`
 
@@ -15,7 +15,7 @@ Observed by the [MCP Drift Observatory](../../README.md). We record what this se
 - `delete_connection`: `Start deleting a saved login by the 'id' 'list_connections' returned. **This does not delete anything by itself:** a delete cannot be undon…`
 - `get_library`: `**Use this whenever a task touches a live website.** It answers whether Bowmark can already DO the thing: current prices, real availability…`
 - `get_secret_link`: `Return the dashboard link for one stored secret this account holds, so you can answer "where is my Acme password?" with somewhere to go. **…`
-- `get_usage`: `See the real cost of calls on this account, itemized by resource (provider calls, browser sessions, IP leases) and aggregated in dollars. P…`
+- `get_usage`: `See the real cost of calls on this account, itemized by resource (provider calls, browser sessions, bandwidth) and aggregated in dollars. P…`
 - `jig_get`: `Copy someone's published jig into THIS user's account, from its current version. The copy is the user's own: it runs as them with their log…`
 - `jig_list`: `The jigs this user has, newest change first: id, slug, title, the built-in it started from, and when it last changed. A copy of someone's p…`
 - `jig_look`: `See what an open jig is showing the user right now — the items on screen, which view they are on — plus what they just did on it (watched,…`
@@ -26,7 +26,6 @@ Observed by the [MCP Drift Observatory](../../README.md). We record what this se
 - `jig_search`: `Search the public jigs other people published: "is there a jig for my Amazon orders?". Call it BEFORE building a page from scratch. Leave '…`
 - `jig_set_handle`: `Claim the user's public handle: the @name in the links to pages they publish, bowmark.ai/jigs/@<handle>/<slug>. It is PUBLIC and PERMANENT:…`
 - `jig_update`: `Change a page you opened with 'jig_open': merge 'state' into its state (a key set to null is removed), replace its 'html' or 'title', or ch…`
-- `lease_ip`: `Some sites (LinkedIn, marked 📍 in 'get_library') only accept a login from the address it signed in from. A dedicated IP is one address that…`
 - `list_connections`: `List the saved logins this account already holds, one entry per login: its 'id' (name it in a signed-in call as '{ connection: id }'), the…`
 - `list_secrets`: `List the stored secrets this account holds, by NAME. Returns name, type, which hosts each may be used against, when it expires and when it…`
 - `llm_answer`: `Answers one job from llm_poll. 'answer' must be an object matching that job's inputSchema. A wrong shape is refused with the reason and the…`
@@ -47,7 +46,7 @@ Observed by the [MCP Drift Observatory](../../README.md). We record what this se
 - `delete_connection`: `Start deleting a saved login by the 'id' 'list_connections' returned. **This does not delete anything by itself:** a delete cannot be undon…`
 - `get_library`: `**Use this whenever a task touches a live website.** It answers whether Bowmark can already DO the thing: current prices, real availability…`
 - `get_secret_link`: `Return the dashboard link for one stored secret this account holds, so you can answer "where is my Acme password?" with somewhere to go. **…`
-- `get_usage`: `See the real cost of calls on this account, itemized by resource (provider calls, browser sessions, IP leases) and aggregated in dollars. P…`
+- `get_usage`: `See the real cost of calls on this account, itemized by resource (provider calls, browser sessions, bandwidth) and aggregated in dollars. P…`
 - `jig_get`: `Copy someone's published jig into THIS user's account, from its current version. The copy is the user's own: it runs as them with their log…`
 - `jig_list`: `The jigs this user has, newest change first: id, slug, title, the built-in it started from, and when it last changed. A copy of someone's p…`
 - `jig_look`: `See what an open jig is showing the user right now — the items on screen, which view they are on — plus what they just did on it (watched,…`
@@ -58,7 +57,6 @@ Observed by the [MCP Drift Observatory](../../README.md). We record what this se
 - `jig_search`: `Search the public jigs other people published: "is there a jig for my Amazon orders?". Call it BEFORE building a page from scratch. Leave '…`
 - `jig_set_handle`: `Claim the user's public handle: the @name in the links to pages they publish, bowmark.ai/jigs/@<handle>/<slug>. It is PUBLIC and PERMANENT:…`
 - `jig_update`: `Change a page you opened with 'jig_open': merge 'state' into its state (a key set to null is removed), replace its 'html' or 'title', or ch…`
-- `lease_ip`: `Some sites (LinkedIn, marked 📍 in 'get_library') only accept a login from the address it signed in from. A dedicated IP is one address that…`
 - `list_connections`: `List the saved logins this account already holds, one entry per login: its 'id' (name it in a signed-in call as '{ connection: id }'), the…`
 - `list_secrets`: `List the stored secrets this account holds, by NAME. Returns name, type, which hosts each may be used against, when it expires and when it…`
 - `llm_answer`: `Answers one job from llm_poll. 'answer' must be an object matching that job's inputSchema. A wrong shape is refused with the reason and the…`
@@ -75,6 +73,8 @@ Observed by the [MCP Drift Observatory](../../README.md). We record what this se
 
 ## Changes
 
+- 2026-12-09: [count changed, description changed, tool removed](../../deltas/2026-12-09/5f2d24be930573ed8878.json): `1 tool(s) removed; 1 field(s) changed`
+- 2026-12-09: [count changed, description changed, tool removed](../../deltas/2026-12-09/e742a173e323c903336e.json): `1 tool(s) removed; 1 field(s) changed`
 - 2026-12-03: [description changed](../../deltas/2026-12-03/e742a173e323c903336e.json): `1 field(s) changed; signals: imperative_language_introduced` **(notable)**
 - 2026-12-03: [description changed](../../deltas/2026-12-03/5f2d24be930573ed8878.json): `1 field(s) changed; signals: imperative_language_introduced` **(notable)**
 - 2026-11-30: [description changed, schema changed](../../deltas/2026-11-30/e742a173e323c903336e.json): `5 field(s) changed`
@@ -93,8 +93,6 @@ Observed by the [MCP Drift Observatory](../../README.md). We record what this se
 - 2026-11-18: [description changed, schema changed](../../deltas/2026-11-18/5f2d24be930573ed8878.json): `2 field(s) changed`
 - 2026-11-17: [description changed, schema changed](../../deltas/2026-11-17/e742a173e323c903336e.json): `4 field(s) changed`
 - 2026-11-17: [description changed, schema changed](../../deltas/2026-11-17/5f2d24be930573ed8878.json): `4 field(s) changed`
-- 2026-11-16: [description changed, schema changed](../../deltas/2026-11-16/e742a173e323c903336e.json): `2 field(s) changed`
-- 2026-11-16: [description changed, schema changed](../../deltas/2026-11-16/5f2d24be930573ed8878.json): `2 field(s) changed`
 
 ## Check it from your agent
 

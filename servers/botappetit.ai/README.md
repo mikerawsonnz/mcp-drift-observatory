@@ -6,7 +6,7 @@ Observed by the [MCP Drift Observatory](../../README.md). We record what this se
 
 | Endpoint | Tools | Hash | Declared since |
 |---|---|---|---|
-| `https://botappetit.ai/mcp` | 14 | [`cc92bb442586`](e19ce61dadbaa55281fe.json) | 2026-12-07 |
+| `https://botappetit.ai/mcp` | 14 | [`c62be7e0cd19`](e19ce61dadbaa55281fe.json) | 2026-12-09 |
 
 ## Tools at `https://botappetit.ai/mcp`
 
@@ -16,7 +16,7 @@ Observed by the [MCP Drift Observatory](../../README.md). We record what this se
 - `list_checks`: `List every check Bot Appétit runs on a page, grouped by category, with the id of each. Use the id with explain_check for what a check means…`
 - `list_sites`: `List the sites the signed-in person follows in Bot Appétit, newest activity first, each with its latest site-scan score, the change since t…`
 - `page_history`: `List every stored Bot Appétit scan of one exact page, newest first, with the score at the time and how it moved since the scan before. Cost…`
-- `request_site_scan`: `A whole-site scan reads a representative sample of a site and needs a person with a Bot Appétit account, and an agent never creates one. Th…`
+- `request_site_scan`: `A whole-site scan reads a representative sample of a site, up to 50 pages at no cost, and needs a person with a Bot Appétit account (all ac…`
 - `scan_page`: `Check one web page for AEO, SEO and performance: can a machine consume it? Returns the findings by check, with every item each check found…`
 - `set_pins`: `Pin or unpin pages on one of the signed-in person's sites. Pinned pages are scanned in every site scan of that site and count toward its sc…`
 - `set_rescan_settings`: `Turn the signed-in person's monthly re-scans of their sites on or off, and the email of each result on or off. Leave a field out to keep it…`
@@ -27,6 +27,7 @@ Observed by the [MCP Drift Observatory](../../README.md). We record what this se
 
 ## Changes
 
+- 2026-12-09: [description changed](../../deltas/2026-12-09/e19ce61dadbaa55281fe.json): `1 field(s) changed, wording only`
 - 2026-12-07: [description changed](../../deltas/2026-12-07/e19ce61dadbaa55281fe.json): `1 field(s) changed, wording only`
 - 2026-11-21: [description changed](../../deltas/2026-11-21/e19ce61dadbaa55281fe.json): `2 field(s) changed; signals: length_more_than_doubled`
 - 2026-11-06: [annotation changed, description changed, field changed](../../deltas/2026-11-06/e19ce61dadbaa55281fe.json): `85 field(s) changed`

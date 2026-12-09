@@ -6,7 +6,7 @@ Observed by the [MCP Drift Observatory](../../README.md). We record what this se
 
 | Endpoint | Tools | Hash | Declared since |
 |---|---|---|---|
-| `https://api.athenahq.ai/api/mcp` | 134 | [`a67103f62d47`](d1c9dc97b241abc09e4e.json) | 2026-12-05 |
+| `https://api.athenahq.ai/api/mcp` | 136 | [`5cbea486697b`](d1c9dc97b241abc09e4e.json) | 2026-12-09 |
 
 ## Tools at `https://api.athenahq.ai/api/mcp`
 
@@ -45,6 +45,7 @@ Observed by the [MCP Drift Observatory](../../README.md). We record what this se
 - `get_brand_kit`: `Read a brand kit as the Brand Profile editor shows it, to inspect or change it: the draft name, the eight guidance fields as text (voice is…`
 - `get_citation_rate_cumulative`: `Get cumulative citation rate — average citation rate for each competitor across the date range. citation_rate is absolute (share of all res…`
 - `get_citation_rate_time_series`: `Get citation rate over time — how often AI models cite (link to) the website, grouped by day. citation_rate is absolute (share of that day'…`
+- `get_cms_destinations`: `List the CMS providers connected to a website that publish_to_cms can publish to, with each provider's destinations (for example a document…`
 - `get_competitor_attribute_metrics`: `Get brand trait (attribute) metrics per tracked competitor: for each competitor and each brand-perception keyword (e.g. 'Affordable'), how…`
 - `get_competitors`: `List competitors tracked for a website`
 - `get_content_citation_prompts`: `For a single tracked content item, list every prompt whose AI responses cited it — with citations, citation %, and estimated impressions. U…`
@@ -69,11 +70,11 @@ Observed by the [MCP Drift Observatory](../../README.md). We record what this se
 - `get_oracle_finding`: `When grounding is present, use its complete team-confirmed statement and all supporting facts as joint evidence; the legacy fact ID/text ar…`
 - `get_oracle_findings`: `When grounding is present, use its complete team-confirmed statement and all supporting facts as joint evidence; the legacy fact ID/text ar…`
 - `get_personas`: `List personas configured for a website with per-persona prompt counts. Use it to resolve persona_id values returned by other tools to perso…`
-- `get_pillar_document`: `Fetch a pillar's synthesized markdown document from the Knowledge Base. Returns document: null when the pillar exists but has no synthesize…`
-- and 74 more in [d1c9dc97b241abc09e4e.json](d1c9dc97b241abc09e4e.json)
+- and 76 more in [d1c9dc97b241abc09e4e.json](d1c9dc97b241abc09e4e.json)
 
 ## Changes
 
+- 2026-12-09: [count changed, description changed, schema changed, tool added](../../deltas/2026-12-09/d1c9dc97b241abc09e4e.json): `2 tool(s) added; 6 field(s) changed`
 - 2026-12-05: [description changed, schema changed](../../deltas/2026-12-05/d1c9dc97b241abc09e4e.json): `9 field(s) changed`
 - 2026-12-03: [count changed, tool added](../../deltas/2026-12-03/d1c9dc97b241abc09e4e.json): `2 tool(s) added`
 - 2026-11-25: [description changed, schema changed](../../deltas/2026-11-25/d1c9dc97b241abc09e4e.json): `12 field(s) changed; signals: length_more_than_doubled`
@@ -93,7 +94,6 @@ Observed by the [MCP Drift Observatory](../../README.md). We record what this se
 - 2026-10-25: [schema changed](../../deltas/2026-10-25/d1c9dc97b241abc09e4e.json): `1206 field(s) changed`
 - 2026-10-24: [description changed, schema changed](../../deltas/2026-10-24/d1c9dc97b241abc09e4e.json): `4 field(s) changed; signals: length_more_than_doubled`
 - 2026-10-23: [count changed, description changed, schema changed, tool added](../../deltas/2026-10-23/d1c9dc97b241abc09e4e.json): `1 tool(s) added; 14 field(s) changed`
-- 2026-10-22: [count changed, tool added, tool removed](../../deltas/2026-10-22/d1c9dc97b241abc09e4e.json): `10 tool(s) added; 4 tool(s) removed`
 
 ## Check it from your agent
 

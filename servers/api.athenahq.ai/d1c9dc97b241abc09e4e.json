@@ -1,12 +1,12 @@
 {
   "canon_version": "1",
-  "full_hash": "a67103f62d471529511368b6dd80a7cb6107c43a89333af5a81c929e49059ef6",
+  "full_hash": "5cbea486697b27095ca40d8af96945498432055472afb9cd66fd44f72355fbda",
   "name": "ai.athenahq/mcp",
-  "observed_at": "2026-12-05T02:03:25.540962Z",
+  "observed_at": "2026-12-09T02:02:47.195877Z",
   "sources": [
     "official"
   ],
-  "tool_count": 134,
+  "tool_count": 136,
   "tools": [
     {
       "_meta": {
@@ -17176,6 +17176,116 @@
         "destructiveHint": false,
         "openWorldHint": false,
         "readOnlyHint": true,
+        "title": "List CMS destinations"
+      },
+      "description": "List the CMS providers connected to a website that publish_to_cms can publish to, with each provider's destinations (for example a document type, a collection or a blog). Read-only: it reads AthenaHQ's saved copy of the CMS structure and does not call the CMS. destination_kind names what a destination is for that provider, and destination_required says whether publish_to_cms needs one. For each destination, mapping_status says whether publishing is ready: saved (a field mapping is saved), automatic or not_needed (nothing to set up), or missing (someone who can manage integrations must first save a field mapping for it in the AthenaHQ app). supports_draft says whether is_draft is accepted. returns_public_url says whether a live publish returns the page's URL; when it is false, call publish_content with the live URL after publishing. An empty providers list means no supported CMS is connected.",
+      "execution": {
+        "taskSupport": "forbidden"
+      },
+      "inputSchema": {
+        "$schema": "http://json-schema.org/draft-07/schema#",
+        "additionalProperties": false,
+        "properties": {
+          "website_id": {
+            "format": "uuid",
+            "pattern": "^([0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[1-8][0-9a-fA-F]{3}-[89abAB][0-9a-fA-F]{3}-[0-9a-fA-F]{12}|00000000-0000-0000-0000-000000000000|ffffffff-ffff-ffff-ffff-ffffffffffff)$",
+            "type": "string"
+          }
+        },
+        "required": [
+          "website_id"
+        ],
+        "type": "object"
+      },
+      "name": "get_cms_destinations",
+      "outputSchema": {
+        "$schema": "http://json-schema.org/draft-07/schema#",
+        "additionalProperties": false,
+        "properties": {
+          "providers": {
+            "items": {
+              "additionalProperties": false,
+              "properties": {
+                "destination_kind": {
+                  "type": "string"
+                },
+                "destination_required": {
+                  "type": "boolean"
+                },
+                "destinations": {
+                  "items": {
+                    "additionalProperties": false,
+                    "properties": {
+                      "id": {
+                        "type": "string"
+                      },
+                      "mapping_status": {
+                        "enum": [
+                          "saved",
+                          "missing",
+                          "automatic",
+                          "not_needed"
+                        ],
+                        "type": "string"
+                      },
+                      "name": {
+                        "type": "string"
+                      },
+                      "returns_public_url": {
+                        "type": "boolean"
+                      },
+                      "supports_draft": {
+                        "type": "boolean"
+                      }
+                    },
+                    "required": [
+                      "id",
+                      "name",
+                      "mapping_status",
+                      "supports_draft",
+                      "returns_public_url"
+                    ],
+                    "type": "object"
+                  },
+                  "type": "array"
+                },
+                "provider": {
+                  "type": "string"
+                }
+              },
+              "required": [
+                "provider",
+                "destination_kind",
+                "destination_required",
+                "destinations"
+              ],
+              "type": "object"
+            },
+            "type": "array"
+          }
+        },
+        "type": "object"
+      },
+      "securitySchemes": [
+        {
+          "scopes": [],
+          "type": "oauth2"
+        }
+      ]
+    },
+    {
+      "_meta": {
+        "securitySchemes": [
+          {
+            "scopes": [],
+            "type": "oauth2"
+          }
+        ]
+      },
+      "annotations": {
+        "destructiveHint": false,
+        "openWorldHint": false,
+        "readOnlyHint": true,
         "title": "Get content draft"
       },
       "description": "Read the current draft text of a content item — the article body as it stands right now, including every revision applied so far. Use this before revise_content to see what you are changing, and after it to confirm the result. A status of generated_brief means the brief is ready while the article is still being written, so body may still be empty. For the full record (cited urls, links, social posts) use get_content_detail instead.",
@@ -22397,6 +22507,124 @@
       },
       "annotations": {
         "destructiveHint": true,
+        "openWorldHint": true,
+        "readOnlyHint": false,
+        "title": "Publish content to the CMS"
+      },
+      "description": "Publish a finished Content Hub item to the website's connected CMS, or update the CMS item it is already linked to. Sends the item's saved title, body, meta description and citations, overwriting them on the CMS item when it updates; nothing in this call overrides them, so save any edits first (edit_content, revise_content). Call get_cms_destinations first: it lists the providers this tool can publish to and their destinations. provider may be omitted when exactly one is listed. destination may be omitted when the provider does not require one, when it has exactly one, or when the item is already linked (its destination is kept). A destination whose mapping_status is missing is rejected until its field mapping is saved in the AthenaHQ app. The first call creates the CMS item and links it; later calls update that linked item. is_draft true saves an unpublished draft in the CMS, where the destination supports drafts, and leaves the item unpublished in AthenaHQ; calling again with is_draft false publishes that draft. An item that is already published cannot be saved as a draft. A live publish marks the item published in AthenaHQ. status is published when the item went live in this call, updated when an already published item was updated, and draft when a draft was saved. When public_url is returned, citation tracking has started; when it is null after a live publish, call publish_content with the page's live URL to start it. A first publish requires a finished article, as publish_content does: briefs, pieces still generating or failed, optimize drafts with a review running and items with a scheduled CMS publish are rejected with the reason. An item that is already published or has a live URL, and is not linked to a CMS item, is rejected; publish it from the AthenaHQ app, which can link it to the existing CMS item. These checks run before anything is written. If the CMS was written but AthenaHQ could not record it, the error says so and what to do next; do that before calling again.",
+      "execution": {
+        "taskSupport": "forbidden"
+      },
+      "inputSchema": {
+        "$schema": "http://json-schema.org/draft-07/schema#",
+        "additionalProperties": false,
+        "properties": {
+          "content_id": {
+            "format": "uuid",
+            "pattern": "^([0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[1-8][0-9a-fA-F]{3}-[89abAB][0-9a-fA-F]{3}-[0-9a-fA-F]{12}|00000000-0000-0000-0000-000000000000|ffffffff-ffff-ffff-ffff-ffffffffffff)$",
+            "type": "string"
+          },
+          "destination": {
+            "maxLength": 256,
+            "minLength": 1,
+            "type": "string"
+          },
+          "is_draft": {
+            "type": "boolean"
+          },
+          "provider": {
+            "maxLength": 64,
+            "minLength": 1,
+            "type": "string"
+          },
+          "website_id": {
+            "format": "uuid",
+            "pattern": "^([0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[1-8][0-9a-fA-F]{3}-[89abAB][0-9a-fA-F]{3}-[0-9a-fA-F]{12}|00000000-0000-0000-0000-000000000000|ffffffff-ffff-ffff-ffff-ffffffffffff)$",
+            "type": "string"
+          }
+        },
+        "required": [
+          "website_id",
+          "content_id"
+        ],
+        "type": "object"
+      },
+      "name": "publish_to_cms",
+      "outputSchema": {
+        "$schema": "http://json-schema.org/draft-07/schema#",
+        "additionalProperties": false,
+        "properties": {
+          "cms_item_id": {
+            "type": "string"
+          },
+          "content_id": {
+            "format": "uuid",
+            "pattern": "^([0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[1-8][0-9a-fA-F]{3}-[89abAB][0-9a-fA-F]{3}-[0-9a-fA-F]{12}|00000000-0000-0000-0000-000000000000|ffffffff-ffff-ffff-ffff-ffffffffffff)$",
+            "type": "string"
+          },
+          "destination": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "operation": {
+            "enum": [
+              "created",
+              "updated"
+            ],
+            "type": "string"
+          },
+          "provider": {
+            "type": "string"
+          },
+          "public_url": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "published_at": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "status": {
+            "enum": [
+              "published",
+              "updated",
+              "draft"
+            ],
+            "type": "string"
+          },
+          "title": {
+            "type": [
+              "string",
+              "null"
+            ]
+          }
+        },
+        "type": "object"
+      },
+      "securitySchemes": [
+        {
+          "scopes": [],
+          "type": "oauth2"
+        }
+      ]
+    },
+    {
+      "_meta": {
+        "securitySchemes": [
+          {
+            "scopes": [],
+            "type": "oauth2"
+          }
+        ]
+      },
+      "annotations": {
+        "destructiveHint": true,
         "openWorldHint": false,
         "readOnlyHint": false,
         "title": "Remove competitors"
@@ -24004,7 +24232,7 @@
         "readOnlyHint": false,
         "title": "Run prompts and collect AI responses"
       },
-      "description": "Run tracked prompts against external AI providers to collect new responses for a website. Sends prompt text to the selected providers, stores their responses in AthenaHQ, and consumes response credits. Starts immediately; use only for a user-requested run. Returns a workflow_id; poll get_response_streaming_status over MCP or GET /api/v1/response-streaming/status over the API for progress.",
+      "description": "Run tracked prompts against external AI providers to collect new responses for a website. Sends prompt text to the selected providers, stores their responses in AthenaHQ, and consumes response credits. Use only for a user-requested run. Over MCP, the first call returns the run's cost in credits without starting it; ask the user to approve that cost, then call again with expected_credits. Returns a workflow_id; poll get_response_streaming_status over MCP or GET /api/v1/response-streaming/status over the API for progress.",
       "execution": {
         "taskSupport": "forbidden"
       },
@@ -24012,6 +24240,12 @@
         "$schema": "http://json-schema.org/draft-07/schema#",
         "additionalProperties": false,
         "properties": {
+          "expected_credits": {
+            "description": "Credits the run will use, as the cost check reported them. Over MCP the first call starts nothing and returns the run's cost: show it to the user and, once they approve it, call again with the same arguments and this value. The run starts only when this equals the run's current cost; otherwise nothing starts and the error gives the new cost. Optional over the REST API, where sending it adds the same check.",
+            "maximum": 9007199254740991,
+            "minimum": 0,
+            "type": "integer"
+          },
           "only_locations": {
             "type": "boolean"
           },
@@ -24039,7 +24273,7 @@
             "additionalProperties": {
               "type": "boolean"
             },
-            "description": "Map of model id to enabled flag, e.g. { \"chatgpt\": true, \"ai_overview\": true, \"ai_mode\": false }. Model ids: chatgpt, ai_overview (Google AI Overviews; google_ai_overview is also accepted), perplexity, gemini, copilot, ai_mode, grok, claude, deepseek, meta_ai, mistral. An id set to true that names no model is rejected. Omit to run all enabled models.",
+            "description": "Map of model id to enabled flag, e.g. { \"chatgpt\": true, \"ai_overview\": true, \"ai_mode\": false }. Model ids: chatgpt, ai_overview (Google AI Overviews; google_ai_overview is also accepted), perplexity, gemini, copilot, ai_mode, grok, claude, deepseek, meta_ai, mistral. An id set to true that names no model is rejected. When omitted, a run with schedule_id uses that schedule's models. Without schedule_id, an MCP run uses the models saved on the website's Default schedule (every available model when it has none), and a REST API run uses every available model.",
             "propertyNames": {
               "type": "string"
             },

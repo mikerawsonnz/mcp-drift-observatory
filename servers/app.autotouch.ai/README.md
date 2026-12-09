@@ -6,7 +6,7 @@ Observed by the [MCP Drift Observatory](../../README.md). We record what this se
 
 | Endpoint | Tools | Hash | Declared since |
 |---|---|---|---|
-| `https://app.autotouch.ai/api/connected-apps/mcp` | 213 | [`34ca7751ca4e`](0060f3d0506a65e6e698.json) | 2026-12-08 |
+| `https://app.autotouch.ai/api/connected-apps/mcp` | 215 | [`d774a22edfd6`](0060f3d0506a65e6e698.json) | 2026-12-09 |
 
 ## Tools at `https://app.autotouch.ai/api/connected-apps/mcp`
 
@@ -36,6 +36,7 @@ Observed by the [MCP Drift Observatory](../../README.md). We record what this se
 - `actions_plays_shadow`: `Recompute how a play would have done on the last 20 approved plans. A read that the product treats as a user action (it can start or record…`
 - `autotouch_ui_read`: `Read data for Autotouch pages in the conversation through approved product routes.`
 - `autotouch_ui_request`: `Data channel for Autotouch pages in the conversation. Reads approved product data and submits edits through registered product endpoints us…`
+- `autotouch_ui_sync`: `Synchronize the open Autotouch workspace pane's current route and pending in-place navigation commands.`
 - `calendar_agenda`: `Search your primary Google/Outlook calendar by text, attendee email or domain without CRM matching. Ranges up to 90 days per query, includi…`
 - `calendar_connections`: `Read the signed-in user's connected Google and Outlook calendar accounts before choosing a provider. Returns status and email without crede…`
 - `calendar_delete_event`: `Cancel and delete one existing CRM Lead meeting organized by the signed-in user. Review the exact event before sending cancellation notices…`
@@ -69,11 +70,11 @@ Observed by the [MCP Drift Observatory](../../README.md). We record what this se
 - `crm_fields_list`: `List the standard and organization-defined Lead, Company and Deal fields and where each can be used (filters, sorts, lists, saved views and…`
 - `crm_find_lead_emails`: `Find and save missing work emails for one CRM lead or a filter selection of leads. Can spend workspace credits. Writes to a connected third…`
 - `crm_find_lead_mobile_numbers`: `Find and save missing mobile numbers for one CRM lead or a filter selection of leads. Can spend workspace credits. Runs as the signed-in us…`
-- `crm_promote_companies`: `Add up to 5,000 saved company records the organization already knows about to the Companies workspace, in the background. Changes data in t…`
-- and 153 more in [0060f3d0506a65e6e698.json](0060f3d0506a65e6e698.json)
+- and 155 more in [0060f3d0506a65e6e698.json](0060f3d0506a65e6e698.json)
 
 ## Changes
 
+- 2026-12-09: [count changed, description changed, field changed, instructions changed, schema changed, tool added](../../deltas/2026-12-09/0060f3d0506a65e6e698.json): `2 tool(s) added; server instructions changed; 3701 field(s) changed; signals: imperative_language_introduced` **(notable)**
 - 2026-12-08: [field changed, schema changed](../../deltas/2026-12-08/0060f3d0506a65e6e698.json): `71 field(s) changed`
 - 2026-12-06: [schema changed](../../deltas/2026-12-06/0060f3d0506a65e6e698.json): `18 field(s) changed`
 - 2026-12-05: [count changed, description changed, field changed, schema changed, tool added](../../deltas/2026-12-05/0060f3d0506a65e6e698.json): `156 tool(s) added; 859 field(s) changed; signals: length_more_than_doubled`
