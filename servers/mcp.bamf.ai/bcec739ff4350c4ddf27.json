@@ -1,8 +1,8 @@
 {
   "canon_version": "1",
-  "full_hash": "64949bf36c6b6329607d0d96ace6a82f4e55c1d43df78190ab365e7c04b7540c",
+  "full_hash": "be68ba7f82761ea2b39ba7e47c51cdf8710b94ee006e2bee4abdf0369eed42cb",
   "name": "ai.bamf/bamf",
-  "observed_at": "2026-12-05T02:03:27.717007Z",
+  "observed_at": "2026-12-10T02:03:13.632581Z",
   "sources": [
     "official"
   ],
@@ -2445,6 +2445,15 @@
       "description": "Edit the post's CURRENT image in place (same path as the in-app chat image edit). Default keeps everything else the same; brand marks are left out unless the instruction asks for them. The replaced image is appended to generation_metadata.image_history so bamf.revert_post_version can restore it. Pass reference_version (an image_history index) to also give the editor an earlier version. Always updates post_id; never creates a post. Returns an async job. If the post's design is a Claude HTML design (Made with Claude), the edit runs Edit with Claude instead: a new design version the post shows (poll bamf.get_design); reference_version/source_image_url are refused there.",
       "inputSchema": {
         "properties": {
+          "background": {
+            "description": "transparent = cut-out PNG on a transparent background (Nano Banana 3).",
+            "enum": [
+              "auto",
+              "transparent",
+              "opaque"
+            ],
+            "type": "string"
+          },
           "instruction": {
             "type": "string"
           },
@@ -2452,12 +2461,26 @@
             "default": true,
             "type": "boolean"
           },
+          "mask_data_url": {
+            "description": "Optional PNG data URL the size of the image: TRANSPARENT pixels mark the only area that may change.",
+            "type": "string"
+          },
           "post_id": {
             "type": "string"
           },
           "reference_version": {
             "description": "Index into image_history from bamf.list_post_versions.",
             "type": "number"
+          },
+          "resolution": {
+            "description": "Output tier; 2K/4K/8K upscale (Nano Banana 3). Default 1K.",
+            "enum": [
+              "1K",
+              "2K",
+              "4K",
+              "8K"
+            ],
+            "type": "string"
           },
           "source_image_url": {
             "description": "Optional base image to edit instead of the image the post shows now. Must be this post's current image, an image_history entry or one of its design versions (bamf.list_post_versions). Use it right after choosing a new base so the edit cannot land on the older image.",
@@ -5142,14 +5165,15 @@
         "readOnlyHint": false,
         "title": "Replace Design Layer"
       },
-      "description": "Swap one layer of a layer-built design without changing the rest: likeness + photo_id (an accepted photo from bamf.list_likeness_photos; a pending AI photo is used but flagged), likeness + new_candid (requests new candid photos, pending), art (new art for the art layer only), or text + slots (rerender, no model call). Claude HTML designs (Made with Claude) have no layers: this returns claude_design_use_edit; change them with bamf.edit_post_image.",
+      "description": "Swap one layer of a layer-built design without changing the rest: likeness + photo_id (an accepted photo from bamf.list_likeness_photos; a pending AI photo is used but flagged), likeness + new_candid (requests new candid photos, pending), art (with a prompt, edits the current art in place via Nano Banana 3 and keeps the composition; without one, new art), text + slots (rerender, no model call), or split (turn a flat image post into a layered SVG whose words become text slots, about $1; then text + slots fixes or changes words without a new image). Claude HTML designs (Made with Claude) have no layers: this returns claude_design_use_edit; change them with bamf.edit_post_image.",
       "inputSchema": {
         "properties": {
           "layer": {
             "enum": [
               "likeness",
               "art",
-              "text"
+              "text",
+              "split"
             ],
             "type": "string"
           },

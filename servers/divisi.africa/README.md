@@ -6,7 +6,7 @@ Observed by the [MCP Drift Observatory](../../README.md). We record what this se
 
 | Endpoint | Tools | Hash | Declared since |
 |---|---|---|---|
-| `https://divisi.africa/mcp` | 47 | [`f6f7019bab6e`](e5e7fb4da22c649c0642.json) | 2026-12-07 |
+| `https://divisi.africa/mcp` | 47 | [`83131a243246`](e5e7fb4da22c649c0642.json) | 2026-12-10 |
 
 ## Tools at `https://divisi.africa/mcp`
 
@@ -49,7 +49,7 @@ Observed by the [MCP Drift Observatory](../../README.md). We record what this se
 - `review_deal`: `Rate the other person on a finished deal, 1 to 5 'stars', with a short 'comment' if they want one. Others see it when they decide whether t…`
 - `rsvp`: `Take a place at an event as the person. A full event puts them on its waiting list. Retrying is safe: one place each.`
 - `search_market`: `Find Market listings: produce and inputs for sale ('kind' SALE) or what people want to buy (WANTED), near a town or district (within 'radiu…`
-- `sell_harvest`: `Put a crop or a batch of animals from the person's farm up for sale, as it nears harvest or slaughter. Divisi fills in what it knows: what…`
+- `sell_harvest`: `Put a crop or a batch of livestock from the person's farm up for sale, as it nears harvest or slaughter. Divisi fills in what it knows: wha…`
 - `send_message`: `Send a text message as the person: into a conversation they are in ('conversation_id'), or to a person ('to_person_id'), which opens or reu…`
 - `set_up_farm`: `Add a farm the person owns. Say where with a town or district as 'place' (its centre is used until the exact spot is set from the phone, an…`
 - `update_deal`: `Move one of the person's deals on. A seller: 'handed_over' with the 4-digit 'code' the buyer shows them (ask the seller for it; never guess…`
@@ -60,6 +60,7 @@ Observed by the [MCP Drift Observatory](../../README.md). We record what this se
 
 ## Changes
 
+- 2026-12-10: [description changed, schema changed](../../deltas/2026-12-10/e5e7fb4da22c649c0642.json): `9 field(s) changed, wording only`
 - 2026-12-07: [annotation changed, description changed, schema changed, tool added, tool removed](../../deltas/2026-12-07/e5e7fb4da22c649c0642.json): `1 tool(s) added; 1 tool(s) removed; 55 field(s) changed`
 - 2026-12-01: [annotation changed, description changed, schema changed](../../deltas/2026-12-01/e5e7fb4da22c649c0642.json): `383 field(s) changed; signals: imperative_language_introduced, length_more_than_doubled` **(notable)**
 

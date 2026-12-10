@@ -6,21 +6,27 @@ Observed by the [MCP Drift Observatory](../../README.md). We record what this se
 
 | Endpoint | Tools | Hash | Declared since |
 |---|---|---|---|
-| `https://compare.ac/api/mcp` | 8 | [`0c25d6f4cef7`](1cf28775fc4a4e235114.json) | 2026-12-01 |
+| `https://compare.ac/api/mcp` | 13 | [`6969266c635b`](1cf28775fc4a4e235114.json) | 2026-12-10 |
 
 ## Tools at `https://compare.ac/api/mcp`
 
+- `btu_mini_split_sizing_calculator`: `Sizes any US space from square footage, ceiling height, climate zone, room count (1-4), and insulation grade to exact BTU load, SEER2 tonna…`
+- `calculate_btu_size`: `Calculates exact mini-split and heat pump BTU capacity from room square footage, ceiling height, US climate zone, insulation quality, and c…`
+- `check_25c_tax_credit`: `Checks Federal Section 25C heat pump tax credit rules (noting P.L. 119-21 ended federal 25C after Dec 31, 2025 for new installs while 2025…`
 - `find_air_conditioners`: `US air conditioners and heat pumps in stock at a tracked store today, cheapest first: window units, portables, through-the-wall units and m…`
 - `find_air_purifiers`: `Finds US air purifiers in stock at a tracked store today, cheapest first, with the filter each listing states (True HEPA, HEPA, HEPA-type o…`
 - `find_dehumidifiers`: `Finds US dehumidifiers in stock at a tracked store today, cheapest first, with the pints a day each removes (ENERGY STAR's DOE test figure…`
 - `find_humidifiers`: `Finds US humidifiers in stock at a tracked store today, cheapest first: plug-in room and console humidifiers and furnace humidifiers. Each…`
+- `find_replacement_filter`: `Finds in-stock OEM replacement HEPA air purifier filters and humidifier water panels or wicks by brand, appliance model, or part number (e.…`
 - `find_space_heaters`: `Finds US electric space heaters in stock at a tracked store today, cheapest first, with each one's wattage, voltage, type (ceramic, fan, oi…`
 - `get_air_conditioner`: `Everything compare.ac holds on one US air conditioner, mini split or heat pump, found by its model number (e.g. "LW1022RD", "DIY-12-HP-WM-1…`
 - `get_appliance`: `Looks up one US space heater, air purifier, humidifier or dehumidifier by its model number (e.g. "HPA5300", "HCE840B") or its brand and nam…`
+- `search_hvac_prices`: `Searches live US store prices across air conditioners, mini-splits, heat pumps, space heaters, crawlspace and basement dehumidifiers, humid…`
 - `size_air_conditioner`: `Calculates what size air conditioner a room needs: the cooling capacity in BTU per hour for a room of a given floor area in square feet, on…`
 
 ## Changes
 
+- 2026-12-10: [count changed, tool added](../../deltas/2026-12-10/1cf28775fc4a4e235114.json): `5 tool(s) added`
 - 2026-12-01: [count changed, description changed, schema changed, tool added](../../deltas/2026-12-01/1cf28775fc4a4e235114.json): `4 tool(s) added; 3 field(s) changed`
 
 ## Check it from your agent

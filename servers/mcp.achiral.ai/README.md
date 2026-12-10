@@ -6,7 +6,7 @@ Observed by the [MCP Drift Observatory](../../README.md). We record what this se
 
 | Endpoint | Tools | Hash | Declared since |
 |---|---|---|---|
-| `https://mcp.achiral.ai/mcp` | 10 | [`6527878db2be`](bd00e463865bbf9e027f.json) | 2026-12-04 |
+| `https://mcp.achiral.ai/mcp` | 12 | [`ac1bbc6ba69c`](bd00e463865bbf9e027f.json) | 2026-12-10 |
 
 ## Tools at `https://mcp.achiral.ai/mcp`
 
@@ -15,14 +15,17 @@ Observed by the [MCP Drift Observatory](../../README.md). We record what this se
 - `get_workflow_status`: `List the team's tracked workflows (tasks, approvals, deals, tickets and projects) built from its connected tools, most recent activity firs…`
 - `list_available_actions`: `List every action type Chiro can carry out through request_action, such as send_email, create_task, post_slack_message or read_url. Call it…`
 - `recall_memory`: `Recall what the team knows about a question from Chiro's shared memory. At team scope it searches knowledge entries together with decisions…`
-- `reinforce_memory`: `Record an extra use of a memory, which strengthens it for later recalls. recall_memory and search_knowledge_base already count one use for…`
+- `reinforce_memory`: `Record an extra use of a memory, which strengthens it for later recalls. Searches and recalls already count one use for every memory they r…`
 - `remember_memory`: `Save a fact, decision or note to Chiro's shared memory so the team (or one agent) can recall it later. Use it when something is worth keepi…`
 - `request_action`: `Ask Chiro to carry out an action for the team, such as sending an email or creating a task. Actions can reach people and systems outside Ac…`
+- `restore_memory`: `Bring a suppressed memory back into recall when it was suppressed by mistake. Use it with the id and collection of a suppressed memory; a m…`
 - `search_knowledge_base`: `Search the team's knowledge base: the policies, processes, terminology and reference notes stored as team knowledge, including memories sav…`
-- `suppress_memory`: `Stop a memory from being recalled when it is wrong, outdated or should not be used. Use it on a memory you found with recall_memory or sear…`
+- `suppress_memory`: `Stop a memory from being recalled when it is wrong, outdated or should not be used. Use it on a memory found by searching or recalling; to…`
+- `update_insight`: `Record what the team did about one of its active insights. "acknowledged" keeps it listed and marks it as seen, "resolved" means the proble…`
 
 ## Changes
 
+- 2026-12-10: [annotation changed, count changed, description changed, schema changed, tool added](../../deltas/2026-12-10/bd00e463865bbf9e027f.json): `2 tool(s) added; 31 field(s) changed`
 - 2026-12-04: [description changed](../../deltas/2026-12-04/bd00e463865bbf9e027f.json): `1 field(s) changed`
 - 2026-12-03: [annotation changed, count changed, description changed, schema changed, tool added](../../deltas/2026-12-03/bd00e463865bbf9e027f.json): `1 tool(s) added; 18 field(s) changed`
 - 2026-12-02: [description changed, schema changed](../../deltas/2026-12-02/bd00e463865bbf9e027f.json): `40 field(s) changed; signals: imperative_language_introduced, length_more_than_doubled, url_introduced` **(notable)**

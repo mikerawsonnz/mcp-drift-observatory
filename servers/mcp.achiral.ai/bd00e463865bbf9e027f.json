@@ -1,12 +1,12 @@
 {
   "canon_version": "1",
-  "full_hash": "6527878db2becc9c9c763418c43ec08ea44cb8b85d33800ed7eb65cadce36466",
+  "full_hash": "ac1bbc6ba69c83c53e2da4c108c1f00c30e6cb6152fe3508f6b23e99bab5ed87",
   "name": "ai.achiral/mcp",
-  "observed_at": "2026-12-04T02:02:50.194709Z",
+  "observed_at": "2026-12-10T02:02:58.588079Z",
   "sources": [
     "official"
   ],
-  "tool_count": 10,
+  "tool_count": 12,
   "tools": [
     {
       "_meta": {
@@ -16,13 +16,14 @@
         "destructiveHint": false,
         "idempotentHint": false,
         "openWorldHint": false,
-        "readOnlyHint": false
+        "readOnlyHint": false,
+        "title": "Search Knowledge Base"
       },
-      "description": "Search the team's knowledge base: the policies, processes, terminology and reference notes stored as team knowledge, including memories saved at team scope with remember_memory. Use it to look up documented knowledge. Use recall_memory instead to also reach decisions and events captured from the team's conversations and connected tools, or to recall an agent's memories. Returns a JSON array of matching entries, each with id, title, content, category, tags, source, authority, confidence and timestamps. Agent-only and deleted entries are never returned. Each returned entry counts as one use, which strengthens it for later searches and makes a dormant entry active again.",
+      "description": "Search the team's knowledge base: the policies, processes, terminology and reference notes stored as team knowledge, including memories saved at team scope. Use it to look up documented knowledge. It searches knowledge entries only: decisions and events captured from the team's conversations and connected tools, and agents' memories, are not included. Returns a JSON array of matching entries, each with id, title, content, category, tags, source, authority, confidence and timestamps. Agent-only and deleted entries are never returned. Each returned entry counts as one use, which strengthens it for later searches and makes a dormant entry active again.",
       "inputSchema": {
         "properties": {
           "category": {
-            "description": "Return only entries with this exact category. Categories are free text set when an entry is created, for example \"general\" (the default for entered knowledge) or \"developer_memory\" (the default for remember_memory). Omit to search every category.",
+            "description": "Return only entries with this exact category. Categories are free text set when an entry is created, for example \"general\" (the default for entered knowledge) or \"developer_memory\" (the default for memories saved through this server). Omit to search every category.",
             "type": "string"
           },
           "limit": {
@@ -55,9 +56,10 @@
         "destructiveHint": false,
         "idempotentHint": true,
         "openWorldHint": false,
-        "readOnlyHint": true
+        "readOnlyHint": true,
+        "title": "Get Active Insights"
       },
-      "description": "List the problems Achiral has detected in the team's work and not yet resolved or dismissed: stalled work, pending approvals, owner gaps, recurring bottlenecks, overdue and stale items. Use it to answer \"what needs attention?\". Use get_workflow_status instead to list the tasks, approvals, deals, tickets and projects themselves. Returns a JSON array of insights, each with insightType, severity, title, description, confidence, evidence, affectedEntities, affectedWorkflowId, status (open or acknowledged) and detectedAt.",
+      "description": "List the problems Achiral has detected in the team's work and not yet resolved or dismissed: stalled work, pending approvals, owner gaps, recurring bottlenecks, overdue and stale items. Use it to answer \"what needs attention?\". It lists problems, not the tasks, approvals, deals, tickets and projects themselves. Returns a JSON array of insights, each with _id, insightType, severity, title, description, confidence, evidence, affectedEntities, affectedWorkflowId, status (open or acknowledged) and detectedAt. An insight's _id identifies it when it is acknowledged, resolved or dismissed.",
       "inputSchema": {
         "properties": {
           "insightType": {
@@ -96,9 +98,10 @@
         "destructiveHint": false,
         "idempotentHint": true,
         "openWorldHint": false,
-        "readOnlyHint": true
+        "readOnlyHint": true,
+        "title": "Get Workflow Status"
       },
-      "description": "List the team's tracked workflows (tasks, approvals, deals, tickets and projects) built from its connected tools, most recent activity first. Without a status filter it returns open work: active, blocked, waiting for approval or overdue. Use get_active_insights instead to find what is stuck or missing an owner. Returns a JSON array of workflows, each with workflowType, title, status, priority, ownerId, dueAt, source (connector, external id and URL), lastEventAt and nextExpectedAction.",
+      "description": "List the team's tracked workflows (tasks, approvals, deals, tickets and projects) built from its connected tools, most recent activity first. Without a status filter it returns open work: active, blocked, waiting for approval or overdue. It lists the work itself, not the problems detected in it. Returns a JSON array of workflows, each with workflowType, title, status, priority, ownerId, dueAt, source (connector, external id and URL), lastEventAt and nextExpectedAction. Workflows mirror the connected tools they come from and are read-only here: change the task, deal or ticket in that tool and Achiral picks the change up.",
       "inputSchema": {
         "properties": {
           "limit": {
@@ -109,7 +112,7 @@
             "type": "integer"
           },
           "status": {
-            "description": "Return only workflows in this state. \"completed\" returns finished work, which is otherwise left out. \"stalled\" returns open work with no activity within its stale threshold (72 hours by default), the rule get_active_insights uses for \"stalled_work\" insights.",
+            "description": "Return only workflows in this state. \"completed\" returns finished work, which is otherwise left out. \"stalled\" returns open work with no activity within its stale threshold (72 hours by default), the same rule that raises \"stalled_work\" insights.",
             "enum": [
               "active",
               "stalled",
@@ -137,15 +140,54 @@
     },
     {
       "_meta": {
+        "ai.achiral/requiredScope": "insights:write"
+      },
+      "annotations": {
+        "destructiveHint": false,
+        "idempotentHint": true,
+        "openWorldHint": false,
+        "readOnlyHint": false,
+        "title": "Update Insight"
+      },
+      "description": "Record what the team did about one of its active insights. \"acknowledged\" keeps it listed and marks it as seen, \"resolved\" means the problem is fixed, and \"dismissed\" means it is not a problem; resolved and dismissed insights are no longer listed as active. Pass the insight's _id. Returns the updated insight. An id that is unknown, or belongs to another team or environment, answers \"Insight not found\".",
+      "inputSchema": {
+        "properties": {
+          "insightId": {
+            "description": "The _id of an active insight.",
+            "minLength": 1,
+            "type": "string"
+          },
+          "status": {
+            "description": "The new status: \"acknowledged\" (seen, still open), \"resolved\" (fixed) or \"dismissed\" (not a problem).",
+            "enum": [
+              "acknowledged",
+              "resolved",
+              "dismissed"
+            ],
+            "type": "string"
+          }
+        },
+        "required": [
+          "insightId",
+          "status"
+        ],
+        "type": "object"
+      },
+      "name": "update_insight",
+      "title": "Update Insight"
+    },
+    {
+      "_meta": {
         "ai.achiral/requiredScope": "memory:read"
       },
       "annotations": {
         "destructiveHint": false,
         "idempotentHint": false,
         "openWorldHint": false,
-        "readOnlyHint": false
+        "readOnlyHint": false,
+        "title": "Recall Memory"
       },
-      "description": "Recall what the team knows about a question from Chiro's shared memory. At team scope it searches knowledge entries together with decisions and events captured from the team's conversations and connected tools, keeps only memories visible to the whole team, and drops memories that a newer one has replaced. With agent set, it searches that agent's memories instead. Prefer it over search_knowledge_base for \"what did we decide\" or \"what is current\" questions. Returns { object, scope, agent?, data }, where data lists memories best first, each with id, collection, content, title, score, confidence, memoryKind, source, metadata and timestamps. Each returned memory counts as one use, which strengthens it for later recalls and makes a dormant memory active again. Pass the id and collection of a result to reinforce_memory, explain_memory or suppress_memory.",
+      "description": "Recall what the team knows about a question from Chiro's shared memory. At team scope it searches knowledge entries together with decisions and events captured from the team's conversations and connected tools, keeps only memories visible to the whole team, and drops memories that a newer one has replaced. With agent set, it searches that agent's memories instead. Use it for \"what did we decide\" or \"what is current\" questions. Returns { object, scope, agent?, data }, where data lists memories best first, each with id, collection, content, title, score, confidence, memoryKind, source, metadata and timestamps. Each returned memory counts as one use, which strengthens it for later recalls and makes a dormant memory active again. A result's id and collection together identify the memory.",
       "inputSchema": {
         "properties": {
           "agent": {
@@ -194,9 +236,10 @@
         "destructiveHint": false,
         "idempotentHint": false,
         "openWorldHint": false,
-        "readOnlyHint": false
+        "readOnlyHint": false,
+        "title": "Remember Memory"
       },
-      "description": "Save a fact, decision or note to Chiro's shared memory so the team (or one agent) can recall it later. Use it when something is worth keeping beyond this conversation. Depending on the team's memory write setting, the memory is stored at once and returned as { object: \"memory.write\", scope, id, ids }, or staged for a person to review and returned as { object: \"memory.candidate\", reviewRequired: true, status, id }. A staged candidate id is not a memory id and cannot be passed to reinforce_memory. Each call with direct writes stores a new memory, so do not retry a call that succeeded.",
+      "description": "Save a fact, decision or note to Chiro's shared memory so the team (or one agent) can recall it later. Use it when something is worth keeping beyond this conversation. Depending on the team's memory write setting, the memory is stored at once and returned as { object: \"memory.write\", scope, id, ids }, or staged for a person to review and returned as { object: \"memory.candidate\", reviewRequired: true, status, id }. A staged candidate id is not a memory id. Each call with direct writes stores a new memory, so repeating a call that succeeded stores a duplicate.",
       "inputSchema": {
         "properties": {
           "agent": {
@@ -214,16 +257,16 @@
             "type": "string"
           },
           "memoryKind": {
-            "description": "Kind of memory, for example \"decision\", \"preference\" or \"procedure\". At team scope it becomes the entry's category, which the category filters of search_knowledge_base and recall_memory match. Defaults to \"developer_memory\".",
+            "description": "Kind of memory, for example \"decision\", \"preference\" or \"procedure\". At team scope it becomes the entry's category, which category filters on searches and recalls match. Defaults to \"developer_memory\".",
             "type": "string"
           },
           "metadata": {
             "additionalProperties": true,
-            "description": "Extra JSON fields stored with the memory when it is written directly, and returned with it by recall_memory and explain_memory. A memory staged for review does not keep them. Example: { \"ticket\": \"ENG-142\" }.",
+            "description": "Extra JSON fields stored with the memory when it is written directly, and returned with it in recall results and its provenance. A memory staged for review does not keep them. Example: { \"ticket\": \"ENG-142\" }.",
             "type": "object"
           },
           "namespace": {
-            "description": "With agent: save the memory under this project key, so recall_memory with the same namespace finds it. Example: \"checkout-redesign\".",
+            "description": "With agent: save the memory under this project key; a recall with the same namespace finds it. Example: \"checkout-redesign\".",
             "type": "string"
           },
           "subject": {
@@ -253,9 +296,10 @@
         "destructiveHint": false,
         "idempotentHint": false,
         "openWorldHint": false,
-        "readOnlyHint": false
+        "readOnlyHint": false,
+        "title": "Reinforce Memory"
       },
-      "description": "Record an extra use of a memory, which strengthens it for later recalls. recall_memory and search_knowledge_base already count one use for every memory they return, so call this only for a memory you relied on again without searching, such as one you kept from an earlier turn; use explain_memory instead to check where a memory came from. Pass the collection that recall_memory returned with the id. Each call counts as one more use and is written to the audit log. Returns { object: \"memory.reinforcement\", id, collection, accessCount, activationScore, reinforcedAt }.",
+      "description": "Record an extra use of a memory, which strengthens it for later recalls. Searches and recalls already count one use for every memory they return, so it is for a memory relied on again without searching, such as one kept from an earlier turn. It does not show where a memory came from. Pass the collection returned with the id. Each call counts as one more use and is written to the audit log. Returns { object: \"memory.reinforcement\", id, collection, accessCount, activationScore, reinforcedAt }.",
       "inputSchema": {
         "properties": {
           "agent": {
@@ -263,7 +307,7 @@
             "type": "string"
           },
           "collection": {
-            "description": "The collection of the memory, as recall_memory returned it. Defaults to DomainKnowledge, which search_knowledge_base results and memories saved with remember_memory are in.",
+            "description": "The collection of the memory, returned with its id in recall results. Defaults to DomainKnowledge, which holds knowledge base entries and memories saved at team scope.",
             "enum": [
               "DomainKnowledge",
               "ConversationMemory",
@@ -272,7 +316,7 @@
             "type": "string"
           },
           "memoryId": {
-            "description": "The id of the memory, from a recall_memory or search_knowledge_base result.",
+            "description": "The id of the memory, from a search or recall result.",
             "minLength": 1,
             "type": "string"
           },
@@ -297,9 +341,10 @@
         "destructiveHint": false,
         "idempotentHint": true,
         "openWorldHint": false,
-        "readOnlyHint": true
+        "readOnlyHint": true,
+        "title": "Explain Memory"
       },
-      "description": "Show where a memory came from and how it stands, before you rely on it or cite it. Use it to answer \"why do we believe this?\" about one memory; use recall_memory to find memories in the first place. Pass the collection that recall_memory returned with the id. It explains DomainKnowledge and TenantDocuments memories only; a ConversationMemory id answers \"Memory not found\". Returns { object: \"memory.provenance\", id, collection, source, confidence, provenance, metadata, businessEventIds, rawEventIds, sourceLinks, supersedes, contradicts, createdAt, updatedAt, lastAccessedAt, accessCount, activationScore, suppression }. sourceLinks lists a web link, such as the Slack message, for each source event that has one. It does not change the memory; the lookup is written to the audit log.",
+      "description": "Show where a memory came from and how it stands, before you rely on it or cite it. Use it to answer \"why do we believe this?\" about one memory. Pass the collection returned with the id. It explains knowledge entries, documents and the decisions and events recall returns; a memory the whole team cannot see answers \"Memory not found\". Returns { object: \"memory.provenance\", id, collection, source, confidence, provenance, metadata, businessEventIds, rawEventIds, sourceLinks, supersedes, contradicts, createdAt, updatedAt, lastAccessedAt, accessCount, activationScore, suppression }. sourceLinks lists a web link, such as the Slack message, for each source event that has one. It does not change the memory; the lookup is written to the audit log.",
       "inputSchema": {
         "properties": {
           "agent": {
@@ -307,15 +352,16 @@
             "type": "string"
           },
           "collection": {
-            "description": "The collection of the memory, as recall_memory returned it. Defaults to DomainKnowledge, which search_knowledge_base results and memories saved with remember_memory are in.",
+            "description": "The collection of the memory, returned with its id in recall results. Defaults to DomainKnowledge, which holds knowledge base entries and memories saved at team scope.",
             "enum": [
               "DomainKnowledge",
+              "ConversationMemory",
               "TenantDocuments"
             ],
             "type": "string"
           },
           "memoryId": {
-            "description": "The id of the memory, from a recall_memory or search_knowledge_base result.",
+            "description": "The id of the memory, from a search or recall result.",
             "minLength": 1,
             "type": "string"
           }
@@ -336,9 +382,10 @@
         "destructiveHint": true,
         "idempotentHint": true,
         "openWorldHint": false,
-        "readOnlyHint": false
+        "readOnlyHint": false,
+        "title": "Suppress Memory"
       },
-      "description": "Stop a memory from being recalled when it is wrong, outdated or should not be used. Use it on a memory you found with recall_memory or search_knowledge_base; use remember_memory to record the correct fact instead. Afterwards recall_memory, search_knowledge_base and Chiro's answers leave the memory out. It is not deleted: explain_memory still shows it, with its suppression. No MCP tool lifts a suppression. Pass the collection that recall_memory returned with the id. It suppresses DomainKnowledge and TenantDocuments memories only; a ConversationMemory id answers \"Memory not found\". The call is written to the audit log. Returns { object: \"memory.suppression\", id, collection, suppression: { state, reason, suppressedAt, suppressedBy } }.",
+      "description": "Stop a memory from being recalled when it is wrong, outdated or should not be used. Use it on a memory found by searching or recalling; to record the correct fact, save a new memory. Afterwards searches, recalls and Chiro's answers leave the memory out. It is not deleted: its provenance still shows it, with its suppression, and a suppression made by mistake can be lifted. Pass the collection returned with the id. It suppresses DomainKnowledge and TenantDocuments memories only; a ConversationMemory id answers \"Memory not found\". The call is written to the audit log. Returns { object: \"memory.suppression\", id, collection, suppression: { state, reason, suppressedAt, suppressedBy } }.",
       "inputSchema": {
         "properties": {
           "agent": {
@@ -346,7 +393,7 @@
             "type": "string"
           },
           "collection": {
-            "description": "The collection of the memory, as recall_memory returned it. Defaults to DomainKnowledge, which search_knowledge_base results and memories saved with remember_memory are in.",
+            "description": "The collection of the memory, returned with its id in recall results. Defaults to DomainKnowledge, which holds knowledge base entries and memories saved at team scope.",
             "enum": [
               "DomainKnowledge",
               "TenantDocuments"
@@ -354,7 +401,7 @@
             "type": "string"
           },
           "memoryId": {
-            "description": "The id of the memory, from a recall_memory or search_knowledge_base result.",
+            "description": "The id of the memory, from a search or recall result.",
             "minLength": 1,
             "type": "string"
           },
@@ -373,13 +420,58 @@
     },
     {
       "_meta": {
+        "ai.achiral/requiredScope": "memory:control"
+      },
+      "annotations": {
+        "destructiveHint": false,
+        "idempotentHint": true,
+        "openWorldHint": false,
+        "readOnlyHint": false,
+        "title": "Restore Memory"
+      },
+      "description": "Bring a suppressed memory back into recall when it was suppressed by mistake. Use it with the id and collection of a suppressed memory; a memory's provenance shows whether it is suppressed. Afterwards searches, recalls and Chiro's answers include the memory again, as strong as it was before it was suppressed. A memory that is not suppressed answers \"This memory is not suppressed.\" The call is written to the audit log. Returns { object: \"memory.suppression\", id, collection, suppression: { state: \"active\", reason, suppressedAt, suppressedBy, restoredAt, restoredBy, restoreReason } }.",
+      "inputSchema": {
+        "properties": {
+          "agent": {
+            "description": "Slug of the memory agent that owns the memory. Required for an agent's memory, which otherwise returns a permission error. Omit for team memories.",
+            "type": "string"
+          },
+          "collection": {
+            "description": "The collection of the memory, returned with its id when it was suppressed. Defaults to DomainKnowledge.",
+            "enum": [
+              "DomainKnowledge",
+              "TenantDocuments"
+            ],
+            "type": "string"
+          },
+          "memoryId": {
+            "description": "The id of the suppressed memory.",
+            "minLength": 1,
+            "type": "string"
+          },
+          "reason": {
+            "description": "Why the memory should be recalled again, kept with the memory and in the audit log. Example: \"Suppressed by mistake; this rota still applies.\"",
+            "type": "string"
+          }
+        },
+        "required": [
+          "memoryId"
+        ],
+        "type": "object"
+      },
+      "name": "restore_memory",
+      "title": "Restore Memory"
+    },
+    {
+      "_meta": {
         "ai.achiral/requiredScope": "actions:request"
       },
       "annotations": {
         "destructiveHint": false,
         "idempotentHint": true,
         "openWorldHint": false,
-        "readOnlyHint": true
+        "readOnlyHint": true,
+        "title": "List Available Actions"
       },
       "description": "List every action type Chiro can carry out through request_action, such as send_email, create_task, post_slack_message or read_url. Call it before request_action to get a valid actionType. Returns a JSON array sorted by name, each with type, name, description (some include the expected parameters), requiresConnector and connectorType. The list is not filtered by which connectors the team has connected: an action whose connector is missing fails when requested. Takes no input. Needs an Achiral API key with the actions:request scope; OAuth connections do not get this tool.",
       "inputSchema": {
@@ -397,7 +489,8 @@
         "destructiveHint": true,
         "idempotentHint": false,
         "openWorldHint": true,
-        "readOnlyHint": false
+        "readOnlyHint": false,
+        "title": "Request Action"
       },
       "description": "Ask Chiro to carry out an action for the team, such as sending an email or creating a task. Actions can reach people and systems outside Achiral, so use it only when the user wants the action taken; call list_available_actions first for valid action types. The request is checked against the team's action policy as a member with no signed-in user. If the policy needs approval, it is queued, the team's owners and admins are emailed unless notifications are off, and it returns { action, queued: true } with action.status \"pending_approval\". Otherwise it runs at once and returns { action, result }. An identical request (same actionType and params) returns the existing record with duplicate: true instead of running again. Unknown types, invalid params, a missing connector or a policy refusal return an error. Needs an Achiral API key with the actions:request scope; OAuth connections do not get this tool.",
       "inputSchema": {

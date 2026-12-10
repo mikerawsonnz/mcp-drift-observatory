@@ -6,7 +6,7 @@ Observed by the [MCP Drift Observatory](../../README.md). We record what this se
 
 | Endpoint | Tools | Hash | Declared since |
 |---|---|---|---|
-| `https://mcp.aetherya.ai/mcp` | 26 | [`b3288d1ba619`](0ec8f666c7c4e4781c4d.json) | 2026-11-27 |
+| `https://mcp.aetherya.ai/mcp` | 26 | [`1d4fe16bca16`](0ec8f666c7c4e4781c4d.json) | 2026-12-10 |
 
 ## Tools at `https://mcp.aetherya.ai/mcp`
 
@@ -39,6 +39,7 @@ Observed by the [MCP Drift Observatory](../../README.md). We record what this se
 
 ## Changes
 
+- 2026-12-10: [schema changed](../../deltas/2026-12-10/0ec8f666c7c4e4781c4d.json): `56 field(s) changed; signals: length_more_than_doubled`
 - 2026-11-27: [description changed, field changed, schema changed](../../deltas/2026-11-27/0ec8f666c7c4e4781c4d.json): `21 field(s) changed`
 - 2026-11-23: [description changed, schema changed](../../deltas/2026-11-23/0ec8f666c7c4e4781c4d.json): `59 field(s) changed; signals: length_more_than_doubled`
 - 2026-11-21: [count changed, tool added, tool removed](../../deltas/2026-11-21/0ec8f666c7c4e4781c4d.json): `26 tool(s) added; 27 tool(s) removed; signals: imperative_language_introduced` **(notable)**

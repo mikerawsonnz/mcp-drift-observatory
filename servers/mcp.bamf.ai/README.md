@@ -6,7 +6,7 @@ Observed by the [MCP Drift Observatory](../../README.md). We record what this se
 
 | Endpoint | Tools | Hash | Declared since |
 |---|---|---|---|
-| `https://mcp.bamf.ai` | 183 | [`64949bf36c6b`](bcec739ff4350c4ddf27.json) | 2026-12-05 |
+| `https://mcp.bamf.ai` | 183 | [`be68ba7f8276`](bcec739ff4350c4ddf27.json) | 2026-12-10 |
 
 ## Tools at `https://mcp.bamf.ai`
 
@@ -74,6 +74,7 @@ Observed by the [MCP Drift Observatory](../../README.md). We record what this se
 
 ## Changes
 
+- 2026-12-10: [description changed, schema changed](../../deltas/2026-12-10/bcec739ff4350c4ddf27.json): `15 field(s) changed`
 - 2026-12-05: [count changed, tool added](../../deltas/2026-12-05/bcec739ff4350c4ddf27.json): `3 tool(s) added`
 - 2026-12-03: [schema changed](../../deltas/2026-12-03/bcec739ff4350c4ddf27.json): `3 field(s) changed`
 - 2026-11-22: [description changed](../../deltas/2026-11-22/bcec739ff4350c4ddf27.json): `1 field(s) changed`

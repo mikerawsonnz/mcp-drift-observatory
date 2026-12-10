@@ -6,7 +6,7 @@ Observed by the [MCP Drift Observatory](../../README.md). We record what this se
 
 | Endpoint | Tools | Hash | Declared since |
 |---|---|---|---|
-| `https://mcp.augmap.ai/mcp` | 11 | [`3f3e3554806a`](84a4400d881dca99e201.json) | 2026-12-08 |
+| `https://mcp.augmap.ai/mcp` | 11 | [`c5063055ea35`](84a4400d881dca99e201.json) | 2026-12-10 |
 
 ## Tools at `https://mcp.augmap.ai/mcp`
 
@@ -24,6 +24,7 @@ Observed by the [MCP Drift Observatory](../../README.md). We record what this se
 
 ## Changes
 
+- 2026-12-10: [instructions changed, schema changed](../../deltas/2026-12-10/84a4400d881dca99e201.json): `server instructions changed; 31 field(s) changed`
 - 2026-12-08: [schema changed](../../deltas/2026-12-08/84a4400d881dca99e201.json): `14 field(s) changed`
 - 2026-11-28: [count changed, description changed, schema changed, tool added](../../deltas/2026-11-28/84a4400d881dca99e201.json): `1 tool(s) added; 17 field(s) changed`
 
