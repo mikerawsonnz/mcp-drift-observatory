@@ -6,7 +6,7 @@ Observed by the [MCP Drift Observatory](../../README.md). We record what this se
 
 | Endpoint | Tools | Hash | Declared since |
 |---|---|---|---|
-| `https://mrk.ae/api/mcp` | 22 | [`1aaa88ff65f5`](bb43c026bcc1ebed4e48.json) | 2026-11-28 |
+| `https://mrk.ae/api/mcp` | 22 | [`020aa7a8338d`](bb43c026bcc1ebed4e48.json) | 2026-12-12 |
 
 ## Tools at `https://mrk.ae/api/mcp`
 
@@ -35,6 +35,7 @@ Observed by the [MCP Drift Observatory](../../README.md). We record what this se
 
 ## Changes
 
+- 2026-12-12: [description changed, schema changed](../../deltas/2026-12-12/bb43c026bcc1ebed4e48.json): `2 field(s) changed, wording only; signals: length_more_than_doubled`
 - 2026-11-28: [annotation changed, description changed, field changed](../../deltas/2026-11-28/bb43c026bcc1ebed4e48.json): `44 field(s) changed`
 
 ## Check it from your agent

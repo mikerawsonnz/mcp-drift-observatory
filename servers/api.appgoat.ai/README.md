@@ -6,7 +6,7 @@ Observed by the [MCP Drift Observatory](../../README.md). We record what this se
 
 | Endpoint | Tools | Hash | Declared since |
 |---|---|---|---|
-| `https://api.appgoat.ai/mcp` | 26 | [`b30076a75521`](9aff2500785fcb6529f4.json) | 2026-11-20 |
+| `https://api.appgoat.ai/mcp` | 26 | [`b05ad900684d`](9aff2500785fcb6529f4.json) | 2026-12-11 |
 
 ## Tools at `https://api.appgoat.ai/mcp`
 
@@ -18,7 +18,7 @@ Observed by the [MCP Drift Observatory](../../README.md). We record what this se
 - `get_app_history`: `An app's daily metric history per country: rating, ratings count, reviews count, installs (Play), star histogram and price, one row per day…`
 - `get_app_keywords`: `The search terms an app ranks for in a country, best rank first, with popularity (5–100) and difficulty (0–100): from the weekly keyword un…`
 - `get_audit`: `Check on an App Audit that audit_app started (by its id, e.g. aud_3fK9aQ2mXc81LpRt): waits up to about 25 s for it to finish, then returns…`
-- `get_charts`: `A top free, paid or grossing chart for a store, country and category, today or on a past date: rank, app, developer, rating and the move si…`
+- `get_charts`: `A top free, paid or grossing chart for a store, country and category: rank, app, developer, rating and the move since the previous capture…`
 - `get_competitors`: `An app's competitors, best first, scored from search terms both apps rank for (shared keywords) plus the store's similar-apps list. Feed th…`
 - `get_developer`: `A developer's profile: name, website, country, app count, total ratings and installs, all their apps (most-rated first) and the same compan…`
 - `get_events`: `Significant changes on your watched apps and keywords, newest first: type, one-line title, AI summary, significance (0–1), app, country and…`
@@ -39,6 +39,7 @@ Observed by the [MCP Drift Observatory](../../README.md). We record what this se
 
 ## Changes
 
+- 2026-12-11: [description changed, schema changed](../../deltas/2026-12-11/9aff2500785fcb6529f4.json): `3 field(s) changed`
 - 2026-11-20: [description changed](../../deltas/2026-11-20/9aff2500785fcb6529f4.json): `2 field(s) changed`
 - 2026-11-17: [description changed, schema changed](../../deltas/2026-11-17/9aff2500785fcb6529f4.json): `9 field(s) changed`
 - 2026-11-12: [description changed, schema changed](../../deltas/2026-11-12/9aff2500785fcb6529f4.json): `28 field(s) changed`

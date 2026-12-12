@@ -6,7 +6,7 @@ Observed by the [MCP Drift Observatory](../../README.md). We record what this se
 
 | Endpoint | Tools | Hash | Declared since |
 |---|---|---|---|
-| `https://divisi.africa/mcp` | 47 | [`83131a243246`](e5e7fb4da22c649c0642.json) | 2026-12-10 |
+| `https://divisi.africa/mcp` | 47 | [`b774a905840d`](e5e7fb4da22c649c0642.json) | 2026-12-12 |
 
 ## Tools at `https://divisi.africa/mcp`
 
@@ -60,6 +60,7 @@ Observed by the [MCP Drift Observatory](../../README.md). We record what this se
 
 ## Changes
 
+- 2026-12-12: [description changed](../../deltas/2026-12-12/e5e7fb4da22c649c0642.json): `1 field(s) changed, wording only`
 - 2026-12-10: [description changed, schema changed](../../deltas/2026-12-10/e5e7fb4da22c649c0642.json): `9 field(s) changed, wording only`
 - 2026-12-07: [annotation changed, description changed, schema changed, tool added, tool removed](../../deltas/2026-12-07/e5e7fb4da22c649c0642.json): `1 tool(s) added; 1 tool(s) removed; 55 field(s) changed`
 - 2026-12-01: [annotation changed, description changed, schema changed](../../deltas/2026-12-01/e5e7fb4da22c649c0642.json): `383 field(s) changed; signals: imperative_language_introduced, length_more_than_doubled` **(notable)**

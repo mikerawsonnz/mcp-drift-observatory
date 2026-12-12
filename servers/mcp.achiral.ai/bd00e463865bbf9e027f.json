@@ -1,12 +1,12 @@
 {
   "canon_version": "1",
-  "full_hash": "ac1bbc6ba69c83c53e2da4c108c1f00c30e6cb6152fe3508f6b23e99bab5ed87",
+  "full_hash": "298b4bb3578bad35e4d055d115e5eb8630ef7fba8da14b3b9cc698b23ba701ea",
   "name": "ai.achiral/mcp",
-  "observed_at": "2026-12-10T02:02:58.588079Z",
+  "observed_at": "2026-12-11T02:04:24.041305Z",
   "sources": [
     "official"
   ],
-  "tool_count": 12,
+  "tool_count": 14,
   "tools": [
     {
       "_meta": {
@@ -230,6 +230,106 @@
     },
     {
       "_meta": {
+        "ai.achiral/requiredScope": "memory:read"
+      },
+      "annotations": {
+        "destructiveHint": false,
+        "idempotentHint": true,
+        "openWorldHint": false,
+        "readOnlyHint": true,
+        "title": "Retrieve History"
+      },
+      "description": "Find the passages in this environment's history that best match a cue. Through MCP that means the events your applications and connected tools sent; the team's conversations and action records are never returned. Returns { matches }, at most three, best first, with no next page: to see other matches, change the cue or pass the refs you already have in exclude. Each match has ref, source, role, by, occurredAt, revisionStatus and snippet. Each ref can be read in full, with what came just before and after it, by the history window tool. It only reads: no memory changes. Returns an error when history is not turned on for the environment.",
+      "inputSchema": {
+        "properties": {
+          "after": {
+            "description": "Only passages from after this date or time, in ISO 8601.",
+            "type": "string"
+          },
+          "before": {
+            "description": "Only passages from before this date or time, in ISO 8601.",
+            "type": "string"
+          },
+          "cue": {
+            "description": "Words the passage you want would contain. Example: \"Acme rollout legal sign-off\".",
+            "maxLength": 1000,
+            "minLength": 1,
+            "type": "string"
+          },
+          "exclude": {
+            "description": "Refs to leave out, such as the ones an earlier call already returned.",
+            "items": {
+              "type": "string"
+            },
+            "maxItems": 50,
+            "type": "array"
+          },
+          "limit": {
+            "default": 1,
+            "description": "Maximum number of matches, 1 to 3. Defaults to 1.",
+            "maximum": 3,
+            "minimum": 1,
+            "type": "integer"
+          },
+          "not": {
+            "description": "Words that make a passage less likely to be what you want. Matches containing them rank lower but are still returned.",
+            "maxLength": 1000,
+            "type": "string"
+          }
+        },
+        "required": [
+          "cue"
+        ],
+        "type": "object"
+      },
+      "name": "retrieve_history",
+      "title": "Retrieve History"
+    },
+    {
+      "_meta": {
+        "ai.achiral/requiredScope": "memory:read"
+      },
+      "annotations": {
+        "destructiveHint": false,
+        "idempotentHint": true,
+        "openWorldHint": false,
+        "readOnlyHint": true,
+        "title": "Read History Window"
+      },
+      "description": "Read the passage a history ref names, with the events just before and after it from the same source, in order. Returns { status: \"available\", passage, before, after, complete }, where complete is false when the passage was cut to the history length limit, or { status: \"unavailable\" } when the passage cannot be read now, for whatever reason. It only reads: no memory changes.",
+      "inputSchema": {
+        "properties": {
+          "after": {
+            "default": 2,
+            "description": "How many entries after the passage to include, 0 to 5. Defaults to 2.",
+            "maximum": 5,
+            "minimum": 0,
+            "type": "integer"
+          },
+          "before": {
+            "default": 2,
+            "description": "How many entries before the passage to include, 0 to 5. Defaults to 2.",
+            "maximum": 5,
+            "minimum": 0,
+            "type": "integer"
+          },
+          "ref": {
+            "description": "A ref returned by history retrieval.",
+            "maxLength": 200,
+            "minLength": 1,
+            "type": "string"
+          }
+        },
+        "required": [
+          "ref"
+        ],
+        "type": "object"
+      },
+      "name": "read_history_window",
+      "title": "Read History Window"
+    },
+    {
+      "_meta": {
         "ai.achiral/requiredScope": "memory:write"
       },
       "annotations": {
@@ -344,7 +444,7 @@
         "readOnlyHint": true,
         "title": "Explain Memory"
       },
-      "description": "Show where a memory came from and how it stands, before you rely on it or cite it. Use it to answer \"why do we believe this?\" about one memory. Pass the collection returned with the id. It explains knowledge entries, documents and the decisions and events recall returns; a memory the whole team cannot see answers \"Memory not found\". Returns { object: \"memory.provenance\", id, collection, source, confidence, provenance, metadata, businessEventIds, rawEventIds, sourceLinks, supersedes, contradicts, createdAt, updatedAt, lastAccessedAt, accessCount, activationScore, suppression }. sourceLinks lists a web link, such as the Slack message, for each source event that has one. It does not change the memory; the lookup is written to the audit log.",
+      "description": "Show where a memory came from and how it stands, before you rely on it or cite it. Use it to answer \"why do we believe this?\" about one memory. Pass the collection returned with the id. It explains knowledge entries, documents and the decisions and events recall returns; a memory the whole team cannot see answers \"Memory not found\". Returns { object: \"memory.provenance\", id, collection, source, confidence, provenance, metadata, businessEventIds, rawEventIds, sourceLinks, origins, supersedes, contradicts, createdAt, updatedAt, lastAccessedAt, accessCount, activationScore, suppression }, where origins lists the source revisions the memory was made from that you may see, each with ref and revisionStatus (current or superseded). sourceLinks lists a web link, such as the Slack message, for each source event that has one. It does not change the memory; the lookup is written to the audit log.",
       "inputSchema": {
         "properties": {
           "agent": {

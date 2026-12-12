@@ -6,7 +6,7 @@ Observed by the [MCP Drift Observatory](../../README.md). We record what this se
 
 | Endpoint | Tools | Hash | Declared since |
 |---|---|---|---|
-| `https://service.agilex.ai/agilex-docs/mcp` | 5 | [`cd240e7b61ae`](4f9bb92e8706287aa594.json) | 2026-11-29 |
+| `https://service.agilex.ai/agilex-docs/mcp` | 5 | [`a9d700ed89e1`](4f9bb92e8706287aa594.json) | 2026-12-12 |
 
 ## Tools at `https://service.agilex.ai/agilex-docs/mcp`
 
@@ -14,10 +14,11 @@ Observed by the [MCP Drift Observatory](../../README.md). We record what this se
 - `get_doc`: `Read one documentation page as Markdown. Call this with a ''doc_id'' returned by ''search_docs'' (or a slug such as ''ymZimX7JLe''). Manual…`
 - `list_docs`: `List documented pages, optionally inside one space. Use when the caller wants an inventory ("what manuals exist for ranger") rather than an…`
 - `list_spaces`: `List the public documentation spaces with page counts. Call this when the caller is unsure which product family a document belongs to, or t…`
-- `search_docs`: `Full-text search over the official AGILEX product documentation. Use this first for any question about AGILEX hardware: pinouts, CAN protoc…`
+- `search_docs`: `Full-text search over the official AgileX product documentation. Use this first for any question about AgileX hardware: pinouts, CAN protoc…`
 
 ## Changes
 
+- 2026-12-12: [description changed, instructions changed](../../deltas/2026-12-12/4f9bb92e8706287aa594.json): `server instructions changed; 1 field(s) changed`
 - 2026-11-29: [description changed](../../deltas/2026-11-29/4f9bb92e8706287aa594.json): `2 field(s) changed; signals: imperative_language_introduced` **(notable)**
 - 2026-11-14: [description changed](../../deltas/2026-11-14/4f9bb92e8706287aa594.json): `2 field(s) changed`
 - 2026-11-13: [description changed](../../deltas/2026-11-13/4f9bb92e8706287aa594.json): `1 field(s) changed`

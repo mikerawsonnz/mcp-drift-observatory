@@ -6,25 +6,25 @@ Observed by the [MCP Drift Observatory](../../README.md). We record what this se
 
 | Endpoint | Tools | Hash | Declared since |
 |---|---|---|---|
-| `https://bixia.ai/wp-json/bixia-mcp/v1/mcp` | 11 | [`e602b98fde88`](3e7fb5a6834848dce58c.json) | 2026-12-10 |
+| `https://bixia.ai/wp-json/bixia-mcp/v1/mcp` | 11 | [`eb92996182ab`](3e7fb5a6834848dce58c.json) | 2026-12-11 |
 
 ## Tools at `https://bixia.ai/wp-json/bixia-mcp/v1/mcp`
 
-- `analyze_business`: `Diagnostica la madurez y carga mensual de un proceso. Usa datos declarados.`
-- `estimate_roi`: `Calcula el ROI simple sobre inversión inicial. Usa una sola moneda y beneficios mensuales realizables, sin duplicar ahorros.`
-- `evaluate_website`: `Evalúa datos aportados del sitio. No visita URLs. Incluye al menos una medición u observación verificada y omite desconocidas.`
-- `generate_ai_roadmap`: `Crea un plan de 90 días por proceso y madurez, con responsables y criterio de avance.`
-- `get_company_info`: `Consulta identidad corporativa, cobertura, misión y metodología de BixIA.`
-- `get_contact_options`: `Consulta el sitio oficial y cómo contactar al Equipo BixIA. No envía mensajes.`
-- `get_pricing_info`: `Consulta precios mínimos orientativos de desarrollo web y software en USD. No constituye cotización.`
-- `get_service_details`: `Consulta una solución concreta mediante su identificador. No realiza cotizaciones ni acciones.`
-- `get_services`: `Lista las soluciones tecnológicas de BixIA y sus identificadores.`
-- `identify_automations`: `Propone automatizaciones, controles y esfuerzo mensual del proceso elegido.`
-- `prepare_lead_contact`: `Si el visitante pide contacto, prepara un enlace temporal para revisar el diagnóstico y autorizar el registro en BixIA Leads. No incluyas d…`
+- `analyze_business`: `Establece una línea base de carga y madurez para un proceso con volumen mensual y minutos por caso declarados. Devuelve horas actuales al m…`
+- `estimate_roi`: `Calcula rentabilidad de un escenario con inversión inicial positiva, gastos y beneficios mensuales y horizonte en meses. Devuelve net_month…`
+- `evaluate_website`: `Evalúa métricas y observaciones aportadas (LCP, INP, CLS, HTTPS, móvil y CTA). Devuelve checks con umbral y resultado, actions para hallazg…`
+- `generate_ai_roadmap`: `Devuelve un plan orientativo de implementación de 90 días para el proceso y madurez elegidos: piloto, KPI, control humano y tres fases con…`
+- `get_company_info`: `Consulta quién es BixIA, su cobertura, misión, metodología e identidad corporativa; devuelve estos datos y la situación de sus domicilios f…`
+- `get_contact_options`: `Devuelve el sitio oficial y orientación para contactar al Equipo BixIA. Úsala para consultas generales de contacto; usa prepare_lead_contac…`
+- `get_pricing_info`: `Devuelve mínimos orientativos en USD para web profesional y software a medida, junto con sus identificadores y límites comerciales. Úsala p…`
+- `get_service_details`: `Devuelve nombre, descripción y nota de alcance de un servicio identificado por service_id. Úsala cuando el usuario ya eligió una solución;…`
+- `get_services`: `Enumera las soluciones disponibles de BixIA con identificador, nombre y descripción. Úsala para explorar el catálogo antes de get_service_d…`
+- `identify_automations`: `Propone una secuencia de automatización para un proceso y su madurez usando volumen y minutos por caso declarados. Devuelve piloto, KPI, co…`
+- `prepare_lead_contact`: `Si el visitante pide contacto, prepara un enlace temporal para revisar su diagnóstico y autorizar el registro en BixIA Leads. Devuelve stat…`
 
 ## Changes
 
-- None observed since we started watching.
+- 2026-12-11: [annotation changed, description changed, field changed, schema changed](../../deltas/2026-12-11/3e7fb5a6834848dce58c.json): `400 field(s) changed; signals: length_more_than_doubled`
 
 ## Check it from your agent
 

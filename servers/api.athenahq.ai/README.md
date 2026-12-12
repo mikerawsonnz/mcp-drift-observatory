@@ -6,7 +6,7 @@ Observed by the [MCP Drift Observatory](../../README.md). We record what this se
 
 | Endpoint | Tools | Hash | Declared since |
 |---|---|---|---|
-| `https://api.athenahq.ai/api/mcp` | 136 | [`5cbea486697b`](d1c9dc97b241abc09e4e.json) | 2026-12-09 |
+| `https://api.athenahq.ai/api/mcp` | 136 | [`2e1d8cbe78c1`](d1c9dc97b241abc09e4e.json) | 2026-12-12 |
 
 ## Tools at `https://api.athenahq.ai/api/mcp`
 
@@ -35,7 +35,7 @@ Observed by the [MCP Drift Observatory](../../README.md). We record what this se
 - `find_more_prompt_discovery`: `Find more prompts for a finished Discover run: start the next round of its series with the same sources, effort level, country, language an…`
 - `find_outreach_author`: `Find who wrote a cited page and how to reach them, then save it to the page's Outreach contact. Reads the page's byline, the addresses the…`
 - `get_ai_insight`: `Read one stored AI insight in full, by its id from get_ai_insights: its title, headline, body, suggested action, why it happened (with reas…`
-- `get_ai_insights`: `List the website's stored AI insights: the precomputed cards on the AI Insights page, each a verified finding of one past analysis, newest…`
+- `get_ai_insights`: `List the website's stored AI insights of the Default schedule: the precomputed cards the AI Insights page shows for it, each a verified fin…`
 - `get_ai_search_value`: `AI Search Value for a website: topic-market value, captured value range, headroom, coverage, value-weighted AI share of voice, per-topic de…`
 - `get_attribute_metrics`: `Get cumulative brand trait (attribute) metrics: for each brand-perception keyword (e.g. 'Affordable', 'Slow Support'), how many AI response…`
 - `get_attribute_observations`: `Get individual brand trait (attribute) observations: each row is one AI response describing one entity (the brand or a competitor) with one…`
@@ -74,6 +74,7 @@ Observed by the [MCP Drift Observatory](../../README.md). We record what this se
 
 ## Changes
 
+- 2026-12-12: [description changed](../../deltas/2026-12-12/d1c9dc97b241abc09e4e.json): `2 field(s) changed, wording only`
 - 2026-12-09: [count changed, description changed, schema changed, tool added](../../deltas/2026-12-09/d1c9dc97b241abc09e4e.json): `2 tool(s) added; 6 field(s) changed`
 - 2026-12-05: [description changed, schema changed](../../deltas/2026-12-05/d1c9dc97b241abc09e4e.json): `9 field(s) changed`
 - 2026-12-03: [count changed, tool added](../../deltas/2026-12-03/d1c9dc97b241abc09e4e.json): `2 tool(s) added`
@@ -93,7 +94,6 @@ Observed by the [MCP Drift Observatory](../../README.md). We record what this se
 - 2026-10-28: [count changed, tool added](../../deltas/2026-10-28/d1c9dc97b241abc09e4e.json): `1 tool(s) added`
 - 2026-10-25: [schema changed](../../deltas/2026-10-25/d1c9dc97b241abc09e4e.json): `1206 field(s) changed`
 - 2026-10-24: [description changed, schema changed](../../deltas/2026-10-24/d1c9dc97b241abc09e4e.json): `4 field(s) changed; signals: length_more_than_doubled`
-- 2026-10-23: [count changed, description changed, schema changed, tool added](../../deltas/2026-10-23/d1c9dc97b241abc09e4e.json): `1 tool(s) added; 14 field(s) changed`
 
 ## Check it from your agent
 

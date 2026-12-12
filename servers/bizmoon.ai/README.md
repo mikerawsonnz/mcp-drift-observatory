@@ -6,7 +6,7 @@ Observed by the [MCP Drift Observatory](../../README.md). We record what this se
 
 | Endpoint | Tools | Hash | Declared since |
 |---|---|---|---|
-| `https://bizmoon.ai/api/mcp` | 6 | [`e16e1e47e034`](60513f782b423d70a731.json) | 2026-12-05 |
+| `https://bizmoon.ai/api/mcp` | 6 | [`43afe5a1b64b`](60513f782b423d70a731.json) | 2026-12-12 |
 
 ## Tools at `https://bizmoon.ai/api/mcp`
 
@@ -19,6 +19,7 @@ Observed by the [MCP Drift Observatory](../../README.md). We record what this se
 
 ## Changes
 
+- 2026-12-12: [description changed](../../deltas/2026-12-12/60513f782b423d70a731.json): `1 field(s) changed, wording only`
 - 2026-12-05: [count changed, tool added](../../deltas/2026-12-05/60513f782b423d70a731.json): `1 tool(s) added`
 - 2026-11-25: [schema changed](../../deltas/2026-11-25/60513f782b423d70a731.json): `2 field(s) changed; signals: length_more_than_doubled`
 - 2026-11-19: [description changed](../../deltas/2026-11-19/60513f782b423d70a731.json): `4 field(s) changed`

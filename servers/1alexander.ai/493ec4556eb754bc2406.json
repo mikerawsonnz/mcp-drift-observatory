@@ -1,8 +1,8 @@
 {
   "canon_version": "1",
-  "full_hash": "8f9cf1d22eb365a1e889055df1ab6df1f7ce2651304a2c921c6a08a9872c6053",
+  "full_hash": "11b44056b7106c122b24fea533123d4c13eb8e1e4bee8d50d5fe039a61937791",
   "name": "ai.1alexander/ai-visibility-tracker",
-  "observed_at": "2026-12-09T02:02:33.965076Z",
+  "observed_at": "2026-12-12T02:03:20.175081Z",
   "sources": [
     "official"
   ],
@@ -390,7 +390,7 @@
         "openWorldHint": false,
         "readOnlyHint": true
       },
-      "description": "Summarize non-branded visibility and brand knowledge from saved answers. Return weekly mention rates, ranking, changes where prompt coverage matches, and share of voice by engine and overall.",
+      "description": "Summarize non-branded visibility and brand knowledge from saved answers. Return weekly mention rates, ranking, changes where prompt coverage matches, and share of voice by engine, overall, and per competitor.",
       "execution": {
         "taskSupport": "forbidden"
       },
@@ -436,6 +436,59 @@
               "type": "string"
             },
             "type": "object"
+          },
+          "competitor_share_of_voice": {
+            "items": {
+              "additionalProperties": false,
+              "properties": {
+                "competitor_id": {
+                  "type": [
+                    "string",
+                    "null"
+                  ]
+                },
+                "entity_name": {
+                  "type": "string"
+                },
+                "entity_type": {
+                  "enum": [
+                    "brand",
+                    "competitor",
+                    "unmatched"
+                  ],
+                  "type": "string"
+                },
+                "mentions": {
+                  "maximum": 9007199254740991,
+                  "minimum": 0,
+                  "type": "integer"
+                },
+                "share_of_voice": {
+                  "maximum": 1,
+                  "minimum": 0,
+                  "type": "number"
+                },
+                "share_pct": {
+                  "maximum": 100,
+                  "minimum": 0,
+                  "type": "number"
+                },
+                "tracked": {
+                  "type": "boolean"
+                }
+              },
+              "required": [
+                "entity_name",
+                "entity_type",
+                "competitor_id",
+                "tracked",
+                "mentions",
+                "share_of_voice",
+                "share_pct"
+              ],
+              "type": "object"
+            },
+            "type": "array"
           },
           "effective_weeks": {
             "maximum": 9007199254740991,
@@ -2221,7 +2274,7 @@
         "openWorldHint": false,
         "readOnlyHint": true
       },
-      "description": "Read workspace visibility metrics in UTC day, week or month buckets. Optionally filter by brand and inclusive dates.",
+      "description": "Read workspace visibility metrics in day, week or month buckets using the workspace timezone (defaults to UTC, or pass a timezone name such as Asia/Manila). Optionally filter by brand and inclusive dates.",
       "execution": {
         "taskSupport": "forbidden"
       },
@@ -2235,14 +2288,14 @@
             "type": "string"
           },
           "from": {
-            "description": "Inclusive start date in UTC.",
+            "description": "Inclusive start date in the selected timezone.",
             "format": "date",
             "pattern": "^(?:(?:\\d\\d[2468][048]|\\d\\d[13579][26]|\\d\\d0[48]|[02468][048]00|[13579][26]00)-02-29|\\d{4}-(?:(?:0[13578]|1[02])-(?:0[1-9]|[12]\\d|3[01])|(?:0[469]|11)-(?:0[1-9]|[12]\\d|30)|(?:02)-(?:0[1-9]|1\\d|2[0-8])))$",
             "type": "string"
           },
           "granularity": {
             "default": "week",
-            "description": "UTC time bucket.",
+            "description": "Time bucket granularity.",
             "enum": [
               "day",
               "week",
@@ -2264,8 +2317,14 @@
             "minimum": 0,
             "type": "integer"
           },
+          "timezone": {
+            "description": "Optional timezone override (e.g. Asia/Manila). Defaults to the workspace timezone.",
+            "maxLength": 64,
+            "minLength": 1,
+            "type": "string"
+          },
           "to": {
-            "description": "Inclusive end date in UTC.",
+            "description": "Inclusive end date in the selected timezone.",
             "format": "date",
             "pattern": "^(?:(?:\\d\\d[2468][048]|\\d\\d[13579][26]|\\d\\d0[48]|[02468][048]00|[13579][26]00)-02-29|\\d{4}-(?:(?:0[13578]|1[02])-(?:0[1-9]|[12]\\d|3[01])|(?:0[469]|11)-(?:0[1-9]|[12]\\d|30)|(?:02)-(?:0[1-9]|1\\d|2[0-8])))$",
             "type": "string"

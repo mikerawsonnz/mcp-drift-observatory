@@ -1,14 +1,21 @@
 {
   "canon_version": "1",
-  "full_hash": "93de7d3c5dd1a054ad9979b77e795456f13e71caf1b4b3e269809f461f45abf9",
+  "full_hash": "15c3e82804052414e37263c87049aa6d31b2fdf35cd77c571868262e3340a3e5",
   "name": "ai.agenticcart/agenticcart",
-  "observed_at": "2026-11-20T02:03:09.274143Z",
+  "observed_at": "2026-12-12T02:03:24.495164Z",
   "sources": [
     "official"
   ],
-  "tool_count": 5,
+  "tool_count": 25,
   "tools": [
     {
+      "_meta": {
+        "securitySchemes": [
+          {
+            "type": "noauth"
+          }
+        ]
+      },
       "annotations": {
         "destructiveHint": false,
         "idempotentHint": true,
@@ -34,6 +41,13 @@
       "title": "Check store AI readiness"
     },
     {
+      "_meta": {
+        "securitySchemes": [
+          {
+            "type": "noauth"
+          }
+        ]
+      },
       "annotations": {
         "destructiveHint": false,
         "idempotentHint": true,
@@ -59,6 +73,13 @@
       "title": "Check a product page for AI readability"
     },
     {
+      "_meta": {
+        "securitySchemes": [
+          {
+            "type": "noauth"
+          }
+        ]
+      },
       "annotations": {
         "destructiveHint": false,
         "idempotentHint": true,
@@ -84,6 +105,13 @@
       "title": "Grade a feed against the Agentic Commerce Protocol"
     },
     {
+      "_meta": {
+        "securitySchemes": [
+          {
+            "type": "noauth"
+          }
+        ]
+      },
       "annotations": {
         "destructiveHint": false,
         "idempotentHint": true,
@@ -109,6 +137,13 @@
       "title": "Validate a Google Merchant Center feed"
     },
     {
+      "_meta": {
+        "securitySchemes": [
+          {
+            "type": "noauth"
+          }
+        ]
+      },
       "annotations": {
         "destructiveHint": false,
         "idempotentHint": true,
@@ -132,6 +167,900 @@
       },
       "name": "check_llms_txt",
       "title": "Check a site's llms.txt"
+    },
+    {
+      "_meta": {
+        "securitySchemes": [
+          {
+            "scopes": [
+              "account:read"
+            ],
+            "type": "oauth2"
+          }
+        ]
+      },
+      "annotations": {
+        "destructiveHint": false,
+        "openWorldHint": false,
+        "readOnlyHint": true,
+        "title": "AgenticCart account"
+      },
+      "description": "The signed-in merchant's AgenticCart plan, trial, and usage against the plan limits (stores, AI storefronts, products, chat interactions this period). Use it first when the merchant asks about their plan, limits or what they pay for.",
+      "inputSchema": {
+        "properties": {},
+        "type": "object"
+      },
+      "name": "get_account",
+      "title": "AgenticCart account"
+    },
+    {
+      "_meta": {
+        "securitySchemes": [
+          {
+            "scopes": [
+              "account:read"
+            ],
+            "type": "oauth2"
+          }
+        ]
+      },
+      "annotations": {
+        "destructiveHint": false,
+        "openWorldHint": false,
+        "readOnlyHint": true,
+        "title": "List stores"
+      },
+      "description": "Every store in the merchant's AgenticCart account with its store_id, web address, platform (WooCommerce, Shopify, feed, shop address), active products, products in the AI index and the last import. Call this before any tool that takes a store_id.",
+      "inputSchema": {
+        "properties": {},
+        "type": "object"
+      },
+      "name": "list_stores",
+      "title": "List stores"
+    },
+    {
+      "_meta": {
+        "securitySchemes": [
+          {
+            "scopes": [
+              "account:read"
+            ],
+            "type": "oauth2"
+          }
+        ]
+      },
+      "annotations": {
+        "destructiveHint": false,
+        "openWorldHint": false,
+        "readOnlyHint": true,
+        "title": "Catalog status"
+      },
+      "description": "Health of a store's catalog in AgenticCart: active products, products in the AI index, products over the plan limit, when the catalog last changed and was fully synced, the latest import (running, failed with its error, or done) and whether the WooCommerce plugin needs an update. Use it when the merchant asks whether their products are in, why some are missing, or whether a sync worked.",
+      "inputSchema": {
+        "properties": {
+          "store_id": {
+            "description": "The store's id (store_id) from list_stores.",
+            "type": "string"
+          }
+        },
+        "required": [
+          "store_id"
+        ],
+        "type": "object"
+      },
+      "name": "get_catalog_status",
+      "title": "Catalog status"
+    },
+    {
+      "_meta": {
+        "securitySchemes": [
+          {
+            "scopes": [
+              "account:read"
+            ],
+            "type": "oauth2"
+          }
+        ]
+      },
+      "annotations": {
+        "destructiveHint": false,
+        "openWorldHint": false,
+        "readOnlyHint": true,
+        "title": "Search store products"
+      },
+      "description": "Search and filter a store's products as AgenticCart has them: by words in the title or brand, SKU or GTIN, by availability or by AI index state. Returns up to 50 products per page with price, availability, AI index state and whether AI SEO has enriched them, plus counts per availability and index state. Use it to find products, or to list the ones with a problem (e.g. index_state \"over_limit\" or \"failed\").",
+      "inputSchema": {
+        "properties": {
+          "availability": {
+            "enum": [
+              "in_stock",
+              "out_of_stock",
+              "preorder",
+              "backorder"
+            ],
+            "type": "string"
+          },
+          "index_state": {
+            "description": "AI index state: indexed = assistants can find it.",
+            "enum": [
+              "indexed",
+              "pending",
+              "over_limit",
+              "failed",
+              "excluded"
+            ],
+            "type": "string"
+          },
+          "page": {
+            "default": 1,
+            "minimum": 1,
+            "type": "integer"
+          },
+          "query": {
+            "description": "Words from the title or brand, a SKU or a GTIN. Optional.",
+            "type": "string"
+          },
+          "store_id": {
+            "description": "The store's id (store_id) from list_stores.",
+            "type": "string"
+          }
+        },
+        "required": [
+          "store_id"
+        ],
+        "type": "object"
+      },
+      "name": "search_store_products",
+      "title": "Search store products"
+    },
+    {
+      "_meta": {
+        "securitySchemes": [
+          {
+            "scopes": [
+              "account:read"
+            ],
+            "type": "oauth2"
+          }
+        ]
+      },
+      "annotations": {
+        "destructiveHint": false,
+        "openWorldHint": false,
+        "readOnlyHint": true,
+        "title": "Product details"
+      },
+      "description": "One product as the shop sends it to AgenticCart: title, brand, category, description, attributes, prices, availability, every variant with SKU, price and stock, its AI index state and AI SEO state. product_id comes from search_store_products.",
+      "inputSchema": {
+        "properties": {
+          "product_id": {
+            "description": "The product's id from search_store_products.",
+            "type": "string"
+          }
+        },
+        "required": [
+          "product_id"
+        ],
+        "type": "object"
+      },
+      "name": "get_product",
+      "title": "Product details"
+    },
+    {
+      "_meta": {
+        "securitySchemes": [
+          {
+            "scopes": [
+              "account:read"
+            ],
+            "type": "oauth2"
+          }
+        ]
+      },
+      "annotations": {
+        "destructiveHint": false,
+        "openWorldHint": false,
+        "readOnlyHint": true,
+        "title": "Google Merchant Center status"
+      },
+      "description": "For a store connected to Google Merchant Center through AgenticCart: the connected account, whether AgenticCart's data source is in it, and Google's verdict on the products (approved, in review, disapproved per country) with each issue Google reports and who can fix it. Says so when the store is not connected.",
+      "inputSchema": {
+        "properties": {
+          "store_id": {
+            "description": "The store's id (store_id) from list_stores.",
+            "type": "string"
+          }
+        },
+        "required": [
+          "store_id"
+        ],
+        "type": "object"
+      },
+      "name": "get_merchant_center_status",
+      "title": "Google Merchant Center status"
+    },
+    {
+      "_meta": {
+        "securitySchemes": [
+          {
+            "scopes": [
+              "account:read"
+            ],
+            "type": "oauth2"
+          }
+        ]
+      },
+      "annotations": {
+        "destructiveHint": false,
+        "openWorldHint": false,
+        "readOnlyHint": true,
+        "title": "AI Apps + Connectors"
+      },
+      "description": "The store's own app for ChatGPT and connector for Claude (its MCP server on the store's own web address): the address and whether it is live and switched on, the listing texts, the links the directories ask for, the demo video, and what is still missing before it can be submitted to ChatGPT and Claude.",
+      "inputSchema": {
+        "properties": {
+          "store_id": {
+            "description": "The store's id (store_id) from list_stores.",
+            "type": "string"
+          }
+        },
+        "required": [
+          "store_id"
+        ],
+        "type": "object"
+      },
+      "name": "get_ai_apps",
+      "title": "AI Apps + Connectors"
+    },
+    {
+      "_meta": {
+        "securitySchemes": [
+          {
+            "scopes": [
+              "account:read"
+            ],
+            "type": "oauth2"
+          }
+        ]
+      },
+      "annotations": {
+        "destructiveHint": false,
+        "openWorldHint": false,
+        "readOnlyHint": true,
+        "title": "Insights by assistant"
+      },
+      "description": "What AI assistants did for the store over the last days: visits, carts, checkouts, orders and revenue per source (ChatGPT, Claude, Gemini, Perplexity, the AI storefront …), tool calls per assistant on the store's app, and the top shopper questions. Leave store_id out for all stores together.",
+      "inputSchema": {
+        "properties": {
+          "days": {
+            "default": 30,
+            "description": "Time span; longer spans need a plan that includes them.",
+            "enum": [
+              7,
+              30,
+              90,
+              365
+            ],
+            "type": "integer"
+          },
+          "store_id": {
+            "description": "The store's id (store_id) from list_stores.",
+            "type": "string"
+          }
+        },
+        "type": "object"
+      },
+      "name": "get_insights",
+      "title": "Insights by assistant"
+    },
+    {
+      "_meta": {
+        "securitySchemes": [
+          {
+            "scopes": [
+              "account:read"
+            ],
+            "type": "oauth2"
+          }
+        ]
+      },
+      "annotations": {
+        "destructiveHint": false,
+        "openWorldHint": false,
+        "readOnlyHint": true,
+        "title": "AI SEO status"
+      },
+      "description": "AI SEO of a store: whether it is on and in which mode, how many products are optimized, in progress, failed or changed in the shop since, how much of the month's AI budget is used, and - for WooCommerce and Shopify stores - writing AI SEO back into the shop: which field groups can be written, which are switched on, how many values are waiting, written or failed, and whether the shop is ready to take them. Use it before switching AI SEO or writing back, and to check progress afterwards.",
+      "inputSchema": {
+        "properties": {
+          "store_id": {
+            "description": "The store's id (store_id) from list_stores.",
+            "type": "string"
+          }
+        },
+        "required": [
+          "store_id"
+        ],
+        "type": "object"
+      },
+      "name": "get_ai_seo_status",
+      "title": "AI SEO status"
+    },
+    {
+      "_meta": {
+        "securitySchemes": [
+          {
+            "scopes": [
+              "account:write"
+            ],
+            "type": "oauth2"
+          }
+        ]
+      },
+      "annotations": {
+        "destructiveHint": true,
+        "idempotentHint": true,
+        "openWorldHint": false,
+        "readOnlyHint": false,
+        "title": "Switch AI SEO"
+      },
+      "description": "Turn AI SEO on or off for a store, and choose the mode: \"all\" optimizes every product and new ones automatically (uses the month's AI budget), \"manual\" only the products the merchant starts. Without apply: true it only says what would change; call again with apply: true after the merchant agreed.",
+      "inputSchema": {
+        "properties": {
+          "apply": {
+            "default": false,
+            "description": "false (default) = preview only; true = do it.",
+            "type": "boolean"
+          },
+          "enabled": {
+            "description": "true = on, false = off.",
+            "type": "boolean"
+          },
+          "mode": {
+            "description": "Optional; keeps the current mode when left out.",
+            "enum": [
+              "all",
+              "manual"
+            ],
+            "type": "string"
+          },
+          "store_id": {
+            "description": "The store's id (store_id) from list_stores.",
+            "type": "string"
+          }
+        },
+        "required": [
+          "store_id",
+          "enabled"
+        ],
+        "type": "object"
+      },
+      "name": "set_ai_seo",
+      "title": "Switch AI SEO"
+    },
+    {
+      "_meta": {
+        "securitySchemes": [
+          {
+            "scopes": [
+              "account:write"
+            ],
+            "type": "oauth2"
+          }
+        ]
+      },
+      "annotations": {
+        "destructiveHint": false,
+        "idempotentHint": true,
+        "openWorldHint": false,
+        "readOnlyHint": false,
+        "title": "Write AI SEO back into the shop"
+      },
+      "description": "Write AI SEO results into the merchant's WooCommerce or Shopify store. WooCommerce groups: attributes, brand, seo_description (needs Yoast SEO or Rank Math in the shop; otherwise skipped), short_description. Shopify groups: category, product_type, seo_description. Only empty fields are filled; title, main description, GTIN, prices and images are never touched. Without apply: true it returns a preview per group (how many values on how many products, with examples); with apply: true it queues them; Shopify and WooCommerce shops with AgenticCart plugin 2.9.2+ take them within seconds or minutes, older plugins within about 15 minutes. Leave product_ids out for the whole catalog (new results are then written automatically too), or pass up to 500 product ids from search_store_products. Undo with undo_ai_seo_write_back.",
+      "inputSchema": {
+        "properties": {
+          "apply": {
+            "default": false,
+            "description": "false (default) = preview only; true = queue the values for writing.",
+            "type": "boolean"
+          },
+          "groups": {
+            "description": "Field groups to write; left out = the groups already switched on, or all groups of the platform.",
+            "items": {
+              "enum": [
+                "attributes",
+                "brand",
+                "seo_description",
+                "short_description",
+                "category",
+                "product_type"
+              ],
+              "type": "string"
+            },
+            "type": "array"
+          },
+          "product_ids": {
+            "description": "Optional: only these products (ids from search_store_products).",
+            "items": {
+              "type": "string"
+            },
+            "maxItems": 500,
+            "type": "array"
+          },
+          "show_attributes_on_product_page": {
+            "description": "WooCommerce only, optional: true = new attributes appear on the product page, false = they stay hidden from shoppers (only for Google and filters). Gender and age group always stay hidden. Left out = keep the current setting.",
+            "type": "boolean"
+          },
+          "store_id": {
+            "description": "The store's id (store_id) from list_stores.",
+            "type": "string"
+          }
+        },
+        "required": [
+          "store_id"
+        ],
+        "type": "object"
+      },
+      "name": "write_back_ai_seo",
+      "title": "Write AI SEO back into the shop"
+    },
+    {
+      "_meta": {
+        "securitySchemes": [
+          {
+            "scopes": [
+              "account:write"
+            ],
+            "type": "oauth2"
+          }
+        ]
+      },
+      "annotations": {
+        "destructiveHint": true,
+        "idempotentHint": true,
+        "openWorldHint": false,
+        "readOnlyHint": false,
+        "title": "Take AI SEO back out of the shop"
+      },
+      "description": "Remove AI SEO values AgenticCart wrote into the WooCommerce or Shopify store, and drop the ones still waiting. A value the merchant changed in the shop afterwards is left as it is. Without product_ids this covers the whole store and also stops automatic writing. Without apply: true it only says how many values it would take back.",
+      "inputSchema": {
+        "properties": {
+          "apply": {
+            "default": false,
+            "description": "false (default) = preview only; true = take the values back.",
+            "type": "boolean"
+          },
+          "product_ids": {
+            "description": "Optional: only these products.",
+            "items": {
+              "type": "string"
+            },
+            "maxItems": 500,
+            "type": "array"
+          },
+          "store_id": {
+            "description": "The store's id (store_id) from list_stores.",
+            "type": "string"
+          }
+        },
+        "required": [
+          "store_id"
+        ],
+        "type": "object"
+      },
+      "name": "undo_ai_seo_write_back",
+      "title": "Take AI SEO back out of the shop"
+    },
+    {
+      "_meta": {
+        "securitySchemes": [
+          {
+            "scopes": [
+              "account:read"
+            ],
+            "type": "oauth2"
+          }
+        ]
+      },
+      "annotations": {
+        "destructiveHint": false,
+        "openWorldHint": false,
+        "readOnlyHint": true,
+        "title": "AI SEO work list"
+      },
+      "description": "A store's products by AI SEO state, 25 per page: optimized, not reviewed yet, changed in the shop since, edited by the merchant, set back to shop data, in progress, failed or over the plan limit; optionally filtered by words in the title. Each row says what AI SEO added and whether it was reviewed. Use it to find what needs a look, then get_ai_seo_product for one product.",
+      "inputSchema": {
+        "properties": {
+          "page": {
+            "default": 1,
+            "minimum": 1,
+            "type": "integer"
+          },
+          "query": {
+            "description": "Optional: words from the title.",
+            "type": "string"
+          },
+          "state": {
+            "description": "Optional filter: enriched = optimized, unreviewed = optimized but not reviewed, changed = changed in the shop since, edited, original = shop data only, queued = in progress, failed, over_limit.",
+            "enum": [
+              "enriched",
+              "unreviewed",
+              "changed",
+              "edited",
+              "original",
+              "queued",
+              "failed",
+              "over_limit"
+            ],
+            "type": "string"
+          },
+          "store_id": {
+            "description": "The store's id (store_id) from list_stores.",
+            "type": "string"
+          }
+        },
+        "required": [
+          "store_id"
+        ],
+        "type": "object"
+      },
+      "name": "list_ai_seo_products",
+      "title": "AI SEO work list"
+    },
+    {
+      "_meta": {
+        "securitySchemes": [
+          {
+            "scopes": [
+              "account:read"
+            ],
+            "type": "oauth2"
+          }
+        ]
+      },
+      "annotations": {
+        "destructiveHint": false,
+        "openWorldHint": false,
+        "readOnlyHint": true,
+        "title": "AI SEO of one product"
+      },
+      "description": "One product's AI SEO: what shows now in search, feeds and the assistants (category, each attribute and the short description, each marked as from the shop, added by AI SEO or edited by the merchant), whether the shop changed the product since, whether it was reviewed, the merchant's edits, the last versions (to go back to) and what was written into the shop.",
+      "inputSchema": {
+        "properties": {
+          "product_id": {
+            "description": "The product's id (product_id) from list_ai_seo_products or search_store_products.",
+            "type": "string"
+          }
+        },
+        "required": [
+          "product_id"
+        ],
+        "type": "object"
+      },
+      "name": "get_ai_seo_product",
+      "title": "AI SEO of one product"
+    },
+    {
+      "_meta": {
+        "securitySchemes": [
+          {
+            "scopes": [
+              "account:read"
+            ],
+            "type": "oauth2"
+          }
+        ]
+      },
+      "annotations": {
+        "destructiveHint": false,
+        "openWorldHint": false,
+        "readOnlyHint": true,
+        "title": "Search Google product categories"
+      },
+      "description": "Find Google product categories (the taxonomy AI SEO and the feeds use) by words in any language, e.g. \"running shoes\" or \"Kaffeemaschine\". Returns their numbers and full paths, to pass as taxonomy_id to edit_ai_seo_product.",
+      "inputSchema": {
+        "properties": {
+          "query": {
+            "description": "Words describing the product type.",
+            "type": "string"
+          }
+        },
+        "required": [
+          "query"
+        ],
+        "type": "object"
+      },
+      "name": "search_google_categories",
+      "title": "Search Google product categories"
+    },
+    {
+      "_meta": {
+        "securitySchemes": [
+          {
+            "scopes": [
+              "account:write"
+            ],
+            "type": "oauth2"
+          }
+        ]
+      },
+      "annotations": {
+        "destructiveHint": true,
+        "idempotentHint": false,
+        "openWorldHint": false,
+        "readOnlyHint": false,
+        "title": "Optimize products with AI SEO"
+      },
+      "description": "Start AI SEO for chosen products (up to 100 at once, from one store), e.g. new products in manual mode or products the shop changed since. Products already optimized are done again with the shop's current data. Uses the month's AI budget: the preview says about how much. Results appear within minutes; nothing is written into the shop until write_back_ai_seo. AI SEO must be on for the store (set_ai_seo).",
+      "inputSchema": {
+        "properties": {
+          "apply": {
+            "default": false,
+            "description": "false (default) = preview only; true = do it.",
+            "type": "boolean"
+          },
+          "product_ids": {
+            "description": "product_id values from list_ai_seo_products or search_store_products, all from one store.",
+            "items": {
+              "type": "string"
+            },
+            "type": "array"
+          }
+        },
+        "required": [
+          "product_ids"
+        ],
+        "type": "object"
+      },
+      "name": "run_ai_seo",
+      "title": "Optimize products with AI SEO"
+    },
+    {
+      "_meta": {
+        "securitySchemes": [
+          {
+            "scopes": [
+              "account:write"
+            ],
+            "type": "oauth2"
+          }
+        ]
+      },
+      "annotations": {
+        "destructiveHint": true,
+        "idempotentHint": true,
+        "openWorldHint": false,
+        "readOnlyHint": false,
+        "title": "Correct AI SEO values"
+      },
+      "description": "Correct what AI SEO found for one product before it goes into feeds, the assistants or the shop: set or remove attributes (by key, e.g. color, material, size, gender, age_group), set the Google category (taxonomy_id from search_google_categories; null = back to the AI's) and rewrite the short description (empty = back to the AI's). Only the values passed change. A version is kept, so reset_ai_seo_product can undo it. Without apply: true it shows the change.",
+      "inputSchema": {
+        "properties": {
+          "apply": {
+            "default": false,
+            "description": "false (default) = preview only; true = do it.",
+            "type": "boolean"
+          },
+          "attributes": {
+            "items": {
+              "properties": {
+                "key": {
+                  "description": "Attribute key, e.g. color, material, size, pattern, gender, age_group.",
+                  "type": "string"
+                },
+                "label": {
+                  "description": "Optional display name.",
+                  "maxLength": 60,
+                  "type": "string"
+                },
+                "remove": {
+                  "description": "true = remove this attribute.",
+                  "type": "boolean"
+                },
+                "value": {
+                  "maxLength": 200,
+                  "type": "string"
+                }
+              },
+              "required": [
+                "key"
+              ],
+              "type": "object"
+            },
+            "type": "array"
+          },
+          "product_id": {
+            "description": "The product's id (product_id) from list_ai_seo_products or search_store_products.",
+            "type": "string"
+          },
+          "short_description": {
+            "description": "New short description in the product's language; empty = use the AI's again.",
+            "maxLength": 600,
+            "type": "string"
+          },
+          "taxonomy_id": {
+            "description": "Google category number from search_google_categories; null = use the AI's category again.",
+            "type": [
+              "integer",
+              "null"
+            ]
+          }
+        },
+        "required": [
+          "product_id"
+        ],
+        "type": "object"
+      },
+      "name": "edit_ai_seo_product",
+      "title": "Correct AI SEO values"
+    },
+    {
+      "_meta": {
+        "securitySchemes": [
+          {
+            "scopes": [
+              "account:write"
+            ],
+            "type": "oauth2"
+          }
+        ]
+      },
+      "annotations": {
+        "destructiveHint": false,
+        "idempotentHint": true,
+        "openWorldHint": false,
+        "readOnlyHint": false,
+        "title": "Mark AI SEO as reviewed"
+      },
+      "description": "Mark products as reviewed after the merchant checked their AI SEO values (up to 200, one store). They leave the \"not reviewed\" list; nothing else changes.",
+      "inputSchema": {
+        "properties": {
+          "apply": {
+            "default": false,
+            "description": "false (default) = preview only; true = do it.",
+            "type": "boolean"
+          },
+          "product_ids": {
+            "description": "product_id values from list_ai_seo_products or search_store_products, all from one store.",
+            "items": {
+              "type": "string"
+            },
+            "type": "array"
+          }
+        },
+        "required": [
+          "product_ids"
+        ],
+        "type": "object"
+      },
+      "name": "mark_ai_seo_reviewed",
+      "title": "Mark AI SEO as reviewed"
+    },
+    {
+      "_meta": {
+        "securitySchemes": [
+          {
+            "scopes": [
+              "account:write"
+            ],
+            "type": "oauth2"
+          }
+        ]
+      },
+      "annotations": {
+        "destructiveHint": true,
+        "idempotentHint": true,
+        "openWorldHint": false,
+        "readOnlyHint": false,
+        "title": "Reset a product's AI SEO"
+      },
+      "description": "Go back for one product: to = \"shop_data\" shows only the shop's own data (AI values and edits stop showing, nothing is deleted), \"ai_result\" uses the AI result again (edits stay), \"version\" restores an earlier version (version_id from get_ai_seo_product). also_from_shop: true also takes back what AgenticCart wrote into the shop for this product. Without apply: true it shows what would happen.",
+      "inputSchema": {
+        "properties": {
+          "also_from_shop": {
+            "default": false,
+            "type": "boolean"
+          },
+          "apply": {
+            "default": false,
+            "description": "false (default) = preview only; true = do it.",
+            "type": "boolean"
+          },
+          "product_id": {
+            "description": "The product's id (product_id) from list_ai_seo_products or search_store_products.",
+            "type": "string"
+          },
+          "to": {
+            "enum": [
+              "shop_data",
+              "ai_result",
+              "version"
+            ],
+            "type": "string"
+          },
+          "version_id": {
+            "description": "For to = \"version\": the id from get_ai_seo_product.",
+            "type": "string"
+          }
+        },
+        "required": [
+          "product_id",
+          "to"
+        ],
+        "type": "object"
+      },
+      "name": "reset_ai_seo_product",
+      "title": "Reset a product's AI SEO"
+    },
+    {
+      "_meta": {
+        "securitySchemes": [
+          {
+            "type": "noauth"
+          },
+          {
+            "scopes": [
+              "account:read"
+            ],
+            "type": "oauth2"
+          }
+        ]
+      },
+      "annotations": {
+        "destructiveHint": false,
+        "idempotentHint": false,
+        "openWorldHint": true,
+        "readOnlyHint": false,
+        "title": "Report a problem to AgenticCart"
+      },
+      "description": "Send AgenticCart a report when one of its tools failed, returned something that looks wrong, or the user is missing a feature. Works without signing in; when the merchant is signed in, the report carries their account so AgenticCart can answer. Ask the user before sending, and include what they tried, what happened and what they expected. Do not include passwords, keys or payment details.",
+      "inputSchema": {
+        "properties": {
+          "contact_email": {
+            "description": "Optional: where AgenticCart may answer, only if the user wants an answer and gave it. Signed in, the account's address is used.",
+            "type": "string"
+          },
+          "details": {
+            "description": "What the user tried, what happened, what they expected, error messages.",
+            "maxLength": 4000,
+            "type": "string"
+          },
+          "kind": {
+            "description": "bug = something broke; wrong_result = a result looks wrong; missing_feature; other.",
+            "enum": [
+              "bug",
+              "wrong_result",
+              "missing_feature",
+              "other"
+            ],
+            "type": "string"
+          },
+          "store_id": {
+            "description": "The store involved, if signed in.",
+            "type": "string"
+          },
+          "summary": {
+            "description": "One sentence: what went wrong.",
+            "maxLength": 300,
+            "type": "string"
+          },
+          "tool": {
+            "description": "The AgenticCart tool involved, if any.",
+            "type": "string"
+          },
+          "url": {
+            "description": "The store, page or feed address involved, if any.",
+            "type": "string"
+          }
+        },
+        "required": [
+          "kind",
+          "summary"
+        ],
+        "type": "object"
+      },
+      "name": "report_problem",
+      "title": "Report a problem to AgenticCart"
     }
   ],
   "url": "https://agenticcart.ai/mcp"

@@ -6,13 +6,13 @@ Observed by the [MCP Drift Observatory](../../README.md). We record what this se
 
 | Endpoint | Tools | Hash | Declared since |
 |---|---|---|---|
-| `https://4ai.ai/mcp` | 10 | [`63b102957087`](d22db45d94128c733636.json) | 2026-11-30 |
+| `https://4ai.ai/mcp` | 10 | [`9874b52a8d3d`](d22db45d94128c733636.json) | 2026-12-11 |
 
 ## Tools at `https://4ai.ai/mcp`
 
 - `ai_domain_sales`: `The biggest publicly reported .ai domain sales (price in USD, date, venue, source). Useful to estimate what a .ai domain is worth.`
 - `compare_domains`: `Compare 2 to 5 .ai domain names side by side: length, type, words, whether 4ai sells it, estimated value ranges and a short verdict.`
-- `estimate_domain_value`: `Free value estimate for any .ai domain name: auction, marketplace and brokerage values with likely ranges, the type of name, a short verdic…`
+- `estimate_domain_value`: `Free value estimate for a domain name on .ai, .com, .io, .net, .org, .co and other major extensions: auction, marketplace and brokerage val…`
 - `get_domain`: `Details for one domain in the 4ai portfolio (for example "p0.ai"): categories, page, offer link, and comparable public .ai sales. Says so i…`
 - `get_offer_link`: `A link to the offer form for a 4ai domain with the amount (and an optional note) filled in. Nothing is sent: the user opens the link, check…`
 - `how_buying_works`: `The steps, payment (Escrow.com), fees, minimum offer and transfer time for buying a .ai domain from 4ai. Use it when the user asks whether…`
@@ -23,6 +23,7 @@ Observed by the [MCP Drift Observatory](../../README.md). We record what this se
 
 ## Changes
 
+- 2026-12-11: [annotation changed, description changed, field changed, instructions changed, schema changed](../../deltas/2026-12-11/d22db45d94128c733636.json): `server instructions changed; 4 field(s) changed`
 - 2026-11-30: [annotation changed](../../deltas/2026-11-30/d22db45d94128c733636.json): `10 field(s) changed`
 
 ## Check it from your agent

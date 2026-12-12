@@ -6,7 +6,7 @@ Observed by the [MCP Drift Observatory](../../README.md). We record what this se
 
 | Endpoint | Tools | Hash | Declared since |
 |---|---|---|---|
-| `https://aldro.ai/mcp` | 8 | [`459af7046174`](e2b5a9da07e20c62109e.json) | 2026-12-06 |
+| `https://aldro.ai/mcp` | 8 | [`459af7046174`](e2b5a9da07e20c62109e.json) | 2026-12-12 |
 
 ## Tools at `https://aldro.ai/mcp`
 
@@ -21,6 +21,7 @@ Observed by the [MCP Drift Observatory](../../README.md). We record what this se
 
 ## Changes
 
+- 2026-12-12: [instructions changed](../../deltas/2026-12-12/e2b5a9da07e20c62109e.json): `server instructions changed; signals: url_introduced`
 - 2026-12-06: [description changed](../../deltas/2026-12-06/e2b5a9da07e20c62109e.json): `1 field(s) changed`
 - 2026-11-16: [description changed](../../deltas/2026-11-16/e2b5a9da07e20c62109e.json): `1 field(s) changed`
 
