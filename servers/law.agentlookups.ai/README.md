@@ -6,7 +6,7 @@ Observed by the [MCP Drift Observatory](../../README.md). We record what this se
 
 | Endpoint | Tools | Hash | Declared since |
 |---|---|---|---|
-| `https://law.agentlookups.ai/mcp` | 4 | [`cdd98b6b23c5`](ca5a5fcdc8fec39a1452.json) | 2026-12-08 |
+| `https://law.agentlookups.ai/mcp` | 4 | [`1a136ebf5137`](ca5a5fcdc8fec39a1452.json) | 2026-12-13 |
 
 ## Tools at `https://law.agentlookups.ai/mcp`
 
@@ -17,6 +17,7 @@ Observed by the [MCP Drift Observatory](../../README.md). We record what this se
 
 ## Changes
 
+- 2026-12-13: [annotation changed, description changed](../../deltas/2026-12-13/ca5a5fcdc8fec39a1452.json): `4 field(s) changed`
 - 2026-12-08: [schema changed](../../deltas/2026-12-08/ca5a5fcdc8fec39a1452.json): `2 field(s) changed, wording only`
 - 2026-10-28: [description changed, schema changed](../../deltas/2026-10-28/ca5a5fcdc8fec39a1452.json): `5 field(s) changed`
 

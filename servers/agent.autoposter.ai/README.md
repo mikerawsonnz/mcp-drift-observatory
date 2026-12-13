@@ -6,14 +6,14 @@ Observed by the [MCP Drift Observatory](../../README.md). We record what this se
 
 | Endpoint | Tools | Hash | Declared since |
 |---|---|---|---|
-| `https://agent.autoposter.ai/mcp` | 16 | [`ee7acc835371`](b4c1ac88f1fe4ef8d46e.json) | 2026-12-08 |
+| `https://agent.autoposter.ai/mcp` | 16 | [`e965c778b540`](b4c1ac88f1fe4ef8d46e.json) | 2026-12-13 |
 
 ## Tools at `https://agent.autoposter.ai/mcp`
 
 - `autoposter_create_upload_link`: `Creates a short-lived link where the user can upload images from their device into the Auto Poster media library. Use this when the user wa…`
 - `autoposter_delete_post`: `Deletes or cancels a draft, scheduled, or pending post by ID.`
 - `autoposter_draft_post`: `Creates a draft post for human review. If API key lacks direct publish, post is saved as pending_approval and notifications are sent to wor…`
-- `autoposter_get_analytics`: `Reads performance analytics. level 'posts' (default) returns per-post metrics (impressions, views, likes, comments, shares, clicks, ...) wi…`
+- `autoposter_get_analytics`: `Reads performance analytics. level 'posts' (default) returns per-post metrics (impressions, views, likes, comments, shares, saves, clicks;…`
 - `autoposter_get_media_upload_url`: `Only for clients that can perform an HTTP PUT or multipart POST (not chat-only clients such as Gemini): if you cannot make that request you…`
 - `autoposter_get_post`: `Retrieves a single post by ID including its state (drafts, pending_approval, queued, posted) and live link receipts.`
 - `autoposter_get_post_status`: `Checks delivery status of a post and returns live platform links/receipts once published.`
@@ -29,6 +29,7 @@ Observed by the [MCP Drift Observatory](../../README.md). We record what this se
 
 ## Changes
 
+- 2026-12-13: [description changed, schema changed](../../deltas/2026-12-13/b4c1ac88f1fe4ef8d46e.json): `15 field(s) changed`
 - 2026-12-08: [schema changed](../../deltas/2026-12-08/b4c1ac88f1fe4ef8d46e.json): `21 field(s) changed`
 - 2026-11-13: [annotation changed, description changed](../../deltas/2026-11-13/b4c1ac88f1fe4ef8d46e.json): `2 field(s) changed`
 - 2026-11-07: [count changed, schema changed, tool added](../../deltas/2026-11-07/b4c1ac88f1fe4ef8d46e.json): `2 tool(s) added; 24 field(s) changed`

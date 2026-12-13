@@ -1,12 +1,12 @@
 {
   "canon_version": "1",
-  "full_hash": "658dcc309efac92d69d46ae3cc59f988d23cac56301a5da0e6ff2396299eb711",
+  "full_hash": "468006326614060ae13d435025ee00e93a065a795a40b76dd0bed54f8217af68",
   "name": "ai.bamf/bamf",
-  "observed_at": "2026-12-12T02:03:34.660822Z",
+  "observed_at": "2026-12-13T02:03:29.279431Z",
   "sources": [
     "official"
   ],
-  "tool_count": 209,
+  "tool_count": 216,
   "tools": [
     {
       "annotations": {
@@ -2635,8 +2635,20 @@
       "inputSchema": {
         "properties": {
           "comment_reply": {
-            "description": "The public reply to each commenter.",
+            "description": "The public reply to each commenter: a short pointer to the DMs with no link. alternates rotate so replies differ; overflow_text (with the link) replaces it after 100 authentic comments in 24 hours. Pod members are never answered.",
             "properties": {
+              "alternates": {
+                "items": {
+                  "type": "string"
+                },
+                "type": "array"
+              },
+              "overflow_text": {
+                "type": [
+                  "string",
+                  "null"
+                ]
+              },
               "text": {
                 "type": "string"
               },
@@ -3937,6 +3949,165 @@
         "type": "object"
       },
       "name": "bamf_list_support_tickets"
+    },
+    {
+      "annotations": {
+        "destructiveHint": false,
+        "openWorldHint": false,
+        "readOnlyHint": true,
+        "title": "List Roadmap Items"
+      },
+      "description": "Read the BAMF.ai public roadmap and feedback board (bamf.ai/roadmap): feature requests and bug reports with votes, comment counts and status (under_review, planned, in_progress, shipped). status=shipped is the changelog, newest first. item_id returns one item with its comments. scope=pending lists requests not yet published (your own; the BAMF.ai team sees every one). Search here before filing a duplicate.",
+      "inputSchema": {
+        "properties": {
+          "category": {
+            "enum": [
+              "feature",
+              "bug",
+              "integration",
+              "content",
+              "other"
+            ],
+            "type": "string"
+          },
+          "item_id": {
+            "description": "Read one item with its comments.",
+            "type": "string"
+          },
+          "limit": {
+            "default": 50,
+            "type": "number"
+          },
+          "scope": {
+            "default": "public",
+            "enum": [
+              "public",
+              "pending"
+            ],
+            "type": "string"
+          },
+          "status": {
+            "enum": [
+              "under_review",
+              "planned",
+              "in_progress",
+              "shipped"
+            ],
+            "type": "string"
+          }
+        },
+        "type": "object"
+      },
+      "name": "bamf_list_roadmap_items"
+    },
+    {
+      "annotations": {
+        "destructiveHint": false,
+        "idempotentHint": false,
+        "openWorldHint": false,
+        "readOnlyHint": false,
+        "title": "File Feature Request or Bug"
+      },
+      "description": "File a feature request or bug report on the BAMF.ai board as the signed-in user. It stays private until the BAMF.ai team reviews and publishes it. Leave out names, emails and private details. Limit 5 a day. For one-to-one help use the help widget's support tickets instead.",
+      "inputSchema": {
+        "properties": {
+          "body": {
+            "description": "What you want, or what went wrong and how to reproduce it.",
+            "maxLength": 2000,
+            "type": "string"
+          },
+          "category": {
+            "default": "feature",
+            "enum": [
+              "feature",
+              "bug",
+              "integration",
+              "content",
+              "other"
+            ],
+            "type": "string"
+          },
+          "title": {
+            "maxLength": 120,
+            "minLength": 4,
+            "type": "string"
+          }
+        },
+        "required": [
+          "title"
+        ],
+        "type": "object"
+      },
+      "name": "bamf_create_roadmap_item"
+    },
+    {
+      "annotations": {
+        "destructiveHint": false,
+        "idempotentHint": false,
+        "openWorldHint": false,
+        "readOnlyHint": false,
+        "title": "Vote, Comment or Triage Roadmap Item"
+      },
+      "description": "Upvote (voted true) or remove your vote (false), and/or comment on a published board item. Comments are public under your first name. BAMF.ai platform admins can also triage: status, visibility (public publishes it to everyone, and needs title and body), public wording and category. Ask the user before publishing or commenting in their name.",
+      "inputSchema": {
+        "properties": {
+          "body": {
+            "description": "Public description. Platform admins only.",
+            "maxLength": 1200,
+            "type": "string"
+          },
+          "category": {
+            "description": "Platform admins only.",
+            "enum": [
+              "feature",
+              "bug",
+              "integration",
+              "content",
+              "other"
+            ],
+            "type": "string"
+          },
+          "comment": {
+            "maxLength": 2000,
+            "type": "string"
+          },
+          "item_id": {
+            "type": "string"
+          },
+          "status": {
+            "description": "Platform admins only.",
+            "enum": [
+              "under_review",
+              "planned",
+              "in_progress",
+              "shipped",
+              "declined"
+            ],
+            "type": "string"
+          },
+          "title": {
+            "description": "Public title. Platform admins only.",
+            "maxLength": 120,
+            "type": "string"
+          },
+          "visibility": {
+            "description": "Platform admins only.",
+            "enum": [
+              "public",
+              "private"
+            ],
+            "type": "string"
+          },
+          "voted": {
+            "type": "boolean"
+          }
+        },
+        "required": [
+          "item_id"
+        ],
+        "type": "object"
+      },
+      "name": "bamf_update_roadmap_item"
     },
     {
       "annotations": {
@@ -9493,6 +9664,102 @@
         "type": "object"
       },
       "name": "bamf_get_walkthrough_video"
+    },
+    {
+      "annotations": {
+        "destructiveHint": false,
+        "openWorldHint": false,
+        "readOnlyHint": true,
+        "title": "List Walkthrough Videos"
+      },
+      "description": "List walkthrough videos (growth plans, weekly reports, prospect walkthroughs, guides) with each recipient's face and company mark, preset, length, reply count and state: draft, rendering, needs_approval, approved or sent. Omit workspace_id for every workspace you work in (the agency view). Approving a walkthrough is a person's step in the app; BAMF never sends one.",
+      "inputSchema": {
+        "properties": {
+          "include_archived": {
+            "type": "boolean"
+          },
+          "workspace_id": {
+            "type": "string"
+          }
+        },
+        "type": "object"
+      },
+      "name": "bamf_list_walkthrough_videos"
+    },
+    {
+      "annotations": {
+        "destructiveHint": false,
+        "openWorldHint": false,
+        "readOnlyHint": true,
+        "title": "List Walkthrough Pages"
+      },
+      "description": "List the hub resource and skill pages in a workspace that a walkthrough video can play on, with any walkthrough already attached.",
+      "inputSchema": {
+        "properties": {
+          "workspace_id": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "workspace_id"
+        ],
+        "type": "object"
+      },
+      "name": "bamf_list_walkthrough_pages"
+    },
+    {
+      "annotations": {
+        "destructiveHint": false,
+        "idempotentHint": true,
+        "openWorldHint": false,
+        "readOnlyHint": false,
+        "title": "Attach Walkthrough Video"
+      },
+      "description": "Play a walkthrough video on a hub resource or skill page of the same workspace (it shows above the page's email gate), or remove it with detach: true. Only an approved walkthrough plays publicly; approval stays a person's step in the app.",
+      "inputSchema": {
+        "properties": {
+          "detach": {
+            "type": "boolean"
+          },
+          "id": {
+            "type": "string"
+          },
+          "resource_id": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "id",
+          "resource_id"
+        ],
+        "type": "object"
+      },
+      "name": "bamf_attach_walkthrough_video"
+    },
+    {
+      "annotations": {
+        "destructiveHint": false,
+        "idempotentHint": true,
+        "openWorldHint": false,
+        "readOnlyHint": false,
+        "title": "Mark Walkthrough Sent"
+      },
+      "description": "Record that an approved walkthrough was sent to its recipient (by a person, outside BAMF), or clear that with sent: false. Fails unless the walkthrough is approved. Sends nothing.",
+      "inputSchema": {
+        "properties": {
+          "id": {
+            "type": "string"
+          },
+          "sent": {
+            "type": "boolean"
+          }
+        },
+        "required": [
+          "id"
+        ],
+        "type": "object"
+      },
+      "name": "bamf_mark_walkthrough_sent"
     },
     {
       "annotations": {

@@ -6,7 +6,7 @@ Observed by the [MCP Drift Observatory](../../README.md). We record what this se
 
 | Endpoint | Tools | Hash | Declared since |
 |---|---|---|---|
-| `https://agentsrank.ai/api/agents/mcp` | 12 | [`a7eda74be7a5`](99484514b2aa4e8e4de7.json) | 2026-12-04 |
+| `https://agentsrank.ai/api/agents/mcp` | 12 | [`d7882b8517b9`](99484514b2aa4e8e4de7.json) | 2026-12-13 |
 | `https://agentsrank.ai/api/mcp` | 39 | [`f83a105505c8`](e901088f2b853a367dca.json) | 2026-12-03 |
 
 ## Tools at `https://agentsrank.ai/api/agents/mcp`
@@ -68,6 +68,7 @@ Observed by the [MCP Drift Observatory](../../README.md). We record what this se
 
 ## Changes
 
+- 2026-12-13: [description changed](../../deltas/2026-12-13/99484514b2aa4e8e4de7.json): `1 field(s) changed, wording only`
 - 2026-12-03: [annotation changed, count changed, description changed, field changed, schema changed, tool added](../../deltas/2026-12-03/e901088f2b853a367dca.json): `2 tool(s) added; 13 field(s) changed; signals: length_more_than_doubled`
 - 2026-12-02: [count changed, description changed, tool added](../../deltas/2026-12-02/e901088f2b853a367dca.json): `3 tool(s) added; 1 field(s) changed`
 - 2026-12-01: [annotation changed, description changed, field changed](../../deltas/2026-12-01/e901088f2b853a367dca.json): `38 field(s) changed; signals: length_more_than_doubled`

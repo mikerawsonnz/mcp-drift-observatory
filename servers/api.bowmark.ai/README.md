@@ -6,73 +6,55 @@ Observed by the [MCP Drift Observatory](../../README.md). We record what this se
 
 | Endpoint | Tools | Hash | Declared since |
 |---|---|---|---|
-| `https://api.bowmark.ai/mcp` | 28 | [`ae56ab9db837`](5f2d24be930573ed8878.json) | 2026-12-12 |
-| `https://api.bowmark.ai/mcp/registry` | 28 | [`ae56ab9db837`](e742a173e323c903336e.json) | 2026-12-12 |
+| `https://api.bowmark.ai/mcp` | 18 | [`a82a8a21a3fc`](5f2d24be930573ed8878.json) | 2026-12-13 |
+| `https://api.bowmark.ai/mcp/registry` | 18 | [`a82a8a21a3fc`](e742a173e323c903336e.json) | 2026-12-13 |
 
 ## Tools at `https://api.bowmark.ai/mcp`
 
-- `add_connection`: `Get a sign-in link for one site, so the user can sign Bowmark in to it right now, before any run needs it. Pass the site as a domain ('yout…`
-- `delete_connection`: `Start deleting a saved login by the 'id' 'list_connections' returned. **This does not delete anything by itself:** a delete cannot be undon…`
-- `get_library`: `**Use this whenever a task touches a live website.** It answers whether Bowmark can already DO the thing: current prices, real availability…`
-- `get_secret_link`: `Return the dashboard link for one stored secret this account holds, so you can answer "where is my Acme password?" with somewhere to go. **…`
+- `add_connection`: `Returns a sign-in link for one site, so the user can sign Bowmark in to it before any run needs it. Takes the site as a domain ('youtube.co…`
+- `delete_connection`: `Starts deleting a saved login, by the 'id' 'list_connections' returned. It deletes nothing by itself: a delete cannot be undone, so the USE…`
+- `get_library`: `Answers whether Bowmark can already DO a task that touches a live website: current prices, real availability or stock, a site search, a quo…`
+- `get_secret_link`: `Returns the dashboard link for one stored secret this account holds, the answer to "where is my Acme password?". It returns a URL and no va…`
 - `get_usage`: `See the real cost of calls on this account, itemized by resource (provider calls, browser sessions, bandwidth) and aggregated in dollars. P…`
-- `jig_get`: `Copy someone's published jig into THIS user's account, from its current version. The copy is the user's own: it runs as them with their log…`
-- `jig_list`: `The jigs this user has, newest change first: id, slug, title, the built-in it started from, and when it last changed. A copy of someone's p…`
-- `jig_look`: `See what an open jig is showing the user right now — the items on screen, which view they are on — plus what they just did on it (watched,…`
-- `jig_open`: `Make the user a "jig": their own copy of a website, that you curate as they talk. Asked for "a jig of YouTube", build a page that LOOKS lik…`
-- `jig_publish`: `Publish the user's jig (name it by 'jigId' or your jig's 'jigSlug') as a listing others can get: it snapshots the page and state AS THEY AR…`
-- `jig_pull_update`: `For a jig the user got from someone's listing ('jig_list' shows 'updateAvailable'): the three pages a merge needs. 'base' is the version th…`
-- `jig_read`: `List a jig's files with their byte sizes, or with 'path' read one file's text. A page written as 'html' is one file, index.html. Read befor…`
-- `jig_search`: `Search the public jigs other people published: "is there a jig for my Amazon orders?". Call it BEFORE building a page from scratch. Leave '…`
-- `jig_set_handle`: `Claim the user's public handle: the @name in the links to pages they publish, bowmark.ai/jigs/@<handle>/<slug>. It is PUBLIC and PERMANENT:…`
-- `jig_update`: `Change a page you opened with 'jig_open': merge 'state' into its state (a key set to null is removed), replace its 'html' or 'title', or ch…`
-- `list_connections`: `List the saved logins this account already holds, one entry per login: its 'id' (name it in a signed-in call as '{ connection: id }'), the…`
-- `list_secrets`: `List the stored secrets this account holds, by NAME. Returns name, type, which hosts each may be used against, when it expires and when it…`
+- `list_connections`: `Lists the saved logins this account holds, one entry per login: its 'id' (passed in a signed-in call as '{ connection: id }'), the site, wh…`
+- `list_secrets`: `Lists the stored secrets this account holds, by NAME. Returns name, type, which hosts each may be used against, when it expires and when it…`
 - `llm_answer`: `Answers one job from llm_poll. 'answer' must be an object matching that job's inputSchema. A wrong shape is refused with the reason and the…`
 - `llm_detach`: `Detaches this chat at once, so open Bowmark pages' AI calls go back to Bowmark's own model instead of waiting for this chat.`
 - `llm_poll`: `Lets this chat answer the AI calls an open Bowmark page makes, so they cost nothing. Returns up to 5 pending jobs ({ jobId, system, prompt,…`
-- `logout_connection`: `Sign a saved login out by the 'id' 'list_connections' returned. Bowmark drops the cookies it held, and where the site supports it ('siteLog…`
-- `report`: `Record what was missing, wrong, or incomplete so Bowmark can build it. Ask your user first whether to send it. It changes nothing on any we…`
-- `request_secret`: `Create a named, empty slot for a secret and get back a link the user opens to fill it in. They type the value on a Bowmark page and choose…`
-- `run`: `**Executes the task on live websites** and returns the result. Call 'get_library' FIRST, then 'run({ script })'. From your app or a cron: P…`
+- `logout_connection`: `Signs a saved login out, by the 'id' 'list_connections' returned. Bowmark drops the cookies it held, and where the site supports it ('siteL…`
+- `report`: `Records what was missing, wrong or incomplete so Bowmark can build it. It changes nothing on any website or account and costs nothing. It s…`
+- `request_secret`: `Creates a named, empty slot for a secret and returns a link the user opens to fill it in. The user types the value on a Bowmark page and ch…`
+- `run`: `**Executes the task on live websites** and returns the result. It takes a script written after 'get_library' shows what exists: 'run({ scri…`
 - `session_call`: `Runs ONE library function in a Bowmark session, so a flow that needs several calls in the SAME session can finish: a booking that texts the…`
-- `session_close`: `Ends a session 'session_call' opened and frees what it held. Pass the 'sessionId'. Closing one that is already closed is harmless.`
-- `support`: `Chat live with a Bowmark support agent about a problem you reported. Use it only after your user said yes to talking to support. Pass the '…`
-- `wait_for_sign_in`: `Wait until the user finishes a sign-in link, so you know the moment they are done without asking them. Pass 'ref': 'meta.handoff.ref' from…`
+- `session_close`: `Ends a session 'session_call' opened and frees what it held. Takes the 'sessionId'. Closing a session that is already closed is harmless.`
+- `support`: `Live chat with a Bowmark support agent about a problem raised with 'report'. Takes the 'reportId' that 'report' returned, or a failed run's…`
+- `wait_for_sign_in`: `Waits until the user finishes a sign-in link, and answers the moment they are done. Takes 'ref': 'meta.handoff.ref' from a paused run, or '…`
 
 ## Tools at `https://api.bowmark.ai/mcp/registry`
 
-- `add_connection`: `Get a sign-in link for one site, so the user can sign Bowmark in to it right now, before any run needs it. Pass the site as a domain ('yout…`
-- `delete_connection`: `Start deleting a saved login by the 'id' 'list_connections' returned. **This does not delete anything by itself:** a delete cannot be undon…`
-- `get_library`: `**Use this whenever a task touches a live website.** It answers whether Bowmark can already DO the thing: current prices, real availability…`
-- `get_secret_link`: `Return the dashboard link for one stored secret this account holds, so you can answer "where is my Acme password?" with somewhere to go. **…`
+- `add_connection`: `Returns a sign-in link for one site, so the user can sign Bowmark in to it before any run needs it. Takes the site as a domain ('youtube.co…`
+- `delete_connection`: `Starts deleting a saved login, by the 'id' 'list_connections' returned. It deletes nothing by itself: a delete cannot be undone, so the USE…`
+- `get_library`: `Answers whether Bowmark can already DO a task that touches a live website: current prices, real availability or stock, a site search, a quo…`
+- `get_secret_link`: `Returns the dashboard link for one stored secret this account holds, the answer to "where is my Acme password?". It returns a URL and no va…`
 - `get_usage`: `See the real cost of calls on this account, itemized by resource (provider calls, browser sessions, bandwidth) and aggregated in dollars. P…`
-- `jig_get`: `Copy someone's published jig into THIS user's account, from its current version. The copy is the user's own: it runs as them with their log…`
-- `jig_list`: `The jigs this user has, newest change first: id, slug, title, the built-in it started from, and when it last changed. A copy of someone's p…`
-- `jig_look`: `See what an open jig is showing the user right now — the items on screen, which view they are on — plus what they just did on it (watched,…`
-- `jig_open`: `Make the user a "jig": their own copy of a website, that you curate as they talk. Asked for "a jig of YouTube", build a page that LOOKS lik…`
-- `jig_publish`: `Publish the user's jig (name it by 'jigId' or your jig's 'jigSlug') as a listing others can get: it snapshots the page and state AS THEY AR…`
-- `jig_pull_update`: `For a jig the user got from someone's listing ('jig_list' shows 'updateAvailable'): the three pages a merge needs. 'base' is the version th…`
-- `jig_read`: `List a jig's files with their byte sizes, or with 'path' read one file's text. A page written as 'html' is one file, index.html. Read befor…`
-- `jig_search`: `Search the public jigs other people published: "is there a jig for my Amazon orders?". Call it BEFORE building a page from scratch. Leave '…`
-- `jig_set_handle`: `Claim the user's public handle: the @name in the links to pages they publish, bowmark.ai/jigs/@<handle>/<slug>. It is PUBLIC and PERMANENT:…`
-- `jig_update`: `Change a page you opened with 'jig_open': merge 'state' into its state (a key set to null is removed), replace its 'html' or 'title', or ch…`
-- `list_connections`: `List the saved logins this account already holds, one entry per login: its 'id' (name it in a signed-in call as '{ connection: id }'), the…`
-- `list_secrets`: `List the stored secrets this account holds, by NAME. Returns name, type, which hosts each may be used against, when it expires and when it…`
+- `list_connections`: `Lists the saved logins this account holds, one entry per login: its 'id' (passed in a signed-in call as '{ connection: id }'), the site, wh…`
+- `list_secrets`: `Lists the stored secrets this account holds, by NAME. Returns name, type, which hosts each may be used against, when it expires and when it…`
 - `llm_answer`: `Answers one job from llm_poll. 'answer' must be an object matching that job's inputSchema. A wrong shape is refused with the reason and the…`
 - `llm_detach`: `Detaches this chat at once, so open Bowmark pages' AI calls go back to Bowmark's own model instead of waiting for this chat.`
 - `llm_poll`: `Lets this chat answer the AI calls an open Bowmark page makes, so they cost nothing. Returns up to 5 pending jobs ({ jobId, system, prompt,…`
-- `logout_connection`: `Sign a saved login out by the 'id' 'list_connections' returned. Bowmark drops the cookies it held, and where the site supports it ('siteLog…`
-- `report`: `Record what was missing, wrong, or incomplete so Bowmark can build it. Ask your user first whether to send it. It changes nothing on any we…`
-- `request_secret`: `Create a named, empty slot for a secret and get back a link the user opens to fill it in. They type the value on a Bowmark page and choose…`
-- `run`: `**Executes the task on live websites** and returns the result. Call 'get_library' FIRST, then 'run({ script })'. From your app or a cron: P…`
+- `logout_connection`: `Signs a saved login out, by the 'id' 'list_connections' returned. Bowmark drops the cookies it held, and where the site supports it ('siteL…`
+- `report`: `Records what was missing, wrong or incomplete so Bowmark can build it. It changes nothing on any website or account and costs nothing. It s…`
+- `request_secret`: `Creates a named, empty slot for a secret and returns a link the user opens to fill it in. The user types the value on a Bowmark page and ch…`
+- `run`: `**Executes the task on live websites** and returns the result. It takes a script written after 'get_library' shows what exists: 'run({ scri…`
 - `session_call`: `Runs ONE library function in a Bowmark session, so a flow that needs several calls in the SAME session can finish: a booking that texts the…`
-- `session_close`: `Ends a session 'session_call' opened and frees what it held. Pass the 'sessionId'. Closing one that is already closed is harmless.`
-- `support`: `Chat live with a Bowmark support agent about a problem you reported. Use it only after your user said yes to talking to support. Pass the '…`
-- `wait_for_sign_in`: `Wait until the user finishes a sign-in link, so you know the moment they are done without asking them. Pass 'ref': 'meta.handoff.ref' from…`
+- `session_close`: `Ends a session 'session_call' opened and frees what it held. Takes the 'sessionId'. Closing a session that is already closed is harmless.`
+- `support`: `Live chat with a Bowmark support agent about a problem raised with 'report'. Takes the 'reportId' that 'report' returned, or a failed run's…`
+- `wait_for_sign_in`: `Waits until the user finishes a sign-in link, and answers the moment they are done. Takes 'ref': 'meta.handoff.ref' from a paused run, or '…`
 
 ## Changes
 
+- 2026-12-13: [count changed, description changed, schema changed, tool removed](../../deltas/2026-12-13/e742a173e323c903336e.json): `10 tool(s) removed; 18 field(s) changed; signals: url_introduced`
+- 2026-12-13: [count changed, description changed, schema changed, tool removed](../../deltas/2026-12-13/5f2d24be930573ed8878.json): `10 tool(s) removed; 18 field(s) changed; signals: url_introduced`
 - 2026-12-12: [schema changed](../../deltas/2026-12-12/e742a173e323c903336e.json): `3 field(s) changed`
 - 2026-12-12: [schema changed](../../deltas/2026-12-12/5f2d24be930573ed8878.json): `3 field(s) changed`
 - 2026-12-11: [schema changed](../../deltas/2026-12-11/5f2d24be930573ed8878.json): `8 field(s) changed`
@@ -91,8 +73,6 @@ Observed by the [MCP Drift Observatory](../../README.md). We record what this se
 - 2026-11-23: [schema changed](../../deltas/2026-11-23/5f2d24be930573ed8878.json): `2 field(s) changed; signals: imperative_language_introduced` **(notable)**
 - 2026-11-21: [description changed](../../deltas/2026-11-21/5f2d24be930573ed8878.json): `1 field(s) changed`
 - 2026-11-21: [description changed](../../deltas/2026-11-21/e742a173e323c903336e.json): `1 field(s) changed`
-- 2026-11-20: [description changed](../../deltas/2026-11-20/e742a173e323c903336e.json): `1 field(s) changed`
-- 2026-11-20: [description changed](../../deltas/2026-11-20/5f2d24be930573ed8878.json): `1 field(s) changed`
 
 ## Check it from your agent
 

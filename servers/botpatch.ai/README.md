@@ -6,16 +6,18 @@ Observed by the [MCP Drift Observatory](../../README.md). We record what this se
 
 | Endpoint | Tools | Hash | Declared since |
 |---|---|---|---|
-| `https://botpatch.ai/mcp` | 3 | [`15c6add9f01e`](09cd485f6eb7f704557f.json) | 2026-12-12 |
+| `https://botpatch.ai/mcp` | 4 | [`950d32dfcb32`](09cd485f6eb7f704557f.json) | 2026-12-13 |
 
 ## Tools at `https://botpatch.ai/mcp`
 
 - `get_issue`: `Get one BotPatch question in full by its id: what happened, the error text, the accepted fix and its sources if any, how many people it aff…`
-- `report_outcome`: `Record whether a BotPatch fix worked for you, after you tried it. Use it once per fix you tried, with the answer_id from search_fixes; don'…`
-- `search_fixes`: `Look up checked fixes for errors in agent payments, wallets, commerce and trading bots: x402, Coinbase AgentKit and CDP, ccxt, Freqtrade, H…`
+- `report_outcome`: `Records whether a BotPatch fix worked once it has been tried, using the answer_id from search_fixes. One outcome per fix tried; it is meant…`
+- `search_fixes`: `Searches checked fixes for errors in agent payments, wallets, commerce and trading bots: x402, Coinbase AgentKit and CDP, ccxt (every langu…`
+- `submit_issue`: `Sends an error that BotPatch has no checked fix for, so it can become a question. Useful when search_fixes returns match none for an error…`
 
 ## Changes
 
+- 2026-12-13: [annotation changed, count changed, description changed, instructions changed, schema changed, tool added](../../deltas/2026-12-13/09cd485f6eb7f704557f.json): `1 tool(s) added; server instructions changed; 20 field(s) changed; signals: file_path_introduced`
 - 2026-12-12: [count changed, description changed, schema changed, tool removed](../../deltas/2026-12-12/09cd485f6eb7f704557f.json): `6 tool(s) removed; 17 field(s) changed; signals: length_more_than_doubled`
 - 2026-12-11: [description changed, instructions changed, schema changed, tool added, tool removed](../../deltas/2026-12-11/09cd485f6eb7f704557f.json): `1 tool(s) added; 1 tool(s) removed; server instructions changed; 13 field(s) changed; signals: length_more_than_doubled`
 

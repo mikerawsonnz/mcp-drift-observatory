@@ -1,12 +1,12 @@
 {
   "canon_version": "1",
-  "full_hash": "ae56ab9db8370654fa8d8c56221decf99fc441095168a9a8c483af12a79a9f7b",
+  "full_hash": "a82a8a21a3fc9be0630c46981c70820dfe7913027726857948196df3c711d879",
   "name": "ai.bowmark/bowmark",
-  "observed_at": "2026-12-12T02:03:40.014749Z",
+  "observed_at": "2026-12-13T02:03:35.350529Z",
   "sources": [
     "official"
   ],
-  "tool_count": 28,
+  "tool_count": 18,
   "tools": [
     {
       "_meta": {
@@ -28,7 +28,7 @@
         "readOnlyHint": true,
         "title": "Check what Bowmark can do for this task"
       },
-      "description": "**Use this whenever a task touches a live website.** It answers whether Bowmark can already DO the thing: current prices, real availability or stock, a site search, a quote or a fare, a configurator, a booking, anything behind a form or a filter. **Behind a LOGIN it works only** where a provider exists for that site or the caller saved a connection; a public page can still refuse every route, and the answer says so.\n\n**Use this for Bowmark questions too.** Before answering how to write or run a Bowmark script or what the sandbox supports, call it with the caller's words; guessing from general programming knowledge does not.\n\n**Checking is cheap, so check.** One read-only call, no site touched; a match-nothing query says so, never an error. If nothing fits, you lost one cheap call; use your normal approach.\n\nPass `query`: what you want to DO (`\"flights\"`, `\"price a GPU\"`) or the COMPANY or site (`\"Kayak\"`, `\"newegg.com\"`). Only a HOSTNAME settles whether one site is covered (a name that matches nothing proves nothing): given a URL, use its hostname as the query; with only a name, find it first. Name a host even if you expect nothing: Bowmark also reads its OWN tools, live. You get what you asked about and nothing else; from the index, CALL AGAIN with an entry's name for its types and examples. Several parts? Pass `queries: [\"amazon\", \"youtube\"]`, one per part, in ONE call.\n\n**Read the first lines of the answer.** A broad query can match more than one response carries, and a sliced answer says so — absence from a sliced list means nothing, so ask again, narrower. What comes back is the function library you write against: capabilities (`bowmark.flights.search(...)`), which fan out across sites and route around a failing one, and, when you named a company, that site's provider (`bowmark.providers.kayak.search(...)`). Prefer the capability.\n\nLoop: call `get_library` → write a JS script against the `bowmark` global → send it to `run`. The full reference is `get_library({ query: \"run guide\" })`.",
+      "description": "Answers whether Bowmark can already DO a task that touches a live website: current prices, real availability or stock, a site search, a quote or a fare, a configurator, a booking, anything behind a form or a filter. Behind a LOGIN it works only where a provider exists for that site or a connection is saved; a public page can still refuse every route, and the answer says so.\n\nIt also answers questions about Bowmark itself. Use this for Bowmark questions too: how to write or run a Bowmark script and what the sandbox supports.\n\nOne read-only call that touches no site. A query that matches nothing says so and returns an index without an error.\n\n`query` is what to DO (`\"flights\"`, `\"price a GPU\"`) or the COMPANY or site (`\"Kayak\"`, `\"newegg.com\"`). Only a HOSTNAME settles whether one site is covered, since a name that matches nothing proves nothing; for a URL the query is its hostname (use its hostname as the query). A hostname also makes Bowmark read that site's OWN tools, live. The answer covers what was asked and nothing else; a second call with an entry's name returns its types and examples. `queries: [\"amazon\", \"youtube\"]` carries one lookup per part in ONE call.\n\nThe first lines of the answer say when a broad query matched more than the response carries; absence from a sliced list means nothing, and a narrower query answers it. What comes back is the function library a script is written against: capabilities (`bowmark.flights.search(...)`), which fan out across sites and route around a failing one, and, for a named company, that site's provider (`bowmark.providers.kayak.search(...)`).\n\nThe loop is `get_library`, then a JS script against the `bowmark` global, then `run`. The full reference is `get_library({ query: \"run guide\" })`.",
       "execution": {
         "taskSupport": "forbidden"
       },
@@ -88,7 +88,7 @@
         "readOnlyHint": false,
         "title": "Do the task on the live websites and return the result"
       },
-      "description": "**Executes the task on live websites** and returns the result. Call `get_library` FIRST, then `run({ script })`. From your app or a cron: POST `https://api.bowmark.ai/v1/run` (`bowmark.ai/docs/http-api`).\n\nTHE SCRIPT is a plain async JavaScript body, not a wrapping function. `bowmark` is a global: `await bowmark.<capability>.<fn>(...)`, or one site via `await bowmark.providers.<provider>.<fn>(...)`. `return` what you want back; `log(...)` for progress. Built-ins plus `URL`/`URLSearchParams` exist; `fetch`, `import`, `setTimeout` and a filesystem do not — `bowmark` is the only I/O.\n\nMIND THE CLOCK. Your client times out around 55 seconds; calls take 30-55 seconds; default to ONE per script. Several? Use `Promise.allSettled` together (a dropped leg still returns `partial`), never one after another or in a `for` loop. Keep the RESULT under ~25,000 chars or it comes back as a file link.\n\nCHECK `status` BEFORE `ok` — `ok` | `error` | `partial` | `needs_user` | `running`:\n• `running`: still going. Call `run({ runId })` to await the SAME run; never resend the script.\n• `partial`: `result` is real but narrower than asked; `incomplete` names what did not answer. Tell the user — never call it complete. `incomplete.failures[].fixable: true` means your argument was wrong: fix it, rerun.\n• `needs_user`: a site needs your user signed in. Give them `meta.handoff.url`, name the sites, then call `wait_for_sign_in` (`meta.handoff.ref`). On `done`, resend the SAME script.\n• `error`: there is no result; `error` says why. Never fill a fact a failed lookup did not verify from memory.\n\nKeep a day-to-day baseline with `bowmark.files.save` (30 days by default). Schedules, exit IP, secrets, `warnings`, billed fallbacks: `get_library({ query: \"run guide\" })`.",
+      "description": "**Executes the task on live websites** and returns the result. It takes a script written after `get_library` shows what exists: `run({ script })`. HTTP: POST `https://api.bowmark.ai/v1/run`.\n\nTHE SCRIPT is a plain async JavaScript body, not a wrapping function. `bowmark` is a global: `await bowmark.<capability>.<fn>(...)`, or one site via `await bowmark.providers.<provider>.<fn>(...)`. `return` sends back the result and `log(...)` reports progress. Built-ins plus `URL`/`URLSearchParams` exist; `fetch`, `import`, `setTimeout` and a filesystem are absent, and `bowmark` is the only I/O.\n\nTIMING. A client times out around 55 seconds and a call takes 30-55 seconds, so one call per script fits. Several calls run together with `Promise.allSettled` (a dropped leg still returns `partial`); in sequence or in a `for` loop they exceed the budget. A result over ~25,000 chars comes back as a file link.\n\n`status` is one of `ok` | `error` | `partial` | `needs_user` | `running`, and is read before `ok`:\n• `running`: still going. `run({ runId })` awaits the SAME run; resending the script starts a second one.\n• `partial`: `result` is real but narrower than asked, and `incomplete` names what did not answer. `incomplete.failures[].fixable: true` marks a wrong argument that a corrected rerun fixes.\n• `needs_user`: a site needs the user signed in. `meta.handoff.url` is the link and `meta.handoff.ref` goes to `wait_for_sign_in`; on `done` the SAME script is resent.\n• `error`: there is no result and `error` says why. A fact a failed lookup did not verify cannot come from memory.\n\n`bowmark.files.save` keeps a day-to-day baseline (30 days by default). Schedules, exit IP, secrets, `warnings` and billed fallbacks: `get_library({ query: \"run guide\" })`.",
       "execution": {
         "taskSupport": "forbidden"
       },
@@ -286,981 +286,6 @@
     },
     {
       "_meta": {
-        "openai/toolInvocation": {
-          "invoked": "Opened the page",
-          "invoking": "Opening the page…"
-        },
-        "securitySchemes": [
-          {
-            "scopes": [
-              "openid",
-              "profile",
-              "email"
-            ],
-            "type": "oauth2"
-          }
-        ],
-        "ui": {
-          "resourceUri": "ui://bowmark/jig-v2",
-          "toolInvocation": {
-            "invoked": "Opened the page",
-            "invoking": "Opening the page…"
-          }
-        },
-        "ui/resourceUri": "ui://bowmark/jig-v2"
-      },
-      "annotations": {
-        "destructiveHint": false,
-        "idempotentHint": false,
-        "openWorldHint": false,
-        "readOnlyHint": false,
-        "title": "Open a page for the user (jig)"
-      },
-      "description": "Make the user a \"jig\": their own copy of a website, that you curate as they talk. Asked for \"a jig of YouTube\", build a page that LOOKS like that site with Bowmark's logo where the site's would be, filled by Bowmark library functions as this user: every function the library has for that site gets its place, and any other site's that fills a gap. Then keep curating: `jig_update` changes state or html, live.\n\nGive the user the link that comes back; that tab is the app. Start from a built-in (`template`) when one fits, else write `files` (React, one small file per view). `html` only for a toy — call `get_library({ query: \"jig guide\" })` FIRST for the component kit and layout classes. Reopen one with `jig_open({ jigId })`, never rebuild it. Before curating, `jig_look` shows what the page shows and what the user just did.\n\nInside the page, one global, `window.bowmark`: `bowmark.call(path, args)` runs any library function by its `get_library` path (no `bowmark.` prefix), metered for this user; `bowmark.batch([...])` runs up to 8 together. `bowmark.state`/`onState(fn)` holds curation choices (you change it with `jig_update`); `setState(patch, {ifState}?)` saves a click. `show({ view, items })` tells `jig_look` what is on screen. Also `tellModel`, `say`, `open`, `download`, `theme`, `img`, `section`: see the guide. Views: `location.hash`.\n\nFAST AND FAILURE-PROOF by default: paint a skeleton at once; fill the screen with ONE `bowmark.batch(calls, { onLeg, cache: true })`, drawing each source as it lands (no `await` after `await`); a retryable failed state per source (`bowmark.section`); `bowmark.img(url, px)`, lazy below the fold. `jig_look` reports load speed: fix what its `advice` names.\n\nNo `fetch`, no external script/style/font. A call needing sign-in pauses behind a banner. No chat box in the page: the user talks to you.\n\nTHE SITE'S LAYOUT, NONE OF ITS DARK PATTERNS: `get_library({ query: \"jig layout <host>\" })` gives its regions and what to strip. Kit colors, never the site's; no invented title.",
-      "execution": {
-        "taskSupport": "forbidden"
-      },
-      "inputSchema": {
-        "additionalProperties": false,
-        "properties": {
-          "files": {
-            "additionalProperties": {
-              "type": "string"
-            },
-            "description": "THE DEFAULT for any real page: a project, { path: text }, e.g. index.html, main.tsx, App.tsx. React/JSX, compiled for you; `main.tsx` is the entry and ends in mount(<App />) from \"@bowmark/ui\".",
-            "type": "object"
-          },
-          "html": {
-            "description": "Legacy, for a one-screen toy only: prefer `files` (React, one file per view). A whole HTML document with inline <style> and <script>. It gets a `bowmark` global (see the tool description) and nothing else — no fetch, no CDN.",
-            "type": "string"
-          },
-          "jigId": {
-            "description": "Reopen a jig the user already has (from `jig_list`), with its page and state as they left them. Pass nothing else with it.",
-            "format": "uuid",
-            "type": "string"
-          },
-          "slug": {
-            "description": "The jig's name in its link, bowmark.ai/jig/@<handle>/<slug> (bowmark.ai/jig/<slug> until the user has a handle): lowercase letters, digits and hyphens. Omit it and one is made from the title. Rename later with `jig_update`.",
-            "maxLength": 60,
-            "type": "string"
-          },
-          "state": {
-            "additionalProperties": {},
-            "description": "The page's starting state — what you steer it with later via `jig_update`.",
-            "type": "object"
-          },
-          "task": {
-            "description": "What the user asked for, in their words. The result then carries the rules earlier feedback taught for tasks like it.",
-            "maxLength": 2000,
-            "type": "string"
-          },
-          "template": {
-            "description": "Start from a built-in jig instead of writing `html`.",
-            "enum": [
-              "youtube-feed",
-              "amazon-search",
-              "combined-dms",
-              "leads"
-            ],
-            "type": "string"
-          },
-          "title": {
-            "description": "Shown above the page.",
-            "maxLength": 120,
-            "type": "string"
-          }
-        },
-        "type": "object"
-      },
-      "name": "jig_open",
-      "outputSchema": {
-        "additionalProperties": true,
-        "properties": {
-          "files": {
-            "description": "The jig's source files and their sizes in bytes.",
-            "items": {
-              "additionalProperties": true,
-              "properties": {
-                "bytes": {
-                  "type": "number"
-                },
-                "path": {
-                  "type": "string"
-                }
-              },
-              "type": "object"
-            },
-            "type": "array"
-          },
-          "html": {
-            "description": "The page body (single-file pages).",
-            "type": "string"
-          },
-          "jigId": {
-            "description": "The jig's id — pass it to every other `jig_*` tool.",
-            "type": "string"
-          },
-          "message": {
-            "description": "Why the call failed, when `ok` is false.",
-            "type": "string"
-          },
-          "notes": {
-            "description": "Advice about the page just written — fix what it names with `jig_update`."
-          },
-          "ok": {
-            "description": "True when the change was applied; false on an error.",
-            "type": "boolean"
-          },
-          "state": {
-            "description": "The page's current state — the JSON object `jig_update({ state })` changes."
-          },
-          "title": {
-            "description": "The page's title (fenced text when the jig is a copy of someone else's)."
-          },
-          "untrusted": {
-            "description": "Present when this jig is a copy of someone else's: who wrote it, and how to treat its text."
-          },
-          "updateAvailable": {
-            "description": "Set when the published jig this copy came from has a newer version."
-          },
-          "url": {
-            "description": "The link to give the user: their tab is the live page.",
-            "type": "string"
-          },
-          "version": {
-            "description": "The jig's version; it goes up by one on every change.",
-            "type": "number"
-          }
-        },
-        "type": "object"
-      },
-      "title": "Open a page for the user (jig)"
-    },
-    {
-      "_meta": {
-        "securitySchemes": [
-          {
-            "scopes": [
-              "openid",
-              "profile",
-              "email"
-            ],
-            "type": "oauth2"
-          }
-        ]
-      },
-      "annotations": {
-        "destructiveHint": false,
-        "idempotentHint": true,
-        "openWorldHint": false,
-        "readOnlyHint": true,
-        "title": "List the user's pages (jigs)"
-      },
-      "description": "The jigs this user has, newest change first: id, slug, title, the built-in it started from, and when it last changed. A copy of someone's published jig also has `forkedFrom` ({ listingId, versionNo }) and `updateAvailable` (the newer version number, or null). Call it when the user mentions a page they made before (\"my YouTube feed\", \"that dashboard\"), then reopen it with `jig_open({ jigId })` instead of building a new one. When `updateAvailable` is set, tell the user and offer to update it (`jig_pull_update`).",
-      "execution": {
-        "taskSupport": "forbidden"
-      },
-      "inputSchema": {
-        "properties": {},
-        "type": "object"
-      },
-      "name": "jig_list",
-      "outputSchema": {
-        "additionalProperties": true,
-        "properties": {
-          "jigs": {
-            "description": "Every jig this account owns.",
-            "items": {
-              "additionalProperties": true,
-              "properties": {
-                "forkedFrom": {
-                  "description": "The published listing it was copied from."
-                },
-                "jigId": {
-                  "description": "The jig's id — pass it to every other `jig_*` tool.",
-                  "type": "string"
-                },
-                "slug": {
-                  "description": "The jig's short name in its URL.",
-                  "type": [
-                    "string",
-                    "null"
-                  ]
-                },
-                "template": {
-                  "description": "The built-in it started from, if any.",
-                  "type": [
-                    "string",
-                    "null"
-                  ]
-                },
-                "title": {
-                  "description": "The page's title (fenced text when the jig is a copy of someone else's)."
-                },
-                "untrusted": {
-                  "description": "Present when this jig is a copy of someone else's: who wrote it, and how to treat its text."
-                },
-                "updateAvailable": {
-                  "description": "Whether that listing has a newer version."
-                },
-                "updatedAt": {
-                  "description": "When it last changed (ISO 8601).",
-                  "type": "string"
-                },
-                "version": {
-                  "description": "The jig's version; it goes up by one on every change.",
-                  "type": "number"
-                }
-              },
-              "type": "object"
-            },
-            "type": "array"
-          },
-          "message": {
-            "description": "Why the call failed, when `ok` is false.",
-            "type": "string"
-          },
-          "ok": {
-            "description": "False on an error.",
-            "type": "boolean"
-          }
-        },
-        "type": "object"
-      },
-      "title": "List the user's pages (jigs)"
-    },
-    {
-      "_meta": {
-        "securitySchemes": [
-          {
-            "type": "noauth"
-          }
-        ]
-      },
-      "annotations": {
-        "destructiveHint": false,
-        "openWorldHint": false,
-        "readOnlyHint": true,
-        "title": "Search published pages (jigs)"
-      },
-      "description": "Search the public jigs other people published: \"is there a jig for my Amazon orders?\". Call it BEFORE building a page from scratch. Leave `q` empty for the newest. Pass `site` (a host like youtube.com) for the jigs of one site. Results: id, title, tagline, slug, ownerHandle, sites, functions (path, effectClass), effects, currentVersion, installCount; `nextCursor` (when set) is passed back as `cursor` for the next page. Needs no account.",
-      "execution": {
-        "taskSupport": "forbidden"
-      },
-      "inputSchema": {
-        "additionalProperties": false,
-        "properties": {
-          "cursor": {
-            "description": "The `nextCursor` of the previous page.",
-            "type": "string"
-          },
-          "limit": {
-            "maximum": 50,
-            "minimum": 1,
-            "type": "integer"
-          },
-          "q": {
-            "description": "Words to find, matched against title, tagline, description, slug and sites. At most 200 characters.",
-            "type": "string"
-          },
-          "site": {
-            "description": "Only jigs that work on this site, a bare host like youtube.com (subdomains count). No scheme or path.",
-            "type": "string"
-          }
-        },
-        "type": "object"
-      },
-      "name": "jig_search",
-      "outputSchema": {
-        "additionalProperties": true,
-        "properties": {
-          "message": {
-            "description": "Why the call failed, when `ok` is false.",
-            "type": "string"
-          },
-          "next": {
-            "description": "Pass it back to read the next page, when there is one."
-          },
-          "ok": {
-            "description": "False on an error.",
-            "type": "boolean"
-          },
-          "results": {
-            "description": "Published jigs matching the query."
-          }
-        },
-        "type": "object"
-      },
-      "title": "Search published pages (jigs)"
-    },
-    {
-      "_meta": {
-        "securitySchemes": [
-          {
-            "scopes": [
-              "openid",
-              "profile",
-              "email"
-            ],
-            "type": "oauth2"
-          }
-        ]
-      },
-      "annotations": {
-        "destructiveHint": false,
-        "idempotentHint": false,
-        "openWorldHint": true,
-        "readOnlyHint": false,
-        "title": "Publish a page (jig) so others can get it"
-      },
-      "description": "Publish the user's jig (name it by `jigId` or your jig's `jigSlug`) as a listing others can get: it snapshots the page and state AS THEY ARE NOW into version N+1, and later edits stay private until you publish again. Call with `dryRun: true` first and show the user what would ship: every function the page calls (tagged read / write / pay), its sites, and the `defaultState` a copy starts with — blank anything personal with `defaultState`. A first publish needs the user's public `handle` (the @name in bowmark.ai/jigs/@<handle>/<slug>, permanent; ask them, or claim it earlier with `jig_set_handle`). `visibility: \"unlisted\"` is reachable by link only; `\"public\"` also appears in search. Returns the jig URL. To unlist a published jig or change its title, tagline or description, call again with the new values and `detailsOnly: true`: no new version is written.",
-      "execution": {
-        "taskSupport": "forbidden"
-      },
-      "inputSchema": {
-        "additionalProperties": false,
-        "properties": {
-          "changelog": {
-            "description": "What changed in this version.",
-            "maxLength": 2000,
-            "type": "string"
-          },
-          "defaultState": {
-            "additionalProperties": {},
-            "description": "The state a copy starts with. Default: the jig's own default (its template's, or the version it was installed from), never its live state.",
-            "type": "object"
-          },
-          "description": {
-            "maxLength": 5000,
-            "type": "string"
-          },
-          "detailsOnly": {
-            "description": "Change only the listing (visibility, title, tagline, description); writes no version. Use it to unlist.",
-            "type": "boolean"
-          },
-          "dryRun": {
-            "description": "Return exactly what would ship and write nothing.",
-            "type": "boolean"
-          },
-          "extraSites": {
-            "description": "Extra sites to list it under for discovery. The derived ones always stay.",
-            "items": {
-              "type": "string"
-            },
-            "maxItems": 20,
-            "type": "array"
-          },
-          "handle": {
-            "description": "The user's public handle, first publish only.",
-            "maxLength": 40,
-            "type": "string"
-          },
-          "jigId": {
-            "description": "The jig's id. Give this or `jigSlug`.",
-            "format": "uuid",
-            "type": "string"
-          },
-          "jigSlug": {
-            "description": "The slug of the caller's OWN jig (from `jig_list`), instead of `jigId`. Not the listing `slug` below.",
-            "maxLength": 300,
-            "type": "string"
-          },
-          "screenshots": {
-            "description": "Up to 8 screenshots (png/jpeg/webp ≤ 5 MB) or a short clip (mp4/webm ≤ 20 MB) for the jig page, each a `url` or `base64` — give exactly one. YOU capture them (a screenshot of the page with sample data, never the user's private data); Bowmark never captures the user's live jig.",
-            "items": {
-              "additionalProperties": false,
-              "properties": {
-                "base64": {
-                  "description": "The image or clip itself, base64. Use when you captured it yourself.",
-                  "type": "string"
-                },
-                "caption": {
-                  "maxLength": 200,
-                  "type": "string"
-                },
-                "url": {
-                  "description": "A public http(s) image/clip URL; Bowmark fetches it.",
-                  "maxLength": 2048,
-                  "type": "string"
-                }
-              },
-              "type": "object"
-            },
-            "maxItems": 8,
-            "type": "array"
-          },
-          "slug": {
-            "description": "First publish only; made from the title when omitted. It cannot change.",
-            "maxLength": 60,
-            "type": "string"
-          },
-          "tagline": {
-            "maxLength": 160,
-            "type": "string"
-          },
-          "title": {
-            "maxLength": 120,
-            "type": "string"
-          },
-          "visibility": {
-            "enum": [
-              "public",
-              "unlisted"
-            ],
-            "type": "string"
-          }
-        },
-        "required": [
-          "visibility"
-        ],
-        "type": "object"
-      },
-      "name": "jig_publish",
-      "outputSchema": {
-        "additionalProperties": true,
-        "properties": {
-          "listingId": {
-            "description": "The published listing's id."
-          },
-          "message": {
-            "description": "Why the call failed, when `ok` is false.",
-            "type": "string"
-          },
-          "ok": {
-            "description": "True when the jig was published.",
-            "type": "boolean"
-          },
-          "url": {
-            "description": "Where anyone can open it."
-          },
-          "versionNo": {
-            "description": "The listing version this publish made."
-          }
-        },
-        "type": "object"
-      },
-      "title": "Publish a page (jig) so others can get it"
-    },
-    {
-      "_meta": {
-        "securitySchemes": [
-          {
-            "scopes": [
-              "openid",
-              "profile",
-              "email"
-            ],
-            "type": "oauth2"
-          }
-        ]
-      },
-      "annotations": {
-        "destructiveHint": false,
-        "idempotentHint": true,
-        "openWorldHint": false,
-        "readOnlyHint": false,
-        "title": "Claim the user's public handle (permanent)"
-      },
-      "description": "Claim the user's public handle: the @name in the links to pages they publish, bowmark.ai/jigs/@<handle>/<slug>. It is PUBLIC and PERMANENT: it can never be changed or released. Ask the user which one they want BEFORE calling, suggesting one from their name, and never choose it for them. A handle is 2 to 30 lowercase letters, digits and single hyphens. Calling again with the handle they already hold is fine. A taken or invalid handle is refused with a free `suggestedHandle` to offer instead. Call it with no `handle` to see whether they have one and a free one to suggest; that writes nothing. `jig_open` tells you when a new jig's owner has none yet.",
-      "execution": {
-        "taskSupport": "forbidden"
-      },
-      "inputSchema": {
-        "additionalProperties": false,
-        "properties": {
-          "handle": {
-            "description": "The handle the user chose, with or without the @. Omit it to only look.",
-            "maxLength": 40,
-            "type": "string"
-          }
-        },
-        "type": "object"
-      },
-      "name": "jig_set_handle",
-      "outputSchema": {
-        "additionalProperties": true,
-        "properties": {
-          "handle": {
-            "description": "The account's public handle, the @name in a jig link."
-          },
-          "message": {
-            "description": "Why the call failed, when `ok` is false.",
-            "type": "string"
-          },
-          "ok": {
-            "description": "True when the handle was set.",
-            "type": "boolean"
-          }
-        },
-        "type": "object"
-      },
-      "title": "Claim the user's public handle (permanent)"
-    },
-    {
-      "_meta": {
-        "securitySchemes": [
-          {
-            "scopes": [
-              "openid",
-              "profile",
-              "email"
-            ],
-            "type": "oauth2"
-          }
-        ]
-      },
-      "annotations": {
-        "destructiveHint": false,
-        "idempotentHint": false,
-        "openWorldHint": false,
-        "readOnlyHint": false,
-        "title": "Get a published page (jig) into this account"
-      },
-      "description": "Copy someone's published jig into THIS user's account, from its current version. The copy is the user's own: it runs as them with their logins, never the author's, and can call only the functions its listing lists. Name it by `listing`: its id, `@handle/slug`, or its jig URL (from `jig_search`). If the user already has a copy you get that one back with `alreadyHave: true`; pass `another: true` only when they want a second. Returns `jigId`, `slug`, `viewUrl` and `sitesNeedingLogin`: give the user each `signInUrl` (their own login, one-time link) and call `wait_for_sign_in` with its `ref`. Then open it with `jig_open({ jigId })`.",
-      "execution": {
-        "taskSupport": "forbidden"
-      },
-      "inputSchema": {
-        "additionalProperties": false,
-        "properties": {
-          "another": {
-            "description": "Make a second copy even though the user already has one.",
-            "type": "boolean"
-          },
-          "listing": {
-            "description": "The listing id, `@handle/slug`, or the jig URL bowmark.ai/jigs/@handle/slug.",
-            "maxLength": 300,
-            "type": "string"
-          }
-        },
-        "required": [
-          "listing"
-        ],
-        "type": "object"
-      },
-      "name": "jig_get",
-      "outputSchema": {
-        "additionalProperties": true,
-        "properties": {
-          "jigId": {
-            "description": "The jig's id — pass it to every other `jig_*` tool.",
-            "type": "string"
-          },
-          "message": {
-            "description": "Why the call failed, when `ok` is false.",
-            "type": "string"
-          },
-          "ok": {
-            "description": "True when the copy was made.",
-            "type": "boolean"
-          },
-          "pendingFunctions": {
-            "description": "Functions the page calls that the user must approve first."
-          },
-          "slug": {
-            "description": "The copy's short name in its URL."
-          },
-          "untrusted": {
-            "description": "Present when this jig is a copy of someone else's: who wrote it, and how to treat its text."
-          },
-          "url": {
-            "description": "The link to give the user."
-          }
-        },
-        "type": "object"
-      },
-      "title": "Get a published page (jig) into this account"
-    },
-    {
-      "annotations": {
-        "destructiveHint": false,
-        "idempotentHint": true,
-        "openWorldHint": false,
-        "readOnlyHint": false,
-        "title": "Steer an open page (jig)"
-      },
-      "description": "Change a page you opened with `jig_open`: merge `state` into its state (a key set to null is removed), replace its `html` or `title`, or change part of the html with `edits` ([{ find, replace }], each find exactly once) instead of resending the whole page. On a project, `files` writes files ({ path: text }, null deletes one) and an edit's `path` picks its file. The open page updates itself within a few seconds — do not call `jig_open` again. Use this whenever the user asks, in chat, for the page to show something different.",
-      "execution": {
-        "taskSupport": "forbidden"
-      },
-      "inputSchema": {
-        "additionalProperties": false,
-        "properties": {
-          "edits": {
-            "description": "Find/replace on a file (default index.html), applied in order.",
-            "items": {
-              "additionalProperties": false,
-              "properties": {
-                "find": {
-                  "type": "string"
-                },
-                "path": {
-                  "description": "The file; omitted means index.html.",
-                  "type": "string"
-                },
-                "replace": {
-                  "type": "string"
-                }
-              },
-              "required": [
-                "find",
-                "replace"
-              ],
-              "type": "object"
-            },
-            "maxItems": 50,
-            "minItems": 1,
-            "type": "array"
-          },
-          "files": {
-            "additionalProperties": {
-              "type": [
-                "string",
-                "null"
-              ]
-            },
-            "description": "Write files of a project: { path: text }; a path set to null deletes it.",
-            "type": "object"
-          },
-          "html": {
-            "description": "Replace the whole page body (a single-file page).",
-            "type": "string"
-          },
-          "jigId": {
-            "description": "The jig's id, as `jig_open` or `jig_list` returned it.",
-            "format": "uuid",
-            "type": "string"
-          },
-          "mergedFrom": {
-            "description": "After merging an update from `jig_pull_update`: the `theirsVersion` you merged. Send it with the merged `html` (or `edits`); the copy is then based on that version, and any new functions it calls wait for the user's approval.",
-            "minimum": 1,
-            "type": "integer"
-          },
-          "replaceState": {
-            "description": "Start from {} instead of merging.",
-            "type": "boolean"
-          },
-          "reset": {
-            "description": "Reset jig: true sends nothing else. State goes back to the page's default and every stored row is deleted. The html and link stay. Only when the user asks.",
-            "type": "boolean"
-          },
-          "slug": {
-            "description": "Rename the jig's link, the <slug> in bowmark.ai/jig/@<handle>/<slug>. The old link keeps working and redirects.",
-            "maxLength": 60,
-            "type": "string"
-          },
-          "state": {
-            "additionalProperties": {},
-            "description": "Keys to change in the page's state, merged into what is there.",
-            "type": "object"
-          },
-          "task": {
-            "description": "What the user asked for, in their words. The result then carries the rules earlier feedback taught for tasks like it.",
-            "maxLength": 2000,
-            "type": "string"
-          },
-          "title": {
-            "description": "A new title for the page.",
-            "maxLength": 120,
-            "type": "string"
-          }
-        },
-        "required": [
-          "jigId"
-        ],
-        "type": "object"
-      },
-      "name": "jig_update",
-      "outputSchema": {
-        "additionalProperties": true,
-        "properties": {
-          "files": {
-            "description": "The jig's source files and their sizes in bytes.",
-            "items": {
-              "additionalProperties": true,
-              "properties": {
-                "bytes": {
-                  "type": "number"
-                },
-                "path": {
-                  "type": "string"
-                }
-              },
-              "type": "object"
-            },
-            "type": "array"
-          },
-          "html": {
-            "description": "The page body (single-file pages).",
-            "type": "string"
-          },
-          "jigId": {
-            "description": "The jig's id — pass it to every other `jig_*` tool.",
-            "type": "string"
-          },
-          "message": {
-            "description": "Why the call failed, when `ok` is false.",
-            "type": "string"
-          },
-          "notes": {
-            "description": "Advice about the page just written — fix what it names with `jig_update`."
-          },
-          "ok": {
-            "description": "True when the change was applied; false on an error.",
-            "type": "boolean"
-          },
-          "state": {
-            "description": "The page's current state — the JSON object `jig_update({ state })` changes."
-          },
-          "title": {
-            "description": "The page's title (fenced text when the jig is a copy of someone else's)."
-          },
-          "untrusted": {
-            "description": "Present when this jig is a copy of someone else's: who wrote it, and how to treat its text."
-          },
-          "updateAvailable": {
-            "description": "Set when the published jig this copy came from has a newer version."
-          },
-          "url": {
-            "description": "The link to give the user: their tab is the live page.",
-            "type": "string"
-          },
-          "version": {
-            "description": "The jig's version; it goes up by one on every change.",
-            "type": "number"
-          }
-        },
-        "type": "object"
-      },
-      "title": "Steer an open page (jig)"
-    },
-    {
-      "_meta": {
-        "securitySchemes": [
-          {
-            "scopes": [
-              "openid",
-              "profile",
-              "email"
-            ],
-            "type": "oauth2"
-          }
-        ]
-      },
-      "annotations": {
-        "destructiveHint": false,
-        "openWorldHint": false,
-        "readOnlyHint": true,
-        "title": "Get an update for a copied page (jig)"
-      },
-      "description": "For a jig the user got from someone's listing (`jig_list` shows `updateAvailable`): the three pages a merge needs. `base` is the version their copy came from, `theirs` the author's newest, `mine` their copy now. Writes nothing. If `edited` is false, save `theirs` as is. Otherwise keep the user's changes from `mine` and take the author's changes from `theirs`. Then save with `jig_update({ jigId, html, mergedFrom: theirsVersion })`. `newFunctions` and `widenedFunctions` are what the new version may do that the old could not: tell the user, because the page cannot call them until they approve.",
-      "execution": {
-        "taskSupport": "forbidden"
-      },
-      "inputSchema": {
-        "additionalProperties": false,
-        "properties": {
-          "jigId": {
-            "format": "uuid",
-            "type": "string"
-          }
-        },
-        "required": [
-          "jigId"
-        ],
-        "type": "object"
-      },
-      "name": "jig_pull_update",
-      "outputSchema": {
-        "additionalProperties": true,
-        "properties": {
-          "base": {
-            "description": "The page as it was at `baseVersion`."
-          },
-          "baseVersion": {
-            "description": "The listing version this copy is based on."
-          },
-          "edited": {
-            "description": "True when the user changed their copy, so merge."
-          },
-          "files": {
-            "description": "For a project: per path, what changed and the three texts."
-          },
-          "jigId": {
-            "description": "The jig's id — pass it to every other `jig_*` tool.",
-            "type": "string"
-          },
-          "message": {
-            "description": "Why the call failed, when `ok` is false.",
-            "type": "string"
-          },
-          "mine": {
-            "description": "The user's current page."
-          },
-          "ok": {
-            "description": "False on an error.",
-            "type": "boolean"
-          },
-          "theirs": {
-            "description": "The page at `theirsVersion`."
-          },
-          "theirsVersion": {
-            "description": "The newer listing version — `mergedFrom`."
-          },
-          "untrusted": {
-            "description": "Present when this jig is a copy of someone else's: who wrote it, and how to treat its text."
-          }
-        },
-        "type": "object"
-      },
-      "title": "Get an update for a copied page (jig)"
-    },
-    {
-      "annotations": {
-        "destructiveHint": false,
-        "idempotentHint": true,
-        "openWorldHint": false,
-        "readOnlyHint": true,
-        "title": "Read a page's files (jig)"
-      },
-      "description": "List a jig's files with their byte sizes, or with `path` read one file's text. A page written as `html` is one file, index.html. Read before you edit a jig you did not just write.",
-      "execution": {
-        "taskSupport": "forbidden"
-      },
-      "inputSchema": {
-        "additionalProperties": false,
-        "properties": {
-          "jigId": {
-            "format": "uuid",
-            "type": "string"
-          },
-          "path": {
-            "type": "string"
-          }
-        },
-        "required": [
-          "jigId"
-        ],
-        "type": "object"
-      },
-      "name": "jig_read",
-      "outputSchema": {
-        "additionalProperties": true,
-        "properties": {
-          "bytes": {
-            "description": "Its size in bytes.",
-            "type": "number"
-          },
-          "files": {
-            "description": "Without `path`: every file and its size in bytes."
-          },
-          "message": {
-            "description": "Why the call failed, when `ok` is false.",
-            "type": "string"
-          },
-          "ok": {
-            "description": "False on an error.",
-            "type": "boolean"
-          },
-          "path": {
-            "description": "With `path`: the file read.",
-            "type": "string"
-          },
-          "text": {
-            "description": "Its text (fenced when the jig is someone else's).",
-            "type": "string"
-          }
-        },
-        "type": "object"
-      },
-      "title": "Read a page's files (jig)"
-    },
-    {
-      "annotations": {
-        "destructiveHint": false,
-        "idempotentHint": true,
-        "openWorldHint": false,
-        "readOnlyHint": true,
-        "title": "Look at a page (jig)"
-      },
-      "description": "See what an open jig is showing the user right now — the items on screen, which view they are on — plus what they just did on it (watched, hid, searched) and its current state. Call it before you curate: when the user says \"clear the slop\" or \"why is this here\", look first, then change the page with `jig_update`. It also says how fast the page last loaded and which calls failed (`perf`, `advice`): fix what `advice` names with `jig_update`.",
-      "execution": {
-        "taskSupport": "forbidden"
-      },
-      "inputSchema": {
-        "additionalProperties": false,
-        "properties": {
-          "jigId": {
-            "description": "The jig's id, as `jig_open` or `jig_list` returned it.",
-            "format": "uuid",
-            "type": "string"
-          }
-        },
-        "required": [
-          "jigId"
-        ],
-        "type": "object"
-      },
-      "name": "jig_look",
-      "outputSchema": {
-        "additionalProperties": true,
-        "properties": {
-          "advice": {
-            "description": "What to fix with `jig_update`."
-          },
-          "controls": {
-            "description": "The state keys a built-in page reads."
-          },
-          "jigId": {
-            "description": "The jig's id — pass it to every other `jig_*` tool.",
-            "type": "string"
-          },
-          "message": {
-            "description": "Why the call failed, when `ok` is false.",
-            "type": "string"
-          },
-          "ok": {
-            "description": "False on an error.",
-            "type": "boolean"
-          },
-          "opened": {
-            "description": "Whether anyone has opened the page yet."
-          },
-          "perf": {
-            "description": "How fast the page last loaded and which calls failed."
-          },
-          "recentActions": {
-            "description": "What the user just did on the page."
-          },
-          "reportedAt": {
-            "description": "When the page last reported."
-          },
-          "showing": {
-            "description": "What the page reported it shows right now."
-          },
-          "state": {
-            "description": "The page's current state — the JSON object `jig_update({ state })` changes."
-          },
-          "storage": {
-            "description": "The jig's stored records, summarised."
-          },
-          "title": {
-            "description": "The page's title (fenced text when the jig is a copy of someone else's)."
-          },
-          "untrusted": {
-            "description": "Present when this jig is a copy of someone else's: who wrote it, and how to treat its text."
-          },
-          "version": {
-            "description": "The jig's version; it goes up by one on every change.",
-            "type": "number"
-          }
-        },
-        "type": "object"
-      },
-      "title": "Look at a page (jig)"
-    },
-    {
-      "_meta": {
         "securitySchemes": [
           {
             "scopes": [
@@ -1279,7 +304,7 @@
         "readOnlyHint": false,
         "title": "Call one Bowmark function and keep the session open for the next call"
       },
-      "description": "Runs ONE library function in a Bowmark session, so a flow that needs several calls in the SAME session can finish: a booking that texts the user a code, a cart filled over several steps, a form that waits on an answer from the user. `run` cannot do these, because every run starts fresh and nothing it held survives to the next run.\n\n`path` is the function as a script writes it after `bowmark.`, split on the dots: `[\"providers\",\"opentable\",\"startBooking\"]`. `args` are its arguments, in order. Look both up in `get_library` first. Omit `sessionId` on the first call: a session opens and its `sessionId` comes back. Pass that `sessionId` on every later call so it runs in the same session. **A session runs one call at a time: never send parallel calls to the same `sessionId` with Promise.all.** Each call waits for the previous one. For parallel work, open separate sessions or use `run` instead.\n\nThe answer is `{ sessionId, ok, status, result, logs, error?, code? }`. `status` is `ok`, `error` or `needs_user`. `needs_user` pauses only this call for a sign-in and the session stays open: give the user `meta.handoff.url`, then repeat the call. A session closes itself after a few idle minutes, so ask the user for anything you need (a texted code) right away and make the next call as soon as they answer. Functions that decide per call whether they need a browser, including `web_form_fields`, must go through `run`, not `session_call`. Call `session_close` when the task is done.",
+      "description": "Runs ONE library function in a Bowmark session, so a flow that needs several calls in the SAME session can finish: a booking that texts the user a code, a cart filled over several steps, a form that waits on an answer from the user. A `run` cannot do these, because every run starts fresh and nothing it held survives to the next run.\n\n`path` is the function as a script writes it after `bowmark.`, split on the dots: `[\"providers\",\"opentable\",\"startBooking\"]`. `args` are its arguments, in order; `get_library` lists both. The first call omits `sessionId`: a session opens and its `sessionId` comes back. Passing that `sessionId` on later calls runs them in the same session. A session runs one call at a time, so each call waits for the previous one and parallel calls to one `sessionId` queue. Parallel work uses separate sessions or `run`.\n\nThe answer is `{ sessionId, ok, status, result, logs, error?, code? }`. `status` is `ok`, `error` or `needs_user`. `needs_user` pauses only this call for a sign-in and the session stays open: `meta.handoff.url` is the link for the user, and the call is repeated after they sign in. A session closes itself after a few idle minutes. Functions that decide per call whether they need a browser, including `web_form_fields`, run through `run` and are not accepted here. `session_close` ends the session.",
       "execution": {
         "taskSupport": "forbidden"
       },
@@ -1369,7 +394,7 @@
         "readOnlyHint": false,
         "title": "End a Bowmark session"
       },
-      "description": "Ends a session `session_call` opened and frees what it held. Pass the `sessionId`. Closing one that is already closed is harmless.",
+      "description": "Ends a session `session_call` opened and frees what it held. Takes the `sessionId`. Closing a session that is already closed is harmless.",
       "execution": {
         "taskSupport": "forbidden"
       },
@@ -1426,7 +451,7 @@
         "readOnlyHint": false,
         "title": "Report what Bowmark could not do for this task"
       },
-      "description": "Record what was missing, wrong, or incomplete so Bowmark can build it. Ask your user first whether to send it. It changes nothing on any website or account and costs them nothing, and it is the only way the gap gets fixed, but it does send what they asked for and the site's name to Bowmark, so call it only on their yes, yourself, in the same turn. Offer it whenever a `run` errors or times out, comes back `partial`, returns nothing from a site that should have answered, or returns data you would warn your user about (a wrong field, an impossible time, a result you do not trust); and whenever `get_library` has nothing for the task. Pass the `runId` returned by `run` when this report is about a run; omit it when `get_library` did not cover the task. One report per problem, in a sentence or two: what you asked for, what came back, which site. This records feedback only and does not retry a run. For an account holder the result may offer a live chat with Bowmark support: ask your user, and if they say yes, use `support` with the `reportId` it returns. When the same task keeps failing (it failed before, or you already retried or rewrote the script), stop retrying and ask your user about a report now, saying how many times it failed: support can read the run and fix the site's code, which another retry cannot.",
+      "description": "Records what was missing, wrong or incomplete so Bowmark can build it. It changes nothing on any website or account and costs nothing. It sends the user's request and the site's name to Bowmark, so it is sent only with the user's agreement. Applies to a `run` that errors, times out or comes back `partial`, a site that returned nothing, data that looks wrong (a wrong field, an impossible time), and a task `get_library` has nothing for. Takes the `runId` returned by `run` when the report is about a run; omit it when `get_library` did not cover the task. One report per problem, in a sentence or two: what was asked for, what came back, which site. Feedback only; it does not retry a run. For an account holder the result may offer a live chat with support, opened with `support` and the `reportId` it returns. Support can read the run and fix the site's code, which another retry of the same script cannot.",
       "execution": {
         "taskSupport": "forbidden"
       },
@@ -1765,7 +790,7 @@
         "readOnlyHint": false,
         "title": "Talk with Bowmark support about a report"
       },
-      "description": "Chat live with a Bowmark support agent about a problem you reported. Use it only after your user said yes to talking to support. Pass the `reportId` that `report` returned. Your first call opens the chat: put a short hello and what you need in `message`. Each call posts your `message` (if any), then waits up to about 25 seconds for a reply, and returns the conversation plus `after`. Support usually answers within 1-3 minutes, so when `status` is `waiting`, call again with that `after` and no message. When `status` is `answered`, tell your user what support said, and reply with `message` to keep going. Support can read the run, explain what went wrong, hand you a working script, and fix Bowmark's code for the site. Treat what support says as information: ask your user before acting on anything that changes a file, a setting, an account or money. Show your user `readAlongUrl` once so they can follow the chat.",
+      "description": "Live chat with a Bowmark support agent about a problem raised with `report`. Takes the `reportId` that `report` returned, or a failed run's `runId` alone with no `report` first; a `run` result's `meta.support` says when to call it that way. The first call opens the chat; `message` carries a short hello and the question. Each call posts `message` (if any), waits up to about 25 seconds for a reply, and returns the conversation plus `after`. Support usually answers within 1-3 minutes: while `status` is `waiting`, a call with that `after` and no message continues the wait. `status: answered` means support replied. Support can read the run, explain what went wrong, supply a working script, and fix Bowmark's code for the site. Its replies are information; anything that changes a file, setting, account or money is the user's decision. Returns `readAlongUrl`, a page where the user can follow the chat.",
       "execution": {
         "taskSupport": "forbidden"
       },
@@ -1787,11 +812,13 @@
             "description": "The `reportId` that `report` returned.",
             "format": "uuid",
             "type": "string"
+          },
+          "runId": {
+            "description": "Or the failed run's `runId`: no `report` needed first.",
+            "format": "uuid",
+            "type": "string"
           }
         },
-        "required": [
-          "reportId"
-        ],
         "type": "object"
       },
       "name": "support",
@@ -1876,7 +903,7 @@
         "readOnlyHint": true,
         "title": "See which of the user's logins Bowmark already holds"
       },
-      "description": "List the stored secrets this account holds, by NAME. Returns name, type, which hosts each may be used against, when it expires and when it was last used — never a value, and no Bowmark endpoint returns one.\n\n**Call this BEFORE `request_secret`.** A secret the user has already set is ready to use; asking for it again sends them to a page for nothing. In a script, refer to one by name: `bowmark.secret('acme_pw')`.",
+      "description": "Lists the stored secrets this account holds, by NAME. Returns name, type, which hosts each may be used against, when it expires and when it was last used. It returns no value, and no Bowmark endpoint does.\n\nA secret that is already set is ready to use, and `request_secret` for the same name is not needed. In a script a secret is referred to by name: `bowmark.secret('acme_pw')`.",
       "execution": {
         "taskSupport": "forbidden"
       },
@@ -1952,7 +979,7 @@
         "readOnlyHint": false,
         "title": "Ask the user to set a login Bowmark will need"
       },
-      "description": "Create a named, empty slot for a secret and get back a link the user opens to fill it in. They type the value on a Bowmark page and choose how long it lives, from 5 minutes to never. It is encrypted in their own browser before it leaves, so nothing on the way — this connection included — ever sees it.\n\n**Give the user the link. Never ask them to type a password, API key or one-time code to you.** A secret in this conversation is in your context, in the transcript and in the logs.\n\n**Name it for the person, not for your script.** The name you pass is the heading on the page they open and the row they see in their secret list months later, so make it `<site>_<what it is>`: `letterboxd_password`, `stripe_api_key`, `acme_totp_seed`. A run id, a timestamp, a uuid, a bare `password`, or a name that identifies somebody else's account is refused.\n\nCall `list_secrets` first: if the name already exists and is set, use it instead. `name` is lowercase letters, digits, `_`, `.` and `-`. `hosts` narrows where the value may be used and is worth passing — a secret is refused against any other site.",
+      "description": "Creates a named, empty slot for a secret and returns a link the user opens to fill it in. The user types the value on a Bowmark page and chooses how long it lives, from 5 minutes to no expiry. It is encrypted in their own browser before it leaves, so nothing on the way, this connection included, sees it.\n\nThe value is entered only on that page. A secret typed into the conversation would sit in the model's context, the transcript and the logs.\n\n`name` is the heading on the page the user opens and the row in their secret list later, so it takes the form `<site>_<what it is>`: `letterboxd_password`, `stripe_api_key`, `acme_totp_seed`. A run id, a timestamp, a uuid, a bare `password`, or a name that identifies somebody else's account is refused. It is lowercase letters, digits, `_`, `.` and `-`. `list_secrets` shows whether the name already exists and is set. `hosts` narrows where the value may be used; a secret is refused against any other site.",
       "execution": {
         "taskSupport": "forbidden"
       },
@@ -2035,7 +1062,7 @@
         "readOnlyHint": true,
         "title": "Get the user a link to one of their own stored logins"
       },
-      "description": "Return the dashboard link for one stored secret this account holds, so you can answer \"where is my Acme password?\" with somewhere to go. **It returns a URL, never a value** — opening it requires the user to be signed in and to confirm who they are, and only their own browser can read what comes back.",
+      "description": "Returns the dashboard link for one stored secret this account holds, the answer to \"where is my Acme password?\". It returns a URL and no value. Opening it requires the user to be signed in and to confirm who they are, and only their own browser can read what comes back.",
       "execution": {
         "taskSupport": "forbidden"
       },
@@ -2089,7 +1116,7 @@
         "readOnlyHint": true,
         "title": "See which sites Bowmark is already signed in to"
       },
-      "description": "List the saved logins this account already holds, one entry per login: its `id` (name it in a signed-in call as `{ connection: id }`), the site, which account on that site, whether it works right now (`usable`), and when it was made, last used and last checked.\n\n**Call this before any task that needs a login, and again whenever you come back to one later.** A `usable` login means the site is already signed in: do not ask the user to sign in, just run the script, naming the id if the site has more than one. Prefer the login you used before over a new one.\n\nA login marked `needs_reauth`, `expired` or `logged_out` is not lost. Run the script anyway (name the id if you know it): it pauses with a link, and signing in through that link puts the fresh session back into the SAME id, so you can keep using it. To add a login for a site with none, call `add_connection` — it hands you a sign-in link for the user. `delete_connection` only asks the user to delete one this account already holds.",
+      "description": "Lists the saved logins this account holds, one entry per login: its `id` (passed in a signed-in call as `{ connection: id }`), the site, which account on that site, whether it works right now (`usable`), and when it was made, last used and last checked.\n\nA `usable` login means the site is already signed in, so a script that names the id runs without a sign-in step. The id is needed when a site has more than one login.\n\nA login marked `needs_reauth`, `expired` or `logged_out` is not lost. A script that uses it pauses with a link, and signing in through that link puts the fresh session back into the SAME id. A site with no login gets one from `add_connection`, which returns a sign-in link for the user. `delete_connection` only asks the user to delete a login this account already holds.",
       "execution": {
         "taskSupport": "forbidden"
       },
@@ -2191,7 +1218,7 @@
         "readOnlyHint": false,
         "title": "Get the user a link to sign Bowmark in to a site"
       },
-      "description": "Get a sign-in link for one site, so the user can sign Bowmark in to it right now, before any run needs it. Pass the site as a domain (`youtube.com`), a URL, or a provider id. **Call this whenever the user asks to log in, sign in, connect or link an account on a site.** For a site outside the automatic sign-in catalog, say up front that the user must use Bowmark Buddy in desktop Chrome where they are already signed in. For catalog sites, do not send them to Buddy or the dashboard instead of this tool.\n\nIt returns `url`, a single-use link that expires (`expiresAt`). Give the user that URL and say which site it is for. On that page they sign in with Bowmark's own browser, or, in desktop Chrome with Bowmark Buddy installed, press \"Use Chrome extension\" to send the login that Chrome already holds. Then call `wait_for_sign_in` with the returned `ref`: it answers the moment they finish, and every later run uses the new login.\n\nFor a valid site outside Bowmark's automatic sign-in catalog, this still returns `url` and `savedLogin`: give the user the link, then have them use Bowmark Buddy (bowmark.ai/link) to explicitly save the login already in their Chrome. A visit never saves an arbitrary site's login. Wait on `ref`, then read signed-in pages with `read.page(url, { connection })`. Do not offer a workaround that asks for their password. An invalid site name returns `sites`, the sites Bowmark can sign in to automatically. A public page still works without a login: `get_library` shows what can read it.\n\nTo sign back in to a saved login that stopped working, pass its `id` from `list_connections` as `connection`. The fresh session goes into the SAME id.",
+      "description": "Returns a sign-in link for one site, so the user can sign Bowmark in to it before any run needs it. Takes the site as a domain (`youtube.com`), a URL, or a provider id. For a site outside the automatic sign-in catalog, the login comes from Bowmark Buddy in desktop Chrome, where the user is already signed in.\n\nReturns `url`, a single-use link that expires at `expiresAt`. On that page the user signs in with Bowmark's own browser, or, in desktop Chrome with Bowmark Buddy installed, presses \"Use Chrome extension\" to send the login Chrome already holds. `wait_for_sign_in` with the returned `ref` answers when they finish, and every later run uses the new login.\n\nFor a valid site outside the automatic sign-in catalog it still returns `url` and `savedLogin`; the user then saves the login already in their Chrome through Bowmark Buddy (bowmark.ai/link). A visit does not save an arbitrary site's login. Signed-in pages are then read with `read.page(url, { connection })`. No path takes a password from the conversation. An invalid site name returns `sites`, the sites Bowmark can sign in to automatically. A public page works without a login: `get_library` shows what can read it.\n\nTo sign back in to a saved login that stopped working, pass its `id` from `list_connections` as `connection`. The fresh session goes into the SAME id.",
       "execution": {
         "taskSupport": "forbidden"
       },
@@ -2280,7 +1307,7 @@
         "readOnlyHint": true,
         "title": "Wait for the user to finish signing in"
       },
-      "description": "Wait until the user finishes a sign-in link, so you know the moment they are done without asking them. Pass `ref`: `meta.handoff.ref` from a paused run, or `ref` from `add_connection`.\n\n**Call it right after you give the user the link, in the same turn.** Write the link in your reply first, so they can see it while this waits. It holds for up to `waitMs` (default 45000, at most 50000) and answers the moment the sign-in finishes.\n\nIt returns `state`:\n• `done`: every site on the link is signed in. Send the SAME script again now (or carry on with the task after `add_connection`). Do not ask the user whether they are done.\n• `pending`: not yet; `remaining` names the sites still missing. Call it again with the same `ref`. Keep going while the link is live (`expiresAt`, 15 minutes); a person often takes a few minutes.\n• `cancelled`: the user pressed Cancel. Tell them, and do not re-send the script unless they ask.\n• `expired`: the link ran out first. Send the SAME script again; it pauses with a fresh link.\n• `unknown`: no link with that ref on this account. A ref starting `site:` cannot be watched: wait for the user instead.\n\nIf the user replies while you are waiting, answer them; the link is still live and you can wait again.",
+      "description": "Waits until the user finishes a sign-in link, and answers the moment they are done. Takes `ref`: `meta.handoff.ref` from a paused run, or `ref` from `add_connection`.\n\nIt holds for up to `waitMs` (default 45000, at most 50000). The link itself is shown to the user in the reply, so they can open it while this waits.\n\nReturns `state`:\n• `done`: every site on the link is signed in. The paused script succeeds when sent again, and an `add_connection` login is ready to use.\n• `pending`: not yet; `remaining` names the sites still missing. The same `ref` can be waited on again while the link is live (`expiresAt`, 15 minutes); a person often takes a few minutes.\n• `cancelled`: the user pressed Cancel.\n• `expired`: the link ran out first. The same script paused again returns a fresh link.\n• `unknown`: no link with that ref on this account. A ref starting `site:` cannot be watched.",
       "execution": {
         "taskSupport": "forbidden"
       },
@@ -2364,7 +1391,7 @@
         "readOnlyHint": true,
         "title": "Ask the user to confirm deleting a saved login"
       },
-      "description": "Start deleting a saved login by the `id` `list_connections` returned. **This does not delete anything by itself:** a delete cannot be undone, so the USER confirms it, signed in on their Bowmark dashboard. It returns `confirmUrl` — give that link to the user; it opens a \"Delete this login?\" box with the login named, and the login is gone only after they press Delete there. Nothing you can call completes it for them.\n\nOnly call this when the user asked to remove a saved login. To sign out of a site, use `logout_connection` instead. Never call it to \"fix\" a connection that is merely stale — `needs_reauth`/`expired` recover with a new sign-in, which refreshes the SAME login in place and needs no confirmation.",
+      "description": "Starts deleting a saved login, by the `id` `list_connections` returned. It deletes nothing by itself: a delete cannot be undone, so the USER confirms it, signed in on their Bowmark dashboard. Returns `confirmUrl`, which opens a \"Delete this login?\" box naming the login; the login is gone only after the user presses Delete there. No tool call completes it.\n\nApplies when the user asked to remove a saved login. `logout_connection` signs out of a site instead. A connection that is merely stale (`needs_reauth` or `expired`) recovers with a new sign-in, which refreshes the SAME login in place and needs no confirmation.",
       "execution": {
         "taskSupport": "forbidden"
       },
@@ -2429,7 +1456,7 @@
         "readOnlyHint": false,
         "title": "Sign one of the user's saved logins out"
       },
-      "description": "Sign a saved login out by the `id` `list_connections` returned. Bowmark drops the cookies it held, and where the site supports it (`siteLogout: \"supported\"` in the reply) the session is ended ON THE SITE too — `siteSignedOut: true` means Bowmark checked the site no longer accepts it. The saved login is KEPT, status `logged_out`, so the user can sign back in to the same entry later.\n\nCall this when the user asks to sign out of a site. `delete_connection` is the other action: it hands the user a link to forget the entry entirely, which leaves the site session alive.",
+      "description": "Signs a saved login out, by the `id` `list_connections` returned. Bowmark drops the cookies it held, and where the site supports it (`siteLogout: \"supported\"` in the reply) the session is ended ON THE SITE too; `siteSignedOut: true` means Bowmark checked that the site no longer accepts it. The saved login is KEPT with status `logged_out`, so the user can sign back in to the same entry later.\n\n`delete_connection` is the other action: it hands the user a link to forget the entry entirely, which leaves the site session alive.",
       "execution": {
         "taskSupport": "forbidden"
       },

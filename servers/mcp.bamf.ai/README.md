@@ -6,7 +6,7 @@ Observed by the [MCP Drift Observatory](../../README.md). We record what this se
 
 | Endpoint | Tools | Hash | Declared since |
 |---|---|---|---|
-| `https://mcp.bamf.ai` | 209 | [`658dcc309efa`](bcec739ff4350c4ddf27.json) | 2026-12-12 |
+| `https://mcp.bamf.ai` | 216 | [`468006326614`](bcec739ff4350c4ddf27.json) | 2026-12-13 |
 
 ## Tools at `https://mcp.bamf.ai`
 
@@ -20,6 +20,7 @@ Observed by the [MCP Drift Observatory](../../README.md). We record what this se
 - `bamf_animate_design`: `Animate a post's design into a motion GIF, rendered on BAMF's servers (headless Chrome frames at 20 fps, then MP4 and GIF). Three modes: st…`
 - `bamf_approve_outreach_campaign`: `Approve the exact prepared campaign fingerprint until an explicit expiry. Approval alone never queues or sends.`
 - `bamf_archive_profile_package`: `Archive a saved Profile Studio package after exact approval. Archive is reversible through update_profile_package and never changes LinkedI…`
+- `bamf_attach_walkthrough_video`: `Play a walkthrough video on a hub resource or skill page of the same workspace (it shows above the page's email gate), or remove it with de…`
 - `bamf_boost_post`: `Apply engagement boost to a post. Published posts boost immediately; scheduled posts are armed for publish time. Requires the posts:boost s…`
 - `bamf_build_growth_plan`: `Build or refresh a client's private growth plan page from the BAMF client growth plan template (the same page BAMF's team publishes on site…`
 - `bamf_build_top_creator_list`: `Build a ranked list of the top LinkedIn creators whose audiences overlap a client's buyers, saved in the creator's BAMF.ai CRM as a list of…`
@@ -37,6 +38,7 @@ Observed by the [MCP Drift Observatory](../../README.md). We record what this se
 - `bamf_create_post_draft`: `Create a draft post for a creator space after the user approves exact content. Raw drafts automatically queue a full-context copy pass (cre…`
 - `bamf_create_post_request`: `Create a client post request: the BAMF team drafts it into the client's Notion content approval board (status "Post request") and is pinged…`
 - `bamf_create_profile_package`: `Save a new versioned Profile Studio package after exact user approval. This reversible BAMF record write does not apply changes or publish…`
+- `bamf_create_roadmap_item`: `File a feature request or bug report on the BAMF.ai board as the signed-in user. It stays private until the BAMF.ai team reviews and publis…`
 - `bamf_create_site_project`: `Create a client project destination for site artifacts. Requires sites:write; supply title and agent_lanes in params.`
 - `bamf_create_video_project`: `Create a Video Studio project (viral_repurpose or talking_head) and return the artifact the BAMF work pane opens.`
 - `bamf_create_voice_note`: `Speak a script in the creator's own ElevenLabs voice (newest model) and return a short bamf.ai/vn link that previews in iMessage, WhatsApp,…`
@@ -68,12 +70,11 @@ Observed by the [MCP Drift Observatory](../../README.md). We record what this se
 - `bamf_get_agent_creator_context`: `Return a versioned, positive-projection creator context for the server-authorized creator space.`
 - `bamf_get_agent_identity`: `Return the authenticated BAMF actor identity through the canonical server-resolved authority path.`
 - `bamf_get_analytics_summary`: `Get LinkedIn Late-authoritative analytics totals for a creator space. Pass platform=x or use bamf_get_x_analytics_summary for X metrics.`
-- `bamf_get_brain`: `Read your personal or company brain as Brain format v1 files. Returns the manifest plus BRAIN.md and the brain markdown files, with secrets…`
-- `bamf_get_client_access`: `Read a client's LinkedIn access checklist: authenticator key in BAMF Vault, LinkedIn login on BAMF Cloud, Multilogin profile, BAMF Connect,…`
-- and 149 more in [bcec739ff4350c4ddf27.json](bcec739ff4350c4ddf27.json)
+- and 156 more in [bcec739ff4350c4ddf27.json](bcec739ff4350c4ddf27.json)
 
 ## Changes
 
+- 2026-12-13: [count changed, schema changed, tool added](../../deltas/2026-12-13/bcec739ff4350c4ddf27.json): `7 tool(s) added; 5 field(s) changed; signals: length_more_than_doubled`
 - 2026-12-12: [count changed, tool added, tool removed](../../deltas/2026-12-12/bcec739ff4350c4ddf27.json): `209 tool(s) added; 183 tool(s) removed; signals: imperative_language_introduced, url_introduced` **(notable)**
 - 2026-12-11: [description changed](../../deltas/2026-12-11/bcec739ff4350c4ddf27.json): `1 field(s) changed, wording only; signals: length_more_than_doubled`
 - 2026-12-10: [description changed, schema changed](../../deltas/2026-12-10/bcec739ff4350c4ddf27.json): `15 field(s) changed`

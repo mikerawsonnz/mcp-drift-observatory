@@ -6,7 +6,7 @@ Observed by the [MCP Drift Observatory](../../README.md). We record what this se
 
 | Endpoint | Tools | Hash | Declared since |
 |---|---|---|---|
-| `https://api.bittuitive.ai/mcp` | 39 | [`e1780d26e4fd`](c0c8c3bdf1cbda3c2fcd.json) | 2026-12-07 |
+| `https://api.bittuitive.ai/mcp` | 39 | [`8a9305ab592c`](c0c8c3bdf1cbda3c2fcd.json) | 2026-12-13 |
 
 ## Tools at `https://api.bittuitive.ai/mcp`
 
@@ -52,6 +52,7 @@ Observed by the [MCP Drift Observatory](../../README.md). We record what this se
 
 ## Changes
 
+- 2026-12-13: [description changed](../../deltas/2026-12-13/c0c8c3bdf1cbda3c2fcd.json): `3 field(s) changed, wording only`
 - 2026-12-07: [count changed, description changed, schema changed, tool added](../../deltas/2026-12-07/c0c8c3bdf1cbda3c2fcd.json): `1 tool(s) added; 37 field(s) changed`
 - 2026-12-06: [description changed](../../deltas/2026-12-06/c0c8c3bdf1cbda3c2fcd.json): `1 field(s) changed`
 - 2026-12-03: [count changed, description changed, field changed, schema changed, tool added](../../deltas/2026-12-03/c0c8c3bdf1cbda3c2fcd.json): `2 tool(s) added; 16 field(s) changed`
