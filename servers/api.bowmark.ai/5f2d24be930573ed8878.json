@@ -1,8 +1,8 @@
 {
   "canon_version": "1",
-  "full_hash": "a82a8a21a3fc9be0630c46981c70820dfe7913027726857948196df3c711d879",
+  "full_hash": "cf8a094e06eb04fa5f34cb08c4b26afba52b8a1b92359f01f0d7a4a419857af3",
   "name": "ai.bowmark/bowmark",
-  "observed_at": "2026-12-13T02:03:35.350529Z",
+  "observed_at": "2026-12-14T02:03:30.046839Z",
   "sources": [
     "official"
   ],
@@ -88,7 +88,7 @@
         "readOnlyHint": false,
         "title": "Do the task on the live websites and return the result"
       },
-      "description": "**Executes the task on live websites** and returns the result. It takes a script written after `get_library` shows what exists: `run({ script })`. HTTP: POST `https://api.bowmark.ai/v1/run`.\n\nTHE SCRIPT is a plain async JavaScript body, not a wrapping function. `bowmark` is a global: `await bowmark.<capability>.<fn>(...)`, or one site via `await bowmark.providers.<provider>.<fn>(...)`. `return` sends back the result and `log(...)` reports progress. Built-ins plus `URL`/`URLSearchParams` exist; `fetch`, `import`, `setTimeout` and a filesystem are absent, and `bowmark` is the only I/O.\n\nTIMING. A client times out around 55 seconds and a call takes 30-55 seconds, so one call per script fits. Several calls run together with `Promise.allSettled` (a dropped leg still returns `partial`); in sequence or in a `for` loop they exceed the budget. A result over ~25,000 chars comes back as a file link.\n\n`status` is one of `ok` | `error` | `partial` | `needs_user` | `running`, and is read before `ok`:\n• `running`: still going. `run({ runId })` awaits the SAME run; resending the script starts a second one.\n• `partial`: `result` is real but narrower than asked, and `incomplete` names what did not answer. `incomplete.failures[].fixable: true` marks a wrong argument that a corrected rerun fixes.\n• `needs_user`: a site needs the user signed in. `meta.handoff.url` is the link and `meta.handoff.ref` goes to `wait_for_sign_in`; on `done` the SAME script is resent.\n• `error`: there is no result and `error` says why. A fact a failed lookup did not verify cannot come from memory.\n\n`bowmark.files.save` keeps a day-to-day baseline (30 days by default). Schedules, exit IP, secrets, `warnings` and billed fallbacks: `get_library({ query: \"run guide\" })`.",
+      "description": "**Executes the task on live websites** and returns the result. It takes a script written after `get_library` shows what exists: `run({ script })`. HTTP: POST `https://api.bowmark.ai/v1/run`.\n\nTHE SCRIPT is a plain async JavaScript body, not a wrapping function. `bowmark` is a global: `await bowmark.<capability>.<fn>(...)`, or one site via `await bowmark.providers.<provider>.<fn>(...)`. `return` sends back the result and `log(...)` reports progress. Built-ins plus `URL`/`URLSearchParams` exist; `fetch`, `import`, `setTimeout` and a filesystem are absent, and `bowmark` is the only I/O.\n\nTIMING. A call takes 30-55 seconds and a client times out around 55 seconds. Calls inside one script run together under `Promise.allSettled` (a dropped leg still returns `partial`); calls in sequence or in a `for` loop run past that budget. A result over ~25,000 chars comes back as a file link.\n\n`status` is one of `ok` | `error` | `partial` | `needs_user` | `running`:\n• `running`: the run is still in progress on Bowmark's servers.\n• `partial`: `result` is real but narrower than asked, and `incomplete` names what did not answer. `incomplete.failures[].fixable: true` marks a wrong argument that a corrected script fixes.\n• `needs_user`: a site needs the user signed in. `meta.handoff.url` is the sign-in link and `meta.handoff.ref` identifies the pending sign-in for `wait_for_sign_in`; the same script then runs to completion.\n• `error`: there is no result and `error` says why. A fact a failed lookup did not verify cannot come from memory.\n\n`bowmark.files.save` keeps a day-to-day baseline (30 days by default). The full reference (schedules, exit IP, `warnings`, billed fallbacks) is the answer to `get_library({ query: \"run guide\" })`.",
       "execution": {
         "taskSupport": "forbidden"
       },
@@ -388,7 +388,7 @@
         ]
       },
       "annotations": {
-        "destructiveHint": false,
+        "destructiveHint": true,
         "idempotentHint": true,
         "openWorldHint": false,
         "readOnlyHint": false,
@@ -445,7 +445,7 @@
         ]
       },
       "annotations": {
-        "destructiveHint": false,
+        "destructiveHint": true,
         "idempotentHint": false,
         "openWorldHint": false,
         "readOnlyHint": false,
@@ -606,7 +606,7 @@
         ]
       },
       "annotations": {
-        "destructiveHint": false,
+        "destructiveHint": true,
         "idempotentHint": false,
         "openWorldHint": false,
         "readOnlyHint": false,
@@ -684,7 +684,7 @@
         ]
       },
       "annotations": {
-        "destructiveHint": false,
+        "destructiveHint": true,
         "idempotentHint": false,
         "openWorldHint": false,
         "readOnlyHint": false,
@@ -740,7 +740,7 @@
         ]
       },
       "annotations": {
-        "destructiveHint": false,
+        "destructiveHint": true,
         "idempotentHint": true,
         "openWorldHint": false,
         "readOnlyHint": false,
@@ -784,7 +784,7 @@
         ]
       },
       "annotations": {
-        "destructiveHint": false,
+        "destructiveHint": true,
         "idempotentHint": false,
         "openWorldHint": false,
         "readOnlyHint": false,
@@ -973,7 +973,7 @@
         ]
       },
       "annotations": {
-        "destructiveHint": false,
+        "destructiveHint": true,
         "idempotentHint": true,
         "openWorldHint": false,
         "readOnlyHint": false,
@@ -1212,7 +1212,7 @@
         ]
       },
       "annotations": {
-        "destructiveHint": false,
+        "destructiveHint": true,
         "idempotentHint": false,
         "openWorldHint": false,
         "readOnlyHint": false,
@@ -1307,7 +1307,7 @@
         "readOnlyHint": true,
         "title": "Wait for the user to finish signing in"
       },
-      "description": "Waits until the user finishes a sign-in link, and answers the moment they are done. Takes `ref`: `meta.handoff.ref` from a paused run, or `ref` from `add_connection`.\n\nIt holds for up to `waitMs` (default 45000, at most 50000). The link itself is shown to the user in the reply, so they can open it while this waits.\n\nReturns `state`:\n• `done`: every site on the link is signed in. The paused script succeeds when sent again, and an `add_connection` login is ready to use.\n• `pending`: not yet; `remaining` names the sites still missing. The same `ref` can be waited on again while the link is live (`expiresAt`, 15 minutes); a person often takes a few minutes.\n• `cancelled`: the user pressed Cancel.\n• `expired`: the link ran out first. The same script paused again returns a fresh link.\n• `unknown`: no link with that ref on this account. A ref starting `site:` cannot be watched.",
+      "description": "Waits until the user finishes a sign-in link, and answers the moment they are done. Takes `ref`: `meta.handoff.ref` from a paused run, or `ref` from `add_connection`.\n\nIt holds for up to `waitMs` (default 45000, at most 50000).\n\nReturns `state`:\n• `done`: every site on the link is signed in. The paused script succeeds when sent again, and an `add_connection` login is ready to use.\n• `pending`: not yet; `remaining` names the sites still missing. The same `ref` can be waited on again while the link is live (`expiresAt`, 15 minutes); a person often takes a few minutes.\n• `cancelled`: the user pressed Cancel.\n• `expired`: the link ran out first. The same script paused again returns a fresh link.\n• `unknown`: no link with that ref on this account. A ref starting `site:` cannot be watched.",
       "execution": {
         "taskSupport": "forbidden"
       },

@@ -6,8 +6,8 @@ Observed by the [MCP Drift Observatory](../../README.md). We record what this se
 
 | Endpoint | Tools | Hash | Declared since |
 |---|---|---|---|
-| `https://1alexander.ai/watchfire/api/mcp` | 57 | [`11b44056b710`](40420f710163e847f061.json) | 2026-12-12 |
-| `https://1alexander.ai/ai-visibility-tracker/api/mcp` | 57 | [`11b44056b710`](493ec4556eb754bc2406.json) | 2026-12-12 |
+| `https://1alexander.ai/watchfire/api/mcp` | 57 | [`11b44056b710`](40420f710163e847f061.json) | 2026-12-14 |
+| `https://1alexander.ai/ai-visibility-tracker/api/mcp` | 57 | [`11b44056b710`](493ec4556eb754bc2406.json) | 2026-12-14 |
 
 ## Tools at `https://1alexander.ai/watchfire/api/mcp`
 
@@ -131,6 +131,8 @@ Observed by the [MCP Drift Observatory](../../README.md). We record what this se
 
 ## Changes
 
+- 2026-12-14: [instructions changed](../../deltas/2026-12-14/40420f710163e847f061.json): `server instructions changed`
+- 2026-12-14: [instructions changed](../../deltas/2026-12-14/493ec4556eb754bc2406.json): `server instructions changed`
 - 2026-12-12: [description changed, schema changed](../../deltas/2026-12-12/40420f710163e847f061.json): `36 field(s) changed; signals: imperative_language_introduced` **(notable)**
 - 2026-12-12: [description changed, schema changed](../../deltas/2026-12-12/493ec4556eb754bc2406.json): `36 field(s) changed; signals: imperative_language_introduced` **(notable)**
 - 2026-12-09: [schema changed](../../deltas/2026-12-09/493ec4556eb754bc2406.json): `4 field(s) changed`

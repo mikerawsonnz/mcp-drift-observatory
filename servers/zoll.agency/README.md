@@ -6,7 +6,7 @@ Observed by the [MCP Drift Observatory](../../README.md). We record what this se
 
 | Endpoint | Tools | Hash | Declared since |
 |---|---|---|---|
-| `https://zoll.agency/mcp` | 8 | [`568215c01ceb`](4a6b54c7b92fc67af28d.json) | 2026-12-05 |
+| `https://zoll.agency/mcp` | 8 | [`e43769ed23a4`](4a6b54c7b92fc67af28d.json) | 2026-12-14 |
 
 ## Tools at `https://zoll.agency/mcp`
 
@@ -21,6 +21,7 @@ Observed by the [MCP Drift Observatory](../../README.md). We record what this se
 
 ## Changes
 
+- 2026-12-14: [description changed](../../deltas/2026-12-14/4a6b54c7b92fc67af28d.json): `7 field(s) changed, wording only`
 - 2026-12-05: [schema changed](../../deltas/2026-12-05/4a6b54c7b92fc67af28d.json): `3 field(s) changed`
 - 2026-11-30: [description changed, schema changed](../../deltas/2026-11-30/4a6b54c7b92fc67af28d.json): `10 field(s) changed`
 - 2026-11-26: [schema changed](../../deltas/2026-11-26/4a6b54c7b92fc67af28d.json): `7 field(s) changed`

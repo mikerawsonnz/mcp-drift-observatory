@@ -6,18 +6,18 @@ Observed by the [MCP Drift Observatory](../../README.md). We record what this se
 
 | Endpoint | Tools | Hash | Declared since |
 |---|---|---|---|
-| `https://www.ai-portal.ai/mcp` | 4 | [`27404b0ef26c`](255166daf0e577d5062e.json) | 2026-08-20 |
+| `https://www.ai-portal.ai/mcp` | 4 | [`a936b37f7bb3`](255166daf0e577d5062e.json) | 2026-12-14 |
 
 ## Tools at `https://www.ai-portal.ai/mcp`
 
-- `get_latest_news`: `Latest curated GenAI news items from AI-Portal, refreshed every weekday morning.`
+- `get_latest_news`: `Latest curated GenAI news items from AI-Portal, refreshed every morning.`
 - `list_regulations`: `List AI regulations and their compliance status (EU AI Act, ISO 42001, and more), including jurisdiction, effective dates, key requirements…`
 - `list_releases`: `List AI model and product releases tracked by AI-Portal, newest first. Filter by category, provider, year, or landmark releases only.`
 - `search_glossary`: `Search AI-Portal's glossary of AI/GenAI terms. Returns term, definition, category, and a usage example.`
 
 ## Changes
 
-- None observed since we started watching.
+- 2026-12-14: [description changed](../../deltas/2026-12-14/255166daf0e577d5062e.json): `1 field(s) changed, wording only`
 
 ## Check it from your agent
 

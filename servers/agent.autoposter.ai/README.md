@@ -6,7 +6,7 @@ Observed by the [MCP Drift Observatory](../../README.md). We record what this se
 
 | Endpoint | Tools | Hash | Declared since |
 |---|---|---|---|
-| `https://agent.autoposter.ai/mcp` | 16 | [`e965c778b540`](b4c1ac88f1fe4ef8d46e.json) | 2026-12-13 |
+| `https://agent.autoposter.ai/mcp` | 16 | [`5035fa2a47c5`](b4c1ac88f1fe4ef8d46e.json) | 2026-12-14 |
 
 ## Tools at `https://agent.autoposter.ai/mcp`
 
@@ -29,6 +29,7 @@ Observed by the [MCP Drift Observatory](../../README.md). We record what this se
 
 ## Changes
 
+- 2026-12-14: [description changed](../../deltas/2026-12-14/b4c1ac88f1fe4ef8d46e.json): `1 field(s) changed, wording only`
 - 2026-12-13: [description changed, schema changed](../../deltas/2026-12-13/b4c1ac88f1fe4ef8d46e.json): `15 field(s) changed`
 - 2026-12-08: [schema changed](../../deltas/2026-12-08/b4c1ac88f1fe4ef8d46e.json): `21 field(s) changed`
 - 2026-11-13: [annotation changed, description changed](../../deltas/2026-11-13/b4c1ac88f1fe4ef8d46e.json): `2 field(s) changed`

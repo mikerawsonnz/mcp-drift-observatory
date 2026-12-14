@@ -6,7 +6,7 @@ Observed by the [MCP Drift Observatory](../../README.md). We record what this se
 
 | Endpoint | Tools | Hash | Declared since |
 |---|---|---|---|
-| `https://botpatch.ai/mcp` | 4 | [`950d32dfcb32`](09cd485f6eb7f704557f.json) | 2026-12-13 |
+| `https://botpatch.ai/mcp` | 4 | [`0c654ba89497`](09cd485f6eb7f704557f.json) | 2026-12-14 |
 
 ## Tools at `https://botpatch.ai/mcp`
 
@@ -17,6 +17,7 @@ Observed by the [MCP Drift Observatory](../../README.md). We record what this se
 
 ## Changes
 
+- 2026-12-14: [description changed, instructions changed, schema changed](../../deltas/2026-12-14/09cd485f6eb7f704557f.json): `server instructions changed; 8 field(s) changed`
 - 2026-12-13: [annotation changed, count changed, description changed, instructions changed, schema changed, tool added](../../deltas/2026-12-13/09cd485f6eb7f704557f.json): `1 tool(s) added; server instructions changed; 20 field(s) changed; signals: file_path_introduced`
 - 2026-12-12: [count changed, description changed, schema changed, tool removed](../../deltas/2026-12-12/09cd485f6eb7f704557f.json): `6 tool(s) removed; 17 field(s) changed; signals: length_more_than_doubled`
 - 2026-12-11: [description changed, instructions changed, schema changed, tool added, tool removed](../../deltas/2026-12-11/09cd485f6eb7f704557f.json): `1 tool(s) added; 1 tool(s) removed; server instructions changed; 13 field(s) changed; signals: length_more_than_doubled`

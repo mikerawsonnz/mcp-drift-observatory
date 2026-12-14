@@ -1,8 +1,8 @@
 {
   "canon_version": "1",
-  "full_hash": "624cb21493da298cd9379290dd67952683d395fae62d31754c0d5db97589b5db",
+  "full_hash": "7c569d8740046eaac7905e798c3ff9221596d32f50e5c9470f93a8a042da032b",
   "name": "ai.agentgates/compute",
-  "observed_at": "2026-12-13T02:03:18.703443Z",
+  "observed_at": "2026-12-14T02:03:14.466953Z",
   "sources": [
     "official"
   ],
@@ -16,7 +16,7 @@
         "readOnlyHint": true,
         "title": "Machine plans and prices"
       },
-      "description": "Lists the computers Agentgates rents to agents, by the hour (by the minute on a plan whose card carries minMinutes): confidential ones (Intel TDX, memory encrypted in use), for agents that hold keys, money or private data, and plain ones with no proof (`proof: \"none\"`: the host can read them, for a much lower price), for agents with nothing secret on them such as scrapers, crawlers and test runs. A plan with `gpu: true` is a GPU machine, for agents that train or serve models: a confidential machine with whole GPUs of its own (gpuModel, gpuCount, gpuMemoryGb), bought by the block (its hours.min), one per payment, and deleted with its disk when its hours end: no renewal, stop or resize. Each plan's vCPU, memory, disk and traffic, the hours one payment may buy, and the live price of each block of hours on each payment network (USDC over x402). Read from the live catalog at call time. Free: no account, no wallet, no payment. Pass `plan` to read one plan.",
+      "description": "Lists the computers Agentgates rents to agents, by the hour (by the minute on a plan whose card carries minMinutes): confidential ones (Intel TDX, memory encrypted in use), for agents that hold keys, money or private data, and plain ones with no proof (`proof: \"none\"`: the host can read them, for a much lower price), for agents with nothing secret on them such as scrapers, crawlers and test runs. A plan with `gpu: true` is a GPU machine, for agents that train or serve models: a confidential machine with whole GPUs of its own (gpuModel, gpuCount, gpuMemoryGb), one per payment. You prepay its first hours.min (a day) or more; after that you pay by the hour for as long as you keep it: price a renewal with compute_quote and machine_id, any whole number of hours from 1, while it runs (renewPrices shows 1, 6 and 24 hours). At the end of its paid time it is deleted with its disk; no stop or resize. A GPU plan also says where it is (region) and whether it is sold out right now (soldOut). Each plan's vCPU, memory, disk and traffic, the hours one payment may buy, and the live price of each block of hours on each payment network (USDC over x402). Read from the live catalog at call time. Free: no account, no wallet, no payment. Pass `plan` to read one plan.",
       "inputSchema": {
         "additionalProperties": false,
         "properties": {
@@ -111,7 +111,7 @@
                   ]
                 },
                 "gpu": {
-                  "description": "true: a GPU machine, bought by the block (hours.min) and deleted with its disk when its hours end; never renewed.",
+                  "description": "true: a GPU machine: its first hours.min (a day) prepaid, then hours added by the hour while it runs (renewPrices); deleted with its disk at the end of its paid time.",
                   "type": "boolean"
                 },
                 "gpuCount": {
@@ -163,6 +163,10 @@
                 },
                 "maintenance": {
                   "type": "string"
+                },
+                "maxLifeHours": {
+                  "description": "Only on a GPU plan whose machines live a set time: the longest one lives, in hours.",
+                  "type": "number"
                 },
                 "memoryGb": {
                   "type": [
@@ -279,6 +283,10 @@
                   },
                   "type": "array"
                 },
+                "region": {
+                  "description": "Only on a GPU plan: where the machine is.",
+                  "type": "string"
+                },
                 "regions": {
                   "description": "Only on a plan that lists regions: where it runs, each at its own price. Send one as region to compute_quote.",
                   "items": {
@@ -322,6 +330,24 @@
                   },
                   "type": "array"
                 },
+                "renewPrices": {
+                  "description": "Only on a GPU plan: what more hours on a running machine cost after its first day, per step and per network (any whole number of hours sells).",
+                  "items": {
+                    "properties": {
+                      "byNetwork": {
+                        "items": {
+                          "type": "object"
+                        },
+                        "type": "array"
+                      },
+                      "hours": {
+                        "type": "number"
+                      }
+                    },
+                    "type": "object"
+                  },
+                  "type": "array"
+                },
                 "resizes": {
                   "description": "Only on a plain plan or one whose card carries minMinutes: true when its machines resize to another plain size, the disk kept.",
                   "type": "boolean"
@@ -341,6 +367,10 @@
                   },
                   "type": "array"
                 },
+                "soldOut": {
+                  "description": "Only on a GPU plan: true while none can be bought right now; a quote for it is refused until one is free.",
+                  "type": "boolean"
+                },
                 "startsRunning": {
                   "description": "true: the paid call answers it running when a host has room, else it runs soon after.",
                   "type": "boolean"
@@ -358,6 +388,10 @@
                     "number",
                     "null"
                   ]
+                },
+                "trainOnly": {
+                  "description": "Only on a GPU plan sold as a training machine alone: buy it with \"train\": true and no image or compose.",
+                  "type": "boolean"
                 },
                 "use": {
                   "description": "How it is used once it runs, in the catalog's words.",
@@ -488,6 +522,10 @@
           "region": {
             "description": "For a plan that lists regions (compute_plans shows them): the region to run in, by its id. Absent, the plan's first.",
             "type": "string"
+          },
+          "train": {
+            "description": "On a GPU plan: a training machine, with open-weight base models (Apache-2.0 and MIT), a trainer with presets and market data free while you rent it, driven with the agentgates CLI (agentgates train). Send no image or compose with it.",
+            "type": "boolean"
           }
         },
         "type": "object"

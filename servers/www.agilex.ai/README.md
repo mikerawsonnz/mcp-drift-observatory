@@ -6,7 +6,7 @@ Observed by the [MCP Drift Observatory](../../README.md). We record what this se
 
 | Endpoint | Tools | Hash | Declared since |
 |---|---|---|---|
-| `https://www.agilex.ai/docs/mcp` | 5 | [`a9d700ed89e1`](39b37fc7aa8e1c93d86f.json) | 2026-12-12 |
+| `https://www.agilex.ai/docs/mcp` | 5 | [`a9d700ed89e1`](39b37fc7aa8e1c93d86f.json) | 2026-12-14 |
 
 ## Tools at `https://www.agilex.ai/docs/mcp`
 
@@ -18,7 +18,7 @@ Observed by the [MCP Drift Observatory](../../README.md). We record what this se
 
 ## Changes
 
-- None observed since we started watching.
+- 2026-12-14: [instructions changed](../../deltas/2026-12-14/39b37fc7aa8e1c93d86f.json): `server instructions changed; signals: url_introduced`
 
 ## Check it from your agent
 

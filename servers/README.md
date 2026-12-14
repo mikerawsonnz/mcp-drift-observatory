@@ -1,6 +1,6 @@
 # Observed MCP servers
 
-517 hosts whose MCP tool declarations we have observed. Each page lists the declared tools, every observed change, and an Atom feed of changes to that server.
+518 hosts whose MCP tool declarations we have observed. Each page lists the declared tools, every observed change, and an Atom feed of changes to that server.
 
 Every crawl's changes across all servers, on Telegram: https://t.me/mcp_drift_alerts
 
@@ -505,6 +505,7 @@ Every crawl's changes across all servers, on Telegram: https://t.me/mcp_drift_al
 - [www.aim-shield.ai](www.aim-shield.ai/) (11 tools)
 - [www.almostimpossible.agency](www.almostimpossible.agency/) (6 tools)
 - [www.arcreport.ai](www.arcreport.ai/) (35 tools)
+- [www.article11.ai](www.article11.ai/) (7 tools)
 - [www.avalonx.ai](www.avalonx.ai/) (5 tools)
 - [www.beachclubs.ae](www.beachclubs.ae/) (4 tools)
 - [www.bordet.ai](www.bordet.ai/) (11 tools)

@@ -1,8 +1,8 @@
 {
   "canon_version": "1",
-  "full_hash": "298b4bb3578bad35e4d055d115e5eb8630ef7fba8da14b3b9cc698b23ba701ea",
+  "full_hash": "0def943830e20a0ceba23fbd5baf20f3dc5efe7321acea0db3e55b253760129a",
   "name": "ai.achiral/mcp",
-  "observed_at": "2026-12-11T02:04:24.041305Z",
+  "observed_at": "2026-12-14T02:03:11.970908Z",
   "sources": [
     "official"
   ],
@@ -239,7 +239,7 @@
         "readOnlyHint": true,
         "title": "Retrieve History"
       },
-      "description": "Find the passages in this environment's history that best match a cue. Through MCP that means the events your applications and connected tools sent; the team's conversations and action records are never returned. Returns { matches }, at most three, best first, with no next page: to see other matches, change the cue or pass the refs you already have in exclude. Each match has ref, source, role, by, occurredAt, revisionStatus and snippet. Each ref can be read in full, with what came just before and after it, by the history window tool. It only reads: no memory changes. Returns an error when history is not turned on for the environment.",
+      "description": "Find the passages in this environment's history that best match a cue. Through MCP that means the events your applications and connected tools sent; the team's conversations and action records are never returned. Returns { matches }, at most three, best first, with no next page: to see other matches, change the cue or pass the refs you already have in exclude. Each match has ref, source, role, by, occurredAt, revisionStatus and snippet. Search covers the full approved text. For long entries, keep the match offset with its ref to read the surrounding passage. A truncated flag marks an incomplete older revision. The audit log includes the cue text. Keep secrets out of cues. Retrieval is read-only and starts enabled. An owner can disable it for this environment.",
       "inputSchema": {
         "properties": {
           "after": {
@@ -296,7 +296,7 @@
         "readOnlyHint": true,
         "title": "Read History Window"
       },
-      "description": "Read the passage a history ref names, with the events just before and after it from the same source, in order. Returns { status: \"available\", passage, before, after, complete }, where complete is false when the passage was cut to the history length limit, or { status: \"unavailable\" } when the passage cannot be read now, for whatever reason. It only reads: no memory changes.",
+      "description": "Read the passage a history ref names, with the events just before and after it from the same source, in order. Returns { status: \"available\", passage, before, after, complete }, where complete is false if the response omits any of the center revision. Continue with the same ref and passage.nextOffset as offset when present. A truncated flag marks an incomplete older revision. Otherwise returns { status: \"unavailable\" } when the passage cannot be read now, for whatever reason. It only reads: no memory changes.",
       "inputSchema": {
         "properties": {
           "after": {
@@ -310,6 +310,12 @@
             "default": 2,
             "description": "How many entries before the passage to include, 0 to 5. Defaults to 2.",
             "maximum": 5,
+            "minimum": 0,
+            "type": "integer"
+          },
+          "offset": {
+            "description": "Start within this revision at the match offset or a prior nextOffset (UTF-16 code units). Defaults to zero.",
+            "maximum": 9007199254740991,
             "minimum": 0,
             "type": "integer"
           },
