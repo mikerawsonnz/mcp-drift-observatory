@@ -6,8 +6,8 @@ Observed by the [MCP Drift Observatory](../../README.md). We record what this se
 
 | Endpoint | Tools | Hash | Declared since |
 |---|---|---|---|
-| `https://api.bowmark.ai/mcp` | 18 | [`cf8a094e06eb`](5f2d24be930573ed8878.json) | 2026-12-14 |
-| `https://api.bowmark.ai/mcp/registry` | 18 | [`cf8a094e06eb`](e742a173e323c903336e.json) | 2026-12-14 |
+| `https://api.bowmark.ai/mcp` | 18 | [`559d2e8156ce`](5f2d24be930573ed8878.json) | 2026-12-15 |
+| `https://api.bowmark.ai/mcp/registry` | 18 | [`559d2e8156ce`](e742a173e323c903336e.json) | 2026-12-15 |
 
 ## Tools at `https://api.bowmark.ai/mcp`
 
@@ -53,6 +53,8 @@ Observed by the [MCP Drift Observatory](../../README.md). We record what this se
 
 ## Changes
 
+- 2026-12-15: [description changed, schema changed](../../deltas/2026-12-15/e742a173e323c903336e.json): `4 field(s) changed, wording only`
+- 2026-12-15: [description changed, schema changed](../../deltas/2026-12-15/5f2d24be930573ed8878.json): `4 field(s) changed, wording only`
 - 2026-12-14: [annotation changed, description changed](../../deltas/2026-12-14/e742a173e323c903336e.json): `10 field(s) changed`
 - 2026-12-14: [annotation changed, description changed](../../deltas/2026-12-14/5f2d24be930573ed8878.json): `10 field(s) changed`
 - 2026-12-13: [count changed, description changed, schema changed, tool removed](../../deltas/2026-12-13/e742a173e323c903336e.json): `10 tool(s) removed; 18 field(s) changed; signals: url_introduced`
@@ -71,8 +73,6 @@ Observed by the [MCP Drift Observatory](../../README.md). We record what this se
 - 2026-11-29: [description changed](../../deltas/2026-11-29/5f2d24be930573ed8878.json): `1 field(s) changed`
 - 2026-11-25: [description changed, schema changed](../../deltas/2026-11-25/5f2d24be930573ed8878.json): `3 field(s) changed`
 - 2026-11-25: [description changed, schema changed](../../deltas/2026-11-25/e742a173e323c903336e.json): `3 field(s) changed`
-- 2026-11-23: [schema changed](../../deltas/2026-11-23/e742a173e323c903336e.json): `2 field(s) changed; signals: imperative_language_introduced` **(notable)**
-- 2026-11-23: [schema changed](../../deltas/2026-11-23/5f2d24be930573ed8878.json): `2 field(s) changed; signals: imperative_language_introduced` **(notable)**
 
 ## Check it from your agent
 

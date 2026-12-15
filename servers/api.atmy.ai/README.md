@@ -6,13 +6,13 @@ Observed by the [MCP Drift Observatory](../../README.md). We record what this se
 
 | Endpoint | Tools | Hash | Declared since |
 |---|---|---|---|
-| `https://api.atmy.ai/mcp` | 12 | [`c0435d4d4492`](5f23f4a4f55342a166a0.json) | 2026-11-23 |
+| `https://api.atmy.ai/mcp` | 12 | [`21b785622c60`](5f23f4a4f55342a166a0.json) | 2026-12-15 |
 
 ## Tools at `https://api.atmy.ai/mcp`
 
 - `find_sensors`: `Single sensors with their latest reading (PM1, PM2.5, PM10, temperature, humidity, pressure), network and quality check: status, rating 0–1…`
 - `get_air_quality`: `PM2.5 now in a city (mean of the latest reading of each eligible sensor, at most 60 minutes old; a government station hour up to 3 hours ol…`
-- `get_air_quality_history`: `Daily PM2.5 of a city from the Atmy Data Hub (UTC days, sensors after the quality check) with the day's weather from 2026-01-19 (mean, lowe…`
+- `get_air_quality_history`: `Daily PM2.5 of a city from the Atmy Data Hub (UTC days, sensors after the quality check) with the day's weather from 2026-01-19, Krasnoyars…`
 - `get_air_quality_monthly`: `The whole measurement history of a city from the Atmy Data Hub: PM2.5 per month with the month's weather from 2026-01, yearly means (comple…`
 - `get_city_forecast`: `The next hours of a city: temperature, wind, humidity, precipitation and the pollution accumulation index 0–100 (how strongly the weather k…`
 - `get_country_ranking`: `Cities of a country ranked by daily PM2.5 for the last completed day (Atmy Data Hub), most polluted or cleanest first.`
@@ -25,6 +25,7 @@ Observed by the [MCP Drift Observatory](../../README.md). We record what this se
 
 ## Changes
 
+- 2026-12-15: [description changed, instructions changed](../../deltas/2026-12-15/5f23f4a4f55342a166a0.json): `server instructions changed; 1 field(s) changed`
 - 2026-11-23: [description changed](../../deltas/2026-11-23/5f23f4a4f55342a166a0.json): `1 field(s) changed`
 - 2026-11-15: [description changed](../../deltas/2026-11-15/5f23f4a4f55342a166a0.json): `1 field(s) changed`
 - 2026-11-14: [count changed, tool added](../../deltas/2026-11-14/5f23f4a4f55342a166a0.json): `1 tool(s) added`

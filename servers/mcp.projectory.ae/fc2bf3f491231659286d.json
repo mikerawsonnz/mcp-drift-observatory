@@ -1,12 +1,12 @@
 {
   "canon_version": "1",
-  "full_hash": "9396c3af55d5940fd989a505abb5986497e69014271f1eb40391ed899589cfd9",
+  "full_hash": "cfe77a577f865b33a72647a1b010acb3022b9a48218423a06296711ffc491a6e",
   "name": "ae.projectory/mcp",
-  "observed_at": "2026-11-15T02:02:27.306866Z",
+  "observed_at": "2026-12-15T02:02:58.900726Z",
   "sources": [
     "official"
   ],
-  "tool_count": 6,
+  "tool_count": 4,
   "tools": [
     {
       "annotations": {
@@ -15,19 +15,19 @@
         "openWorldHint": true,
         "readOnlyHint": true
       },
-      "description": "Find published off-plan UAE developments by project name or slug text, combined with exact structured filters. Returns shortlist facts and a pagination cursor. Follow more pages only when the user's task needs them; a page's result count is not a total.\n\nUse `suggest_project_terms` for a partial facet name, `list_project_facets` to explore all filter choices, and `fetch` for selected project detail. A known project URL or slug can go straight to `fetch`.\n\nPrices and price filters apply to the whole development. They do not establish that a particular bedroom count, property type, or unit is available at that price.",
+      "description": "Provide a project name or at least one filter to shortlist up to 10 published UAE developments. Refine the filters for a narrower selection. Use suggest_project_terms for unfamiliar filter names and fetch for a known project. Prices and price filters apply to the development-wide advertised range. They do not confirm the price or availability of a specific bedroom count, property type, or unit.",
       "inputSchema": {
         "$schema": "https://json-schema.org/draft/2020-12/schema",
         "additionalProperties": false,
         "properties": {
           "area": {
-            "description": "Exact public API area slug from list_project_facets, for example dubai-marina.",
+            "description": "Exact area slug from suggest_project_terms, for example dubai-marina.",
             "maxLength": 160,
             "pattern": "^[a-z0-9]+(?:-[a-z0-9]+)*$",
             "type": "string"
           },
           "availability": {
-            "description": "Availability filter from list_project_facets.",
+            "description": "Advertised project availability.",
             "enum": [
               "available",
               "limited",
@@ -45,19 +45,14 @@
             "description": "Filter for projects marked as coming soon.",
             "type": "boolean"
           },
-          "cursor": {
-            "description": "Pagination cursor returned by a previous search call.",
-            "maxLength": 2048,
-            "type": "string"
-          },
           "developer": {
-            "description": "Exact public API developer slug from list_project_facets, for example sobha-realty.",
+            "description": "Exact developer slug from suggest_project_terms, for example sobha-realty.",
             "maxLength": 160,
             "pattern": "^[a-z0-9]+(?:-[a-z0-9]+)*$",
             "type": "string"
           },
           "emirate": {
-            "description": "Exact public API emirate slug from list_project_facets, for example dubai.",
+            "description": "Exact emirate slug from suggest_project_terms, for example dubai.",
             "maxLength": 160,
             "pattern": "^[a-z0-9]+(?:-[a-z0-9]+)*$",
             "type": "string"
@@ -70,7 +65,7 @@
           },
           "limit": {
             "description": "Maximum results to return. Defaults to 10.",
-            "maximum": 25,
+            "maximum": 10,
             "minimum": 1,
             "type": "integer"
           },
@@ -91,20 +86,20 @@
             "type": "integer"
           },
           "propertyType": {
-            "description": "Exact public API property type slug from list_project_facets, for example apartment.",
+            "description": "Exact property type slug from suggest_project_terms, for example apartment.",
             "maxLength": 160,
             "pattern": "^[a-z0-9]+(?:-[a-z0-9]+)*$",
             "type": "string"
           },
           "query": {
-            "description": "Literal text within a project name or slug; ASCII letter case is ignored. Use structured filters for location, budget and other criteria; this does not interpret natural-language requests.",
+            "description": "Literal text within a project name or slug with at least two letters or digits. ASCII letter case is ignored.",
             "maxLength": 160,
             "minLength": 2,
             "pattern": "^[^\\u0000-\\u001f\\u007f]+$",
             "type": "string"
           },
           "sort": {
-            "description": "Sort value from list_project_facets.",
+            "description": "Recommended order puts exact names and slugs first, then the most recently published projects.",
             "enum": [
               "recommended",
               "price-asc",
@@ -126,12 +121,6 @@
             "maximum": 9007199254740991,
             "minimum": -9007199254740991,
             "type": "integer"
-          },
-          "nextCursor": {
-            "type": [
-              "string",
-              "null"
-            ]
           },
           "pricingNote": {
             "type": "string"
@@ -170,33 +159,26 @@
                   ]
                 },
                 "bedrooms": {
-                  "anyOf": [
-                    {
-                      "additionalProperties": false,
-                      "properties": {
-                        "max": {
-                          "type": [
-                            "number",
-                            "null"
-                          ]
-                        },
-                        "min": {
-                          "type": [
-                            "number",
-                            "null"
-                          ]
-                        }
-                      },
-                      "required": [
-                        "min",
-                        "max"
-                      ],
-                      "type": "object"
+                  "additionalProperties": false,
+                  "properties": {
+                    "max": {
+                      "type": [
+                        "number",
+                        "null"
+                      ]
                     },
-                    {
-                      "type": "null"
+                    "min": {
+                      "type": [
+                        "number",
+                        "null"
+                      ]
                     }
-                  ]
+                  },
+                  "required": [
+                    "min",
+                    "max"
+                  ],
+                  "type": "object"
                 },
                 "coordinates": {
                   "additionalProperties": false,
@@ -372,12 +354,12 @@
               ],
               "type": "object"
             },
+            "maxItems": 10,
             "type": "array"
           }
         },
         "required": [
           "limit",
-          "nextCursor",
           "pricingNote",
           "projects"
         ],
@@ -392,256 +374,7 @@
         "openWorldHint": true,
         "readOnlyHint": true
       },
-      "description": "Search canonical residential sale registrations in one required market: Dubai or Abu Dhabi. Whole area, project and building names ignore ASCII letter case; provider IDs match exactly. Filters combine with AND; date bounds are inclusive. Returns newest-first pages of 25 rows by default, at most 100. Follow `nextCursor` with the same filters only when more rows are needed for the user's task. A page's row count is not the total number of matching sales.\n\nA bedroom count matches the canonical range; 0 means studio. `sourceProjectId` is a provider identifier, not a Projectory development ID. Partial-name discovery, totals and statistics are not provided. Results do not guarantee real-time freshness.",
-      "inputSchema": {
-        "$schema": "https://json-schema.org/draft/2020-12/schema",
-        "additionalProperties": false,
-        "properties": {
-          "areaName": {
-            "description": "Whole canonical area name; ASCII letter case is ignored.",
-            "maxLength": 160,
-            "minLength": 1,
-            "type": "string"
-          },
-          "bedrooms": {
-            "description": "Bedroom count to match against each transaction's canonical bedroom range. Use 0 for a studio.",
-            "maximum": 20,
-            "minimum": 0,
-            "type": "integer"
-          },
-          "buildingName": {
-            "description": "Whole canonical building name; ASCII letter case is ignored.",
-            "maxLength": 160,
-            "minLength": 1,
-            "type": "string"
-          },
-          "cursor": {
-            "description": "Opaque pagination cursor returned by the previous transaction search page. Reuse the same filters when continuing.",
-            "maxLength": 2048,
-            "minLength": 1,
-            "type": "string"
-          },
-          "from": {
-            "description": "Inclusive sale-registration date lower bound in YYYY-MM-DD format; year 1900 to 2200.",
-            "format": "date",
-            "pattern": "^(?:(?:\\d\\d[2468][048]|\\d\\d[13579][26]|\\d\\d0[48]|[02468][048]00|[13579][26]00)-02-29|\\d{4}-(?:(?:0[13578]|1[02])-(?:0[1-9]|[12]\\d|3[01])|(?:0[469]|11)-(?:0[1-9]|[12]\\d|30)|(?:02)-(?:0[1-9]|1\\d|2[0-8])))$",
-            "type": "string"
-          },
-          "limit": {
-            "description": "Maximum rows to return. Defaults to 25.",
-            "maximum": 100,
-            "minimum": 1,
-            "type": "integer"
-          },
-          "market": {
-            "description": "Required transaction market.",
-            "enum": [
-              "dubai",
-              "abu-dhabi"
-            ],
-            "type": "string"
-          },
-          "projectName": {
-            "description": "Whole canonical project name; ASCII letter case is ignored.",
-            "maxLength": 160,
-            "minLength": 1,
-            "type": "string"
-          },
-          "sourceProjectId": {
-            "description": "Exact provider project identifier. This is not a Projectory development ID.",
-            "maxLength": 160,
-            "minLength": 1,
-            "type": "string"
-          },
-          "to": {
-            "description": "Inclusive sale-registration date upper bound in YYYY-MM-DD format; year 1900 to 2200.",
-            "format": "date",
-            "pattern": "^(?:(?:\\d\\d[2468][048]|\\d\\d[13579][26]|\\d\\d0[48]|[02468][048]00|[13579][26]00)-02-29|\\d{4}-(?:(?:0[13578]|1[02])-(?:0[1-9]|[12]\\d|3[01])|(?:0[469]|11)-(?:0[1-9]|[12]\\d|30)|(?:02)-(?:0[1-9]|1\\d|2[0-8])))$",
-            "type": "string"
-          }
-        },
-        "required": [
-          "market"
-        ],
-        "type": "object"
-      },
-      "name": "search_transactions",
-      "outputSchema": {
-        "$schema": "https://json-schema.org/draft/2020-12/schema",
-        "additionalProperties": false,
-        "properties": {
-          "nextCursor": {
-            "anyOf": [
-              {
-                "maxLength": 2048,
-                "type": "string"
-              },
-              {
-                "type": "null"
-              }
-            ]
-          },
-          "transactions": {
-            "items": {
-              "additionalProperties": false,
-              "properties": {
-                "areaName": {
-                  "type": [
-                    "string",
-                    "null"
-                  ]
-                },
-                "bedroomsMax": {
-                  "anyOf": [
-                    {
-                      "maximum": 9007199254740991,
-                      "minimum": 0,
-                      "type": "integer"
-                    },
-                    {
-                      "type": "null"
-                    }
-                  ]
-                },
-                "bedroomsMin": {
-                  "anyOf": [
-                    {
-                      "maximum": 9007199254740991,
-                      "minimum": 0,
-                      "type": "integer"
-                    },
-                    {
-                      "type": "null"
-                    }
-                  ]
-                },
-                "buildingName": {
-                  "type": [
-                    "string",
-                    "null"
-                  ]
-                },
-                "displayAreaSqft": {
-                  "type": [
-                    "number",
-                    "null"
-                  ]
-                },
-                "localityName": {
-                  "type": [
-                    "string",
-                    "null"
-                  ]
-                },
-                "market": {
-                  "enum": [
-                    "dubai",
-                    "abu-dhabi"
-                  ],
-                  "type": "string"
-                },
-                "offPlanSaleType": {
-                  "anyOf": [
-                    {
-                      "enum": [
-                        "initial",
-                        "resale"
-                      ],
-                      "type": "string"
-                    },
-                    {
-                      "type": "null"
-                    }
-                  ]
-                },
-                "plotSizeSqft": {
-                  "type": [
-                    "number",
-                    "null"
-                  ]
-                },
-                "priceAed": {
-                  "type": "number"
-                },
-                "projectName": {
-                  "type": [
-                    "string",
-                    "null"
-                  ]
-                },
-                "propertyType": {
-                  "enum": [
-                    "apartment",
-                    "duplex",
-                    "penthouse",
-                    "villa",
-                    "townhouse",
-                    "land",
-                    "residential-complex"
-                  ],
-                  "type": "string"
-                },
-                "saleDate": {
-                  "format": "date",
-                  "pattern": "^(?:(?:\\d\\d[2468][048]|\\d\\d[13579][26]|\\d\\d0[48]|[02468][048]00|[13579][26]00)-02-29|\\d{4}-(?:(?:0[13578]|1[02])-(?:0[1-9]|[12]\\d|3[01])|(?:0[469]|11)-(?:0[1-9]|[12]\\d|30)|(?:02)-(?:0[1-9]|1\\d|2[0-8])))$",
-                  "type": "string"
-                },
-                "sourceProjectId": {
-                  "type": [
-                    "string",
-                    "null"
-                  ]
-                },
-                "status": {
-                  "enum": [
-                    "off-plan",
-                    "ready"
-                  ],
-                  "type": "string"
-                },
-                "transactionId": {
-                  "type": "string"
-                }
-              },
-              "required": [
-                "transactionId",
-                "market",
-                "saleDate",
-                "sourceProjectId",
-                "areaName",
-                "localityName",
-                "projectName",
-                "buildingName",
-                "propertyType",
-                "status",
-                "offPlanSaleType",
-                "bedroomsMin",
-                "bedroomsMax",
-                "displayAreaSqft",
-                "plotSizeSqft",
-                "priceAed"
-              ],
-              "type": "object"
-            },
-            "type": "array"
-          }
-        },
-        "required": [
-          "transactions",
-          "nextCursor"
-        ],
-        "type": "object"
-      },
-      "title": "Search Projectory Transactions"
-    },
-    {
-      "annotations": {
-        "destructiveHint": false,
-        "idempotentHint": true,
-        "openWorldHint": true,
-        "readOnlyHint": true
-      },
-      "description": "List citable Projectory Research reports, newest first. Reports analyse registered residential sales from Dubai Land Department (DLD) and Abu Dhabi Real Estate Centre (ADREC) transaction records. Each report has a canonical `url` to cite and usually a downloadable `dataset` with its citation, temporal coverage and licence.\n\n`market` dubai returns DLD-based reports and abu-dhabi returns ADREC-based reports; combined reports match both. Returns 10 reports by default, at most 50; there is no pagination. Reports are informational, not financial or investment advice.",
+      "description": "List published Projectory Research on aggregate sales from Dubai Land Department (DLD) and Abu Dhabi Real Estate Centre (ADREC), newest first. Cite each report by its URL. Some reports include a downloadable aggregate dataset. Combined reports match both markets. Returns 10 reports by default and at most 50. Reports are informational, not financial or investment advice.",
       "inputSchema": {
         "$schema": "https://json-schema.org/draft/2020-12/schema",
         "additionalProperties": false,
@@ -861,7 +594,7 @@
         "openWorldHint": true,
         "readOnlyHint": true
       },
-      "description": "Fetch one development's detail using a known ID, slug or Projectory URL; no prior search or facet lookup is needed. Returns development-wide pricing, location, availability, enquiry action, payment plan, grouped unit types, evidence, media and a plain-text description marked as untrusted source material. Individual unit rows and raw HTML are omitted.\n\nAccepted forms: `project:jacob-co-beachfront-living`, `jacob-co-beachfront-living`, or `https://projectory.ae/projects/jacob-co-beachfront-living/`. Use `search` if only the project name is known.",
+      "description": "Fetch one development directly by ID, slug or Projectory URL. Returns development-wide pricing, location, availability, enquiry action, payment plan, grouped unit types, evidence, media and a plain-text description marked as untrusted source material. Individual unit rows and raw HTML are omitted.\n\nAccepted forms: `project:jacob-co-beachfront-living`, `jacob-co-beachfront-living`, or `https://projectory.ae/projects/jacob-co-beachfront-living/`. Use `search` if only the project name is known.",
       "inputSchema": {
         "$schema": "https://json-schema.org/draft/2020-12/schema",
         "additionalProperties": false,
@@ -1342,12 +1075,12 @@
           "areas",
           "propertyTypes",
           "pricing",
-          "pricingNote",
           "bedrooms",
           "coordinates",
           "handoverDate",
           "availability",
           "flags",
+          "pricingNote",
           "coverImageUrl",
           "contactAction",
           "primaryImage",
@@ -1368,148 +1101,7 @@
         "openWorldHint": true,
         "readOnlyHint": true
       },
-      "description": "Explore all exact values for `emirate`, `area`, `developer`, `propertyType`, `availability` and `sort`, plus boolean flags `newLaunch` and `comingSoon`. Skip this call when the needed slugs are known. Use `suggest_project_terms` for a single partial facet name instead of downloading all choices.",
-      "inputSchema": {
-        "$schema": "https://json-schema.org/draft/2020-12/schema",
-        "additionalProperties": false,
-        "properties": {},
-        "type": "object"
-      },
-      "name": "list_project_facets",
-      "outputSchema": {
-        "$schema": "https://json-schema.org/draft/2020-12/schema",
-        "additionalProperties": false,
-        "properties": {
-          "areasByEmirate": {
-            "additionalProperties": {
-              "items": {
-                "additionalProperties": {},
-                "properties": {
-                  "emirate": {
-                    "type": "string"
-                  },
-                  "name": {
-                    "type": "string"
-                  },
-                  "slug": {
-                    "type": "string"
-                  }
-                },
-                "required": [
-                  "slug",
-                  "name",
-                  "emirate"
-                ],
-                "type": "object"
-              },
-              "type": "array"
-            },
-            "propertyNames": {
-              "type": "string"
-            },
-            "type": "object"
-          },
-          "availability": {
-            "items": {
-              "type": "string"
-            },
-            "type": "array"
-          },
-          "booleanFlags": {
-            "items": {
-              "enum": [
-                "newLaunch",
-                "comingSoon"
-              ],
-              "type": "string"
-            },
-            "type": "array"
-          },
-          "developers": {
-            "items": {
-              "additionalProperties": {},
-              "properties": {
-                "name": {
-                  "type": "string"
-                },
-                "slug": {
-                  "type": "string"
-                }
-              },
-              "required": [
-                "slug",
-                "name"
-              ],
-              "type": "object"
-            },
-            "type": "array"
-          },
-          "emirates": {
-            "items": {
-              "additionalProperties": {},
-              "properties": {
-                "name": {
-                  "type": "string"
-                },
-                "slug": {
-                  "type": "string"
-                }
-              },
-              "required": [
-                "slug",
-                "name"
-              ],
-              "type": "object"
-            },
-            "type": "array"
-          },
-          "propertyTypes": {
-            "items": {
-              "additionalProperties": {},
-              "properties": {
-                "name": {
-                  "type": "string"
-                },
-                "slug": {
-                  "type": "string"
-                }
-              },
-              "required": [
-                "slug",
-                "name"
-              ],
-              "type": "object"
-            },
-            "type": "array"
-          },
-          "sort": {
-            "items": {
-              "type": "string"
-            },
-            "type": "array"
-          }
-        },
-        "required": [
-          "emirates",
-          "areasByEmirate",
-          "developers",
-          "propertyTypes",
-          "availability",
-          "booleanFlags",
-          "sort"
-        ],
-        "type": "object"
-      },
-      "title": "List Projectory Search Facets"
-    },
-    {
-      "annotations": {
-        "destructiveHint": false,
-        "idempotentHint": true,
-        "openWorldHint": true,
-        "readOnlyHint": true
-      },
-      "description": "Resolve partial emirate, area, developer or property-type text, such as \"marina\" or \"sobha\", into exact filter slugs for `search`. Does not search project names. Skip when the exact slug is known; use `list_project_facets` to enumerate all values.",
+      "description": "Resolve a partial emirate, area, developer or property type into filter slugs for search. For project names use search directly.",
       "inputSchema": {
         "$schema": "https://json-schema.org/draft/2020-12/schema",
         "additionalProperties": false,
@@ -1521,9 +1113,10 @@
             "type": "integer"
           },
           "query": {
-            "description": "Partial developer, area, emirate, or property-type text.",
+            "description": "Partial developer, area, emirate or property type with at least two letters or digits.",
             "maxLength": 160,
             "minLength": 2,
+            "pattern": "^[^\\u0000-\\u001f\\u007f]+$",
             "type": "string"
           }
         },

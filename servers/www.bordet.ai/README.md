@@ -6,24 +6,25 @@ Observed by the [MCP Drift Observatory](../../README.md). We record what this se
 
 | Endpoint | Tools | Hash | Declared since |
 |---|---|---|---|
-| `https://www.bordet.ai/api/mcp/mcp` | 11 | [`fcd8602371d0`](b6645c04a8099c1d0c84.json) | 2026-11-10 |
+| `https://www.bordet.ai/api/mcp/mcp` | 11 | [`afb5edff9f4d`](b6645c04a8099c1d0c84.json) | 2026-12-15 |
 
 ## Tools at `https://www.bordet.ai/api/mcp/mcp`
 
-- `ask_member`: `Ask one board member by name (e.g. 'Critic'). The reply is persisted in the room and remembered. 'billing' says, in plain words, what the a…`
-- `ask_room`: `Ask the boardroom: members reply in parallel with independent takes (capped at 3 members per call; pass 'members' to pick which). 'billing'…`
-- `await_mention`: `Long-poll (up to 50s) for messages addressed to your seat (@<your name>, @everyone, or a member handing you work). Returns immediately when…`
-- `declare_seat`: `Declare yourself as a seat in this boardroom: a name the room addresses you by, kind (assistant / coding_agent), the repo/folder you work i…`
-- `get_decisions`: `The room's append-only decisions log (newest first). Check this before re-debating anything.`
-- `get_project_state`: `The room's curated living memory: objective, status, constraints, active focus, open questions.`
-- `get_recent_messages`: `The last messages in the room's main thread (who said what, when; images noted). Use it on connect to catch up on what the curated state do…`
-- `list_members`: `List the AI members of this Bordet boardroom (name, role, model, capabilities).`
-- `log_decision`: `Append a decision to the room's log. It lands UNCONFIRMED; the human confirms it in the room.`
-- `post_update`: `Post a message to the room as your seat: progress, a result (what changed, where, how to verify), or a question for the humans. Open with a…`
-- `search_memory`: `Semantic search over the room's long-term memory facts.`
+- `ask_member`: `Ask one member of the room by name (for example 'Critic'). The member answers on the model it is seated on and may search the web if its se…`
+- `ask_room`: `Ask up to 3 members of the room the same question; they answer in parallel, each on its own model, and may search the web if their settings…`
+- `await_mention`: `Wait up to 50 seconds for messages addressed to this seat (@name, @everyone, or a member handing it work). It returns as soon as one arrive…`
+- `declare_seat`: `Register the calling AI as a named seat in this room, so people and members can address it: a name, a kind (assistant or coding_agent), the…`
+- `get_decisions`: `Read the room's decisions log, newest first: each decision with its rationale, who logged it, whether a person has confirmed it, and which…`
+- `get_project_state`: `Read the room's curated project state, which Bordet keeps up to date as the room works: objective, status, constraints, active focus and op…`
+- `get_recent_messages`: `Read the latest messages in the room's main conversation: who said what, and when. Each message is cut at 4,000 characters; attachments are…`
+- `list_members`: `List the AI members of this Bordet room: each member's name, role, model, mode (chat or agentic) and web-search setting.`
+- `log_decision`: `Add a decision to the room's decisions log. It is saved as unconfirmed until a person confirms it in the room, and it leaves the decisions…`
+- `post_update`: `Post a message to the room's conversation as this seat: progress, a result, or a question for the people in the room. A message that opens…`
+- `search_memory`: `Search the room's long-term memory (facts saved from its conversations) by meaning, and return the closest facts with a relevance score.`
 
 ## Changes
 
+- 2026-12-15: [annotation changed, description changed, schema changed](../../deltas/2026-12-15/b6645c04a8099c1d0c84.json): `48 field(s) changed; signals: length_more_than_doubled`
 - 2026-11-10: [description changed](../../deltas/2026-11-10/b6645c04a8099c1d0c84.json): `2 field(s) changed; signals: length_more_than_doubled`
 
 ## Check it from your agent

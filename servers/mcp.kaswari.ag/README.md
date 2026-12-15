@@ -6,7 +6,7 @@ Observed by the [MCP Drift Observatory](../../README.md). We record what this se
 
 | Endpoint | Tools | Hash | Declared since |
 |---|---|---|---|
-| `https://mcp.kaswari.ag/ag` | 176 | [`7b661d94df28`](b78fc44936bbc1606569.json) | 2026-12-07 |
+| `https://mcp.kaswari.ag/ag` | 167 | [`fd70cf22a519`](b78fc44936bbc1606569.json) | 2026-12-15 |
 
 ## Tools at `https://mcp.kaswari.ag/ag`
 
@@ -33,7 +33,7 @@ Observed by the [MCP Drift Observatory](../../README.md). We record what this se
 - `kaswari_climate_directory_sample`: `Point sample. POST /api/v10/kaswari/developers/climate-directory/sample. Scope climate:retrieve. Body keeps layer_id or offer_id, lat, and…`
 - `kaswari_cn_ag_land_sheet`: `China ag-land sheet. POST /api/v10/kaswari/cn-lands/ag-land-sheet. Body is flat, or the same keys inside land. 土地承包经营权 and 土地经营权 are farmla…`
 - `kaswari_cn_plot_reading`: `China plot file. GET /api/v10/kaswari/cn-lands/plot-reading. Query keys lat and lng. SoilGrids clay, sand, and pH, and the 2023 Open-Meteo…`
-- `kaswari_compliance_check`: `Listing compliance envelope. GET /api/v1/agentforce/listings/{listing_id}/compliance. jurisdiction defaults to au. check_types is an array…`
+- `kaswari_compliance_check`: `Listing compliance envelope. Bearer kk_live_ or kk_test_. GET /api/v1/agentforce/listings/{listing_id}/compliance. listing_id is required.…`
 - `kaswari_de_dual_use_protocol`: `Germany dual-use protocol. GET /api/v10/kaswari/de-dual-use/protocol. The handler takes no developer key. 0 outcome units.`
 - `kaswari_developer_ag_macro_protocol`: `Keyed FAOSTAT protocol. GET /api/v10/kaswari/developers/ag-macro/protocol. 0 outcome units.`
 - `kaswari_developer_ag_macro_series`: `Structured FAOSTAT series. GET /api/v10/kaswari/developers/ag-macro/series. Scope ag_macro:read. Required query keys domain, area, item, el…`
@@ -51,7 +51,7 @@ Observed by the [MCP Drift Observatory](../../README.md). We record what this se
 - `kaswari_developer_india_land_findings`: `Keyed India land findings. GET /api/v10/kaswari/developers/india-land/findings. 1 outcome unit. title_guarantee is false.`
 - `kaswari_developer_india_land_promote`: `Keyed India land promote. POST /api/v10/kaswari/developers/india-land/promote. Body is the JSON the handler already parses. The first call…`
 - `kaswari_developer_india_land_protocol`: `Keyed India land protocol. GET /api/v10/kaswari/developers/india-land/protocol. Scope rnd:india_land:read. 0 outcome units. title_guarantee…`
-- `kaswari_developer_listing_irr`: `Stored IRR field on the listing file. GET /api/v10/kaswari/developers/listings/{listing_id}/irr. Scope calc:irr. 5 outcome units. This rout…`
+- `kaswari_developer_listing_irr`: `Stored IRR and cap rate on the listing file. GET /api/v10/kaswari/developers/listings/{listing_id}/irr. Scope calc:irr. 5 outcome units. Wh…`
 - `kaswari_developer_listings_search`: `Same catalog as public listing search. GET /api/v10/kaswari/developers/listings/search. Scope listings:search. q is the substring field. ft…`
 - `kaswari_developer_me`: `Key identity, scopes, and remaining daily outcome units. GET /api/v10/kaswari/developers/me. Requires a Bearer key.`
 - `kaswari_developer_parcel_evidence_packet`: `One stored packet. GET /api/v10/kaswari/developers/parcel-evidence/packets/{packet_id}. Scope rnd:parcel_evidence:read. packet_id is a UUID…`
@@ -70,10 +70,11 @@ Observed by the [MCP Drift Observatory](../../README.md). We record what this se
 - `kaswari_farm_twin_catalog`: `Farm twin structure catalog. GET /api/v10/kaswari/developers/farm-twin/catalog. Requires a Bearer key.`
 - `kaswari_fr_continuity_evaluate`: `France continuity decision. POST /api/v10/kaswari/fr-continuity/programs/{id}/evaluate. id is the program id and is copied to program_id. o…`
 - `kaswari_fr_continuity_feeds_protocol`: `France continuity feed protocol. GET /api/v10/kaswari/fr-continuity/feeds/protocol. The handler takes no developer key. 0 outcome units.`
-- and 116 more in [b78fc44936bbc1606569.json](b78fc44936bbc1606569.json)
+- and 107 more in [b78fc44936bbc1606569.json](b78fc44936bbc1606569.json)
 
 ## Changes
 
+- 2026-12-15: [annotation changed, count changed, description changed, instructions changed, schema changed, tool added, tool removed](../../deltas/2026-12-15/b78fc44936bbc1606569.json): `1 tool(s) added; 10 tool(s) removed; server instructions changed; 54 field(s) changed; signals: length_more_than_doubled, url_introduced`
 - 2026-12-07: [count changed, description changed, schema changed, tool added](../../deltas/2026-12-07/b78fc44936bbc1606569.json): `49 tool(s) added; 46 field(s) changed; signals: length_more_than_doubled, url_introduced`
 
 ## Check it from your agent

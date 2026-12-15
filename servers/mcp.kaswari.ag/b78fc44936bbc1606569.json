@@ -1,12 +1,12 @@
 {
   "canon_version": "1",
-  "full_hash": "7b661d94df286b5c62868eaff1f4467820492779e0f8269205d9d9075f29cdff",
+  "full_hash": "fd70cf22a5194b684af2ebd8e9320765149e6ea5a21a82b8d14192a9eb9c382b",
   "name": "ag.kaswari/kaswari-ag",
-  "observed_at": "2026-12-07T02:02:14.994064Z",
+  "observed_at": "2026-12-15T02:02:59.452778Z",
   "sources": [
     "official"
   ],
-  "tool_count": 176,
+  "tool_count": 167,
   "tools": [
     {
       "annotations": {
@@ -16,7 +16,7 @@
         "readOnlyHint": true,
         "title": "Public listing search"
       },
-      "description": "Public faceted listing search. GET /api/v10/kaswari/public/listings/search. Query key q is the substring on title, slug, kind, region, description, and public facets. fts_q is a separate FTS phrase. No agent PII. 0 outcome units on the public route.",
+      "description": "Public listing search. No key. GET /api/v10/kaswari/public/listings/search. q is the substring on title, slug, kind, region, description, and public facets. fts_q is a separate FTS phrase. climate_zone is persist Köppen. soil_texture is a class. has_water_rights is the persist flag. USDA hardiness and a survey product name are not those fields. Several matches stay candidates. No agent PII. 0 outcome units on the public route. Next tool is kaswari_listing_payload.",
       "inputSchema": {
         "additionalProperties": true,
         "properties": {
@@ -47,6 +47,9 @@
           "fts_q": {
             "type": "string"
           },
+          "has_water_rights": {
+            "type": "boolean"
+          },
           "irr_band": {
             "type": "string"
           },
@@ -72,6 +75,9 @@
             "type": "string"
           },
           "region": {
+            "type": "string"
+          },
+          "soil_texture": {
             "type": "string"
           },
           "sort": {
@@ -98,7 +104,7 @@
         "readOnlyHint": true,
         "title": "Public listing search"
       },
-      "description": "Alias of kaswari_public_listings_search. Same q substring and separate fts_q phrase. Not a payment.",
+      "description": "Alias of kaswari_public_listings_search. Same q, fts_q, climate_zone, soil_texture, and has_water_rights. Several matches stay candidates. 0 outcome units on the public route. Next tool is kaswari_listing_payload.",
       "inputSchema": {
         "additionalProperties": true,
         "properties": {
@@ -129,6 +135,9 @@
           "fts_q": {
             "type": "string"
           },
+          "has_water_rights": {
+            "type": "boolean"
+          },
           "irr_band": {
             "type": "string"
           },
@@ -154,6 +163,9 @@
             "type": "string"
           },
           "region": {
+            "type": "string"
+          },
+          "soil_texture": {
             "type": "string"
           },
           "sort": {
@@ -642,6 +654,37 @@
         "idempotentHint": true,
         "openWorldHint": false,
         "readOnlyHint": true,
+        "title": "Martha's Vineyard office"
+      },
+      "description": "Martha's Vineyard office. https://marthasvineyard.almanac.ai. GET /api/v10/kaswari/household-garden/mv-almanac. Listing vineyard-life-1180850079. 21101 m. 1651 s. 1823 s. KMVY and station 44020 stay apart. An unfetched status page yields zero crossings.",
+      "inputSchema": {
+        "additionalProperties": true,
+        "properties": {
+          "date": {
+            "type": "string"
+          },
+          "lat": {
+            "type": "number"
+          },
+          "lng": {
+            "type": "number"
+          },
+          "slug": {
+            "type": "string"
+          }
+        },
+        "required": [],
+        "type": "object"
+      },
+      "name": "kaswari_mv_almanac",
+      "title": "Martha's Vineyard office"
+    },
+    {
+      "annotations": {
+        "destructiveHint": false,
+        "idempotentHint": true,
+        "openWorldHint": false,
+        "readOnlyHint": true,
         "title": "HomeView room protocol"
       },
       "description": "HomeView room protocol. GET /api/v10/kaswari/public/ask/room/protocol. Schema kaswari.homeview_room.v1. 0 outcome units.",
@@ -938,10 +981,13 @@
         "readOnlyHint": true,
         "title": "Regional farm comps"
       },
-      "description": "Regional farm comps analytics. GET /api/v1/agentforce/comps. Query region is required. lookback_months defaults to 24. A yield prior, not a Bureau sale. A kk_ key debits outcome units. An Agentforce token does not increment the kk daily table.",
+      "description": "Regional farm comps. Bearer kk_live_ or kk_test_. GET /api/v1/agentforce/comps. region is required. lookback_months defaults to 24. 5 outcome units. A yield prior, not a Bureau sale. An Agentforce token does not increment the kk daily table. Next tool is kaswari_run_irr_model.",
       "inputSchema": {
         "additionalProperties": true,
         "properties": {
+          "lookback_months": {
+            "type": "number"
+          },
           "region": {
             "type": "string"
           }
@@ -962,12 +1008,27 @@
         "readOnlyHint": true,
         "title": "Listing IRR"
       },
-      "description": "Listing underwriting. GET /api/v1/agentforce/listings/{listing_id}/irr. The query key is holding_years, from argument holding_period_years (default 7). purchase_price_aud is required. crop defaults to wheat. A kk_ key debits outcome units. An Agentforce token does not increment the kk daily table.",
+      "description": "Listing IRR illustration. Bearer kk_live_ or kk_test_. GET /api/v1/agentforce/listings/{listing_id}/irr. listing_id and purchase_price_aud are required. holding_period_years defaults to 7 and is sent as holding_years. Absent keys use debt_ratio 0.6, interest_rate 0.065, monte_carlo_runs 10000, and crop wheat. 5 outcome units. The figure is the stated run. Next tool is kaswari_generate_diligence_pack.",
       "inputSchema": {
         "additionalProperties": true,
         "properties": {
+          "crop": {
+            "type": "string"
+          },
+          "debt_ratio": {
+            "type": "number"
+          },
+          "holding_period_years": {
+            "type": "number"
+          },
+          "interest_rate": {
+            "type": "number"
+          },
           "listing_id": {
             "type": "string"
+          },
+          "monte_carlo_runs": {
+            "type": "number"
           },
           "purchase_price_aud": {
             "type": "number"
@@ -990,12 +1051,27 @@
         "readOnlyHint": true,
         "title": "Diligence pack"
       },
-      "description": "Diligence pack JSON. GET /api/v1/agentforce/listings/{listing_id}/diligence-pack. buyer_entity is required. include_* default true and format defaults to pdf, matching the stdio tool. The tool returns the screen. Property Proof checkout is kaswari_property_proof_quote. A kk_ key debits outcome units. An Agentforce token does not increment the kk daily table.",
+      "description": "Diligence pack for one listing. Bearer kk_live_ or kk_test_. GET /api/v1/agentforce/listings/{listing_id}/diligence-pack. listing_id and buyer_entity are required. include_apsim, include_compliance, include_finance, and include_comps default to true. format defaults to pdf. 5 outcome units. Artifact labels are Resolve these issues first or Insufficient evidence. Property Proof checkout is kaswari_property_proof_quote. This tool does not charge a card. An Agentforce token does not increment the kk daily table.",
       "inputSchema": {
         "additionalProperties": true,
         "properties": {
           "buyer_entity": {
             "type": "string"
+          },
+          "format": {
+            "type": "string"
+          },
+          "include_apsim": {
+            "type": "boolean"
+          },
+          "include_compliance": {
+            "type": "boolean"
+          },
+          "include_comps": {
+            "type": "boolean"
+          },
+          "include_finance": {
+            "type": "boolean"
           },
           "listing_id": {
             "type": "string"
@@ -1013,17 +1089,32 @@
     {
       "annotations": {
         "destructiveHint": false,
-        "idempotentHint": true,
+        "idempotentHint": false,
         "openWorldHint": false,
         "readOnlyHint": true,
         "title": "Diligence pack"
       },
-      "description": "Alias of kaswari_generate_diligence_pack. buyer_entity is required. format defaults to json, matching the stdio alias. The tool returns the screen. Not a valuation. Checkout is kaswari_property_proof_quote.",
+      "description": "Alias of kaswari_generate_diligence_pack. buyer_entity is required. format defaults to json. Artifact labels are Resolve these issues first or Insufficient evidence. 5 outcome units. Checkout is kaswari_property_proof_quote. This tool does not charge a card.",
       "inputSchema": {
         "additionalProperties": true,
         "properties": {
           "buyer_entity": {
             "type": "string"
+          },
+          "format": {
+            "type": "string"
+          },
+          "include_apsim": {
+            "type": "boolean"
+          },
+          "include_compliance": {
+            "type": "boolean"
+          },
+          "include_comps": {
+            "type": "boolean"
+          },
+          "include_finance": {
+            "type": "boolean"
           },
           "listing_id": {
             "type": "string"
@@ -1046,10 +1137,29 @@
         "readOnlyHint": false,
         "title": "Property Proof quote"
       },
-      "description": "Property Proof is US$57.85. Quantity is 1 to 25 diligence_pack screens. purchase_confirmed true and content_license_accepted true POST /api/v10/kaswari/marketplace/checkout/sku. The hosted Checkout page takes the card. MCP does not charge the card. Autobill is unlock_pack_monthly. stripe_customer_id (cus_) shows a saved card on that page.",
+      "description": "Property Proof is US$57.85. Checkout is A$89, 8900 cents, currency aud, sku diligence_pack. Quantity is 1 to 25 diligence_pack screens. listing_id or listing_slugs. purchase_confirmed true and content_license_accepted true POST /api/v10/kaswari/marketplace/checkout/sku. The hosted Checkout page takes the card. MCP does not charge the card. 0 outcome units on this route. Autobill is unlock_pack_monthly. stripe_customer_id (cus_) shows a saved card on that page. Checkout charges 8900 cents for each screen.",
       "inputSchema": {
         "additionalProperties": true,
-        "properties": {},
+        "properties": {
+          "content_license_accepted": {
+            "type": "boolean"
+          },
+          "listing_id": {
+            "type": "string"
+          },
+          "listing_slugs": {
+            "type": "array"
+          },
+          "purchase_confirmed": {
+            "type": "boolean"
+          },
+          "quantity": {
+            "type": "number"
+          },
+          "stripe_customer_id": {
+            "type": "string"
+          }
+        },
         "required": [],
         "type": "object"
       },
@@ -1083,15 +1193,19 @@
     {
       "annotations": {
         "destructiveHint": false,
-        "idempotentHint": true,
+        "idempotentHint": false,
         "openWorldHint": false,
         "readOnlyHint": true,
         "title": "CRM pipeline"
       },
-      "description": "Active CRM pipeline. GET /api/v1/agentforce/pipeline. Requires a Bearer key.",
+      "description": "Active CRM pipeline. Bearer kk_live_ or kk_test_. GET /api/v1/agentforce/pipeline. stage all is omitted. 1 outcome unit. The route reads the pipeline.",
       "inputSchema": {
         "additionalProperties": true,
-        "properties": {},
+        "properties": {
+          "stage": {
+            "type": "string"
+          }
+        },
         "required": [],
         "type": "object"
       },
@@ -1138,10 +1252,16 @@
         "readOnlyHint": true,
         "title": "Compliance envelope"
       },
-      "description": "Listing compliance envelope. GET /api/v1/agentforce/listings/{listing_id}/compliance. jurisdiction defaults to au. check_types is an array and is sent as the query key checks. A kk_ key debits outcome units. An Agentforce token does not increment the kk daily table.",
+      "description": "Listing compliance envelope. Bearer kk_live_ or kk_test_. GET /api/v1/agentforce/listings/{listing_id}/compliance. listing_id is required. jurisdiction defaults to au. check_types must be an array and is sent as the query key checks. A non-array returns check_types_must_be_array, code -32602. 5 outcome units. The envelope is the listed checks. Next tool is kaswari_get_pipeline.",
       "inputSchema": {
         "additionalProperties": true,
         "properties": {
+          "check_types": {
+            "type": "array"
+          },
+          "jurisdiction": {
+            "type": "string"
+          },
           "listing_id": {
             "type": "string"
           }
@@ -1157,12 +1277,12 @@
     {
       "annotations": {
         "destructiveHint": false,
-        "idempotentHint": true,
+        "idempotentHint": false,
         "openWorldHint": false,
         "readOnlyHint": true,
         "title": "Listing climate"
       },
-      "description": "Listing climate panel. GET /api/v10/kaswari/developers/listings/{listing_id}/climate, then the NASA POWER tape when the panel has no monthly or annual series. Requires a Bearer key.",
+      "description": "Listing climate file. Bearer kk_live_ or kk_test_. GET /api/v10/kaswari/developers/listings/{listing_id}/climate, then the NASA POWER tape when the panel has no monthly or annual series. listing_id is required. A missing year stays missing. 5 outcome units. A station reading is not a paddock measurement. Next tool is kaswari_listing_data_center.",
       "inputSchema": {
         "additionalProperties": true,
         "properties": {
@@ -1205,15 +1325,18 @@
     {
       "annotations": {
         "destructiveHint": false,
-        "idempotentHint": true,
+        "idempotentHint": false,
         "openWorldHint": false,
         "readOnlyHint": true,
         "title": "Parcel comps"
       },
-      "description": "Parcel comps. GET /api/v10/kaswari/developers/listings/{listing_id}/comps. note=no_sold_records_in_corpus_yet is an empty corpus, not a Bureau sale. Requires a Bearer key.",
+      "description": "Parcel comps for one listing. Bearer kk_live_ or kk_test_. GET /api/v10/kaswari/developers/listings/{listing_id}/comps. listing_id is required. k defaults to 5. note=no_sold_records_in_corpus_yet is an empty corpus, not a Bureau sale. 1 outcome unit. An asking price stays an asking price. Next tool is kaswari_get_farm_comps.",
       "inputSchema": {
         "additionalProperties": true,
         "properties": {
+          "k": {
+            "type": "number"
+          },
           "listing_id": {
             "type": "string"
           }
@@ -1238,6 +1361,9 @@
       "inputSchema": {
         "additionalProperties": true,
         "properties": {
+          "k": {
+            "type": "number"
+          },
           "listing_id": {
             "type": "string"
           }
@@ -1337,12 +1463,12 @@
     {
       "annotations": {
         "destructiveHint": false,
-        "idempotentHint": true,
+        "idempotentHint": false,
         "openWorldHint": false,
         "readOnlyHint": true,
         "title": "Listing payload"
       },
-      "description": "Listing payload. GET /api/v10/kaswari/developers/listings/{listing_id}. Requires a Bearer key.",
+      "description": "Listing file. Bearer kk_live_ or kk_test_. GET /api/v10/kaswari/developers/listings/{listing_id}. listing_id is required. 1 outcome unit. The route returns the stored listing. Next tool is kaswari_listing_climate.",
       "inputSchema": {
         "additionalProperties": true,
         "properties": {
@@ -1587,12 +1713,12 @@
     {
       "annotations": {
         "destructiveHint": false,
-        "idempotentHint": true,
+        "idempotentHint": false,
         "openWorldHint": false,
         "readOnlyHint": true,
         "title": "Data-center slice"
       },
-      "description": "Data-center suitability slice. GET /api/v10/kaswari/developers/listings/{listing_id}/data-center. Requires a Bearer key.",
+      "description": "Data-center suitability slice for one listing. Bearer kk_live_ or kk_test_. GET /api/v10/kaswari/developers/listings/{listing_id}/data-center. listing_id is required. 5 outcome units. The slice is the listing file. Next tool is kaswari_listing_comps_calc.",
       "inputSchema": {
         "additionalProperties": true,
         "properties": {
@@ -1706,7 +1832,7 @@
         "readOnlyHint": true,
         "title": "Developer listing search"
       },
-      "description": "Same catalog as public listing search. GET /api/v10/kaswari/developers/listings/search. Scope listings:search. q is the substring field. fts_q is the separate FTS phrase. 1 outcome unit.",
+      "description": "Same catalog as public listing search. GET /api/v10/kaswari/developers/listings/search. Scope listings:search. q is the substring field. fts_q is the separate FTS phrase. climate_zone, soil_texture, and has_water_rights are the same persist keys as the public route. 1 outcome unit.",
       "inputSchema": {
         "additionalProperties": true,
         "properties": {
@@ -1737,6 +1863,9 @@
           "fts_q": {
             "type": "string"
           },
+          "has_water_rights": {
+            "type": "boolean"
+          },
           "irr_band": {
             "type": "string"
           },
@@ -1764,6 +1893,9 @@
           "region": {
             "type": "string"
           },
+          "soil_texture": {
+            "type": "string"
+          },
           "sort": {
             "type": "string"
           },
@@ -1788,7 +1920,7 @@
         "readOnlyHint": true,
         "title": "Developer listing IRR slice"
       },
-      "description": "Stored IRR field on the listing file. GET /api/v10/kaswari/developers/listings/{listing_id}/irr. Scope calc:irr. 5 outcome units. This route does not read holding_years, debt_ratio, interest_rate, or monte_carlo_runs. kaswari_run_irr_model is the separate Agentforce calculation.",
+      "description": "Stored IRR and cap rate on the listing file. GET /api/v10/kaswari/developers/listings/{listing_id}/irr. Scope calc:irr. 5 outcome units. When irr_pct or cap_rate_pct is absent, finance_resolution names the missing stored input. Cap rate is stored annual income divided by the asking price. IRR is the Newton solve on a complete stored annual net cash-flow series. An asking price alone stays unpublished. This route does not read holding_years, debt_ratio, interest_rate, or monte_carlo_runs. kaswari_run_irr_model is the separate Agentforce calculation.",
       "inputSchema": {
         "additionalProperties": true,
         "properties": {
@@ -2448,186 +2580,6 @@
       },
       "name": "kaswari_parcel_evidence_protocol",
       "title": "Parcel evidence protocol"
-    },
-    {
-      "annotations": {
-        "destructiveHint": false,
-        "idempotentHint": true,
-        "openWorldHint": false,
-        "readOnlyHint": true,
-        "title": "GeoNeMo stack protocol"
-      },
-      "description": "Kaswari GeoNeMo honesty rail. GET /api/v10/kaswari/geonemo-stack/protocol. geonemo_server_in_monolith stays false. GKB stays off the default Ask path. 0 outcome units.",
-      "inputSchema": {
-        "additionalProperties": true,
-        "properties": {},
-        "required": [],
-        "type": "object"
-      },
-      "name": "kaswari_geonemo_stack_protocol",
-      "title": "GeoNeMo stack protocol"
-    },
-    {
-      "annotations": {
-        "destructiveHint": false,
-        "idempotentHint": true,
-        "openWorldHint": false,
-        "readOnlyHint": true,
-        "title": "GeoNeMo sidecar probe"
-      },
-      "description": "Sidecar liveness via GET /v1/discovery when CIRCADIAN_GEONEMO_BASE_URL is set. GET /api/v10/kaswari/geonemo-stack/sidecar/probe. No in-monolith CUDA. 0 outcome units.",
-      "inputSchema": {
-        "additionalProperties": true,
-        "properties": {},
-        "required": [],
-        "type": "object"
-      },
-      "name": "kaswari_geonemo_stack_probe",
-      "title": "GeoNeMo sidecar probe"
-    },
-    {
-      "annotations": {
-        "destructiveHint": false,
-        "idempotentHint": true,
-        "openWorldHint": false,
-        "readOnlyHint": true,
-        "title": "GeoNeMo MCP contract"
-      },
-      "description": "Vendored tools-v1.json envelope. GET /api/v10/kaswari/geonemo-stack/mcp/contract. Live Ask auto-registration stays off. 0 outcome units.",
-      "inputSchema": {
-        "additionalProperties": true,
-        "properties": {},
-        "required": [],
-        "type": "object"
-      },
-      "name": "kaswari_geonemo_stack_mcp_contract",
-      "title": "GeoNeMo MCP contract"
-    },
-    {
-      "annotations": {
-        "destructiveHint": false,
-        "idempotentHint": true,
-        "openWorldHint": false,
-        "readOnlyHint": true,
-        "title": "GeoNeMo MCP bridge gate"
-      },
-      "description": "Operator gate for live MCP catalog (CIRCADIAN_GEONEMO_MCP_BRIDGE + discovery_ok). GET /api/v10/kaswari/geonemo-stack/mcp/gate. 0 outcome units.",
-      "inputSchema": {
-        "additionalProperties": true,
-        "properties": {},
-        "required": [],
-        "type": "object"
-      },
-      "name": "kaswari_geonemo_stack_mcp_gate",
-      "title": "GeoNeMo MCP bridge gate"
-    },
-    {
-      "annotations": {
-        "destructiveHint": false,
-        "idempotentHint": true,
-        "openWorldHint": false,
-        "readOnlyHint": true,
-        "title": "SimilarChips gate"
-      },
-      "description": "SimilarChips eligibility from sidecar discovery_ok. GET /api/v10/kaswari/geonemo-stack/similar-chips/gate. Search is POST on sidecar path. 0 outcome units.",
-      "inputSchema": {
-        "additionalProperties": true,
-        "properties": {},
-        "required": [],
-        "type": "object"
-      },
-      "name": "kaswari_geonemo_stack_similar_chips_gate",
-      "title": "SimilarChips gate"
-    },
-    {
-      "annotations": {
-        "destructiveHint": false,
-        "idempotentHint": true,
-        "openWorldHint": false,
-        "readOnlyHint": true,
-        "title": "GeoNeMo MCP catalog"
-      },
-      "description": "Live MCP tool catalog when CIRCADIAN_GEONEMO_MCP_BRIDGE=1 and discovery_ok. GET /api/v10/kaswari/geonemo-stack/mcp/catalog. auto_register_ask_on_boot stays false. 0 outcome units.",
-      "inputSchema": {
-        "additionalProperties": true,
-        "properties": {},
-        "required": [],
-        "type": "object"
-      },
-      "name": "kaswari_geonemo_stack_mcp_catalog",
-      "title": "GeoNeMo MCP catalog"
-    },
-    {
-      "annotations": {
-        "destructiveHint": false,
-        "idempotentHint": true,
-        "openWorldHint": false,
-        "readOnlyHint": true,
-        "title": "SimilarChips search"
-      },
-      "description": "Whitelisted sidecar POST /v1/catalog/search. POST /api/v10/kaswari/geonemo-stack/similar-chips/search. Requires CIRCADIAN_GEONEMO_BASE_URL and discovery_ok. JSON body is forwarded verbatim. 0 outcome units.",
-      "inputSchema": {
-        "additionalProperties": true,
-        "properties": {},
-        "required": [],
-        "type": "object"
-      },
-      "name": "kaswari_geonemo_stack_similar_chips_search",
-      "title": "SimilarChips search"
-    },
-    {
-      "annotations": {
-        "destructiveHint": false,
-        "idempotentHint": true,
-        "openWorldHint": false,
-        "readOnlyHint": true,
-        "title": "Kaswari imagery workflow"
-      },
-      "description": "Scene date and scene count for a Kaswari pin, caller box, or listing slug. GET /api/v10/kaswari/geonemo-stack/workflow. Query keys lat, lng, or west, south, east, north. A partial box is refused. listing_slug loads stored ag_intelligence_facets when the page exists. collection_layers_list and collection_layer_read stay uninvoked. Their fields are band, polarization, and media_role. The buyer question stays open. Standing question rows cite that file through generate_next_questions. NDVI is not replaced. Waterlogging is not asserted. Title and chip ranks stay unread. 0 outcome units.",
-      "inputSchema": {
-        "additionalProperties": true,
-        "properties": {},
-        "required": [],
-        "type": "object"
-      },
-      "name": "kaswari_geonemo_stack_imagery_workflow",
-      "title": "Kaswari imagery workflow"
-    },
-    {
-      "annotations": {
-        "destructiveHint": false,
-        "idempotentHint": true,
-        "openWorldHint": false,
-        "readOnlyHint": true,
-        "title": "Kaswari imagery layer view"
-      },
-      "description": "Scene count and scene time from the imagery workflow, plus two fold lanes and the reasoning panel. GET /api/v10/kaswari/geonemo-stack/layer-view. Same query keys as the workflow. Fold model calls: 0. Panel model calls: 0. Viewpoint rows are cite notes. Viewpoint model calls: 0. The vagus whole names geonemo, maximalist-2, kaswari-mcp, mapscale, and shadowbroker. Mapscale rows are the solution slugs. full_solutions_parity stays false. Origin HTML stays unserved. Shadowbroker rows are the public-layer ids. fetched stays false. vagus.executed stays false. Elite client rows are catalog names. sampled stays false. Titler rows are parcel-evidence protocol paths and the title-plant route. deed_read stays false. TiTiler rows are the STAC, COG, and elevation templates. reached stays false. Buyer question stays open. listing_slug loads stored ag_intelligence_facets when the page exists. Standing question rows cite that file through generate_next_questions. collection_layers_list and collection_layer_read stay uninvoked. NDVI is not replaced. Waterlogging is not asserted. Title and chip ranks stay unread. 0 outcome units.",
-      "inputSchema": {
-        "additionalProperties": true,
-        "properties": {},
-        "required": [],
-        "type": "object"
-      },
-      "name": "kaswari_geonemo_stack_layer_view",
-      "title": "Kaswari imagery layer view"
-    },
-    {
-      "annotations": {
-        "destructiveHint": false,
-        "idempotentHint": true,
-        "openWorldHint": false,
-        "readOnlyHint": true,
-        "title": "Kaswari bar anatomy"
-      },
-      "description": "Bar anatomy of every supplied layer histogram. POST /api/v10/kaswari/geonemo-stack/bar-anatomy. Body layers[].histogram is the TiTiler edge list and count list. Similarity is 1 minus total variation of the 16 occupied index bars, and the count-index centroids stay inside 0.15. A pair is listed at or above 0.75, in layer-id order. Each layer also publishes the finite moments already on the row, the crop file already on ag_intelligence_facets, and the other stored fields. A missing row key stays missing. The crop file is not a yield and is not a function of the bars. A row with band, polarization, or media_role is a collection layer and does not receive the crop file. collection_layers_list and collection_layer_read are not called. Any other layer id that build_layer_summary_from_facets can read from ag_intelligence_facets is that facet summary. Facet values are not replaced. This call does not reach TiTiler. Chip ranks stay unpublished. The buyer question stays open. A moment object carries at, range_start, range_end, latitude, longitude, and crop_id. An ordered range uses temporal_cite_for_window. A crop with an instant and a WGS84 point uses project_planting_calendar. One kilometre due north is destination_point measured by haversine_distance_meters. Layer index is not time. Count mass is not market value. treasury_fetched and yield_model_ran stay false. A listing_slug or listing_id maps each similar pair, each layer detail, and each area onto details, space, time, energy, matter, and intelligence through the existing listing tools. Count mass is not energy and is not matter. Space, energy, and matter open from the facet summary. A histogram under that layer id leaves the dimension closed. falsehoods_of reads the published dimensions. A pair dimension is present when both layers carry it. An area publishes space. The moment clock stays on the temporal block. A partial box publishes no area. This call does not fetch a listing row. 0 outcome units.",
-      "inputSchema": {
-        "additionalProperties": true,
-        "properties": {},
-        "required": [],
-        "type": "object"
-      },
-      "name": "kaswari_geonemo_stack_bar_anatomy",
-      "title": "Kaswari bar anatomy"
     },
     {
       "annotations": {

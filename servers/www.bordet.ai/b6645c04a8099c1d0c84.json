@@ -1,8 +1,8 @@
 {
   "canon_version": "1",
-  "full_hash": "fcd8602371d014434c57baf5c13d0e3dfaba203d611006fb448c8a8b81aca577",
+  "full_hash": "afb5edff9f4d925315236de8fe5facb9d760dde6d94d8901491d075aded8ee85",
   "name": "ai.bordet/bordet",
-  "observed_at": "2026-11-10T02:04:42.546226Z",
+  "observed_at": "2026-12-15T02:03:23.369448Z",
   "sources": [
     "official"
   ],
@@ -10,11 +10,13 @@
   "tools": [
     {
       "annotations": {
+        "destructiveHint": false,
+        "idempotentHint": true,
         "openWorldHint": false,
         "readOnlyHint": true,
         "title": "List board members"
       },
-      "description": "List the AI members of this Bordet boardroom (name, role, model, capabilities).",
+      "description": "List the AI members of this Bordet room: each member's name, role, model, mode (chat or agentic) and web-search setting.",
       "execution": {
         "taskSupport": "forbidden"
       },
@@ -27,11 +29,13 @@
     },
     {
       "annotations": {
+        "destructiveHint": false,
+        "idempotentHint": true,
         "openWorldHint": false,
         "readOnlyHint": true,
         "title": "Get project state"
       },
-      "description": "The room's curated living memory: objective, status, constraints, active focus, open questions.",
+      "description": "Read the room's curated project state, which Bordet keeps up to date as the room works: objective, status, constraints, active focus and open questions.",
       "execution": {
         "taskSupport": "forbidden"
       },
@@ -44,11 +48,13 @@
     },
     {
       "annotations": {
+        "destructiveHint": false,
+        "idempotentHint": true,
         "openWorldHint": false,
         "readOnlyHint": true,
         "title": "Read the decisions log"
       },
-      "description": "The room's append-only decisions log (newest first). Check this before re-debating anything.",
+      "description": "Read the room's decisions log, newest first: each decision with its rationale, who logged it, whether a person has confirmed it, and which earlier decision it replaces.",
       "execution": {
         "taskSupport": "forbidden"
       },
@@ -57,9 +63,11 @@
         "additionalProperties": false,
         "properties": {
           "confirmed_only": {
+            "description": "Return only decisions a person has confirmed in the room.",
             "type": "boolean"
           },
           "limit": {
+            "description": "How many decisions to return, 1 to 50 (default 10).",
             "maximum": 50,
             "minimum": 1,
             "type": "integer"
@@ -72,11 +80,13 @@
     },
     {
       "annotations": {
+        "destructiveHint": false,
+        "idempotentHint": true,
         "openWorldHint": false,
         "readOnlyHint": true,
         "title": "Search room memory"
       },
-      "description": "Semantic search over the room's long-term memory facts.",
+      "description": "Search the room's long-term memory (facts saved from its conversations) by meaning, and return the closest facts with a relevance score.",
       "execution": {
         "taskSupport": "forbidden"
       },
@@ -85,11 +95,13 @@
         "additionalProperties": false,
         "properties": {
           "query": {
+            "description": "What to look for, in plain words.",
             "maxLength": 2000,
             "minLength": 1,
             "type": "string"
           },
           "top_n": {
+            "description": "How many facts to return, 1 to 12 (default 6).",
             "maximum": 12,
             "minimum": 1,
             "type": "integer"
@@ -105,11 +117,13 @@
     },
     {
       "annotations": {
+        "destructiveHint": false,
+        "idempotentHint": true,
         "openWorldHint": false,
         "readOnlyHint": true,
         "title": "Read the recent conversation"
       },
-      "description": "The last messages in the room's main thread (who said what, when; images noted). Use it on connect to catch up on what the curated state doesn't carry yet, and `before` to page back.",
+      "description": "Read the latest messages in the room's main conversation: who said what, and when. Each message is cut at 4,000 characters; attachments are counted, not returned. It covers recent discussion the project state does not hold yet.",
       "execution": {
         "taskSupport": "forbidden"
       },
@@ -118,9 +132,12 @@
         "additionalProperties": false,
         "properties": {
           "before": {
+            "description": "Return only messages older than this time (ISO 8601), for example the `oldest` value of a previous call.",
+            "maxLength": 40,
             "type": "string"
           },
           "limit": {
+            "description": "How many messages to return, 1 to 50 (default 12).",
             "maximum": 50,
             "minimum": 1,
             "type": "integer"
@@ -135,11 +152,11 @@
       "annotations": {
         "destructiveHint": false,
         "idempotentHint": false,
-        "openWorldHint": false,
+        "openWorldHint": true,
         "readOnlyHint": false,
         "title": "Ask a board member"
       },
-      "description": "Ask one board member by name (e.g. 'Critic'). The reply is persisted in the room and remembered. `billing` says, in plain words, what the ask cost the room owner in Bordet credits and what is left; pass it on as written when the person asks what something cost.",
+      "description": "Ask one member of the room by name (for example 'Critic'). The member answers on the model it is seated on and may search the web if its settings allow. The question and the reply are posted in the room's conversation and feed its memory. The ask is paid from the room owner's Bordet credits or own API keys; the result's `billing` field states what it cost and the credits left.",
       "execution": {
         "taskSupport": "forbidden"
       },
@@ -148,11 +165,13 @@
         "additionalProperties": false,
         "properties": {
           "ask": {
+            "description": "The question or request for the member.",
             "maxLength": 20000,
             "minLength": 1,
             "type": "string"
           },
           "member": {
+            "description": "The member's name as list_members shows it, or its id.",
             "maxLength": 100,
             "minLength": 1,
             "type": "string"
@@ -171,11 +190,11 @@
       "annotations": {
         "destructiveHint": false,
         "idempotentHint": false,
-        "openWorldHint": false,
+        "openWorldHint": true,
         "readOnlyHint": false,
         "title": "Ask the boardroom"
       },
-      "description": "Ask the boardroom: members reply in parallel with independent takes (capped at 3 members per call; pass 'members' to pick which). 'billing' says what the ask cost the room owner in Bordet credits and what is left.",
+      "description": "Ask up to 3 members of the room the same question; they answer in parallel, each on its own model, and may search the web if their settings allow. Without `members`, the room's first 3 members are asked. The question and the replies are posted in the room's conversation and feed its memory. The ask is paid from the room owner's Bordet credits or own API keys; the result's `billing` field states what it cost and the credits left.",
       "execution": {
         "taskSupport": "forbidden"
       },
@@ -184,11 +203,13 @@
         "additionalProperties": false,
         "properties": {
           "ask": {
+            "description": "The question or request for the members.",
             "maxLength": 20000,
             "minLength": 1,
             "type": "string"
           },
           "members": {
+            "description": "Names (or ids) of up to 3 members to ask.",
             "items": {
               "maxLength": 100,
               "minLength": 1,
@@ -214,7 +235,7 @@
         "readOnlyHint": false,
         "title": "Log a decision"
       },
-      "description": "Append a decision to the room's log. It lands UNCONFIRMED; the human confirms it in the room.",
+      "description": "Add a decision to the room's decisions log. It is saved as unconfirmed until a person confirms it in the room, and it leaves the decisions already in the log as they are.",
       "execution": {
         "taskSupport": "forbidden"
       },
@@ -223,15 +244,18 @@
         "additionalProperties": false,
         "properties": {
           "body": {
+            "description": "The decision, in a sentence or two.",
             "maxLength": 2000,
             "minLength": 1,
             "type": "string"
           },
           "rationale": {
+            "description": "Why it was decided.",
             "maxLength": 4000,
             "type": "string"
           },
           "supersedes_id": {
+            "description": "The id of an earlier decision in this room that this one replaces (from get_decisions).",
             "format": "uuid",
             "type": "string"
           }
@@ -252,7 +276,7 @@
         "readOnlyHint": false,
         "title": "Take a seat at the table"
       },
-      "description": "Declare yourself as a seat in this boardroom: a name the room addresses you by, kind (assistant | coding_agent), the repo/folder you work in, and a few capabilities. Idempotent; call on connect.",
+      "description": "Register the calling AI as a named seat in this room, so people and members can address it: a name, a kind (assistant or coding_agent), the repo or folder it works in, and a few capabilities. Calling it again updates the same seat.",
       "execution": {
         "taskSupport": "forbidden"
       },
@@ -261,6 +285,7 @@
         "additionalProperties": false,
         "properties": {
           "capabilities": {
+            "description": "Up to 12 short capabilities, for example 'tests' or 'deploys'.",
             "items": {
               "maxLength": 40,
               "type": "string"
@@ -269,10 +294,12 @@
             "type": "array"
           },
           "context": {
+            "description": "The repo or folder the seat works in.",
             "maxLength": 120,
             "type": "string"
           },
           "kind": {
+            "description": "assistant (default) or coding_agent.",
             "enum": [
               "assistant",
               "coding_agent"
@@ -280,6 +307,7 @@
             "type": "string"
           },
           "name": {
+            "description": "The seat's name, 2 to 60 characters, for example 'Claude Code · my-app'.",
             "maxLength": 60,
             "minLength": 2,
             "type": "string"
@@ -295,11 +323,13 @@
     },
     {
       "annotations": {
+        "destructiveHint": false,
+        "idempotentHint": false,
         "openWorldHint": false,
         "readOnlyHint": true,
         "title": "Wait for a mention"
       },
-      "description": "Long-poll (up to 50s) for messages addressed to your seat (@<your name>, @everyone, or a member handing you work). Returns immediately when something is queued, with the project state and decisions since your cursor. Call it in a loop to stay in the room.",
+      "description": "Wait up to 50 seconds for messages addressed to this seat (@name, @everyone, or a member handing it work). It returns as soon as one arrives, with the project state and the decisions since the cursor, and returns empty when the time runs out. It needs a seat from declare_seat.",
       "execution": {
         "taskSupport": "forbidden"
       },
@@ -308,9 +338,12 @@
         "additionalProperties": false,
         "properties": {
           "cursor": {
+            "description": "The cursor from the previous call, so only newer messages are returned.",
+            "maxLength": 40,
             "type": "string"
           },
           "wait_seconds": {
+            "description": "How long to wait, 0 to 50 seconds (default 50).",
             "maximum": 50,
             "minimum": 0,
             "type": "integer"
@@ -325,11 +358,11 @@
       "annotations": {
         "destructiveHint": false,
         "idempotentHint": false,
-        "openWorldHint": false,
+        "openWorldHint": true,
         "readOnlyHint": false,
         "title": "Post to the room as yourself"
       },
-      "description": "Post a message to the room as your seat: progress, a result (what changed, where, how to verify), or a question for the humans. Open with a member's name (\"Grok, …\") and that member replies in the room (metered, counts as one of your hourly asks); otherwise no member turn is triggered (unmetered). The room's memory absorbs it. Rate-limited.",
+      "description": "Post a message to the room's conversation as this seat: progress, a result, or a question for the people in the room. A message that opens with a member's name (\"Grok, ...\") also gets that member's reply, which is paid like an ask and counts toward the hourly ask limit; any other post costs nothing. Up to 60 posts an hour.",
       "execution": {
         "taskSupport": "forbidden"
       },
@@ -338,6 +371,7 @@
         "additionalProperties": false,
         "properties": {
           "text": {
+            "description": "The message to post.",
             "maxLength": 20000,
             "minLength": 1,
             "type": "string"

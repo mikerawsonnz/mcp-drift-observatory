@@ -6,18 +6,20 @@ Observed by the [MCP Drift Observatory](../../README.md). We record what this se
 
 | Endpoint | Tools | Hash | Declared since |
 |---|---|---|---|
-| `https://48.brainy.ae/mcp` | 5 | [`b2b9857b07ed`](469089a5676175c4aa62.json) | 2026-12-03 |
+| `https://48.brainy.ae/mcp` | 6 | [`ddaa716721dd`](469089a5676175c4aa62.json) | 2026-12-15 |
 
 ## Tools at `https://48.brainy.ae/mcp`
 
 - `compare_ai_seat_costs`: `Compare 12-month AI seat and automation costs in USD, AED and EUR. Estimates use the AED or EUR catalogue price. Token counts per run are o…`
 - `estimate_diagnosis`: `Compare interview schedules and see what the free diagnosis includes and who qualifies.`
 - `list_automations`: `List catalogue automations, prices and estimated delivery days in UAE or Spain.`
+- `quote_automations`: `Build an indicative catalogue quote for 1 to 12 Brainy 48 automations in AE (UAE) or ES (Spain), with published prices, 15% bundle discount…`
 - `receipts_to_spreadsheet_free`: `Get the free receipt-to-Excel page, its limits and privacy details. Direct users to upload on the page.`
 - `request_free_diagnosis`: `Get the conditions and a pre-filled WhatsApp link for the user to open.`
 
 ## Changes
 
+- 2026-12-15: [count changed, tool added](../../deltas/2026-12-15/469089a5676175c4aa62.json): `1 tool(s) added`
 - 2026-12-03: [description changed](../../deltas/2026-12-03/469089a5676175c4aa62.json): `1 field(s) changed`
 - 2026-11-28: [count changed, tool added](../../deltas/2026-11-28/469089a5676175c4aa62.json): `1 tool(s) added`
 - 2026-11-25: [count changed, tool added](../../deltas/2026-11-25/469089a5676175c4aa62.json): `1 tool(s) added`
