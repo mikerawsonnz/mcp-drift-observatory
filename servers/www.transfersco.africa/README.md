@@ -6,17 +6,17 @@ Observed by the [MCP Drift Observatory](../../README.md). We record what this se
 
 | Endpoint | Tools | Hash | Declared since |
 |---|---|---|---|
-| `https://www.transfersco.africa/v1/mcp/public` | 3 | [`d127755d4ac2`](4456ca3e05c1f2720631.json) | 2026-12-08 |
+| `https://www.transfersco.africa/v1/mcp/public` | 3 | [`b487bce07018`](4456ca3e05c1f2720631.json) | 2026-12-16 |
 
 ## Tools at `https://www.transfersco.africa/v1/mcp/public`
 
 - `find_tours`: `Search TransfersCO's guided tours and day experiences across Africa — safari and game drives, Victoria Falls, Cape Town and the Winelands,…`
 - `quote_car_hire`: `Get TransfersCO's self-drive car-hire rates — one all-in price per vehicle class across the SADC countries (South Africa, Namibia, Botswana…`
-- `quote_transfer`: `Get TransfersCO's fixed, all-in price for a private car between two places in Africa — airport pickups and drop-offs, hotel-to-hotel, city…`
+- `quote_transfer`: `Get TransfersCO's fixed, all-in price for a private car between two places anywhere in the world — airport pickups and drop-offs, hotel-to-…`
 
 ## Changes
 
-- None observed since we started watching.
+- 2026-12-16: [description changed, instructions changed](../../deltas/2026-12-16/4456ca3e05c1f2720631.json): `server instructions changed; 1 field(s) changed`
 
 ## Check it from your agent
 

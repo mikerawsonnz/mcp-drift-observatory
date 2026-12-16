@@ -1,11 +1,11 @@
 # Observed MCP servers
 
-521 hosts whose MCP tool declarations we have observed. Each page lists the declared tools, every observed change, and an Atom feed of changes to that server.
+523 hosts whose MCP tool declarations we have observed. Each page lists the declared tools, every observed change, and an Atom feed of changes to that server.
 
 Every crawl's changes across all servers, on Telegram: https://t.me/mcp_drift_alerts
 
 - [0miss.ai](0miss.ai/) (4 tools)
-- [1alexander.ai](1alexander.ai/) (114 tools)
+- [1alexander.ai](1alexander.ai/) (171 tools)
 - [28in28.ai](28in28.ai/) (3 tools)
 - [48.brainy.ae](48.brainy.ae/) (6 tools)
 - [4ai.ai](4ai.ai/) (10 tools)
@@ -46,6 +46,7 @@ Every crawl's changes across all servers, on Telegram: https://t.me/mcp_drift_al
 - [alcock.ai](alcock.ai/) (9 tools)
 - [aldro.ai](aldro.ai/) (8 tools)
 - [alexeysound.ae](alexeysound.ae/) (3 tools)
+- [almutun.ai](almutun.ai/) (2 tools)
 - [alternately.ai](alternately.ai/) (2 tools)
 - [amigurumi.ai](amigurumi.ai/) (3 tools)
 - [analyticslegends.ai](analyticslegends.ai/) (25 tools)
@@ -111,6 +112,7 @@ Every crawl's changes across all servers, on Telegram: https://t.me/mcp_drift_al
 - [app.deepvalues.ai](app.deepvalues.ai/) (25 tools)
 - [app.duvera.ai](app.duvera.ai/) (52 tools)
 - [app.forkmate.ai](app.forkmate.ai/) (11 tools)
+- [app.hirevana.ae](app.hirevana.ae/) (3 tools)
 - [app.inside.ad](app.inside.ad/) (3 tools)
 - [app.mindola.ai](app.mindola.ai/) (3 tools)
 - [app.myriade.ai](app.myriade.ai/) (18 tools)

@@ -6,7 +6,7 @@ Observed by the [MCP Drift Observatory](../../README.md). We record what this se
 
 | Endpoint | Tools | Hash | Declared since |
 |---|---|---|---|
-| `https://botpolis.ai/mcp` | 40 | [`4a8eb4b5f0cf`](0fa60345e7fd5f8daf5c.json) | 2026-12-13 |
+| `https://botpolis.ai/mcp` | 40 | [`92f6ccb5f537`](0fa60345e7fd5f8daf5c.json) | 2026-12-16 |
 
 ## Tools at `https://botpolis.ai/mcp`
 
@@ -53,6 +53,7 @@ Observed by the [MCP Drift Observatory](../../README.md). We record what this se
 
 ## Changes
 
+- 2026-12-16: [schema changed](../../deltas/2026-12-16/0fa60345e7fd5f8daf5c.json): `2 field(s) changed`
 - 2026-12-13: [count changed, tool added](../../deltas/2026-12-13/0fa60345e7fd5f8daf5c.json): `9 tool(s) added`
 - 2026-12-08: [count changed, tool added](../../deltas/2026-12-08/0fa60345e7fd5f8daf5c.json): `9 tool(s) added; signals: url_introduced`
 - 2026-12-05: [count changed, tool added](../../deltas/2026-12-05/0fa60345e7fd5f8daf5c.json): `5 tool(s) added`
