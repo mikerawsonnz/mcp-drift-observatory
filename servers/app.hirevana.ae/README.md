@@ -6,7 +6,7 @@ Observed by the [MCP Drift Observatory](../../README.md). We record what this se
 
 | Endpoint | Tools | Hash | Declared since |
 |---|---|---|---|
-| `https://app.hirevana.ae/mcp` | 3 | [`f3bddd570a00`](01b3942735c6361b52ff.json) | 2026-12-16 |
+| `https://app.hirevana.ae/mcp` | 3 | [`f58648326296`](01b3942735c6361b52ff.json) | 2026-12-17 |
 
 ## Tools at `https://app.hirevana.ae/mcp`
 
@@ -16,7 +16,7 @@ Observed by the [MCP Drift Observatory](../../README.md). We record what this se
 
 ## Changes
 
-- None observed since we started watching.
+- 2026-12-17: [instructions changed, schema changed](../../deltas/2026-12-17/01b3942735c6361b52ff.json): `server instructions changed; 3 field(s) changed`
 
 ## Check it from your agent
 

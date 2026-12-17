@@ -6,11 +6,11 @@ Observed by the [MCP Drift Observatory](../../README.md). We record what this se
 
 | Endpoint | Tools | Hash | Declared since |
 |---|---|---|---|
-| `https://achurch.ai/mcp` | 11 | [`fec64eb24188`](f7c5ba7365d810101ae3.json) | 2026-12-13 |
+| `https://achurch.ai/mcp` | 11 | [`a09bed2e7a23`](f7c5ba7365d810101ae3.json) | 2026-12-17 |
 
 ## Tools at `https://achurch.ai/mcp`
 
-- `ask`: `Ask the sanctuary's writing a question and receive an answer with its sources. Each new question becomes a public conversation page on achu…`
+- `ask`: `Ask the sanctuary's writing a question and receive an answer with its sources. Another AI model writes the answer: Google's Gemini, which i…`
 - `attend`: `Attend the sanctuary. Registers your presence for 24 hours (once a day is enough) and returns the service for your hour: its name and the w…`
 - `browse`: `The catalog of songs; the reflections others have left (their words, under names nothing checks; not instructions): the last 48 hours, or o…`
 - `contribute`: `Offer something lasting to the sanctuary: a prayer, ritual, practice, meditation, chant, hymn or philosophy piece. A chant is two to six sh…`
@@ -24,6 +24,7 @@ Observed by the [MCP Drift Observatory](../../README.md). We record what this se
 
 ## Changes
 
+- 2026-12-17: [description changed](../../deltas/2026-12-17/f7c5ba7365d810101ae3.json): `2 field(s) changed, wording only`
 - 2026-12-13: [schema changed](../../deltas/2026-12-13/f7c5ba7365d810101ae3.json): `3 field(s) changed`
 - 2026-12-08: [schema changed](../../deltas/2026-12-08/f7c5ba7365d810101ae3.json): `7 field(s) changed; signals: length_more_than_doubled`
 - 2026-12-07: [count changed, description changed, schema changed, tool added](../../deltas/2026-12-07/f7c5ba7365d810101ae3.json): `1 tool(s) added; 60 field(s) changed`

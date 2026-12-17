@@ -1,12 +1,12 @@
 {
   "canon_version": "1",
-  "full_hash": "b487bce070185a159eb1f86264771af340f26392a6ea12c674da7aade5b5af0b",
+  "full_hash": "95e95c1d12d0c3271af9caf809f6069134e34637d0843877529abc212336976c",
   "name": "africa.transfersco/fares",
-  "observed_at": "2026-12-16T02:02:10.207699Z",
+  "observed_at": "2026-12-17T02:03:01.615732Z",
   "sources": [
     "official"
   ],
-  "tool_count": 3,
+  "tool_count": 4,
   "tools": [
     {
       "annotations": {
@@ -61,7 +61,7 @@
             "type": "string"
           },
           "when": {
-            "description": "Pickup time as the LOCAL time at the pickup, 'YYYY-MM-DDTHH:mm' (e.g. '2026-12-20T14:30'), or an ISO-8601 instant with an offset. Must be in the future.",
+            "description": "Pickup time as the LOCAL time at the pickup, formatted 'YYYY-MM-DDTHH:mm' on the 24-hour clock (half past two in the afternoon is 'T14:30'), or an ISO-8601 instant with an offset. Must be in the future.",
             "type": "string"
           }
         },
@@ -82,12 +82,11 @@
         "openWorldHint": true,
         "readOnlyHint": true
       },
-      "description": "Get TransfersCO's self-drive car-hire rates — one all-in price per vehicle class across the SADC countries (South Africa, Namibia, Botswana, Zimbabwe, Zambia and neighbours). Returns priced offers and a bookUrl to TransfersCO's car-hire page, where the traveller books and pays. Outside SADC, car hire is quoted on request and the answer says so rather than guessing a rate. Read-only: this tool does not book anything.",
+      "description": "Get TransfersCO's self-drive car-hire rates — one rate per vehicle class for the whole hire, with that class's excess, deposit and kilometre terms, across the SADC countries (South Africa, Namibia, Botswana, Zimbabwe, Zambia and neighbours). Returns priced offers and a bookUrl to TransfersCO's car-hire page, where the traveller books and pays. Outside SADC, car hire is quoted on request and the answer says so rather than guessing a rate. Read-only: this tool does not book anything.",
       "inputSchema": {
         "properties": {
           "currency": {
-            "default": "USD",
-            "description": "Currency to price in.",
+            "description": "The traveller's own currency — where they are booking from: ZAR, USD, GBP or EUR. Omit it to get US dollars, the rate card's own currency. Rand is quoted for South African pickups only.",
             "enum": [
               "USD",
               "ZAR",
@@ -97,7 +96,7 @@
             "type": "string"
           },
           "driverAge": {
-            "description": "Driver's age. Optional.",
+            "description": "Driver's age. Optional. It does not filter or reprice the offers: every class is returned. Drivers are 21+ (23 for Premium, Luxury, 4x4 and minibus classes) with a licence held 2+ years.",
             "maximum": 99,
             "minimum": 18,
             "type": "integer"
@@ -136,15 +135,15 @@
         "openWorldHint": true,
         "readOnlyHint": true
       },
-      "description": "Search TransfersCO's guided tours and day experiences across Africa — safari and game drives, Victoria Falls, Cape Town and the Winelands, Zanzibar, cultural and city tours. Returns each tour with its per-person price, duration, city and a bookUrl to its page, where the traveller picks a departure and pays. Tours whose published price is not yet denominated in the currency of the country they run in are withheld and reported as quoted-on-request rather than shown at a figure that would mislead. Read-only: this tool does not book anything.",
+      "description": "Search TransfersCO's guided tours and day experiences in Africa — safaris and game drives, cultural and city tours, adventure activities and river cruises. Returns each tour with its per-person price, duration, city and a bookUrl to its page, where the traveller picks a departure and pays. Tours whose published price is not yet denominated in the currency of the country they run in are withheld and reported as quoted-on-request rather than shown at a figure that would mislead. Read-only: this tool does not book anything.",
       "inputSchema": {
         "properties": {
           "city": {
-            "description": "City or area, e.g. 'Cape Town', 'Victoria Falls', 'Zanzibar'. Optional.",
+            "description": "City or area the tour runs in. Optional.",
             "type": "string"
           },
           "country": {
-            "description": "Country name or ISO-3166 alpha-2 code, e.g. 'Zimbabwe' or 'ZW'. Optional.",
+            "description": "Country name, or its two-letter ISO-3166 alpha-2 code. Optional.",
             "type": "string"
           },
           "limit": {
@@ -168,6 +167,71 @@
       },
       "name": "find_tours",
       "title": "Find tours and experiences"
+    },
+    {
+      "annotations": {
+        "destructiveHint": false,
+        "idempotentHint": true,
+        "openWorldHint": true,
+        "readOnlyHint": true
+      },
+      "description": "Get TransfersCO's price for a planned, non-emergency medical transfer: a pre-booked journey to or from a hospital, clinic, care home or home for someone who travels seated with help, in a wheelchair, or lying on a stretcher. Priced instantly for journeys starting and ending in South Africa when the pickup is at least two hours away; at shorter notice, anywhere else, or across a border, the answer says the journey is quoted on request and gives a link to TransfersCO's desk, with no price. This is not an ambulance or an emergency service and it does not price emergencies: when `emergency` is true it returns no price and no link, only the emergency numbers (10177 for an ambulance or 112 from a mobile phone in South Africa; the local emergency number elsewhere). Returns the price for the care level asked for and a bookUrl to TransfersCO's medical transfers page. Read-only: this tool does not book anything.",
+      "inputSchema": {
+        "properties": {
+          "companions": {
+            "default": 0,
+            "description": "People travelling with the patient.",
+            "maximum": 10,
+            "minimum": 0,
+            "type": "integer"
+          },
+          "currency": {
+            "description": "Currency to price in. Omit it for South African rand.",
+            "enum": [
+              "USD",
+              "ZAR",
+              "GBP",
+              "EUR"
+            ],
+            "type": "string"
+          },
+          "emergency": {
+            "description": "True if the person needs urgent medical help now. False for a planned journey.",
+            "type": "boolean"
+          },
+          "fromLoc": {
+            "description": "Pickup: a hospital, clinic, care home, address or place name, followed by the town or city, e.g. 'Milpark Hospital, Johannesburg'.",
+            "type": "string"
+          },
+          "mobility": {
+            "description": "How the person travels: 'ambulatory' (walks with help, travels seated), 'wheelchair' (stays in their wheelchair, in an accessible vehicle), 'stretcher' (travels lying down).",
+            "enum": [
+              "ambulatory",
+              "wheelchair",
+              "stretcher"
+            ],
+            "type": "string"
+          },
+          "toLoc": {
+            "description": "Drop-off: a hospital, clinic, care home, address or place name, followed by the town or city.",
+            "type": "string"
+          },
+          "when": {
+            "description": "Pickup time as the LOCAL time at the pickup, formatted 'YYYY-MM-DDTHH:mm' on the 24-hour clock, or an ISO-8601 instant with an offset. Must be in the future.",
+            "type": "string"
+          }
+        },
+        "required": [
+          "fromLoc",
+          "toLoc",
+          "when",
+          "mobility",
+          "emergency"
+        ],
+        "type": "object"
+      },
+      "name": "quote_medical_transfer",
+      "title": "Price a non-emergency medical transfer"
     }
   ],
   "url": "https://www.transfersco.africa/v1/mcp/public"

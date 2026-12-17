@@ -6,7 +6,7 @@ Observed by the [MCP Drift Observatory](../../README.md). We record what this se
 
 | Endpoint | Tools | Hash | Declared since |
 |---|---|---|---|
-| `https://mcp.agentgates.ai/compute` | 3 | [`2ea49d105c28`](8e123eb71203886e049b.json) | 2026-12-16 |
+| `https://mcp.agentgates.ai/compute` | 3 | [`2ea49d105c28`](8e123eb71203886e049b.json) | 2026-12-17 |
 
 ## Tools at `https://mcp.agentgates.ai/compute`
 
@@ -16,6 +16,7 @@ Observed by the [MCP Drift Observatory](../../README.md). We record what this se
 
 ## Changes
 
+- 2026-12-17: [instructions changed](../../deltas/2026-12-17/8e123eb71203886e049b.json): `server instructions changed`
 - 2026-12-16: [instructions changed, schema changed](../../deltas/2026-12-16/8e123eb71203886e049b.json): `server instructions changed; 2 field(s) changed`
 - 2026-12-15: [instructions changed](../../deltas/2026-12-15/8e123eb71203886e049b.json): `server instructions changed`
 - 2026-12-14: [description changed, instructions changed, schema changed](../../deltas/2026-12-14/8e123eb71203886e049b.json): `server instructions changed; 18 field(s) changed`

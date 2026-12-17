@@ -6,9 +6,9 @@ Observed by the [MCP Drift Observatory](../../README.md). We record what this se
 
 | Endpoint | Tools | Hash | Declared since |
 |---|---|---|---|
-| `https://1alexander.ai/watchfire/api/mcp` | 57 | [`11b44056b710`](40420f710163e847f061.json) | 2026-12-14 |
-| `https://1alexander.ai/ai-visibility-tracker/api/mcp` | 57 | [`11b44056b710`](493ec4556eb754bc2406.json) | 2026-12-14 |
-| `https://1alexander.ai/watchfire/mcp` | 57 | [`11b44056b710`](c4caa8da979b3a49058f.json) | 2026-12-16 |
+| `https://1alexander.ai/watchfire/api/mcp` | 59 | [`9044c4ffd7f9`](40420f710163e847f061.json) | 2026-12-17 |
+| `https://1alexander.ai/ai-visibility-tracker/api/mcp` | 59 | [`9044c4ffd7f9`](493ec4556eb754bc2406.json) | 2026-12-17 |
+| `https://1alexander.ai/watchfire/mcp` | 59 | [`9044c4ffd7f9`](c4caa8da979b3a49058f.json) | 2026-12-17 |
 
 ## Tools at `https://1alexander.ai/watchfire/api/mcp`
 
@@ -40,6 +40,7 @@ Observed by the [MCP Drift Observatory](../../README.md). We record what this se
 - `get_visibility`: `Summarize non-branded visibility and brand knowledge from saved answers. Return weekly mention rates, ranking, changes where prompt coverag…`
 - `list_annotations`: `Read saved chart annotations for a Pro workspace brand.`
 - `list_answers`: `List eligible saved answers. Include a short excerpt on request.`
+- `list_archived_prompts`: `List archived prompts and their archive dates in the workspace or a selected brand.`
 - `list_brands`: `List brands in your connected workspace with brand IDs, domains and tracked prompt counts, including inactive prompts.`
 - `list_cited_url_occurrences`: `List saved answers that cite a URL for a Pro brand, with prompt, engine and date.`
 - `list_competitors`: `List only competitors manually tracked in the workspace for the selected brand. Brands merely mentioned in answers or shown on the Overview…`
@@ -63,11 +64,12 @@ Observed by the [MCP Drift Observatory](../../README.md). We record what this se
 - `list_webhooks`: `List workspace webhook origins, event subscriptions and status. Full endpoint paths and signing secrets stay in workspace administration.`
 - `reject_suggested_prompts`: `Dismiss pending prompt suggestions. Requires OAuth.`
 - `remove_competitor`: `Remove a tracked competitor while retaining stored answer evidence.`
+- `restore_prompts`: `Restore archived prompts as paused. Each restored prompt uses a slot. If a workspace or brand cap would be exceeded, none are restored.`
 - `suggest_prompts`: `Generate template prompt suggestions without model calls or tracked prompt slots. Optionally save them to a brand’s Suggested prompts queue…`
 - `update_annotation`: `Replace the date, label and optional category on a manual Pro chart annotation.`
 - `update_brand`: `Update a workspace brand by ID, name or domain.`
 - `update_prompt_tags`: `Replace all saved tags on a prompt. Pass an empty array to clear them.`
-- `update_prompts`: `Pause, resume or delete prompts. Delete requires confirm:true; otherwise returns the proposed deletions. Paused prompts consume capacity; d…`
+- `update_prompts`: `Pause, resume or archive prompts. Archiving requires confirm:true, stops checks, frees slots and keeps history. Use restore_prompts to rest…`
 - `update_recommendation`: `Change a saved Pro recommendation’s status.`
 
 ## Tools at `https://1alexander.ai/ai-visibility-tracker/api/mcp`
@@ -100,6 +102,7 @@ Observed by the [MCP Drift Observatory](../../README.md). We record what this se
 - `get_visibility`: `Summarize non-branded visibility and brand knowledge from saved answers. Return weekly mention rates, ranking, changes where prompt coverag…`
 - `list_annotations`: `Read saved chart annotations for a Pro workspace brand.`
 - `list_answers`: `List eligible saved answers. Include a short excerpt on request.`
+- `list_archived_prompts`: `List archived prompts and their archive dates in the workspace or a selected brand.`
 - `list_brands`: `List brands in your connected workspace with brand IDs, domains and tracked prompt counts, including inactive prompts.`
 - `list_cited_url_occurrences`: `List saved answers that cite a URL for a Pro brand, with prompt, engine and date.`
 - `list_competitors`: `List only competitors manually tracked in the workspace for the selected brand. Brands merely mentioned in answers or shown on the Overview…`
@@ -123,11 +126,12 @@ Observed by the [MCP Drift Observatory](../../README.md). We record what this se
 - `list_webhooks`: `List workspace webhook origins, event subscriptions and status. Full endpoint paths and signing secrets stay in workspace administration.`
 - `reject_suggested_prompts`: `Dismiss pending prompt suggestions. Requires OAuth.`
 - `remove_competitor`: `Remove a tracked competitor while retaining stored answer evidence.`
+- `restore_prompts`: `Restore archived prompts as paused. Each restored prompt uses a slot. If a workspace or brand cap would be exceeded, none are restored.`
 - `suggest_prompts`: `Generate template prompt suggestions without model calls or tracked prompt slots. Optionally save them to a brand’s Suggested prompts queue…`
 - `update_annotation`: `Replace the date, label and optional category on a manual Pro chart annotation.`
 - `update_brand`: `Update a workspace brand by ID, name or domain.`
 - `update_prompt_tags`: `Replace all saved tags on a prompt. Pass an empty array to clear them.`
-- `update_prompts`: `Pause, resume or delete prompts. Delete requires confirm:true; otherwise returns the proposed deletions. Paused prompts consume capacity; d…`
+- `update_prompts`: `Pause, resume or archive prompts. Archiving requires confirm:true, stops checks, frees slots and keeps history. Use restore_prompts to rest…`
 - `update_recommendation`: `Change a saved Pro recommendation’s status.`
 
 ## Tools at `https://1alexander.ai/watchfire/mcp`
@@ -160,6 +164,7 @@ Observed by the [MCP Drift Observatory](../../README.md). We record what this se
 - `get_visibility`: `Summarize non-branded visibility and brand knowledge from saved answers. Return weekly mention rates, ranking, changes where prompt coverag…`
 - `list_annotations`: `Read saved chart annotations for a Pro workspace brand.`
 - `list_answers`: `List eligible saved answers. Include a short excerpt on request.`
+- `list_archived_prompts`: `List archived prompts and their archive dates in the workspace or a selected brand.`
 - `list_brands`: `List brands in your connected workspace with brand IDs, domains and tracked prompt counts, including inactive prompts.`
 - `list_cited_url_occurrences`: `List saved answers that cite a URL for a Pro brand, with prompt, engine and date.`
 - `list_competitors`: `List only competitors manually tracked in the workspace for the selected brand. Brands merely mentioned in answers or shown on the Overview…`
@@ -183,15 +188,19 @@ Observed by the [MCP Drift Observatory](../../README.md). We record what this se
 - `list_webhooks`: `List workspace webhook origins, event subscriptions and status. Full endpoint paths and signing secrets stay in workspace administration.`
 - `reject_suggested_prompts`: `Dismiss pending prompt suggestions. Requires OAuth.`
 - `remove_competitor`: `Remove a tracked competitor while retaining stored answer evidence.`
+- `restore_prompts`: `Restore archived prompts as paused. Each restored prompt uses a slot. If a workspace or brand cap would be exceeded, none are restored.`
 - `suggest_prompts`: `Generate template prompt suggestions without model calls or tracked prompt slots. Optionally save them to a brand’s Suggested prompts queue…`
 - `update_annotation`: `Replace the date, label and optional category on a manual Pro chart annotation.`
 - `update_brand`: `Update a workspace brand by ID, name or domain.`
 - `update_prompt_tags`: `Replace all saved tags on a prompt. Pass an empty array to clear them.`
-- `update_prompts`: `Pause, resume or delete prompts. Delete requires confirm:true; otherwise returns the proposed deletions. Paused prompts consume capacity; d…`
+- `update_prompts`: `Pause, resume or archive prompts. Archiving requires confirm:true, stops checks, frees slots and keeps history. Use restore_prompts to rest…`
 - `update_recommendation`: `Change a saved Pro recommendation’s status.`
 
 ## Changes
 
+- 2026-12-17: [count changed, description changed, instructions changed, schema changed, tool added](../../deltas/2026-12-17/40420f710163e847f061.json): `2 tool(s) added; server instructions changed; 13 field(s) changed; signals: length_more_than_doubled`
+- 2026-12-17: [count changed, description changed, instructions changed, schema changed, tool added](../../deltas/2026-12-17/c4caa8da979b3a49058f.json): `2 tool(s) added; server instructions changed; 13 field(s) changed; signals: length_more_than_doubled`
+- 2026-12-17: [count changed, description changed, instructions changed, schema changed, tool added](../../deltas/2026-12-17/493ec4556eb754bc2406.json): `2 tool(s) added; server instructions changed; 13 field(s) changed; signals: length_more_than_doubled`
 - 2026-12-14: [instructions changed](../../deltas/2026-12-14/40420f710163e847f061.json): `server instructions changed`
 - 2026-12-14: [instructions changed](../../deltas/2026-12-14/493ec4556eb754bc2406.json): `server instructions changed`
 - 2026-12-12: [description changed, schema changed](../../deltas/2026-12-12/40420f710163e847f061.json): `36 field(s) changed; signals: imperative_language_introduced` **(notable)**

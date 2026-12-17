@@ -6,7 +6,7 @@ Observed by the [MCP Drift Observatory](../../README.md). We record what this se
 
 | Endpoint | Tools | Hash | Declared since |
 |---|---|---|---|
-| `https://agenticfabricationnetwork.ai/mcp` | 23 | [`67e0f187228c`](db3010688319f7ebe01c.json) | 2026-12-16 |
+| `https://agenticfabricationnetwork.ai/mcp` | 23 | [`5caeb66369a0`](db3010688319f7ebe01c.json) | 2026-12-17 |
 
 ## Tools at `https://agenticfabricationnetwork.ai/mcp`
 
@@ -36,6 +36,7 @@ Observed by the [MCP Drift Observatory](../../README.md). We record what this se
 
 ## Changes
 
+- 2026-12-17: [description changed](../../deltas/2026-12-17/db3010688319f7ebe01c.json): `1 field(s) changed, wording only`
 - 2026-12-16: [description changed, schema changed](../../deltas/2026-12-16/db3010688319f7ebe01c.json): `11 field(s) changed, wording only`
 - 2026-11-28: [description changed](../../deltas/2026-11-28/db3010688319f7ebe01c.json): `3 field(s) changed`
 - 2026-11-21: [annotation changed, description changed, schema changed](../../deltas/2026-11-21/db3010688319f7ebe01c.json): `17 field(s) changed`

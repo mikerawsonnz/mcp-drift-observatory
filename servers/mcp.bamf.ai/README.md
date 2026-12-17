@@ -6,7 +6,7 @@ Observed by the [MCP Drift Observatory](../../README.md). We record what this se
 
 | Endpoint | Tools | Hash | Declared since |
 |---|---|---|---|
-| `https://mcp.bamf.ai` | 216 | [`468006326614`](bcec739ff4350c4ddf27.json) | 2026-12-13 |
+| `https://mcp.bamf.ai` | 218 | [`0b8003e7497c`](bcec739ff4350c4ddf27.json) | 2026-12-17 |
 
 ## Tools at `https://mcp.bamf.ai`
 
@@ -70,10 +70,11 @@ Observed by the [MCP Drift Observatory](../../README.md). We record what this se
 - `bamf_get_agent_creator_context`: `Return a versioned, positive-projection creator context for the server-authorized creator space.`
 - `bamf_get_agent_identity`: `Return the authenticated BAMF actor identity through the canonical server-resolved authority path.`
 - `bamf_get_analytics_summary`: `Get LinkedIn Late-authoritative analytics totals for a creator space. Pass platform=x or use bamf_get_x_analytics_summary for X metrics.`
-- and 156 more in [bcec739ff4350c4ddf27.json](bcec739ff4350c4ddf27.json)
+- and 158 more in [bcec739ff4350c4ddf27.json](bcec739ff4350c4ddf27.json)
 
 ## Changes
 
+- 2026-12-17: [count changed, description changed, tool added](../../deltas/2026-12-17/bcec739ff4350c4ddf27.json): `2 tool(s) added; 2 field(s) changed; signals: length_more_than_doubled`
 - 2026-12-13: [count changed, schema changed, tool added](../../deltas/2026-12-13/bcec739ff4350c4ddf27.json): `7 tool(s) added; 5 field(s) changed; signals: length_more_than_doubled`
 - 2026-12-12: [count changed, tool added, tool removed](../../deltas/2026-12-12/bcec739ff4350c4ddf27.json): `209 tool(s) added; 183 tool(s) removed; signals: imperative_language_introduced, url_introduced` **(notable)**
 - 2026-12-11: [description changed](../../deltas/2026-12-11/bcec739ff4350c4ddf27.json): `1 field(s) changed, wording only; signals: length_more_than_doubled`

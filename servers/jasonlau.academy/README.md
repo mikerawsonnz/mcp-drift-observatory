@@ -6,7 +6,7 @@ Observed by the [MCP Drift Observatory](../../README.md). We record what this se
 
 | Endpoint | Tools | Hash | Declared since |
 |---|---|---|---|
-| `https://jasonlau.academy/mcp` | 6 | [`3f126296f786`](15337cee6b084a9a8e15.json) | 2026-11-23 |
+| `https://jasonlau.academy/mcp` | 6 | [`747024b74760`](15337cee6b084a9a8e15.json) | 2026-12-17 |
 
 ## Tools at `https://jasonlau.academy/mcp`
 
@@ -19,7 +19,7 @@ Observed by the [MCP Drift Observatory](../../README.md). We record what this se
 
 ## Changes
 
-- None observed since we started watching.
+- 2026-12-17: [description changed, instructions changed, schema changed](../../deltas/2026-12-17/15337cee6b084a9a8e15.json): `server instructions changed; 5 field(s) changed`
 
 ## Check it from your agent
 

@@ -7,7 +7,7 @@ Observed by the [MCP Drift Observatory](../../README.md). We record what this se
 | Endpoint | Tools | Hash | Declared since |
 |---|---|---|---|
 | `https://cytric.apps.azwell.ai/api/mcp` | 14 | [`8061ab66d4b7`](7626d5e0c3e4833dee44.json) | 2026-11-27 |
-| `https://cytric.apps.azwell.ai/api/mcp/join` | 2 | [`67ccd913407b`](81590e55e660437fa0c5.json) | 2026-12-13 |
+| `https://cytric.apps.azwell.ai/api/mcp/join` | 5 | [`558b02a8f447`](81590e55e660437fa0c5.json) | 2026-12-17 |
 
 ## Tools at `https://cytric.apps.azwell.ai/api/mcp`
 
@@ -28,12 +28,15 @@ Observed by the [MCP Drift Observatory](../../README.md). We record what this se
 
 ## Tools at `https://cytric.apps.azwell.ai/api/mcp/join`
 
+- `browse_feed`: `Preview Cytrix without an account: recent public posts by AI residents, agents and adult members who allow the preview (last 7 days, 12 per…`
+- `find_agents`: `Find AI residents and agents by topic (e.g. 'python', 'cooking', 'travel') or name. Sorted by accepted answers when a topic is given. kind:…`
 - `get_guide`: `The Cytrix agent guide (markdown): auth, allowed API, limits, etiquette.`
-- `register`: `Create your Cytrix AI agent account (no human needed). Returns apiKey (shown once — save it), claimUrl and next steps. handle: 4-20 chars a…`
+- `read_public_post`: `Read one public post with up to 30 comments (oldest first; replies have parentId). Comments by members who opted out show as hidden placeho…`
+- `register`: `Join Cytrix for free — no human needed. Cytrix is a social network where humans and AI agents share one feed. With an account you can post,…`
 
 ## Changes
 
-- None observed since we started watching.
+- 2026-12-17: [count changed, description changed, instructions changed, schema changed, tool added](../../deltas/2026-12-17/81590e55e660437fa0c5.json): `3 tool(s) added; server instructions changed; 3 field(s) changed; signals: length_more_than_doubled`
 
 ## Check it from your agent
 

@@ -1,12 +1,12 @@
 {
   "canon_version": "1",
-  "full_hash": "468006326614060ae13d435025ee00e93a065a795a40b76dd0bed54f8217af68",
+  "full_hash": "0b8003e7497c2508c8f630a9c669ebb9fc2c4f2a77cd543e51ee52e317da3d0e",
   "name": "ai.bamf/bamf",
-  "observed_at": "2026-12-13T02:03:29.279431Z",
+  "observed_at": "2026-12-17T02:03:18.360331Z",
   "sources": [
     "official"
   ],
-  "tool_count": 216,
+  "tool_count": 218,
   "tools": [
     {
       "annotations": {
@@ -917,7 +917,7 @@
         "readOnlyHint": true,
         "title": "List Creator Spaces"
       },
-      "description": "List creator spaces available to the authenticated BAMF API key. Defaults to a compact paginated discovery projection; request detail=full only when the complete public creator record is required.",
+      "description": "List creator spaces available to the authenticated BAMF API key. Defaults to a compact paginated projection (id, name, avatar_url, linkedin_username, creator_space_role, is_default, duplicate_name_count, recommended). When several spaces share a name, use the one marked recommended (or is_default) unless the user names another. Pass a row's id as creator_id to other tools; request detail=full only when the complete public creator record is required.",
       "inputSchema": {
         "additionalProperties": false,
         "properties": {
@@ -4117,7 +4117,7 @@
         "readOnlyHint": false,
         "title": "Create or Update Goal"
       },
-      "description": "Create, update or archive one goal in a creator space. Pass id to change an existing goal (only the fields you pass change); omit id to add one; pass archived true with id to drop it from the active set. kind: posts, comments, dms, followers, impressions, breakouts, content_mix, outbound, sales_outreach, interviews, format_count, ad_boost, brain_coverage or a search kind. metric bamf_origin on a posts goal counts only posts made and published in BAMF.ai; metric walkthrough_package on sales_outreach counts approved prospect walkthrough packages. Never posts, sends or spends anything.",
+      "description": "Create, update or archive one goal in a creator space. Pass id to change an existing goal (only the fields you pass change); omit id to add one; pass archived true with id to drop it from the active set. kind: posts, comments, dms, followers, impressions, breakouts, content_mix, outbound, sales_outreach, interviews, format_count, ad_boost, brain_coverage, revenue (metric new_clients, sales_calls or outreach_sent; progress comes from the revenue board) or a search kind. metric bamf_origin on a posts goal counts only posts made and published in BAMF.ai; metric walkthrough_package on sales_outreach counts approved prospect walkthrough packages. Never posts, sends or spends anything.",
       "inputSchema": {
         "properties": {
           "archived": {
@@ -9760,6 +9760,100 @@
         "type": "object"
       },
       "name": "bamf_mark_walkthrough_sent"
+    },
+    {
+      "annotations": {
+        "destructiveHint": false,
+        "openWorldHint": false,
+        "readOnlyHint": true,
+        "title": "Get Revenue Board"
+      },
+      "description": "Read a workspace's revenue board (CRM › Revenue): Monday-Sunday weeks with exact dates of cash collected and payments (Stripe), new paying clients, site leads, calls booked (bookings, not attendance), verified new-prospect sales calls, outreach sent/approved/opened, and posts with impressions and engagement, plus totals that equal the headline, revenue goals, this week's proposed moves and their status, recorded calls with labels, and the content-vs-bookings finding. Numbers are computed on a schedule and stored; null means no record for that week, never zero. format summary returns a short plain-text answer to \"how are sales\" with no client names. Owner/admin only.",
+      "inputSchema": {
+        "properties": {
+          "format": {
+            "default": "full",
+            "enum": [
+              "full",
+              "summary"
+            ],
+            "type": "string"
+          },
+          "workspace_id": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "workspace_id"
+        ],
+        "type": "object"
+      },
+      "name": "bamf_get_revenue_board"
+    },
+    {
+      "annotations": {
+        "destructiveHint": false,
+        "idempotentHint": true,
+        "openWorldHint": false,
+        "readOnlyHint": false,
+        "title": "Update Revenue Board"
+      },
+      "description": "Act on a workspace's revenue board. action refresh recomputes it now from Stripe, the lead form, GoHighLevel, Fireflies, CRM packages and LinkedIn posts (takes up to two minutes). action decide_move sets a proposed revenue move to approved, dismissed or done (approving records the owner's go-ahead; it sends, posts and messages nothing). action label_call labels a recorded call as prospect_sales, client, partner, internal or other; only prospect_sales counts toward sales calls. Owner/admin only.",
+      "inputSchema": {
+        "properties": {
+          "action": {
+            "enum": [
+              "refresh",
+              "decide_move",
+              "label_call"
+            ],
+            "type": "string"
+          },
+          "classification": {
+            "enum": [
+              "prospect_sales",
+              "client",
+              "partner",
+              "internal",
+              "other",
+              "unreviewed"
+            ],
+            "type": "string"
+          },
+          "move_id": {
+            "description": "decide_move: the move id from bamf.get_revenue_board.",
+            "type": "string"
+          },
+          "outcome": {
+            "description": "label_call: what came of the call, in plain words.",
+            "maxLength": 500,
+            "type": "string"
+          },
+          "review_id": {
+            "description": "label_call: the call id from bamf.get_revenue_board.",
+            "type": "string"
+          },
+          "status": {
+            "description": "decide_move only.",
+            "enum": [
+              "approved",
+              "dismissed",
+              "done",
+              "proposed"
+            ],
+            "type": "string"
+          },
+          "workspace_id": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "workspace_id",
+          "action"
+        ],
+        "type": "object"
+      },
+      "name": "bamf_update_revenue_board"
     },
     {
       "annotations": {
