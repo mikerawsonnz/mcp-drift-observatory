@@ -6,16 +6,16 @@ Observed by the [MCP Drift Observatory](../../README.md). We record what this se
 
 | Endpoint | Tools | Hash | Declared since |
 |---|---|---|---|
-| `https://ainativeoperators.ai/design-hub/mcp` | 2 | [`76361acc6cc8`](6a8df927c98efe782893.json) | 2026-12-17 |
+| `https://ainativeoperators.ai/design-hub/mcp` | 2 | [`f1d17041d16a`](6a8df927c98efe782893.json) | 2026-12-18 |
 
 ## Tools at `https://ainativeoperators.ai/design-hub/mcp`
 
 - `get_study`: `Read one Design hub study in full: why it works, the patterns to take, best for, what to avoid, and links to the page and full-page screens…`
-- `search_studies`: `Search the AI Native Operators Design hub: 269 studies of shipped websites and design systems. Each result names the move worth borrowing a…`
+- `search_studies`: `Search the AI Native Operators Design hub: hundreds of studies of shipped websites and design systems. Each result names the move worth bor…`
 
 ## Changes
 
-- None observed since we started watching.
+- 2026-12-18: [description changed, instructions changed, schema changed](../../deltas/2026-12-18/6a8df927c98efe782893.json): `server instructions changed; 36 field(s) changed; signals: length_more_than_doubled`
 
 ## Check it from your agent
 

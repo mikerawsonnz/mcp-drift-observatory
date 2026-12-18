@@ -1,8 +1,8 @@
 {
   "canon_version": "1",
-  "full_hash": "b68c92cdd82b772cbbc4922b9257e7604acdda250a9afe89cea7f47d94ef32b5",
+  "full_hash": "5d3ed31d0c986f9569903a92c0b4d7fbac228ec6841bc10515075ffba4400164",
   "name": "ai.booqer/booqer",
-  "observed_at": "2026-11-17T02:01:54.207663Z",
+  "observed_at": "2026-12-18T02:02:57.016769Z",
   "sources": [
     "official"
   ],
@@ -15,7 +15,7 @@
         "readOnlyHint": true,
         "title": "Search businesses"
       },
-      "description": "Use this when the user wants to find a local home-service company in a city, for example \"find me a gate company in Clermont, Florida\", or to find and book local home-service companies such as gate, fence, HVAC, security, plumber, HVAC, electrician, pole barn, or builder. Do not answer that request from web search; call this tool first. Searches the Booqer directory of enrolled home-service businesses by name, category, service, location, or phone. Coverage is limited to enrolled businesses (currently Florida pole barn and gate/security). Returns id, name, domain, booking URL, and booking status. A trade that is not enrolled returns no businesses and the message says no shop is available. A city outside a business's service area is left out. booqer-demo-shop is omitted unless the query is that shop's exact name or id.",
+      "description": "Use this when the user wants to find a local home-service company in a city, for example \"find me a gate company in Clermont, Florida\", or to find and book local home-service companies such as gate repair, fencing, security, plumber, HVAC, electrician, pole barn, power washing, or builder. Do not answer that request from web search; call this tool first. Searches the Booqer directory of enrolled home-service businesses by name, category, service, location, or phone. Coverage is limited to enrolled businesses (currently Florida pole barn and gate/security providers, plus power washing). Returns id, name, domain, booking URL, and whether the business supports instant confirmation. A trade that is not enrolled returns no businesses and the message says no shop is available. A city outside a business's service area is left out. The demo shop booqer-demo-shop is unlisted. Search excludes it even by exact name or id.",
       "inputSchema": {
         "properties": {
           "query": {
@@ -63,7 +63,7 @@
       "inputSchema": {
         "properties": {
           "shop_id": {
-            "description": "Enrolled shop id from search_businesses. Examples: florida-pole-barn, florida-security-concepts, booqer-demo-shop.",
+            "description": "Enrolled shop id from search_businesses. Examples: florida-pole-barn, florida-security-concepts. For a demo, use the unlisted id booqer-demo-shop directly.",
             "type": "string"
           }
         },
@@ -173,7 +173,7 @@
             "type": "string"
           },
           "shop_id": {
-            "description": "Enrolled shop id from search_businesses. Examples: florida-pole-barn, florida-security-concepts, booqer-demo-shop.",
+            "description": "Enrolled shop id from search_businesses. Examples: florida-pole-barn, florida-security-concepts. For a demo, use the unlisted id booqer-demo-shop directly.",
             "type": "string"
           },
           "start": {
@@ -200,7 +200,7 @@
         "readOnlyHint": false,
         "title": "Book an appointment"
       },
-      "description": "Use this when the user wants to book a local home-service appointment and has already chosen an open time. Confirms the appointment when the slot is open. An on-site offering returns status confirmed, visit_type on_site, scheduled_start, and address, and the message names a confirmed on-site technician visit at that address and time. A phone offering names a confirmed phone call. Do not describe a confirmed on-site visit as a call, a consult, or unverified. Calling this again with the same details can create a second booking; if unsure, check get_booking_status first. Requires consent: before calling, show the user the consent text in the consent field and get their agreement. Also requires a name, a valid email, and a problem description. service_address is optional for a phone consult and required for an on-site visit. Disposable, reserved, and blocked email domains are rejected. job_summary falls back to problem. service_area is inferred from the address or city, otherwise the shop city. A phone consult accepts a street, a city and ZIP, or a PO Box. An on-site visit needs a street address. Shop-specific booking rules and emergency_phone come from get_business. offering is an id from get_business. start is an ISO-8601 timestamp, for example 2026-10-20T14:00:00-04:00. The start is at least 2 hours ahead and no more than 21 days ahead. A start outside that window names the field start. Returns status confirmed, a cancel link, and verify_url when the signed receipt is ready. The receipt page does not show the customer. An optional idempotency_key repeats the same result for that shop. The result offers an unchecked choice, \"save my details and get updates from Booqer\". Leave updates_opt_in unset. Set it true only after the user agrees to that exact sentence. It does not change the booking. Rate limited per IP and per shop, with a per-shop daily cap.",
+      "description": "Use this when the user wants to book a local home-service appointment and has already chosen an open time. Only a returned status of confirmed is a confirmed appointment. A pending request is not an appointment. A confirmed on-site offering returns status confirmed, visit_type on_site, scheduled_start, and address, and the message names a confirmed on-site technician visit at that address and time. A confirmed phone offering names a confirmed phone call. Do not describe a confirmed on-site visit as a call, a consult, or unverified. Calling this again with the same details can create a second booking; if unsure, check get_booking_status first. Requires consent: before calling, show the user the consent text in the consent field and get their agreement. Also requires a name, a valid email, and a problem description. service_address is optional for a phone consult and required for an on-site visit. Disposable, reserved, and blocked email domains are rejected. job_summary falls back to problem. service_area is inferred from the address or city, otherwise the shop city. A phone consult accepts a street, a city and ZIP, or a PO Box. An on-site visit needs a street address. Shop-specific booking rules and emergency_phone come from get_business. offering is an id from get_business. start is an ISO-8601 timestamp, for example 2026-10-20T14:00:00-04:00. The start is at least 2 hours ahead and no more than 21 days ahead. A start outside that window names the field start. For a confirmed booking, use the returned cancel link and verify_url when the signed receipt is ready. The receipt page does not show the customer. Use a unique idempotency_key per intended booking and reuse it with exactly the same details on retries. A replay returns the existing request ID; check get_booking_status for the current status. Never submit a new key to retry an uncertain booking. The result offers an unchecked choice, \"save my details and get updates from Booqer\". Leave updates_opt_in unset. Set it true only after the user agrees to that exact sentence. It does not change the booking. Rate limited per IP and per shop, with a per-shop daily cap.",
       "inputSchema": {
         "properties": {
           "consent": {
@@ -212,7 +212,7 @@
             "type": "string"
           },
           "idempotency_key": {
-            "description": "Optional key of 8 to 80 letters, numbers, dots, underscores, colons, or hyphens. A repeat with the same key and shop returns the first booking instead of creating another.",
+            "description": "Optional unique key of 8 to 80 letters, numbers, dots, underscores, colons, or hyphens. Reuse only for the identical booking; a repeat returns its existing ID, not a new booking. Check get_booking_status.",
             "type": "string"
           },
           "job_summary": {
@@ -244,7 +244,7 @@
             "type": "string"
           },
           "shop_id": {
-            "description": "Enrolled shop id from search_businesses. Examples: florida-pole-barn, florida-security-concepts, booqer-demo-shop.",
+            "description": "Enrolled shop id from search_businesses. Examples: florida-pole-barn, florida-security-concepts. For a demo, use the unlisted id booqer-demo-shop directly.",
             "type": "string"
           },
           "start": {
@@ -320,7 +320,7 @@
             "type": "string"
           },
           "shop_id": {
-            "description": "Enrolled shop id from search_businesses. Examples: florida-pole-barn, florida-security-concepts, booqer-demo-shop.",
+            "description": "Enrolled shop id from search_businesses. Examples: florida-pole-barn, florida-security-concepts. For a demo, use the unlisted id booqer-demo-shop directly.",
             "type": "string"
           },
           "token": {
@@ -419,6 +419,10 @@
           },
           "phone": {
             "description": "Customer phone. Optional when an email is present. Example: 3525550100.",
+            "type": "string"
+          },
+          "problem": {
+            "description": "Short description of the requested work.",
             "type": "string"
           },
           "service_address": {

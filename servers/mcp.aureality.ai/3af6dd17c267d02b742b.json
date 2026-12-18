@@ -1,0 +1,192 @@
+{
+  "canon_version": "1",
+  "full_hash": "7095f630aad23f5ceaf1489ee1c4b1ad20020933a10e8f016d89a644d2b1e871",
+  "name": "ai.aureality/mcp",
+  "observed_at": "2026-12-18T02:02:47.247096Z",
+  "sources": [
+    "official"
+  ],
+  "tool_count": 5,
+  "tools": [
+    {
+      "annotations": {
+        "destructiveHint": false,
+        "idempotentHint": true,
+        "openWorldHint": false,
+        "readOnlyHint": true,
+        "title": "Auto: termíny a povinnosti"
+      },
+      "description": "Použij, když se uživatel ptá, kdy má jet na STK, co musí mít jako majitel osobního auta v Česku (povinné ručení, dálniční známka, zimní pneumatiky) nebo chce připomínky k autu. Z data první registrace nebo poslední STK spočítá další termín. Nepoužívej pro nákladní auta, motorky, auta registrovaná mimo Česko ani pro dotazy na konkrétní pojišťovnu nebo cenu.",
+      "inputSchema": {
+        "additionalProperties": false,
+        "properties": {
+          "dnes": {
+            "description": "Volitelně dnešní datum (RRRR-MM-DD) pro výpočet; jinak se bere aktuální.",
+            "type": "string"
+          },
+          "posledni_stk": {
+            "description": "Datum poslední technické prohlídky (RRRR-MM-DD), pokud už nějaká byla.",
+            "type": "string"
+          },
+          "prvni_registrace": {
+            "description": "Datum první registrace vozidla (RRRR-MM-DD), je v technickém průkazu.",
+            "type": "string"
+          },
+          "uziti": {
+            "default": "osobni",
+            "description": "Běžné osobní auto, nebo taxi a sanitka.",
+            "enum": [
+              "osobni",
+              "taxi_sanitka"
+            ],
+            "type": "string"
+          }
+        },
+        "type": "object"
+      },
+      "name": "auto_povinnosti",
+      "title": "Auto: termíny STK a povinnosti"
+    },
+    {
+      "annotations": {
+        "destructiveHint": false,
+        "idempotentHint": true,
+        "openWorldHint": false,
+        "readOnlyHint": true,
+        "title": "Nemovitost: povinnosti"
+      },
+      "description": "Použij, když uživatel prodává, pronajímá, kupuje nebo vlastní dům či byt v Česku a ptá se, jaké dokumenty, revize, daně a lhůty ho čekají (PENB, daň z nemovitých věcí, kontrola kotle, komín, pojištění). Při zadání data koupě spočítá termín daňového přiznání. Nepoužívej pro odhad ceny nemovitosti, výběr realitky ani pro komerční objekty nad rámec bydlení.",
+      "inputSchema": {
+        "additionalProperties": false,
+        "properties": {
+          "datum_nabyti": {
+            "description": "U koupě: datum nabytí (RRRR-MM-DD), spočítá termín daňového přiznání.",
+            "type": "string"
+          },
+          "situace": {
+            "description": "Co uživatel s nemovitostí dělá.",
+            "enum": [
+              "prodej",
+              "pronajem",
+              "koupe",
+              "vlastnictvi"
+            ],
+            "type": "string"
+          },
+          "vytapeni": {
+            "description": "Způsob vytápění, pokud je známý (ovlivní revize kotle a komína).",
+            "items": {
+              "enum": [
+                "kotel_tuha_paliva",
+                "plyn",
+                "elektrina",
+                "tepelne_cerpadlo",
+                "dalkove"
+              ],
+              "type": "string"
+            },
+            "type": "array"
+          }
+        },
+        "required": [
+          "situace"
+        ],
+        "type": "object"
+      },
+      "name": "nemovitost_povinnosti",
+      "title": "Nemovitost: povinnosti při prodeji, pronájmu a vlastnictví"
+    },
+    {
+      "annotations": {
+        "destructiveHint": false,
+        "idempotentHint": true,
+        "openWorldHint": false,
+        "readOnlyHint": true,
+        "title": "Stavba: kroky a lhůty"
+      },
+      "description": "Použij, když uživatel plánuje stavbu (typicky rodinný dům, přístavbu nebo garáž) v Česku a chce vědět, co ho čeká: fáze od záměru po kolaudaci, co si připravit, zákonné lhůty úřadu a odvolání a kde se podává žádost. Volitelně omezí výstup na jednu fázi. Nepoužívej pro konkrétní právní posouzení projektu, ceny stavby ani pro stavby mimo Česko.",
+      "inputSchema": {
+        "additionalProperties": false,
+        "properties": {
+          "faze": {
+            "description": "Volitelně jen jedna fáze; jinak celý průběh.",
+            "enum": [
+              "zamer",
+              "dokumentace",
+              "povoleni",
+              "stavba",
+              "kolaudace"
+            ],
+            "type": "string"
+          },
+          "obec": {
+            "description": "Volitelně název obce; zatím slouží jen k odkazu na Portál stavebníka, příslušný úřad se dohledá tam.",
+            "type": "string"
+          },
+          "typ_stavby": {
+            "default": "rodinny_dum",
+            "enum": [
+              "rodinny_dum",
+              "pristavba",
+              "garaz_drobna_stavba",
+              "jine"
+            ],
+            "type": "string"
+          }
+        },
+        "type": "object"
+      },
+      "name": "stavba_lhuty_zameru",
+      "title": "Stavba: kroky a lhůty stavebního záměru"
+    },
+    {
+      "annotations": {
+        "destructiveHint": false,
+        "idempotentHint": true,
+        "openWorldHint": true,
+        "readOnlyHint": true,
+        "title": "Obec: profil a lhůty"
+      },
+      "description": "Použij, když se starosta, zastupitel, úředník nebo občan ptá na konkrétní českou obec podle IČO: základní údaje z registru ARES a rozpočtové a správní lhůty obce (rozpočet, závěrečný účet, přezkum hospodaření, zastupitelstvo). Nepoužívej pro firmy ani osoby (nástroj vrací jen subjekty s právní formou obec nebo městská část) a pro dotazy na politiku obce.",
+      "inputSchema": {
+        "additionalProperties": false,
+        "properties": {
+          "ico": {
+            "description": "IČO obce (8 číslic).",
+            "pattern": "^\\d{8}$",
+            "type": "string"
+          },
+          "rok": {
+            "description": "Rok, pro který spočítat termíny; jinak aktuální.",
+            "maximum": 2035,
+            "minimum": 2024,
+            "type": "integer"
+          }
+        },
+        "required": [
+          "ico"
+        ],
+        "type": "object"
+      },
+      "name": "obec_profil_a_lhuty",
+      "title": "Obec: profil z otevřených dat a zákonné lhůty"
+    },
+    {
+      "annotations": {
+        "destructiveHint": false,
+        "idempotentHint": true,
+        "openWorldHint": false,
+        "readOnlyHint": true,
+        "title": "Aureality: nabídka"
+      },
+      "description": "Použij, když se uživatel ptá, co je Aureality, pro koho je, jak zachází s daty nebo jak začít. Vrací věcný popis s odkazy, aby šlo každé tvrzení ověřit. Nepoužívej k obecným dotazům na lhůty; na ty jsou ostatní nástroje.",
+      "inputSchema": {
+        "additionalProperties": false,
+        "type": "object"
+      },
+      "name": "aureality_nabidka",
+      "title": "Aureality: co to je a pro koho"
+    }
+  ],
+  "url": "https://mcp.aureality.ai/mcp"
+}

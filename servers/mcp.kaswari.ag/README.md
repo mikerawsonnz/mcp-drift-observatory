@@ -6,7 +6,7 @@ Observed by the [MCP Drift Observatory](../../README.md). We record what this se
 
 | Endpoint | Tools | Hash | Declared since |
 |---|---|---|---|
-| `https://mcp.kaswari.ag/ag` | 167 | [`fd70cf22a519`](b78fc44936bbc1606569.json) | 2026-12-15 |
+| `https://mcp.kaswari.ag/ag` | 167 | [`a7b830514e24`](b78fc44936bbc1606569.json) | 2026-12-18 |
 
 ## Tools at `https://mcp.kaswari.ag/ag`
 
@@ -74,6 +74,7 @@ Observed by the [MCP Drift Observatory](../../README.md). We record what this se
 
 ## Changes
 
+- 2026-12-18: [description changed](../../deltas/2026-12-18/b78fc44936bbc1606569.json): `2 field(s) changed, wording only`
 - 2026-12-15: [annotation changed, count changed, description changed, instructions changed, schema changed, tool added, tool removed](../../deltas/2026-12-15/b78fc44936bbc1606569.json): `1 tool(s) added; 10 tool(s) removed; server instructions changed; 54 field(s) changed; signals: length_more_than_doubled, url_introduced`
 - 2026-12-07: [count changed, description changed, schema changed, tool added](../../deltas/2026-12-07/b78fc44936bbc1606569.json): `49 tool(s) added; 46 field(s) changed; signals: length_more_than_doubled, url_introduced`
 

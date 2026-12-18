@@ -6,7 +6,7 @@ Observed by the [MCP Drift Observatory](../../README.md). We record what this se
 
 | Endpoint | Tools | Hash | Declared since |
 |---|---|---|---|
-| `https://mcp.aetherya.ai/mcp` | 26 | [`1d4fe16bca16`](0ec8f666c7c4e4781c4d.json) | 2026-12-10 |
+| `https://mcp.aetherya.ai/mcp` | 27 | [`26bb6ea71212`](0ec8f666c7c4e4781c4d.json) | 2026-12-18 |
 
 ## Tools at `https://mcp.aetherya.ai/mcp`
 
@@ -34,11 +34,13 @@ Observed by the [MCP Drift Observatory](../../README.md). We record what this se
 - `thesia_seal_prediction`: `Lock a prediction (a creative comparison ranking, a video analysis, a study or a manual payload) with a SHA-256 hash and timestamp, so it c…`
 - `thesia_share_result`: `Mint a shareable URL for a completed study, audit or creative comparison so someone without a Thesia account can read the findings. Use it…`
 - `thesia_simulate_post`: `Run a post (X, LinkedIn, Instagram, Facebook) or email through a simulated audience and get predicted engagement, sentiment and representat…`
+- `thesia_survey_audience`: `Put a questionnaire to every person in an audience pack, as a self-completion survey. Returns shares with ranges, how sure each order is, e…`
 - `thesia_test_copy`: `Compare 2-5 copy variants — headlines, value propositions, ad or email copy — against a simulated audience, and get a ranked verdict with p…`
 - `thesia_verify_prediction`: `Recompute the hash of a sealed prediction and report whether it still matches the stored one.`
 
 ## Changes
 
+- 2026-12-18: [count changed, schema changed, tool added](../../deltas/2026-12-18/0ec8f666c7c4e4781c4d.json): `1 tool(s) added; 53 field(s) changed; signals: length_more_than_doubled`
 - 2026-12-10: [schema changed](../../deltas/2026-12-10/0ec8f666c7c4e4781c4d.json): `56 field(s) changed; signals: length_more_than_doubled`
 - 2026-11-27: [description changed, field changed, schema changed](../../deltas/2026-11-27/0ec8f666c7c4e4781c4d.json): `21 field(s) changed`
 - 2026-11-23: [description changed, schema changed](../../deltas/2026-11-23/0ec8f666c7c4e4781c4d.json): `59 field(s) changed; signals: length_more_than_doubled`

@@ -6,7 +6,7 @@ Observed by the [MCP Drift Observatory](../../README.md). We record what this se
 
 | Endpoint | Tools | Hash | Declared since |
 |---|---|---|---|
-| `https://beliefstate.ai/v1/research/mcp` | 23 | [`e070fa984080`](d29176e06366706dabab.json) | 2026-12-17 |
+| `https://beliefstate.ai/v1/research/mcp` | 23 | [`3a70dd76c68e`](d29176e06366706dabab.json) | 2026-12-18 |
 
 ## Tools at `https://beliefstate.ai/v1/research/mcp`
 
@@ -25,7 +25,7 @@ Observed by the [MCP Drift Observatory](../../README.md). We record what this se
 - `get_investor_outcomes`: `Retrieves an investor's stored publication-based outcomes for one company, research subject, investment case or the explicitly selected rel…`
 - `get_macro_context`: `Retrieves retained government macroeconomic observations in one ticker research scope. Filter by native series_ids, agency, measurement_nam…`
 - `get_market_returns`: `Retrieves supported split-adjusted close-price returns for one ticker versus SPY. Request session_intervals from 1 to 252; date bounds sele…`
-- `get_news`: `Check recent SEC filings for one verified ticker. Set include_earnings to also read issuer-announced earnings schedules when available. Fre…`
+- `get_news`: `Look up recent SEC filings for one stock ticker (10-K, 10-Q, 8-K, 20-F, 6-K and amendments). Pass just the ticker for up to 5 filings or se…`
 - `get_options_activity`: `Retrieves retained options bars, flow aggregates and open interest for one ticker. Select activity_type, call/put right, expiration, strike…`
 - `get_risks`: `Retrieves evidence-linked risks for one company, research subject, investment case or the explicitly selected released corpus. Returns reco…`
 - `get_search_results`: `Retrieves ranked published investment cases matching thesis, investment theme or trade setup, with an optional company or subject filter. R…`
@@ -36,6 +36,7 @@ Observed by the [MCP Drift Observatory](../../README.md). We record what this se
 
 ## Changes
 
+- 2026-12-18: [description changed, schema changed](../../deltas/2026-12-18/d29176e06366706dabab.json): `5826 field(s) changed; signals: length_more_than_doubled, url_introduced`
 - 2026-12-17: [schema changed](../../deltas/2026-12-17/d29176e06366706dabab.json): `5 field(s) changed`
 - 2026-12-16: [instructions changed](../../deltas/2026-12-16/d29176e06366706dabab.json): `server instructions changed`
 - 2026-12-11: [schema changed](../../deltas/2026-12-11/d29176e06366706dabab.json): `6626 field(s) changed; signals: length_more_than_doubled, url_introduced`
@@ -55,7 +56,6 @@ Observed by the [MCP Drift Observatory](../../README.md). We record what this se
 - 2026-11-03: [schema changed](../../deltas/2026-11-03/d29176e06366706dabab.json): `1 field(s) changed`
 - 2026-11-02: [schema changed](../../deltas/2026-11-02/d29176e06366706dabab.json): `39227 field(s) changed; signals: length_more_than_doubled`
 - 2026-11-01: [schema changed](../../deltas/2026-11-01/d29176e06366706dabab.json): `41414 field(s) changed`
-- 2026-10-31: [schema changed](../../deltas/2026-10-31/d29176e06366706dabab.json): `36949 field(s) changed; signals: length_more_than_doubled`
 
 ## Check it from your agent
 

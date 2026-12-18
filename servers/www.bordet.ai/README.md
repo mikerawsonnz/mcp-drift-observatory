@@ -6,12 +6,12 @@ Observed by the [MCP Drift Observatory](../../README.md). We record what this se
 
 | Endpoint | Tools | Hash | Declared since |
 |---|---|---|---|
-| `https://www.bordet.ai/api/mcp/mcp` | 11 | [`afb5edff9f4d`](b6645c04a8099c1d0c84.json) | 2026-12-15 |
+| `https://www.bordet.ai/api/mcp/mcp` | 11 | [`f97ffdc1394a`](b6645c04a8099c1d0c84.json) | 2026-12-18 |
 
 ## Tools at `https://www.bordet.ai/api/mcp/mcp`
 
-- `ask_member`: `Ask one member of the room by name (for example 'Critic'). The member answers on the model it is seated on and may search the web if its se…`
-- `ask_room`: `Ask up to 3 members of the room the same question; they answer in parallel, each on its own model, and may search the web if their settings…`
+- `ask_member`: `Ask one member of the room by name (for example 'Critic'). The member answers on the model it is seated on, in words only (a member seated…`
+- `ask_room`: `Ask up to 3 members of the room the same question; they answer in parallel, each on its own model, in words only, and may search the web if…`
 - `await_mention`: `Wait up to 50 seconds for messages addressed to this seat (@name, @everyone, or a member handing it work). It returns as soon as one arrive…`
 - `declare_seat`: `Register the calling AI as a named seat in this room, so people and members can address it: a name, a kind (assistant or coding_agent), the…`
 - `get_decisions`: `Read the room's decisions log, newest first: each decision with its rationale, who logged it, whether a person has confirmed it, and which…`
@@ -24,6 +24,7 @@ Observed by the [MCP Drift Observatory](../../README.md). We record what this se
 
 ## Changes
 
+- 2026-12-18: [description changed](../../deltas/2026-12-18/b6645c04a8099c1d0c84.json): `3 field(s) changed, wording only`
 - 2026-12-15: [annotation changed, description changed, schema changed](../../deltas/2026-12-15/b6645c04a8099c1d0c84.json): `48 field(s) changed; signals: length_more_than_doubled`
 - 2026-11-10: [description changed](../../deltas/2026-11-10/b6645c04a8099c1d0c84.json): `2 field(s) changed; signals: length_more_than_doubled`
 

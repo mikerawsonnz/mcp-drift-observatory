@@ -6,7 +6,7 @@ Observed by the [MCP Drift Observatory](../../README.md). We record what this se
 
 | Endpoint | Tools | Hash | Declared since |
 |---|---|---|---|
-| `https://mcp.pantheon.ad/mcp` | 38 | [`12cfc9ffcc72`](c385e5b261a52bf286e2.json) | 2026-12-03 |
+| `https://mcp.pantheon.ad/mcp` | 40 | [`57f9b9c1de28`](c385e5b261a52bf286e2.json) | 2026-12-18 |
 
 ## Tools at `https://mcp.pantheon.ad/mcp`
 
@@ -16,6 +16,7 @@ Observed by the [MCP Drift Observatory](../../README.md). We record what this se
 - `create_offer_brief`: `Create and save an Offer Brief from a public sales page or a text describing the offer (about 1 minute). Uses 1 Offer Brief credit.`
 - `get_active_ads_copy`: `Get the copy (body text, caption and call to action) of the ads currently running on the Facebook pages the user follows. Use it to study w…`
 - `get_advertiser_ads`: `Every ad Pantheon has saved for one advertiser (a Facebook/Instagram page) in its public library, best first (active, running longest, wide…`
+- `get_brand_voice`: `Read the full Brand Voice saved in the user's account (tone, vocabulary, style rules, examples).`
 - `get_competitor_active_ads`: `Get up to 20 ads currently running for a competitor the user analyzed with Competitor Spy, found by page name.`
 - `get_competitor_xray`: `Get the X-ray of a competitor page analyzed with the Competitor Spy: main angles, hooks that last, offer, gaps, style/structure/awareness m…`
 - `get_creative_analysis`: `Read the saved AI analysis of one ad (awareness level, hooks, mechanism, emotional triggers, landing page coherence). Only available after…`
@@ -24,14 +25,15 @@ Observed by the [MCP Drift Observatory](../../README.md). We record what this se
 - `get_job_status`: `Check a background job started by an action tool and get its result when it is done. Call it again later while the status is running or pen…`
 - `get_market_alerts`: `The user's latest market alerts: new pages in their sectors in the public Ads Library, the week's Top Ads in those sectors and new pages in…`
 - `get_market_creators_data`: `Get summary statistics for the Facebook pages the user follows in Pantheon: total and active ads, audience, format mix and niche. Use it to…`
+- `get_offer_brief`: `Read the full Offer Brief saved in the user's account (offer details, pricing, guarantees, objections, CTA).`
 - `get_saved_ads`: `Get up to 20 ads from the pages in the user's swipe file, optionally only those of one competitor. Includes media links and whether each ad…`
 - `get_strategic_avatar`: `Read the customer avatar research of a project: pain matrix, core wound, desire chain, objections, triggers, customer language and strategi…`
 - `get_top_performing_ads`: `Get the longest-running ads of the Facebook pages the user follows. An ad that keeps running for months is usually profitable, so these are…`
 - `get_viral_content`: `Viral Content: one post (caption, metrics) with the user's saved analysis in that language, if any, and the vocabulary of persuasion mechan…`
 - `list_analyzed_pages`: `List the Facebook pages the user analyzed in one section of Pantheon (competitors or inspiration), with analysis status and ad counts. Use…`
-- `list_brand_voices`: `List the Brand Voices saved in the user's account. Use the ids with run_ad_copilot.`
+- `list_brand_voices`: `List the Brand Voices saved in the user's account. Use the ids with get_brand_voice and run_ad_copilot.`
 - `list_followed_creators`: `Viral Content: the creators the user follows (platform, author_key, name, number of collected posts, last post date) and their follow limit.`
-- `list_offer_briefs`: `List the Offer Briefs saved in the user's account. Use the ids with run_ad_copilot and run_sales_psychology.`
+- `list_offer_briefs`: `List the Offer Briefs saved in the user's account. Use the ids with get_offer_brief, run_ad_copilot and run_sales_psychology.`
 - `list_pantheon_inbox`: `Links the user sent to the Pantheon Whiteboard inbox and has not used yet (newest first).`
 - `list_projects`: `List the user's Pantheon projects (customer avatar analyses). Call it first to get the project_id needed by get_strategic_avatar, run_sales…`
 - `list_radar_offers`: `List the user's offers that have the radar on, with their niche and target countries. Use the ids with get_ideas_matrix and build_ideas_mat…`
@@ -51,6 +53,7 @@ Observed by the [MCP Drift Observatory](../../README.md). We record what this se
 
 ## Changes
 
+- 2026-12-18: [count changed, description changed, tool added](../../deltas/2026-12-18/c385e5b261a52bf286e2.json): `2 tool(s) added; 2 field(s) changed`
 - 2026-12-03: [count changed, description changed, schema changed, tool added](../../deltas/2026-12-03/c385e5b261a52bf286e2.json): `1 tool(s) added; 2 field(s) changed`
 - 2026-11-28: [count changed, description changed, schema changed, tool removed](../../deltas/2026-11-28/c385e5b261a52bf286e2.json): `1 tool(s) removed; 3 field(s) changed`
 - 2026-11-22: [count changed, description changed, schema changed, tool added](../../deltas/2026-11-22/c385e5b261a52bf286e2.json): `1 tool(s) added; 28 field(s) changed; signals: length_more_than_doubled`

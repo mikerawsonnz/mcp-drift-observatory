@@ -1,12 +1,12 @@
 {
   "canon_version": "1",
-  "full_hash": "1d4fe16bca16b6e3cc5b5c7a0a8c4bacb88baacaa5c9e2dad3efebd324261b62",
+  "full_hash": "26bb6ea71212ba2a6283ff72356c417e12ee64517ef83cba89d8d777ed51e535",
   "name": "ai.aetherya/mcp",
-  "observed_at": "2026-12-10T02:03:01.004085Z",
+  "observed_at": "2026-12-18T02:02:36.492914Z",
   "sources": [
     "official"
   ],
-  "tool_count": 26,
+  "tool_count": 27,
   "tools": [
     {
       "annotations": {
@@ -450,12 +450,12 @@
         "additionalProperties": false,
         "properties": {
           "audience": {
-            "description": "Read against a saved audience (persona group id from thesia_list_audiences) instead of a market.",
+            "description": "Read against a specific group instead of a country: a saved audience's id, from thesia_list_audiences or the packId of thesia_create_audience (give it a pack_name). Give this or 'market'.",
             "format": "uuid",
             "type": "string"
           },
           "market": {
-            "description": "Who to read against, as a place: 'United States', 'Germany', 'RO'. Defaults to the US.",
+            "description": "Reads against every adult in a country: 'United States', 'Germany', 'RO'. Only right when the question is about the general public. For a specific group (founders, parents, buyers of something) create that audience and pass 'audience'.",
             "type": "string"
           },
           "target_action": {
@@ -553,7 +553,7 @@
             "type": "string"
           },
           "status": {
-            "description": "'completed' | 'running' | 'failed'.",
+            "description": "'completed' | 'running' | 'failed' | 'needs_audience'.",
             "type": "string"
           },
           "studyId": {
@@ -1122,6 +1122,200 @@
         "type": "object"
       },
       "title": "Ask ONE simulated persona a question (secondary)"
+    },
+    {
+      "annotations": {
+        "destructiveHint": false,
+        "openWorldHint": true,
+        "readOnlyHint": false
+      },
+      "description": "Put a questionnaire to every person in an audience pack, as a self-completion survey. Returns shares with ranges, how sure each order is, every person's answer as CSV, and a seal. Open answers must be coded into themes before they have shares. Stops at a price first. The answers are SIMULATED, not from real people.",
+      "execution": {
+        "taskSupport": "forbidden"
+      },
+      "inputSchema": {
+        "$schema": "http://json-schema.org/draft-07/schema#",
+        "additionalProperties": false,
+        "properties": {
+          "accept_sessions": {
+            "description": "The sessions figure from 'needs_price_confirmation'. Never invent it; check with the user first.",
+            "type": "number"
+          },
+          "answer_words": {
+            "description": "Shortest and longest open answer in words, taken from real open answers. Default [1, 25].",
+            "items": [
+              {
+                "minimum": 1,
+                "type": "integer"
+              },
+              {
+                "maximum": 200,
+                "type": "integer"
+              }
+            ],
+            "maxItems": 2,
+            "minItems": 2,
+            "type": "array"
+          },
+          "answers_offset": {
+            "description": "With run_id: first answer row to return, from 'answersNext'.",
+            "minimum": 0,
+            "type": "integer"
+          },
+          "audience": {
+            "description": "Audience pack id from thesia_create_audience. Everyone in it answers.",
+            "type": "string"
+          },
+          "control_models": {
+            "description": "Plain models asked the same questions with no personas, sealed with the run. Only models the API has enabled.",
+            "items": {
+              "type": "string"
+            },
+            "maxItems": 2,
+            "type": "array"
+          },
+          "evidence": {
+            "description": "Look up published survey figures for each question and set the panel's totals from them; people keep their own differences. Use it whenever the shares matter. Requires profile. Every question then says what its numbers rest on: 'sourced' (same question, same people), 'near' (people near them), 'related' (another question) or 'assumed' (nothing found, an estimate).",
+            "type": "boolean"
+          },
+          "language": {
+            "description": "Language of the answers, e.g. 'Polish'. Default: each person's own.",
+            "type": "string"
+          },
+          "max_wait_seconds": {
+            "maximum": 45,
+            "minimum": 0,
+            "type": "integer"
+          },
+          "profile": {
+            "description": "Who the panel stands for, in one sentence. Required with control_models.",
+            "type": "string"
+          },
+          "questions": {
+            "items": {
+              "additionalProperties": false,
+              "properties": {
+                "id": {
+                  "description": "Short id, e.g. 'q1'.",
+                  "minLength": 1,
+                  "type": "string"
+                },
+                "max_choices": {
+                  "description": "Most answers one person may mark, e.g. 3.",
+                  "minimum": 1,
+                  "type": "integer"
+                },
+                "options": {
+                  "description": "Answer list, for choice and ranking questions.",
+                  "items": {
+                    "minLength": 1,
+                    "type": "string"
+                  },
+                  "type": "array"
+                },
+                "rank_from": {
+                  "description": "For 'which of these matter most': id of the earlier open question. Each person ranks only the reasons they gave there.",
+                  "type": "string"
+                },
+                "text": {
+                  "description": "The question exactly as the real survey asks it.",
+                  "minLength": 1,
+                  "type": "string"
+                },
+                "type": {
+                  "enum": [
+                    "open_text",
+                    "single_choice",
+                    "multiple_choice",
+                    "ranking",
+                    "rating_scale"
+                  ],
+                  "type": "string"
+                },
+                "wordings": {
+                  "description": "Other wordings of this question. The panel is split evenly over them, and the ranges cover the difference.",
+                  "items": {
+                    "minLength": 1,
+                    "type": "string"
+                  },
+                  "maxItems": 5,
+                  "type": "array"
+                }
+              },
+              "required": [
+                "id",
+                "type",
+                "text"
+              ],
+              "type": "object"
+            },
+            "maxItems": 20,
+            "minItems": 1,
+            "type": "array"
+          },
+          "run_id": {
+            "description": "Only to collect a run that was still going. Starts nothing and bills nothing.",
+            "type": "string"
+          },
+          "title": {
+            "description": "Name of the run; it labels the seal.",
+            "type": "string"
+          }
+        },
+        "type": "object"
+      },
+      "name": "thesia_survey_audience",
+      "outputSchema": {
+        "$schema": "http://json-schema.org/draft-07/schema#",
+        "additionalProperties": true,
+        "properties": {
+          "answersCsv": {
+            "description": "One row per person and question.",
+            "type": "string"
+          },
+          "answersNext": {
+            "description": "Pass as answers_offset to read on.",
+            "type": "number"
+          },
+          "control": {
+            "description": "The plain models' own estimates for the same questions.",
+            "type": "array"
+          },
+          "evidence": {
+            "description": "Per question: what the shares rest on, the published figures with their pages, and the estimate without them."
+          },
+          "failedAnswers": {
+            "type": "number"
+          },
+          "next": {
+            "type": "string"
+          },
+          "requiredSessions": {
+            "type": "number"
+          },
+          "runId": {
+            "type": "string"
+          },
+          "seal": {},
+          "source": {
+            "type": "string"
+          },
+          "statistics": {
+            "description": "Per question: shares with low and high, order stability, spread.",
+            "type": "array"
+          },
+          "status": {
+            "description": "'completed' | 'running' | 'failed' | 'needs_price_confirmation'.",
+            "type": "string"
+          }
+        },
+        "required": [
+          "source",
+          "status"
+        ],
+        "type": "object"
+      },
+      "title": "Survey a simulated audience"
     },
     {
       "annotations": {
@@ -2700,8 +2894,8 @@
             "type": "string"
           },
           "count": {
-            "description": "How many simulated personas to create (1-25, default 3).",
-            "maximum": 25,
+            "description": "How many simulated personas to create (1-25, default 3; up to 200 with quotas). Every person is billed, so check with the user before a large panel.",
+            "maximum": 200,
             "minimum": 1,
             "type": "integer"
           },
@@ -2734,6 +2928,89 @@
           "pack_name": {
             "description": "Optional. Name for the saved audience pack.",
             "type": "string"
+          },
+          "quotas": {
+            "description": "Optional. Hard shares over the whole audience, e.g. a real survey's sample profile. They are filled by count, and the answer reports asked against got for every group. Needs a description or segments. Give ages and sexes here or as age_min/age_max/genders, not both.",
+            "items": {
+              "additionalProperties": false,
+              "properties": {
+                "axis": {
+                  "enum": [
+                    "age",
+                    "gender",
+                    "education",
+                    "householdSize",
+                    "children",
+                    "settlement",
+                    "region"
+                  ],
+                  "type": "string"
+                },
+                "groups": {
+                  "items": {
+                    "additionalProperties": false,
+                    "properties": {
+                      "label": {
+                        "description": "age '18-29' or '66+'; gender 'female' or 'male'; education 'primary', 'vocational', 'high_school', 'college' or 'graduate'; householdSize '1', '3-4' or '5+'; children '0' or '1+'; settlement 'urban', 'small_town' or 'rural'; region: its name.",
+                        "minLength": 1,
+                        "type": "string"
+                      },
+                      "places": {
+                        "description": "Region only: 'City, Country' labels inside it.",
+                        "items": {
+                          "minLength": 1,
+                          "type": "string"
+                        },
+                        "maxItems": 40,
+                        "type": "array"
+                      },
+                      "rural_places": {
+                        "description": "Region with a settlement quota: its villages.",
+                        "items": {
+                          "minLength": 1,
+                          "type": "string"
+                        },
+                        "maxItems": 40,
+                        "type": "array"
+                      },
+                      "share": {
+                        "description": "Share of the whole audience, e.g. 0.18.",
+                        "minimum": 0,
+                        "type": "number"
+                      },
+                      "small_town_places": {
+                        "description": "Region with a settlement quota: its small towns.",
+                        "items": {
+                          "minLength": 1,
+                          "type": "string"
+                        },
+                        "maxItems": 40,
+                        "type": "array"
+                      }
+                    },
+                    "required": [
+                      "label",
+                      "share"
+                    ],
+                    "type": "object"
+                  },
+                  "maxItems": 40,
+                  "minItems": 1,
+                  "type": "array"
+                }
+              },
+              "required": [
+                "axis",
+                "groups"
+              ],
+              "type": "object"
+            },
+            "maxItems": 7,
+            "type": "array"
+          },
+          "research": {
+            "description": "Looks up who these people really are before making them: published figures on their roles, ages, places and situation, each checked against its source. On by default when you give a description on its own; adds one to two minutes. The result lists every share with its source and says which shares are estimates. Set false for a quick audience.",
+            "type": "boolean"
           },
           "segments": {
             "description": "Optional. Audience segments (max 12); weights follow 'size'. Give each segment occupations, locations, interests or goals and they are used exactly as written. With only a label and description, Thesia writes those details from your words, so the people fit the segment.",
@@ -2905,6 +3182,13 @@
           },
           "packName": {
             "type": "string"
+          },
+          "quotaReport": {
+            "description": "Per quota group: askedShare, gotShare, count, withinTwoPoints.",
+            "type": "array"
+          },
+          "researched": {
+            "description": "For a researched audience: who is in it, each trait's shares with basis 'sourced' | 'near' | 'assumed', and the source pages."
           },
           "source": {
             "description": "Always 'synthetic_audience_simulation'.",
