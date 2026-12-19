@@ -6,7 +6,7 @@ Observed by the [MCP Drift Observatory](../../README.md). We record what this se
 
 | Endpoint | Tools | Hash | Declared since |
 |---|---|---|---|
-| `https://data.azquo.ai/mcp` | 46 | [`e2f4c50bfdf4`](a27acba80c8350153e96.json) | 2026-12-01 |
+| `https://data.azquo.ai/mcp` | 46 | [`355e1f4c9eae`](a27acba80c8350153e96.json) | 2026-12-19 |
 
 ## Tools at `https://data.azquo.ai/mcp`
 
@@ -30,7 +30,7 @@ Observed by the [MCP Drift Observatory](../../README.md). We record what this se
 - `find_notes`: `Find notes - the shared reference text in a database's Meta information - by the words in their titles AND their text, including dated upda…`
 - `get_report_data`: `Fetch the full data for a report, including all regions and current choice values. Reports in Azquo are Excel-based templates with named da…`
 - `history_settings`: `See or change whether a database records history - value history (audit_cell), name attribute history and set membership history (name_hist…`
-- `import_file`: `Import SMALL INLINE DATA into an Azquo database - a base64-encoded blob under 'fileContent'. Filename selects the import template. THIS IS…`
+- `import_file`: `Import a data file (CSV, TSV, Excel - anything an Azquo import reads) into a database. Two ways: 1. BULK FILE - leave out fileContent. Retu…`
 - `import_from_query`: `Run SQL against a configured external database connection and import the result into an Azquo database. THE SERVER CONNECTS AND FETCHES - t…`
 - `import_from_url`: `Bulk-load a delimited-text or spreadsheet file into a database by URL. THE SERVER DOWNLOADS IT, so the file never passes through your conte…`
 - `import_link_status`: `See what has been imported through an import link. Read-only. Pass the link's token (or its whole url). Returns database, expires, expired,…`
@@ -44,7 +44,7 @@ Observed by the [MCP Drift Observatory](../../README.md). We record what this se
 - `list_library`: `Browse the shared Azquo library of example/demo databases. Returns every catalogue entry in one call with its full description inline, so n…`
 - `list_names`: `Find names in a database by text match on their display name, when you know roughly what something is called but not where it sits. Read-on…`
 - `list_reports`: `List the online reports (Excel reports users run in Azquo) the current user can see, across every database in the business. Read-only, no p…`
-- `list_users`: `List the user accounts of the current business (see current_business; switch_business to change it). Read-only. Use it to answer who has ac…`
+- `list_users`: `List the user accounts of the current business (see current_business; pass business on the call for another one). Read-only. Use it to answ…`
 - `name_history`: `History of one name: every earlier version of its attributes (who set them, who replaced them, when), each change to its membership as a se…`
 - `open_in_browser`: `A link that opens a report in the person's own web browser, ALREADY SIGNED IN as them - the live report with its Save button, choosers and…`
 - `persist_database`: `Flush pending writes for this database to disk. Edits via edit_name_attributes, apply_structure, AQL edit: primitives etc. are queued in-me…`
@@ -52,13 +52,14 @@ Observed by the [MCP Drift Observatory](../../README.md). We record what this se
 - `read_document`: `Read a stored document (see list_documents) as Markdown - headings, lists, tables, slides and pages kept. Long documents come a page at a t…`
 - `read_note`: `Read one note - shared reference text in a database's Meta information - in full, in reading order. Read-only. Give nameId (from a search o…`
 - `read_workbook`: `Read inside one workbook held against a database — a 'report', 'importTemplate' or 'setupSheet' (use list_database_sheets to see what exist…`
-- `restore_name`: `Bring back a deleted name (ids from list_deleted_names or name_history). It returns as a NEW name with a new id, its attributes as they wer…`
+- `restore_name`: `Bring back a deleted name (name_history without a nameId lists them with their ids). It returns as a NEW name with a new id, its attributes…`
 - `switch_business`: `Switch the active business for subsequent MCP tool calls in this session. The switch is this MCP session's alone: other agents or chats on…`
 - `try_on_copy`: `Try changes on a throwaway copy of a database before making them for real. action=start makes an in-memory copy and returns its name, such…`
 - `write_note`: `Write a note: shared reference text kept in a database's Meta information, read by every user and agent with access to the database. Notes…`
 
 ## Changes
 
+- 2026-12-19: [description changed, schema changed](../../deltas/2026-12-19/a27acba80c8350153e96.json): `21 field(s) changed`
 - 2026-12-01: [annotation changed, description changed, schema changed](../../deltas/2026-12-01/a27acba80c8350153e96.json): `27 field(s) changed; signals: length_more_than_doubled`
 - 2026-11-28: [count changed, description changed, tool added](../../deltas/2026-11-28/a27acba80c8350153e96.json): `5 tool(s) added; 3 field(s) changed; signals: credential_shaped_string_introduced` **(notable)**
 - 2026-10-30: [description changed](../../deltas/2026-10-30/a27acba80c8350153e96.json): `5 field(s) changed`

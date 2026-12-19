@@ -6,23 +6,18 @@ Observed by the [MCP Drift Observatory](../../README.md). We record what this se
 
 | Endpoint | Tools | Hash | Declared since |
 |---|---|---|---|
-| `https://agent.autoposter.ai/mcp` | 44 | [`89f61850e660`](b4c1ac88f1fe4ef8d46e.json) | 2026-12-18 |
+| `https://agent.autoposter.ai/mcp` | 39 | [`7ffd262b04ec`](b4c1ac88f1fe4ef8d46e.json) | 2026-12-19 |
 
 ## Tools at `https://agent.autoposter.ai/mcp`
 
 - `autoposter_competitors`: `Use this when the user wants to track or compare competitor accounts on Instagram, Facebook or X. list shows tracked competitors with their…`
 - `autoposter_contacts`: `Use this when the user asks about the people who comment on or message their accounts: find someone by name or handle, read their history (…`
-- `autoposter_create_ad_video`: `Use this to make a video ad for a product. Two steps: step scripts (5 credits) writes 3 ad scripts from a product URL or description and li…`
 - `autoposter_create_flow`: `Use this when the user wants posts made and published for them automatically every day for 30 days (e.g. "post about my bakery every day").…`
-- `autoposter_create_story_video`: `Use this to make a narrated, illustrated story video. Two steps: step script (5 credits) writes the story from a premise; show it to the us…`
 - `autoposter_create_upload_link`: `Creates a short-lived link where the user can upload images from their device into the Auto Poster media library. Use this when the user wa…`
 - `autoposter_delete_flow`: `Use this to stop and remove a flow for good. Posts it already made stay.`
 - `autoposter_delete_post`: `Deletes or cancels a draft, scheduled, or pending post by ID.`
 - `autoposter_draft_comment_replies`: `Use this when the user wants AI reply suggestions written in their brand voice and knowledge base, for up to 10 comments. Costs 1 credit pe…`
 - `autoposter_draft_post`: `Creates a draft post for human review. If API key lacks direct publish, post is saved as pending_approval and notifications are sent to wor…`
-- `autoposter_edit_video`: `Use this on a library video: subtitles burns animated captions (5 credits/min), dub translates the speech into another language (90/min), v…`
-- `autoposter_generate_image`: `Use this to make an image for a post: generate from a prompt (15 credits), edit a library image with instructions (75), upscale (5), remove…`
-- `autoposter_generate_video`: `Use this to make a short AI video: text_to_video from a prompt (optionally starting from a library image), or avatar, a talking presenter f…`
 - `autoposter_get_account_insights`: `Use this when the user asks how their social media is doing overall: workspace totals (followers, reach, engagement) for a date range and t…`
 - `autoposter_get_analytics`: `Reads performance analytics. level 'posts' (default) returns per-post metrics (impressions, views, likes, comments, shares, saves, clicks;…`
 - `autoposter_get_automations`: `Use this to see the user's inbox automations: comment-to-DM rules (keyword in a comment sends a DM), the DM assistant mode per account, AI…`
@@ -57,6 +52,7 @@ Observed by the [MCP Drift Observatory](../../README.md). We record what this se
 
 ## Changes
 
+- 2026-12-19: [annotation changed, count changed, description changed, instructions changed, schema changed, tool removed](../../deltas/2026-12-19/b4c1ac88f1fe4ef8d46e.json): `5 tool(s) removed; server instructions changed; 13 field(s) changed`
 - 2026-12-18: [count changed, field changed, instructions changed, tool added](../../deltas/2026-12-18/b4c1ac88f1fe4ef8d46e.json): `28 tool(s) added; server instructions changed; 120 field(s) changed`
 - 2026-12-14: [description changed](../../deltas/2026-12-14/b4c1ac88f1fe4ef8d46e.json): `1 field(s) changed, wording only`
 - 2026-12-13: [description changed, schema changed](../../deltas/2026-12-13/b4c1ac88f1fe4ef8d46e.json): `15 field(s) changed`

@@ -6,23 +6,25 @@ Observed by the [MCP Drift Observatory](../../README.md). We record what this se
 
 | Endpoint | Tools | Hash | Declared since |
 |---|---|---|---|
-| `https://mcp.ovation.ae/mcp` | 9 | [`decb9b8008b8`](15da461563e2f0eb1275.json) | 2026-12-10 |
+| `https://mcp.ovation.ae/mcp` | 11 | [`1e5dbe62c4fa`](15da461563e2f0eb1275.json) | 2026-12-19 |
 
 ## Tools at `https://mcp.ovation.ae/mcp`
 
 - `area_insights`: `Summarise a Dubai area's off-plan projects on Ovation's map: how many are on sale, the developers, the lowest from-price, the lowest exact…`
 - `book_call`: `Request a 15-minute consultation call with Ovation Properties at a time from list_call_slots. This does NOT book the call: it creates a pen…`
 - `compare_projects`: `Compare two or three Dubai off-plan projects side by side: developer, area, handover, payment plan, from-price and exact prices by bedroom…`
+- `get_latest_launches`: `List Dubai's newest off-plan launches tracked by Ovation Properties, newest verified launch date first: project, developer, area, launch da…`
 - `get_project`: `Get one Dubai off-plan project's details: developer, area, sale status, handover, payment plan, from-price and exact prices by bedroom coun…`
 - `get_request_status`: `Check the status of a call or interest request made with book_call or register_interest: awaiting the buyer's confirmation, confirmed and s…`
 - `list_call_slots`: `List free times for a 15-minute consultation call with Ovation Properties (Dubai time). Pick one and pass its start to book_call. Read-only.`
+- `list_market_guides`: `List Ovation Properties' latest Dubai real estate blog posts and area guides on ovation.ae, newest first, with title, date, short summary a…`
 - `register_interest`: `Register a buyer's interest in a Dubai off-plan project or area with Ovation Properties, so the sales team gets in touch. This does NOT sub…`
 - `search_projects`: `Find Dubai off-plan projects by area, developer, bedrooms, budget (AED), handover year or quarter, sale status, property type, or distance…`
 - `station_insights`: `List Dubai off-plan projects within a distance (default 2 km) of a Dubai Metro station, nearest first, with the distance, exact prices by b…`
 
 ## Changes
 
-- None observed since we started watching.
+- 2026-12-19: [count changed, instructions changed, tool added](../../deltas/2026-12-19/15da461563e2f0eb1275.json): `2 tool(s) added; server instructions changed; signals: url_introduced`
 
 ## Check it from your agent
 

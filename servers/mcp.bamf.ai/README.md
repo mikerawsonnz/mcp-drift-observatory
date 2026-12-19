@@ -6,7 +6,7 @@ Observed by the [MCP Drift Observatory](../../README.md). We record what this se
 
 | Endpoint | Tools | Hash | Declared since |
 |---|---|---|---|
-| `https://mcp.bamf.ai` | 219 | [`33c0217d38d2`](bcec739ff4350c4ddf27.json) | 2026-12-18 |
+| `https://mcp.bamf.ai` | 224 | [`0158d84647b2`](bcec739ff4350c4ddf27.json) | 2026-12-19 |
 
 ## Tools at `https://mcp.bamf.ai`
 
@@ -70,10 +70,11 @@ Observed by the [MCP Drift Observatory](../../README.md). We record what this se
 - `bamf_get_agent_creator_context`: `Return a versioned, positive-projection creator context for the server-authorized creator space.`
 - `bamf_get_agent_identity`: `Return the authenticated BAMF actor identity through the canonical server-resolved authority path.`
 - `bamf_get_analytics_summary`: `Get LinkedIn Late-authoritative analytics totals for a creator space. Pass platform=x or use bamf_get_x_analytics_summary for X metrics.`
-- and 159 more in [bcec739ff4350c4ddf27.json](bcec739ff4350c4ddf27.json)
+- and 164 more in [bcec739ff4350c4ddf27.json](bcec739ff4350c4ddf27.json)
 
 ## Changes
 
+- 2026-12-19: [count changed, description changed, schema changed, tool added](../../deltas/2026-12-19/bcec739ff4350c4ddf27.json): `5 tool(s) added; 25 field(s) changed; signals: imperative_language_introduced, length_more_than_doubled` **(notable)**
 - 2026-12-18: [count changed, description changed, schema changed, tool added](../../deltas/2026-12-18/bcec739ff4350c4ddf27.json): `1 tool(s) added; 3 field(s) changed; signals: length_more_than_doubled`
 - 2026-12-17: [count changed, description changed, tool added](../../deltas/2026-12-17/bcec739ff4350c4ddf27.json): `2 tool(s) added; 2 field(s) changed; signals: length_more_than_doubled`
 - 2026-12-13: [count changed, schema changed, tool added](../../deltas/2026-12-13/bcec739ff4350c4ddf27.json): `7 tool(s) added; 5 field(s) changed; signals: length_more_than_doubled`
@@ -93,7 +94,6 @@ Observed by the [MCP Drift Observatory](../../README.md). We record what this se
 - 2026-11-05: [count changed, description changed, schema changed, tool added](../../deltas/2026-11-05/bcec739ff4350c4ddf27.json): `2 tool(s) added; 9 field(s) changed`
 - 2026-11-04: [count changed, tool added](../../deltas/2026-11-04/bcec739ff4350c4ddf27.json): `2 tool(s) added`
 - 2026-11-03: [count changed, tool added](../../deltas/2026-11-03/bcec739ff4350c4ddf27.json): `1 tool(s) added`
-- 2026-11-02: [count changed, tool added](../../deltas/2026-11-02/bcec739ff4350c4ddf27.json): `1 tool(s) added`
 
 ## Check it from your agent
 

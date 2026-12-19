@@ -1,8 +1,8 @@
 {
   "canon_version": "1",
-  "full_hash": "e2f4c50bfdf4247b3cb7026fdb58fe61bf4d6df66391868d49f0522c8c69d917",
+  "full_hash": "355e1f4c9eaed191fee5b21f401a3851cfca913b2c5170b9830f3e0e9072b6a1",
   "name": "ai.azquo/azquo",
-  "observed_at": "2026-12-01T02:03:37.496656Z",
+  "observed_at": "2026-12-19T02:02:38.550162Z",
   "sources": [
     "official"
   ],
@@ -161,7 +161,7 @@
         "readOnlyHint": true,
         "title": "Trace where a value came from"
       },
-      "description": "Explain where one value in a query_aql result came from: the provenance (which import, file, user or\nwrite, and when) of every stored value behind the cell, and the calculation if the cell is a function or\na total. Read-only. Use it when a number looks wrong or the user asks \"where does this figure come from?\".\nIt covers stored values only, not the history of a name's attributes or set membership.\n\nCall it with exactly the rowHeadings, columnHeadings and context you passed to query_aql (the query is\nre-run to locate the cell), plus the zero-based row and col of the cell in that result's rows array.\nExample: after query_aql returned rows[2][0] = 1250, pass the same three arrays with row 2, col 0.\n\nReturns headline (the cell and its headings), function (the formula, when calculated) and\nauditForDisplayList - one entry per provenance: user, method, name (the source, e.g. the file), date,\ncontext and the values it supplied (capped at 1000). Returns {message: \"cell not found\"} when row/col\nis outside the result. Earlier, overwritten values show only while the database records history\n(history_settings).",
+      "description": "Explain where one value in a query_aql result came from: the provenance (which import, file, user or\nwrite, and when) of every stored value behind the cell, and the calculation if the cell is a function or\na total. Read-only. Use it when a number looks wrong or the user asks \"where does this figure come from?\".\nIt covers stored values only, not the history of a name's attributes or set membership.\n\nCall it with exactly the rowHeadings, columnHeadings and context you passed to query_aql (the query is\nre-run to locate the cell), plus the zero-based row and col of the cell in that result's rows array.\nExample: after query_aql returned rows[2][0] = 1250, pass the same three arrays with row 2, col 0.\n\nReturns headline (the cell and its headings), function (the formula, when calculated) and\nauditForDisplayList - one entry per provenance: user, method, name (the source, e.g. the file), date,\ncontext and the values it supplied (capped at 1000). Returns {message: \"cell not found\"} when row/col\nis outside the result. Earlier, overwritten values show only while the database records history\n(set on the admin site).",
       "inputSchema": {
         "properties": {
           "business": {
@@ -458,7 +458,7 @@
         "readOnlyHint": false,
         "title": "Delete name"
       },
-      "description": "Delete a name from the database. Its values are deleted with it, as are the documents and images uploaded\nto it with create_upload_link (the response's documentsDeleted says how many) - those cannot be brought back.\nThe name itself can: restore_name returns it, with its attributes, sets and children, as a new name (find it\nwith list_deleted_names).\nLooks up by integer nameId — the id returned in apply_structure's namesResolved, or surfaced\nby describe_set / describe_query. Returns 404 if no name matches the id.\n\n═══ PROVENANCE — required on every write ═══\nsource: origin reference (why this name is being deleted — usually a ticket, note, or upstream document). Lands in the audit trail.\nagent:  your AI agent name (e.g. \"Claude\"). Lands in the audit trail.",
+      "description": "Delete a name from the database. Its values are deleted with it, as are the documents and images uploaded\nto it with create_upload_link (the response's documentsDeleted says how many) - those cannot be brought back.\nThe name itself can: restore_name returns it, with its attributes, sets and children, as a new name (find it\nwith name_history, leaving out nameId).\nLooks up by integer nameId — the id returned in apply_structure's namesResolved, or surfaced\nby describe_set / describe_query. Returns 404 if no name matches the id.\n\n═══ PROVENANCE — required on every write ═══\nsource: origin reference (why this name is being deleted — usually a ticket, note, or upstream document). Lands in the audit trail.\nagent:  your AI agent name (e.g. \"Claude\"). Lands in the audit trail.",
       "inputSchema": {
         "properties": {
           "agent": {
@@ -834,7 +834,7 @@
         "readOnlyHint": false,
         "title": "Import file"
       },
-      "description": "Import SMALL INLINE DATA into an Azquo database - a base64-encoded blob under `fileContent`.\nFilename selects the import template.\n\nTHIS IS THE NARROW ROUTE, NOT THE GENERAL ONE. It base64-transports the file through the agent's\ncontext, so it is capped at 256 KB and refuses anything larger. Use it ONLY when the\ndata exists solely in your context and you have no shell. Otherwise:\n  - fetchable by URL -> import_from_url. The SERVER downloads it; nothing crosses your context.\n  - you can run curl -> POST /api/importdata with -F 'file=@...' -F 'database=...' and an\n                        X-Azquo-Business header if switching business. ~0.1s for a 57 KB file\n                        where this tool takes minutes.\nSee azquo_skills id 813 for the HTTP recipe.\nTo rehearse an import, give the name of a trial copy as database.",
+      "description": "Import a data file (CSV, TSV, Excel - anything an Azquo import reads) into a database. Two ways:\n\n1. BULK FILE - leave out fileContent. Returns an upload link (url, curlCommand, token, expiresInMinutes) that\n   imports into this database for 60 minutes; the link is the only credential.\n   - A file the USER has: give them url; they open it in a browser and drop the file. The page shows the result.\n   - A file you made, with a shell or code sandbox: run curlCommand with -F files=@path for each file. The reply\n     is JSON with each file's result (lines imported and rejected, warnings). A slow import is still running:\n     do not send the file again.\n   Not on a trial copy - a link imports into the real database.\n2. SMALL INLINE DATA - fileContent as base64, capped at 256 KB because it passes through\n   your context. Only for a few rows that exist solely in your context. Works on a trial copy.\n\nEach file needs its Azquo header row (or a matching import template). The filename chooses how it is read and\nis written into the provenance of every value, so make it say where the data came from.\nA file at a URL the server can fetch: import_from_url. A script with an API key: POST /api/importdata\n(azquo_skills id 813).",
       "inputSchema": {
         "properties": {
           "business": {
@@ -846,18 +846,20 @@
             "type": "string"
           },
           "fileContent": {
-            "description": "Base64-encoded file bytes. Capped at 256 KB decoded - use import_from_url or POST /api/importdata for anything larger.",
+            "description": "Optional. Base64-encoded file bytes, capped at 256 KB decoded. Leave out to get an upload link for a bulk file.",
             "type": "string"
           },
           "filename": {
-            "description": "Original filename including extension — used to select the correct import template",
+            "description": "With fileContent: the original filename including extension - it selects the import template",
+            "type": "string"
+          },
+          "note": {
+            "description": "Optional, link only: a line shown on the upload page, e.g. which file to drop",
             "type": "string"
           }
         },
         "required": [
-          "database",
-          "filename",
-          "fileContent"
+          "database"
         ],
         "type": "object"
       },
@@ -989,7 +991,7 @@
         "readOnlyHint": true,
         "title": "List businesses"
       },
-      "description": "List the businesses this MCP session can switch between. Peers are derived from the API key owner's email — one entry per business that email is a member of. Use switch_business to change the active one.",
+      "description": "List the businesses this MCP session can switch between. Peers are derived from the API key owner's email — one entry per business that email is a member of. To act in one of them, pass its name as business on a call.",
       "inputSchema": {
         "properties": {},
         "required": [],
@@ -1139,7 +1141,7 @@
         "readOnlyHint": true,
         "title": "List import templates"
       },
-      "description": "List every import template in the current business. An import template is a workbook of rules that tells\nAzquo how to interpret incoming data files - which columns become which names and values. Read-only, no\nparameters. Use it to check what templates exist before import_file or import_from_query, or to find the\nid for delete_import_template. For the template one database uses, use list_database_sheets; to read a\ntemplate's rules, read_workbook.\n\nReturns an array of templates: id, templateName, filename, notes, user (who uploaded it) and\ndateCreated. Empty when the business has none. Not paginated.",
+      "description": "List every import template in the current business. An import template is a workbook of rules that tells\nAzquo how to interpret incoming data files - which columns become which names and values. Read-only, no\nparameters. Use it to check what templates exist before import_file or import_from_query, or to find the\nid of one to delete on the admin site. For the template one database uses, use list_database_sheets; to read a\ntemplate's rules, read_workbook.\n\nReturns an array of templates: id, templateName, filename, notes, user (who uploaded it) and\ndateCreated. Empty when the business has none. Not paginated.",
       "inputSchema": {
         "properties": {
           "business": {
@@ -1181,7 +1183,7 @@
         "readOnlyHint": true,
         "title": "Find names"
       },
-      "description": "Find names in a database by text match on their display name, when you know roughly what something is\ncalled but not where it sits. Read-only. Typical use: resolve an ambiguous label (\"Sales\" may be a\nmeasure in one set and a department in another) to the right nameId before querying or editing it.\n\nNeighbours: describe_set walks a set you already know; describe_query resolves an exact name or a\nname expression and returns full attributes; list_deleted_names finds deleted names (this tool only sees\ncurrent ones).\n\nPass startsWith for a prefix match or contains for a substring match (startsWith wins if both are\ngiven). Matching ignores case. With neither, names are returned unfiltered up to the cap.\nExample: {database: \"Sales\", startsWith: \"Jan\"}.\n\nReturns an array of {name, nameId, sets} - sets are the names of the sets it belongs to. At most cardinalityCap\nnames come back (default 500); with a prefix match the cap applies before the prefix filter, so narrow the text if the result looks short.",
+      "description": "Find names in a database by text match on their display name, when you know roughly what something is\ncalled but not where it sits. Read-only. Typical use: resolve an ambiguous label (\"Sales\" may be a\nmeasure in one set and a department in another) to the right nameId before querying or editing it.\n\nNeighbours: describe_set walks a set you already know; describe_query resolves an exact name or a\nname expression and returns full attributes; name_history without a nameId finds deleted names (this tool only sees\ncurrent ones).\n\nPass startsWith for a prefix match or contains for a substring match (startsWith wins if both are\ngiven). Matching ignores case. With neither, names are returned unfiltered up to the cap.\nExample: {database: \"Sales\", startsWith: \"Jan\"}.\n\nReturns an array of {name, nameId, sets} - sets are the names of the sets it belongs to. At most cardinalityCap\nnames come back (default 500); with a prefix match the cap applies before the prefix filter, so narrow the text if the result looks short.",
       "inputSchema": {
         "properties": {
           "business": {
@@ -1241,7 +1243,7 @@
         "readOnlyHint": true,
         "title": "List users"
       },
-      "description": "List the user accounts of the current business (see current_business; switch_business to change it).\nRead-only. Use it to answer who has access and with what role, or to find a user's email or team.\nFor the user behind this MCP session use current_business instead.\n\nWho sees what: an administrator gets every user in the business; a master user gets the users they\ncreated; anyone else gets an empty list.\n\nReturns an array, one entry per user: id, email, name, status (the role, e.g. ADMINISTRATOR, MASTER,\nDEVELOPER, READONLY), endDate (yyyy-MM-dd, when access expires), selections and team. Passwords are\nnever returned. Not paginated.",
+      "description": "List the user accounts of the current business (see current_business; pass business on the call for another one).\nRead-only. Use it to answer who has access and with what role, or to find a user's email or team.\nFor the user behind this MCP session use current_business instead.\n\nWho sees what: an administrator gets every user in the business; a master user gets the users they\ncreated; anyone else gets an empty list.\n\nReturns an array, one entry per user: id, email, name, status (the role, e.g. ADMINISTRATOR, MASTER,\nDEVELOPER, READONLY), endDate (yyyy-MM-dd, when access expires), selections and team. Passwords are\nnever returned. Not paginated.",
       "inputSchema": {
         "properties": {
           "business": {
@@ -1262,7 +1264,7 @@
         "readOnlyHint": true,
         "title": "Show name history"
       },
-      "description": "History of one name: every earlier version of its attributes (who set them, who replaced them, when), each\nchange to its membership as a set (names added/removed, by whom, when), and - if it has been deleted - its\nlast attributes, parents and children. Works for deleted names too: use list_deleted_names to find their ids.\n\nasAt (optional): an ISO date (2026-09-01, meaning the end of that day) or date time (2026-09-01T14:30) - adds\nthe name's attributes and set members as they were then.\n\nHistory is written when the database persists, so an edit made seconds ago may not show yet. A database can\nhave history switched off or cleared (history_settings) - no entries then means none recorded, not no changes.\nOnly attribute changes and set membership are recorded; a name's values have their own history (audit_cell).",
+      "description": "History of one name: every earlier version of its attributes (who set them, who replaced them, when), each\nchange to its membership as a set (names added/removed, by whom, when), and - if it has been deleted - its\nlast attributes, parents and children. Works for deleted names too.\n\nWITHOUT nameId: lists the names that have been deleted, most recent first, with who deleted them and when,\nhow many children they had and which sets they were in - parentId narrows it to names deleted from that set,\nlimit caps it (default 100). Their ids work here and in restore_name.\n\nasAt (optional, with nameId): an ISO date (2026-09-01, meaning the end of that day) or date time\n(2026-09-01T14:30) - adds the name's attributes and set members as they were then.\n\nHistory is written when the database persists, so an edit made seconds ago may not show yet. A database can\nhave history switched off or cleared on the admin site - no entries then means none recorded, not no changes.\nOnly attribute changes and set membership are recorded; a name's values have their own history (audit_cell).",
       "inputSchema": {
         "properties": {
           "asAt": {
@@ -1277,18 +1279,25 @@
             "description": "Database name",
             "type": "string"
           },
+          "limit": {
+            "description": "Without nameId: most deleted names to return (default 100)",
+            "type": "integer"
+          },
           "maxMembers": {
             "description": "Most names to list per membership change or as-at list (default 100); counts are always complete",
             "type": "integer"
           },
           "nameId": {
-            "description": "Integer id of the name (current or deleted)",
+            "description": "Id of the name (current or deleted). Leave out to list deleted names",
+            "type": "integer"
+          },
+          "parentId": {
+            "description": "Without nameId: optional id of a set - only names deleted from it",
             "type": "integer"
           }
         },
         "required": [
-          "database",
-          "nameId"
+          "database"
         ],
         "type": "object"
       },
@@ -1583,7 +1592,7 @@
         "readOnlyHint": false,
         "title": "Restore deleted name"
       },
-      "description": "Bring back a deleted name (ids from list_deleted_names or name_history). It returns as a NEW name with a new id,\nits attributes as they were when deleted, put back in the sets it was in and given back its children - where those\nstill exist. Its VALUES ARE NOT RESTORED: deleting a name deletes its values. The response counts what was relinked\nand what could not be. The restore's provenance records the old id, so the two histories can be followed.\n\n═══ PROVENANCE — required on every write ═══\nsource: why the name is being restored. agent: your AI agent name (e.g. \"Claude\").",
+      "description": "Bring back a deleted name (name_history without a nameId lists them with their ids). It returns as a NEW name with a new id,\nits attributes as they were when deleted, put back in the sets it was in and given back its children - where those\nstill exist. Its VALUES ARE NOT RESTORED: deleting a name deletes its values. The response counts what was relinked\nand what could not be. The restore's provenance records the old id, so the two histories can be followed.\n\n═══ PROVENANCE — required on every write ═══\nsource: why the name is being restored. agent: your AI agent name (e.g. \"Claude\").",
       "inputSchema": {
         "properties": {
           "agent": {

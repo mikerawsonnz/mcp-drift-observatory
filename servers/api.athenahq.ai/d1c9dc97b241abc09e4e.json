@@ -1,12 +1,12 @@
 {
   "canon_version": "1",
-  "full_hash": "2e1d8cbe78c1d4ae3db620f632a27165997eaa6b64310148a4e8ed257616d72e",
+  "full_hash": "29e547aaf381a6e6ebe79eda652cd8f27c15e84144a2966e31a79c53677e6c29",
   "name": "ai.athenahq/mcp",
-  "observed_at": "2026-12-12T02:03:32.739317Z",
+  "observed_at": "2026-12-19T02:02:35.825173Z",
   "sources": [
     "official"
   ],
-  "tool_count": 136,
+  "tool_count": 142,
   "tools": [
     {
       "_meta": {
@@ -14819,6 +14819,282 @@
         ]
       },
       "annotations": {
+        "destructiveHint": false,
+        "openWorldHint": true,
+        "readOnlyHint": false,
+        "title": "Start a new brand as a draft"
+      },
+      "description": "Start a new brand (website) as a draft, as Add website does: website URL, country and language. It also starts Add website's suggestions, made by the same generators: the name, description, industry and identifiers read from the website, competitors with their identifiers, and ten prompts. A draft runs nothing and is not billed, but it takes a place in the plan's website limit. Suggestions take a few minutes: read get_website_draft until its suggestions status is ready. Then review the draft with the user and refine it: update_brand_profile for the name, description and industry; add_competitors, remove_competitors and update_identifiers; create_topic, create_prompts and delete_prompt. Finish it with finish_website_setup, or remove it with discard_website_draft. An open draft for the same URL is returned instead of a second one, set to the country sent and to the language sent (without one it keeps its language, as Add website does), and suggestions that never ran or failed start again. Requires organization admin rights.",
+      "execution": {
+        "taskSupport": "forbidden"
+      },
+      "inputSchema": {
+        "$schema": "http://json-schema.org/draft-07/schema#",
+        "additionalProperties": false,
+        "properties": {
+          "country": {
+            "description": "The country AI answers are collected from, by its English name, e.g. \"Brazil\".",
+            "maxLength": 100,
+            "minLength": 1,
+            "type": "string"
+          },
+          "language": {
+            "description": "The language AI answers are collected in, by its English name. Omit it for the country's main language.",
+            "maxLength": 100,
+            "minLength": 1,
+            "type": "string"
+          },
+          "website_url": {
+            "description": "The brand's website, e.g. acme.com.br. A path (acme.com/fr) tracks only that section.",
+            "maxLength": 2048,
+            "minLength": 1,
+            "type": "string"
+          }
+        },
+        "required": [
+          "website_url",
+          "country"
+        ],
+        "type": "object"
+      },
+      "name": "create_website_draft",
+      "outputSchema": {
+        "$schema": "http://json-schema.org/draft-07/schema#",
+        "additionalProperties": false,
+        "properties": {
+          "base_country": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "language": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "status": {
+            "description": "resumed: an open draft for this URL already existed and was returned instead of a second one.",
+            "enum": [
+              "created",
+              "resumed"
+            ],
+            "type": "string"
+          },
+          "suggestions": {
+            "anyOf": [
+              {
+                "additionalProperties": false,
+                "description": "Add website's suggestions for the draft. A step is null when it never ran.",
+                "properties": {
+                  "status": {
+                    "description": "generating: suggestions are still being made; read get_website_draft again in a little while. ready: nothing is running.",
+                    "enum": [
+                      "generating",
+                      "ready"
+                    ],
+                    "type": "string"
+                  },
+                  "steps": {
+                    "additionalProperties": false,
+                    "properties": {
+                      "brand": {
+                        "anyOf": [
+                          {
+                            "additionalProperties": false,
+                            "properties": {
+                              "count": {
+                                "anyOf": [
+                                  {
+                                    "maximum": 9007199254740991,
+                                    "minimum": 0,
+                                    "type": "integer"
+                                  },
+                                  {
+                                    "type": "null"
+                                  }
+                                ],
+                                "description": "How many competitors or prompts were added."
+                              },
+                              "detail": {
+                                "description": "Why a step was skipped or failed, or a note on a done step: website_unreadable (the site could not be read: set the name and description with update_brand_profile), already_filled, brand_incomplete, region_missing, none_found, description_missing, draft_closed, draft_changed (the URL, country or language changed while it was being made, so nothing was saved: call create_website_draft again to make it again), rate_limited (the user reached the per-minute limit Add website also applies: call create_website_draft again in a minute), interrupted, start_failed, generation_failed, or the save error.",
+                                "type": [
+                                  "string",
+                                  "null"
+                                ]
+                              },
+                              "state": {
+                                "enum": [
+                                  "pending",
+                                  "running",
+                                  "done",
+                                  "skipped",
+                                  "failed"
+                                ],
+                                "type": "string"
+                              }
+                            },
+                            "required": [
+                              "state",
+                              "detail",
+                              "count"
+                            ],
+                            "type": "object"
+                          },
+                          {
+                            "type": "null"
+                          }
+                        ],
+                        "description": "Name, description, industry and identifiers read from the website. Fills only empty fields."
+                      },
+                      "competitors": {
+                        "anyOf": [
+                          {
+                            "additionalProperties": false,
+                            "properties": {
+                              "count": {
+                                "anyOf": [
+                                  {
+                                    "maximum": 9007199254740991,
+                                    "minimum": 0,
+                                    "type": "integer"
+                                  },
+                                  {
+                                    "type": "null"
+                                  }
+                                ],
+                                "description": "How many competitors or prompts were added."
+                              },
+                              "detail": {
+                                "description": "Why a step was skipped or failed, or a note on a done step: website_unreadable (the site could not be read: set the name and description with update_brand_profile), already_filled, brand_incomplete, region_missing, none_found, description_missing, draft_closed, draft_changed (the URL, country or language changed while it was being made, so nothing was saved: call create_website_draft again to make it again), rate_limited (the user reached the per-minute limit Add website also applies: call create_website_draft again in a minute), interrupted, start_failed, generation_failed, or the save error.",
+                                "type": [
+                                  "string",
+                                  "null"
+                                ]
+                              },
+                              "state": {
+                                "enum": [
+                                  "pending",
+                                  "running",
+                                  "done",
+                                  "skipped",
+                                  "failed"
+                                ],
+                                "type": "string"
+                              }
+                            },
+                            "required": [
+                              "state",
+                              "detail",
+                              "count"
+                            ],
+                            "type": "object"
+                          },
+                          {
+                            "type": "null"
+                          }
+                        ],
+                        "description": "Competitors found and given identifiers as Add website does. Runs only while the draft has none."
+                      },
+                      "prompts": {
+                        "anyOf": [
+                          {
+                            "additionalProperties": false,
+                            "properties": {
+                              "count": {
+                                "anyOf": [
+                                  {
+                                    "maximum": 9007199254740991,
+                                    "minimum": 0,
+                                    "type": "integer"
+                                  },
+                                  {
+                                    "type": "null"
+                                  }
+                                ],
+                                "description": "How many competitors or prompts were added."
+                              },
+                              "detail": {
+                                "description": "Why a step was skipped or failed, or a note on a done step: website_unreadable (the site could not be read: set the name and description with update_brand_profile), already_filled, brand_incomplete, region_missing, none_found, description_missing, draft_closed, draft_changed (the URL, country or language changed while it was being made, so nothing was saved: call create_website_draft again to make it again), rate_limited (the user reached the per-minute limit Add website also applies: call create_website_draft again in a minute), interrupted, start_failed, generation_failed, or the save error.",
+                                "type": [
+                                  "string",
+                                  "null"
+                                ]
+                              },
+                              "state": {
+                                "enum": [
+                                  "pending",
+                                  "running",
+                                  "done",
+                                  "skipped",
+                                  "failed"
+                                ],
+                                "type": "string"
+                              }
+                            },
+                            "required": [
+                              "state",
+                              "detail",
+                              "count"
+                            ],
+                            "type": "object"
+                          },
+                          {
+                            "type": "null"
+                          }
+                        ],
+                        "description": "Ten prompts written as Add website writes them. Runs only while the draft has none."
+                      }
+                    },
+                    "required": [
+                      "brand",
+                      "competitors",
+                      "prompts"
+                    ],
+                    "type": "object"
+                  }
+                },
+                "required": [
+                  "status",
+                  "steps"
+                ],
+                "type": "object"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "description": "Add website's suggestions for the draft; null when they could not be started. Calling create_website_draft again for the same URL starts any that are missing."
+          },
+          "website_id": {
+            "format": "uuid",
+            "pattern": "^([0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[1-8][0-9a-fA-F]{3}-[89abAB][0-9a-fA-F]{3}-[0-9a-fA-F]{12}|00000000-0000-0000-0000-000000000000|ffffffff-ffff-ffff-ffff-ffffffffffff)$",
+            "type": "string"
+          },
+          "website_url": {
+            "type": "string"
+          }
+        },
+        "type": "object"
+      },
+      "securitySchemes": [
+        {
+          "scopes": [],
+          "type": "oauth2"
+        }
+      ]
+    },
+    {
+      "_meta": {
+        "securitySchemes": [
+          {
+            "scopes": [],
+            "type": "oauth2"
+          }
+        ]
+      },
+      "annotations": {
         "destructiveHint": true,
         "openWorldHint": false,
         "readOnlyHint": false,
@@ -15227,6 +15503,64 @@
           "success": {
             "const": true,
             "type": "boolean"
+          }
+        },
+        "type": "object"
+      },
+      "securitySchemes": [
+        {
+          "scopes": [],
+          "type": "oauth2"
+        }
+      ]
+    },
+    {
+      "_meta": {
+        "securitySchemes": [
+          {
+            "scopes": [],
+            "type": "oauth2"
+          }
+        ]
+      },
+      "annotations": {
+        "destructiveHint": true,
+        "openWorldHint": false,
+        "readOnlyHint": false,
+        "title": "Discard a draft brand"
+      },
+      "description": "Remove a draft brand that was never finished, as Discard in Add website does, and free its place in the plan's website limit. Only drafts can be discarded; drafts a partner integration created are left to that integration. Obtain user confirmation before calling. Requires organization admin rights.",
+      "execution": {
+        "taskSupport": "forbidden"
+      },
+      "inputSchema": {
+        "$schema": "http://json-schema.org/draft-07/schema#",
+        "additionalProperties": false,
+        "properties": {
+          "website_id": {
+            "format": "uuid",
+            "pattern": "^([0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[1-8][0-9a-fA-F]{3}-[89abAB][0-9a-fA-F]{3}-[0-9a-fA-F]{12}|00000000-0000-0000-0000-000000000000|ffffffff-ffff-ffff-ffff-ffffffffffff)$",
+            "type": "string"
+          }
+        },
+        "required": [
+          "website_id"
+        ],
+        "type": "object"
+      },
+      "name": "discard_website_draft",
+      "outputSchema": {
+        "$schema": "http://json-schema.org/draft-07/schema#",
+        "additionalProperties": false,
+        "properties": {
+          "status": {
+            "const": "discarded",
+            "type": "string"
+          },
+          "website_id": {
+            "format": "uuid",
+            "pattern": "^([0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[1-8][0-9a-fA-F]{3}-[89abAB][0-9a-fA-F]{3}-[0-9a-fA-F]{12}|00000000-0000-0000-0000-000000000000|ffffffff-ffff-ffff-ffff-ffffffffffff)$",
+            "type": "string"
           }
         },
         "type": "object"
@@ -15736,6 +16070,213 @@
           "created": {
             "description": "True when this call created the page's contact.",
             "type": "boolean"
+          }
+        },
+        "type": "object"
+      },
+      "securitySchemes": [
+        {
+          "scopes": [],
+          "type": "oauth2"
+        }
+      ]
+    },
+    {
+      "_meta": {
+        "securitySchemes": [
+          {
+            "scopes": [],
+            "type": "oauth2"
+          }
+        ]
+      },
+      "annotations": {
+        "destructiveHint": false,
+        "openWorldHint": true,
+        "readOnlyHint": false,
+        "title": "Finish a draft brand so it goes live"
+      },
+      "description": "Finish a draft brand so it goes live, as the last step of Add website does. This takes two calls. The first, without confirmation_code, finishes nothing and returns the review summary (name, URL, country, language, identifiers, competitors, prompt count and sample, schedule, models, billing) and a confirmation_code: show the summary to the user and, once they approve it, call again with the same arguments and that code. If the draft or the arguments changed in between, nothing happens and a new summary comes back. Finishing turns the schedule on (runs use credits), can raise the bill on plans billed per website, and starts the site scan and topic research; the first run starts right away only with start_first_run, and first_run_started says whether it did. Refuses while Add website's suggestions are still generating (see get_website_draft), a draft without a name or base country, one without models when the organization never chose any, and one Add website already finished. Drafts a partner integration created are left to that integration. Requires organization admin rights.",
+      "execution": {
+        "taskSupport": "forbidden"
+      },
+      "inputSchema": {
+        "$schema": "http://json-schema.org/draft-07/schema#",
+        "additionalProperties": false,
+        "properties": {
+          "confirmation_code": {
+            "description": "The code the previous call returned with the summary, once the user has approved that summary.",
+            "maxLength": 100,
+            "type": "string"
+          },
+          "schedule_days": {
+            "description": "Days the schedule runs. Omit it for two days a week, as Add website sets by default.",
+            "items": {
+              "enum": [
+                "Sunday",
+                "Monday",
+                "Tuesday",
+                "Wednesday",
+                "Thursday",
+                "Friday",
+                "Saturday"
+              ],
+              "type": "string"
+            },
+            "type": "array"
+          },
+          "selected_models": {
+            "additionalProperties": {
+              "type": "boolean"
+            },
+            "description": "Models the brand's schedule runs, as a map of model id to enabled flag, e.g. { \"chatgpt\": true, \"ai_overview\": true }. Model ids: chatgpt, ai_overview, perplexity, gemini, copilot, ai_mode, grok, claude, deepseek, meta_ai, mistral. Omit it to use the models the organization chose last.",
+            "propertyNames": {
+              "type": "string"
+            },
+            "type": "object"
+          },
+          "start_first_run": {
+            "description": "true also runs every prompt once right away, which uses credits. Default false: the first run waits for the schedule.",
+            "type": "boolean"
+          },
+          "website_id": {
+            "format": "uuid",
+            "pattern": "^([0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[1-8][0-9a-fA-F]{3}-[89abAB][0-9a-fA-F]{3}-[0-9a-fA-F]{12}|00000000-0000-0000-0000-000000000000|ffffffff-ffff-ffff-ffff-ffffffffffff)$",
+            "type": "string"
+          }
+        },
+        "required": [
+          "website_id"
+        ],
+        "type": "object"
+      },
+      "name": "finish_website_setup",
+      "outputSchema": {
+        "$schema": "http://json-schema.org/draft-07/schema#",
+        "additionalProperties": false,
+        "properties": {
+          "confirmation_code": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "first_run_started": {
+            "description": "Once finished with start_first_run: whether the first run started. false: it did not, and the brand runs on its schedule. null otherwise.",
+            "type": [
+              "boolean",
+              "null"
+            ]
+          },
+          "status": {
+            "description": "needs_confirmation: nothing was finished. Show the summary to the user and, once they approve it, call again with the same arguments and confirmation_code.",
+            "enum": [
+              "needs_confirmation",
+              "finished"
+            ],
+            "type": "string"
+          },
+          "summary": {
+            "additionalProperties": false,
+            "properties": {
+              "base_country": {
+                "type": [
+                  "string",
+                  "null"
+                ]
+              },
+              "competitor_names": {
+                "items": {
+                  "type": "string"
+                },
+                "type": "array"
+              },
+              "competitors": {
+                "maximum": 9007199254740991,
+                "minimum": 0,
+                "type": "integer"
+              },
+              "identifiers": {
+                "items": {
+                  "type": "string"
+                },
+                "type": "array"
+              },
+              "industry": {
+                "type": [
+                  "string",
+                  "null"
+                ]
+              },
+              "language": {
+                "type": [
+                  "string",
+                  "null"
+                ]
+              },
+              "models": {
+                "items": {
+                  "type": "string"
+                },
+                "type": "array"
+              },
+              "name": {
+                "type": "string"
+              },
+              "plan_bills_per_website": {
+                "description": "true: the plan is billed per website, so finishing can raise the next invoice. null: the plan could not be read.",
+                "type": [
+                  "boolean",
+                  "null"
+                ]
+              },
+              "prompt_sample": {
+                "description": "Up to 20 prompts, oldest first; prompts is the total.",
+                "items": {
+                  "type": "string"
+                },
+                "type": "array"
+              },
+              "prompts": {
+                "maximum": 9007199254740991,
+                "minimum": 0,
+                "type": "integer"
+              },
+              "schedule_days": {
+                "items": {
+                  "type": "string"
+                },
+                "type": "array"
+              },
+              "start_first_run": {
+                "type": "boolean"
+              },
+              "website_url": {
+                "type": "string"
+              }
+            },
+            "required": [
+              "name",
+              "website_url",
+              "base_country",
+              "language",
+              "industry",
+              "identifiers",
+              "competitors",
+              "competitor_names",
+              "prompts",
+              "prompt_sample",
+              "schedule_days",
+              "models",
+              "start_first_run",
+              "plan_bills_per_website"
+            ],
+            "type": "object"
+          },
+          "website_id": {
+            "format": "uuid",
+            "pattern": "^([0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[1-8][0-9a-fA-F]{3}-[89abAB][0-9a-fA-F]{3}-[0-9a-fA-F]{12}|00000000-0000-0000-0000-000000000000|ffffffff-ffff-ffff-ffff-ffffffffffff)$",
+            "type": "string"
           }
         },
         "type": "object"
@@ -17152,6 +17693,91 @@
               "type": "string"
             },
             "type": "array"
+          }
+        },
+        "type": "object"
+      },
+      "securitySchemes": [
+        {
+          "scopes": [],
+          "type": "oauth2"
+        }
+      ]
+    },
+    {
+      "_meta": {
+        "securitySchemes": [
+          {
+            "scopes": [],
+            "type": "oauth2"
+          }
+        ]
+      },
+      "annotations": {
+        "destructiveHint": false,
+        "openWorldHint": false,
+        "readOnlyHint": true,
+        "title": "Get brand profile"
+      },
+      "description": "Read a brand's basic settings as the General tab of the Brand Profile page shows them: name, website URL, description, language, base country (where AI answers are collected from) and industry, and whether the brand is still a draft. Read it before update_brand_profile. Reading a draft requires organization admin rights, as Add website does.",
+      "execution": {
+        "taskSupport": "forbidden"
+      },
+      "inputSchema": {
+        "$schema": "http://json-schema.org/draft-07/schema#",
+        "additionalProperties": false,
+        "properties": {
+          "website_id": {
+            "format": "uuid",
+            "pattern": "^([0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[1-8][0-9a-fA-F]{3}-[89abAB][0-9a-fA-F]{3}-[0-9a-fA-F]{12}|00000000-0000-0000-0000-000000000000|ffffffff-ffff-ffff-ffff-ffffffffffff)$",
+            "type": "string"
+          }
+        },
+        "required": [
+          "website_id"
+        ],
+        "type": "object"
+      },
+      "name": "get_brand_profile",
+      "outputSchema": {
+        "$schema": "http://json-schema.org/draft-07/schema#",
+        "additionalProperties": false,
+        "properties": {
+          "base_country": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "description": {
+            "type": "string"
+          },
+          "industry": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "is_draft": {
+            "description": "True while the brand is an unfinished Add website setup: it runs nothing and is not billed until finish_website_setup.",
+            "type": "boolean"
+          },
+          "language": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "name": {
+            "type": "string"
+          },
+          "website_id": {
+            "format": "uuid",
+            "pattern": "^([0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[1-8][0-9a-fA-F]{3}-[89abAB][0-9a-fA-F]{3}-[0-9a-fA-F]{12}|00000000-0000-0000-0000-000000000000|ffffffff-ffff-ffff-ffff-ffffffffffff)$",
+            "type": "string"
+          },
+          "website_url": {
+            "type": "string"
           }
         },
         "type": "object"
@@ -21880,6 +22506,318 @@
         "destructiveHint": false,
         "openWorldHint": false,
         "readOnlyHint": true,
+        "title": "Read a draft brand and its suggestions"
+      },
+      "description": "Read a draft brand as the review step of Add website shows it: name, description, industry, country, language, identifiers, competitors with their identifiers, and prompts, with the status of Add website's suggestions. While suggestions are generating, read it again in a little while; finish_website_setup waits for them. When the brand step failed with website_unreadable, set the name and description with update_brand_profile, which starts the competitor and prompt suggestions. Drafts only. Requires organization admin rights.",
+      "execution": {
+        "taskSupport": "forbidden"
+      },
+      "inputSchema": {
+        "$schema": "http://json-schema.org/draft-07/schema#",
+        "additionalProperties": false,
+        "properties": {
+          "website_id": {
+            "format": "uuid",
+            "pattern": "^([0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[1-8][0-9a-fA-F]{3}-[89abAB][0-9a-fA-F]{3}-[0-9a-fA-F]{12}|00000000-0000-0000-0000-000000000000|ffffffff-ffff-ffff-ffff-ffffffffffff)$",
+            "type": "string"
+          }
+        },
+        "required": [
+          "website_id"
+        ],
+        "type": "object"
+      },
+      "name": "get_website_draft",
+      "outputSchema": {
+        "$schema": "http://json-schema.org/draft-07/schema#",
+        "additionalProperties": false,
+        "properties": {
+          "base_country": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "competitors": {
+            "items": {
+              "additionalProperties": false,
+              "properties": {
+                "identifiers": {
+                  "items": {
+                    "type": "string"
+                  },
+                  "type": "array"
+                },
+                "name": {
+                  "type": "string"
+                },
+                "url": {
+                  "type": "string"
+                }
+              },
+              "required": [
+                "name",
+                "url",
+                "identifiers"
+              ],
+              "type": "object"
+            },
+            "type": "array"
+          },
+          "description": {
+            "type": "string"
+          },
+          "identifiers": {
+            "items": {
+              "type": "string"
+            },
+            "type": "array"
+          },
+          "industry": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "language": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "name": {
+            "type": "string"
+          },
+          "prompts": {
+            "additionalProperties": false,
+            "properties": {
+              "items": {
+                "description": "The first 100 prompts, oldest first.",
+                "items": {
+                  "type": "string"
+                },
+                "type": "array"
+              },
+              "total": {
+                "maximum": 9007199254740991,
+                "minimum": 0,
+                "type": "integer"
+              }
+            },
+            "required": [
+              "total",
+              "items"
+            ],
+            "type": "object"
+          },
+          "suggestions": {
+            "additionalProperties": false,
+            "description": "Add website's suggestions for the draft. A step is null when it never ran.",
+            "properties": {
+              "status": {
+                "description": "generating: suggestions are still being made; read get_website_draft again in a little while. ready: nothing is running.",
+                "enum": [
+                  "generating",
+                  "ready"
+                ],
+                "type": "string"
+              },
+              "steps": {
+                "additionalProperties": false,
+                "properties": {
+                  "brand": {
+                    "anyOf": [
+                      {
+                        "additionalProperties": false,
+                        "properties": {
+                          "count": {
+                            "anyOf": [
+                              {
+                                "maximum": 9007199254740991,
+                                "minimum": 0,
+                                "type": "integer"
+                              },
+                              {
+                                "type": "null"
+                              }
+                            ],
+                            "description": "How many competitors or prompts were added."
+                          },
+                          "detail": {
+                            "description": "Why a step was skipped or failed, or a note on a done step: website_unreadable (the site could not be read: set the name and description with update_brand_profile), already_filled, brand_incomplete, region_missing, none_found, description_missing, draft_closed, draft_changed (the URL, country or language changed while it was being made, so nothing was saved: call create_website_draft again to make it again), rate_limited (the user reached the per-minute limit Add website also applies: call create_website_draft again in a minute), interrupted, start_failed, generation_failed, or the save error.",
+                            "type": [
+                              "string",
+                              "null"
+                            ]
+                          },
+                          "state": {
+                            "enum": [
+                              "pending",
+                              "running",
+                              "done",
+                              "skipped",
+                              "failed"
+                            ],
+                            "type": "string"
+                          }
+                        },
+                        "required": [
+                          "state",
+                          "detail",
+                          "count"
+                        ],
+                        "type": "object"
+                      },
+                      {
+                        "type": "null"
+                      }
+                    ],
+                    "description": "Name, description, industry and identifiers read from the website. Fills only empty fields."
+                  },
+                  "competitors": {
+                    "anyOf": [
+                      {
+                        "additionalProperties": false,
+                        "properties": {
+                          "count": {
+                            "anyOf": [
+                              {
+                                "maximum": 9007199254740991,
+                                "minimum": 0,
+                                "type": "integer"
+                              },
+                              {
+                                "type": "null"
+                              }
+                            ],
+                            "description": "How many competitors or prompts were added."
+                          },
+                          "detail": {
+                            "description": "Why a step was skipped or failed, or a note on a done step: website_unreadable (the site could not be read: set the name and description with update_brand_profile), already_filled, brand_incomplete, region_missing, none_found, description_missing, draft_closed, draft_changed (the URL, country or language changed while it was being made, so nothing was saved: call create_website_draft again to make it again), rate_limited (the user reached the per-minute limit Add website also applies: call create_website_draft again in a minute), interrupted, start_failed, generation_failed, or the save error.",
+                            "type": [
+                              "string",
+                              "null"
+                            ]
+                          },
+                          "state": {
+                            "enum": [
+                              "pending",
+                              "running",
+                              "done",
+                              "skipped",
+                              "failed"
+                            ],
+                            "type": "string"
+                          }
+                        },
+                        "required": [
+                          "state",
+                          "detail",
+                          "count"
+                        ],
+                        "type": "object"
+                      },
+                      {
+                        "type": "null"
+                      }
+                    ],
+                    "description": "Competitors found and given identifiers as Add website does. Runs only while the draft has none."
+                  },
+                  "prompts": {
+                    "anyOf": [
+                      {
+                        "additionalProperties": false,
+                        "properties": {
+                          "count": {
+                            "anyOf": [
+                              {
+                                "maximum": 9007199254740991,
+                                "minimum": 0,
+                                "type": "integer"
+                              },
+                              {
+                                "type": "null"
+                              }
+                            ],
+                            "description": "How many competitors or prompts were added."
+                          },
+                          "detail": {
+                            "description": "Why a step was skipped or failed, or a note on a done step: website_unreadable (the site could not be read: set the name and description with update_brand_profile), already_filled, brand_incomplete, region_missing, none_found, description_missing, draft_closed, draft_changed (the URL, country or language changed while it was being made, so nothing was saved: call create_website_draft again to make it again), rate_limited (the user reached the per-minute limit Add website also applies: call create_website_draft again in a minute), interrupted, start_failed, generation_failed, or the save error.",
+                            "type": [
+                              "string",
+                              "null"
+                            ]
+                          },
+                          "state": {
+                            "enum": [
+                              "pending",
+                              "running",
+                              "done",
+                              "skipped",
+                              "failed"
+                            ],
+                            "type": "string"
+                          }
+                        },
+                        "required": [
+                          "state",
+                          "detail",
+                          "count"
+                        ],
+                        "type": "object"
+                      },
+                      {
+                        "type": "null"
+                      }
+                    ],
+                    "description": "Ten prompts written as Add website writes them. Runs only while the draft has none."
+                  }
+                },
+                "required": [
+                  "brand",
+                  "competitors",
+                  "prompts"
+                ],
+                "type": "object"
+              }
+            },
+            "required": [
+              "status",
+              "steps"
+            ],
+            "type": "object"
+          },
+          "website_id": {
+            "format": "uuid",
+            "pattern": "^([0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[1-8][0-9a-fA-F]{3}-[89abAB][0-9a-fA-F]{3}-[0-9a-fA-F]{12}|00000000-0000-0000-0000-000000000000|ffffffff-ffff-ffff-ffff-ffffffffffff)$",
+            "type": "string"
+          },
+          "website_url": {
+            "type": "string"
+          }
+        },
+        "type": "object"
+      },
+      "securitySchemes": [
+        {
+          "scopes": [],
+          "type": "oauth2"
+        }
+      ]
+    },
+    {
+      "_meta": {
+        "securitySchemes": [
+          {
+            "scopes": [],
+            "type": "oauth2"
+          }
+        ]
+      },
+      "annotations": {
+        "destructiveHint": false,
+        "openWorldHint": false,
+        "readOnlyHint": true,
         "title": "List Outreach contacts"
       },
       "description": "Read saved Outreach contacts: cited pages with their status, author, email and where the email came from, LinkedIn, contact page, and pitch draft. Only pages someone has triaged, enriched or drafted are listed; find other cited pages with the source-page analytics tools. Newest first; use offset for the next page. Read-only.",
@@ -25200,6 +26138,138 @@
               "string",
               "null"
             ]
+          }
+        },
+        "type": "object"
+      },
+      "securitySchemes": [
+        {
+          "scopes": [],
+          "type": "oauth2"
+        }
+      ]
+    },
+    {
+      "_meta": {
+        "securitySchemes": [
+          {
+            "scopes": [],
+            "type": "oauth2"
+          }
+        ]
+      },
+      "annotations": {
+        "destructiveHint": false,
+        "openWorldHint": true,
+        "readOnlyHint": false,
+        "title": "Update brand profile"
+      },
+      "description": "Change a brand's basic settings, as the General tab of the Brand Profile page does: name, description, language, base country and industry. Send only the fields to change; at least one is required. Call get_brand_profile first. A new base country or language changes where and in which language future AI answers are collected; past results stay as they are. A live brand's name must be unique in the organization; a draft may share one, so one brand can exist in several countries. On a draft, which requires organization admin rights as Add website does, saving a name and description starts Add website's suggestions for competitors or prompts that were never suggested (see get_website_draft). Obtain user confirmation of the new values before calling. MCP executes immediately after authorization; Athena AI chat presents an approval card.",
+      "execution": {
+        "taskSupport": "forbidden"
+      },
+      "inputSchema": {
+        "$schema": "http://json-schema.org/draft-07/schema#",
+        "additionalProperties": false,
+        "properties": {
+          "base_country": {
+            "description": "The country AI answers are collected from, by its English name, e.g. \"Brazil\".",
+            "maxLength": 100,
+            "minLength": 1,
+            "type": "string"
+          },
+          "description": {
+            "maxLength": 5000,
+            "type": "string"
+          },
+          "industry": {
+            "anyOf": [
+              {
+                "maxLength": 100,
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "description": "One of the app's industry categories, as the Brand Profile page lists them; null or an empty string clears it."
+          },
+          "language": {
+            "description": "The language AI answers are collected in, by its English name, e.g. \"Portuguese\".",
+            "maxLength": 100,
+            "minLength": 1,
+            "type": "string"
+          },
+          "name": {
+            "maxLength": 255,
+            "minLength": 1,
+            "type": "string"
+          },
+          "website_id": {
+            "format": "uuid",
+            "pattern": "^([0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[1-8][0-9a-fA-F]{3}-[89abAB][0-9a-fA-F]{3}-[0-9a-fA-F]{12}|00000000-0000-0000-0000-000000000000|ffffffff-ffff-ffff-ffff-ffffffffffff)$",
+            "type": "string"
+          }
+        },
+        "required": [
+          "website_id"
+        ],
+        "type": "object"
+      },
+      "name": "update_brand_profile",
+      "outputSchema": {
+        "$schema": "http://json-schema.org/draft-07/schema#",
+        "additionalProperties": false,
+        "properties": {
+          "base_country": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "changed": {
+            "description": "The fields whose value changed; empty when nothing did.",
+            "items": {
+              "enum": [
+                "name",
+                "description",
+                "language",
+                "baseCountry",
+                "industry"
+              ],
+              "type": "string"
+            },
+            "type": "array"
+          },
+          "description": {
+            "type": "string"
+          },
+          "industry": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "is_draft": {
+            "description": "True while the brand is an unfinished Add website setup: it runs nothing and is not billed until finish_website_setup.",
+            "type": "boolean"
+          },
+          "language": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "name": {
+            "type": "string"
+          },
+          "website_id": {
+            "format": "uuid",
+            "pattern": "^([0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[1-8][0-9a-fA-F]{3}-[89abAB][0-9a-fA-F]{3}-[0-9a-fA-F]{12}|00000000-0000-0000-0000-000000000000|ffffffff-ffff-ffff-ffff-ffffffffffff)$",
+            "type": "string"
+          },
+          "website_url": {
+            "type": "string"
           }
         },
         "type": "object"

@@ -1,8 +1,8 @@
 {
   "canon_version": "1",
-  "full_hash": "26bb6ea71212ba2a6283ff72356c417e12ee64517ef83cba89d8d777ed51e535",
+  "full_hash": "12db81cf9ca2be08ca6df9efa854f1809f165845f4869d29738e3e8efdea9dd3",
   "name": "ai.aetherya/mcp",
-  "observed_at": "2026-12-18T02:02:36.492914Z",
+  "observed_at": "2026-12-19T02:02:26.545664Z",
   "sources": [
     "official"
   ],
@@ -11,9 +11,10 @@
     {
       "annotations": {
         "openWorldHint": true,
-        "readOnlyHint": true
+        "readOnlyHint": true,
+        "title": "List research methods and plan headroom"
       },
-      "description": "List the research methods this workspace can run — with the exact stimulus fields each one requires — plus remaining plan headroom and simulation-session balance. Call this before thesia_run_study or thesia_test_copy to pick a method and check cost headroom. Everything Thesia runs is a SIMULATION of a simulated audience, not real-user research.",
+      "description": "Lists the research methods this workspace can run, the input fields each one needs, and the remaining plan headroom and session balance. Free, and starts nothing. Every method runs on simulated people, not real respondents.",
       "execution": {
         "taskSupport": "forbidden"
       },
@@ -60,14 +61,15 @@
         ],
         "type": "object"
       },
-      "title": "List what you can run and what plan headroom is left"
+      "title": "List research methods and plan headroom"
     },
     {
       "annotations": {
         "openWorldHint": true,
-        "readOnlyHint": true
+        "readOnlyHint": true,
+        "title": "Estimate a run's cost"
       },
-      "description": "Quote how many simulation sessions a run would cost, and roughly what share of your plan it would consume, before committing to it. Free — this never starts a simulation. Use it to size an audience or shorten a study when headroom is tight.",
+      "description": "Quotes how many simulation sessions a run would cost and roughly what share of the plan it would use. Free, and starts nothing. Kinds without an up-front session price return sessions: null with a note on how they are metered.",
       "execution": {
         "taskSupport": "forbidden"
       },
@@ -89,7 +91,7 @@
             "type": "string"
           },
           "kind": {
-            "description": "What you are about to run.",
+            "description": "The kind of run to quote.",
             "enum": [
               "study",
               "copy_test",
@@ -134,7 +136,7 @@
           },
           "planImpact": {},
           "sessions": {
-            "description": "Estimated simulation sessions, or null when Thesia cannot quote this kind up front. Never treat null as zero — read `note` instead.",
+            "description": "Estimated simulation sessions, or null when Thesia cannot quote this kind up front. Null means unknown, not zero; `note` explains it.",
             "type": [
               "number",
               "null"
@@ -151,15 +153,16 @@
         ],
         "type": "object"
       },
-      "title": "Estimate the cost of a simulation before running it"
+      "title": "Estimate a run's cost"
     },
     {
       "annotations": {
         "destructiveHint": false,
         "openWorldHint": true,
-        "readOnlyHint": false
+        "readOnlyHint": false,
+        "title": "Plan a study from a question"
       },
-      "description": "Give Thesia a decision you need to make, in plain English, and it designs the study, picks or builds the audience, prices it, and runs it — then writes a decision brief. Use this when you do not already know which research method fits; use thesia_run_study when you do. It can also simulate a whole funnel (an ad leading to a landing page, and which call to action people take there): describe the ad, the page URL and the goals in the objective. It always stops for your approval at a price before spending anything: expect status 'needs_price_confirmation' and answer it with thesia_confirm_study. Call it again with autopilot_id to check on a plan already running. Results are SIMULATED predicted behaviour, not real-user research.",
+      "description": "Takes a decision in plain English, designs a study for it, picks or builds the audience and quotes the price. It can also cover an ad leading to a landing page. Returns 'needs_price_confirmation' with the quote, or 'needs_clarification' with questions; the study starts and spends sessions only after the quote is accepted. With autopilot_id it returns an existing plan's status. Results are simulated, not real-user data.",
       "execution": {
         "taskSupport": "forbidden"
       },
@@ -168,7 +171,7 @@
         "additionalProperties": false,
         "properties": {
           "asset_ids": {
-            "description": "Optional. Ids of ads the user already uploaded to Thesia (images or videos). Pass them when the objective is about those ads, e.g. a funnel: 'our Instagram ad leads to example.com/offer; do people book a call or use the plan form?'.",
+            "description": "Optional. Ids of ads already uploaded to Thesia (images or videos) that the objective is about, e.g. for 'our Instagram ad leads to example.com/offer; do people book a call or use the plan form?'.",
             "items": {
               "type": "string"
             },
@@ -180,7 +183,7 @@
             "type": "string"
           },
           "autopilot_id": {
-            "description": "Check an existing plan instead of starting one. Mutually exclusive with objective.",
+            "description": "Id of an existing plan, to return its status. Mutually exclusive with objective.",
             "minLength": 1,
             "type": "string"
           },
@@ -258,7 +261,7 @@
             "type": "string"
           },
           "status": {
-            "description": "'running' | 'needs_price_confirmation' | 'needs_clarification' | 'completed' | 'failed' | 'cancelled'. The two 'needs_' values are states with a concrete next action, not failures.",
+            "description": "'running' | 'needs_price_confirmation' | 'needs_clarification' | 'completed' | 'failed' | 'cancelled'. The two 'needs_' values are states waiting for an answer, not failures.",
             "type": "string"
           },
           "step": {
@@ -281,15 +284,16 @@
         ],
         "type": "object"
       },
-      "title": "Plan and run a study from a plain-English objective"
+      "title": "Plan a study from a question"
     },
     {
       "annotations": {
-        "destructiveHint": false,
+        "destructiveHint": true,
         "openWorldHint": true,
-        "readOnlyHint": false
+        "readOnlyHint": false,
+        "title": "Respond to a planned study"
       },
-      "description": "Respond to a plan from thesia_plan_study. Use action 'confirm' with accept_sessions to approve the quoted cost and start the run — this is the point at which simulation sessions are spent, so check with the user first. Use 'answer' to reply to the clarifying questions (answers with the option ids the user picked, or answer for one free-text reply), 'cancel' to abandon the plan, or 'retry' after a failure. After confirming, the run continues and returns its decision brief when it finishes.",
+      "description": "Responds to a planned study. 'confirm' with accept_sessions approves the quoted cost, starts the run and spends the sessions. 'answer' replies to its clarifying questions, 'cancel' abandons the plan, and 'retry' re-runs a failed one. Returns the plan's status, and the decision brief once the run finishes. Results are simulated, not real-user data.",
       "execution": {
         "taskSupport": "forbidden"
       },
@@ -298,7 +302,7 @@
         "additionalProperties": false,
         "properties": {
           "accept_sessions": {
-            "description": "Required for 'confirm': the exact sessions figure from the plan's estimate. Never invent it — a mismatch is rejected and re-quoted.",
+            "description": "Required for 'confirm': the exact sessions figure from the plan's estimate. Any other figure is rejected and re-quoted.",
             "type": "number"
           },
           "action": {
@@ -312,12 +316,12 @@
             "type": "string"
           },
           "answer": {
-            "description": "For 'answer': a free-text reply to the (first) question asked. Prefer answers when the plan lists questions.",
+            "description": "For 'answer': a free-text reply to the first question asked. Used when answers is not given.",
             "minLength": 1,
             "type": "string"
           },
           "answers": {
-            "description": "For 'answer': one entry per question from the plan's questions, with the optionId the user picked or their own text. A question left out keeps its default. Only relay what the user said.",
+            "description": "For 'answer': one entry per question from the plan's questions, each with the optionId the user picked or the user's own text. A question left out keeps its default.",
             "items": {
               "additionalProperties": false,
               "properties": {
@@ -346,7 +350,7 @@
             "type": "array"
           },
           "autopilot_id": {
-            "description": "The autopilotId from thesia_plan_study.",
+            "description": "The autopilotId returned when the study was planned.",
             "minLength": 1,
             "type": "string"
           },
@@ -401,7 +405,7 @@
             "type": "array"
           },
           "requiredSessions": {
-            "description": "Set only on a re-quote — confirm this figure instead.",
+            "description": "Set only on a re-quote: the new figure that accept_sessions has to match.",
             "type": "number"
           },
           "research": {
@@ -433,15 +437,16 @@
         ],
         "type": "object"
       },
-      "title": "Approve, answer, cancel or retry a planned study"
+      "title": "Respond to a planned study"
     },
     {
       "annotations": {
         "destructiveHint": false,
         "openWorldHint": true,
-        "readOnlyHint": false
+        "readOnlyHint": false,
+        "title": "Instant market read"
       },
-      "description": "Instant read. Reads 2-5 variants against a census-weighted simulated population for a market, in seconds, and returns each variant's predicted action propensity, its lift over the control, and which demographic archetypes favour it. A variant can be copy (text), a live page (url), or an image (image_url or image_base64). Image reads are single-kind: images cannot be mixed with copy or pages. For a video, use thesia_pretest_video. The first read of a new image takes about 30-45 s and may come back running (collect it with thesia_get_result). Much cheaper and faster than thesia_test_copy, which is the deeper follow-up. Counts against the monthly read allowance, not simulation sessions. Results are SIMULATED, not real-user data.",
+      "description": "Compares 2-5 variants on a census-weighted simulated population in seconds. Returns each variant's predicted action, its lift over the control and which groups favour it. Variants are copy and pages, or all images. New images take about 45 s; an id is returned if the read is still running. Uses the monthly read allowance, not simulation sessions. Results are simulated, not real-user data.",
       "execution": {
         "taskSupport": "forbidden"
       },
@@ -450,12 +455,12 @@
         "additionalProperties": false,
         "properties": {
           "audience": {
-            "description": "Read against a specific group instead of a country: a saved audience's id, from thesia_list_audiences or the packId of thesia_create_audience (give it a pack_name). Give this or 'market'.",
+            "description": "Reads against a specific group: the id of a saved audience, also returned as packId when an audience is created with a pack_name. Either 'audience' or 'market' is required.",
             "format": "uuid",
             "type": "string"
           },
           "market": {
-            "description": "Reads against every adult in a country: 'United States', 'Germany', 'RO'. Only right when the question is about the general public. For a specific group (founders, parents, buyers of something) create that audience and pass 'audience'.",
+            "description": "Reads against every adult in a country, e.g. 'United States', 'Germany' or 'RO'. It stands for the general public, not a specific group such as founders or parents. Either 'market' or 'audience' is required.",
             "type": "string"
           },
           "target_action": {
@@ -572,15 +577,16 @@
         ],
         "type": "object"
       },
-      "title": "Instant read: which variant lands with a market"
+      "title": "Instant market read"
     },
     {
       "annotations": {
         "destructiveHint": false,
         "openWorldHint": true,
-        "readOnlyHint": false
+        "readOnlyHint": false,
+        "title": "Run a research study"
       },
-      "description": "Run a Research Lab study — pricing sensitivity, message testing, concept testing, focus groups — against a simulated audience and get a structured verdict with segment breakdowns, objections and representative reactions. Call thesia_list_capabilities first to pick a method and see the inputs it needs. Results are SIMULATED predicted behaviour, not feedback from real users.",
+      "description": "Runs one research method (pricing, message, concept or focus group) on a simulated audience. Returns a verdict with segment breakdowns, objections and sample reactions, or an id while it is still running. Spends simulation sessions when it starts; if a higher quote is needed it returns 'needs_price_confirmation' and starts nothing until accept_sessions is passed. Results are simulated, not real-user data.",
       "execution": {
         "taskSupport": "forbidden"
       },
@@ -589,11 +595,11 @@
         "additionalProperties": false,
         "properties": {
           "accept_sessions": {
-            "description": "Only needed after a 'needs_price_confirmation' result. Pass back the exact requiredSessions value from that response to proceed.",
+            "description": "Only after a 'needs_price_confirmation' result: the exact requiredSessions value from it, which authorizes the spend. Any other figure is not accepted.",
             "type": "number"
           },
           "audience": {
-            "description": "Optional saved audience (persona group) id to draw the sample from. Omit to draw from your existing simulated audience.",
+            "description": "Optional id of a saved audience (persona group) to draw the sample from. When omitted, the sample comes from the workspace's existing simulated audience.",
             "type": "string"
           },
           "audience_size": {
@@ -630,7 +636,7 @@
             "type": "integer"
           },
           "method": {
-            "description": "Research method id, from thesia_list_capabilities — e.g. 'messaging_test', 'concept_test', 'feature_adoption', 'pricing_van_westendorp', 'focus_group'.",
+            "description": "Research method id, e.g. 'messaging_test', 'concept_test', 'feature_adoption', 'pricing_van_westendorp' or 'focus_group'.",
             "type": "string"
           },
           "objective": {
@@ -656,7 +662,7 @@
           },
           "stimulus": {
             "additionalProperties": {},
-            "description": "The method's own stimulus fields, keyed by the `key` values in that method's stimulusSchema (see thesia_list_capabilities). A variant_list field takes an array of { text, isControl } objects, 2-5 entries.",
+            "description": "The method's own stimulus fields, keyed by the `key` values in that method's stimulusSchema. A variant_list field takes an array of { text, isControl } objects, 2-5 entries.",
             "type": "object"
           },
           "title": {
@@ -760,15 +766,16 @@
         ],
         "type": "object"
       },
-      "title": "Run a research study with a simulated audience"
+      "title": "Run a research study"
     },
     {
       "annotations": {
         "destructiveHint": false,
         "openWorldHint": true,
-        "readOnlyHint": false
+        "readOnlyHint": false,
+        "title": "Compare copy variants"
       },
-      "description": "Compare 2-5 copy variants — headlines, value propositions, ad or email copy — against a simulated audience, and get a ranked verdict with predicted action propensity, comprehension and trust per variant, plus the objections each raises. Results are SIMULATED predicted reactions, not feedback from real users.",
+      "description": "Compares 2-5 copy variants (headlines, value propositions, ad or email copy) on a simulated audience. Returns a ranking with predicted action, comprehension, trust and objections per variant, or an id while it is still running. Spends simulation sessions when it starts, unless it returns 'needs_price_confirmation' first. Results are simulated, not real-user data.",
       "execution": {
         "taskSupport": "forbidden"
       },
@@ -777,7 +784,7 @@
         "additionalProperties": false,
         "properties": {
           "accept_sessions": {
-            "description": "Only after a 'needs_price_confirmation' result: the exact requiredSessions value from that response, re-sent to authorize the spend. Never guess it.",
+            "description": "Only after a 'needs_price_confirmation' result: the exact requiredSessions value from it, which authorizes the spend. Any other figure is not accepted.",
             "type": "number"
           },
           "audience": {
@@ -818,7 +825,7 @@
               "additionalProperties": false,
               "properties": {
                 "is_control": {
-                  "description": "Mark the current/baseline copy. Exactly one variant should be the control.",
+                  "description": "Marks the current or baseline copy. One variant is the control.",
                   "type": "boolean"
                 },
                 "label": {
@@ -906,15 +913,16 @@
         ],
         "type": "object"
       },
-      "title": "Test copy variants against a simulated audience"
+      "title": "Compare copy variants"
     },
     {
       "annotations": {
         "destructiveHint": false,
         "openWorldHint": true,
-        "readOnlyHint": false
+        "readOnlyHint": false,
+        "title": "Audit a page"
       },
-      "description": "Run a behavioral simulation of one page: simulated visitors from a simulated audience tour the page and report where they hesitate, get confused or drop off, with concrete fixes and messaging-clarity findings. Useful for checking a freshly built or changed page. Results are SIMULATED (predicted behavior of a simulated audience), not feedback from real users.",
+      "description": "Simulated visitors tour one page and report where they hesitate, get confused or drop off. Returns concrete fixes and messaging findings, or an id while it is still running. Spends simulation sessions when it starts. Results are simulated, not feedback from real users.",
       "execution": {
         "taskSupport": "forbidden"
       },
@@ -923,7 +931,7 @@
         "additionalProperties": false,
         "properties": {
           "audience": {
-            "description": "Optional. A simulated audience to use: a persona id or name from thesia_list_audiences, or a short free-text description (e.g. 'first-time SaaS buyers'). If omitted, Thesia simulates a small mixed audience.",
+            "description": "Optional. A persona id, a persona name, or a short free-text description (e.g. 'first-time SaaS buyers'). If omitted, Thesia simulates a small mixed audience.",
             "type": "string"
           },
           "focus": {
@@ -937,7 +945,7 @@
             "type": "integer"
           },
           "num_agents": {
-            "description": "How many simulated visitors walk the page. Default 3. Drives cost — quote it with thesia_estimate (kind 'audit', audience_size = this number) before raising it.",
+            "description": "How many simulated visitors walk the page. Default 3. Cost rises with the number of visitors.",
             "maximum": 10,
             "minimum": 1,
             "type": "integer"
@@ -1041,15 +1049,16 @@
         ],
         "type": "object"
       },
-      "title": "Audit a site with a simulated audience"
+      "title": "Audit a page"
     },
     {
       "annotations": {
         "destructiveHint": false,
         "openWorldHint": true,
-        "readOnlyHint": false
+        "readOnlyHint": false,
+        "title": "Ask one simulated persona"
       },
-      "description": "SECONDARY TOOL. Pose a question to a SINGLE simulated persona and get one predicted, in-character response — good for an open-ended 'would this confuse someone like this?' sounding-out. The answer is SIMULATED (one persona's predicted reaction), not a real person, and ONE persona is not an audience: it carries no distribution and no disagreement, so never report it as what 'users' or 'the audience' think. For a finding you can act on, use thesia_test_copy (compare variants) or thesia_run_study / thesia_plan_study (a panel with a spread of reactions).",
+      "description": "Asks one simulated persona a question and returns one predicted, in-character reply. A single persona is not an audience sample: the reply has no distribution and no range of opinion. The reply is simulated, not a real person's answer.",
       "execution": {
         "taskSupport": "forbidden"
       },
@@ -1058,19 +1067,19 @@
         "additionalProperties": false,
         "properties": {
           "audience": {
-            "description": "Optional. A persona id or name from thesia_list_audiences to answer as. If omitted, one of your simulated audiences is chosen automatically.",
+            "description": "Optional. The id or name of the persona who answers. If omitted, one of the workspace's personas is chosen automatically.",
             "type": "string"
           },
           "context": {
-            "description": "Optional. Background/situation for the audience to consider when answering.",
+            "description": "Optional. Background or situation for the persona to consider when answering.",
             "type": "string"
           },
           "language": {
-            "description": "Optional. The language to answer in, e.g. 'English' or 'Romanian'. Personas answer in their own native language by default, which is correct for research but unreadable when you asked in another language. Set this to your own language unless you specifically want the persona's.",
+            "description": "Optional. The language of the answer, e.g. 'English' or 'Romanian'. By default a persona answers in its own native language.",
             "type": "string"
           },
           "question": {
-            "description": "The question to ask the simulated audience (e.g. 'Would this pricing page confuse you?').",
+            "description": "The question for the simulated persona (e.g. 'Would this pricing page confuse you?').",
             "minLength": 1,
             "type": "string"
           }
@@ -1121,15 +1130,16 @@
         ],
         "type": "object"
       },
-      "title": "Ask ONE simulated persona a question (secondary)"
+      "title": "Ask one simulated persona"
     },
     {
       "annotations": {
         "destructiveHint": false,
         "openWorldHint": true,
-        "readOnlyHint": false
+        "readOnlyHint": false,
+        "title": "Survey a simulated audience"
       },
-      "description": "Put a questionnaire to every person in an audience pack, as a self-completion survey. Returns shares with ranges, how sure each order is, every person's answer as CSV, and a seal. Open answers must be coded into themes before they have shares. Stops at a price first. The answers are SIMULATED, not from real people.",
+      "description": "Puts a questionnaire to every person in a saved audience pack. Returns answer shares with ranges, how certain each ranking is, every answer as CSV, and a tamper-evident seal. Open answers have no shares until they are coded into themes. Quotes the cost and starts nothing until accept_sessions is passed. Answers are simulated, not from real people.",
       "execution": {
         "taskSupport": "forbidden"
       },
@@ -1138,7 +1148,7 @@
         "additionalProperties": false,
         "properties": {
           "accept_sessions": {
-            "description": "The sessions figure from 'needs_price_confirmation'. Never invent it; check with the user first.",
+            "description": "The sessions figure from a 'needs_price_confirmation' result, which authorizes the spend. Any other figure returns the quote again.",
             "type": "number"
           },
           "answer_words": {
@@ -1163,7 +1173,7 @@
             "type": "integer"
           },
           "audience": {
-            "description": "Audience pack id from thesia_create_audience. Everyone in it answers.",
+            "description": "Id of a saved audience pack. Everyone in it answers.",
             "type": "string"
           },
           "control_models": {
@@ -1175,7 +1185,7 @@
             "type": "array"
           },
           "evidence": {
-            "description": "Look up published survey figures for each question and set the panel's totals from them; people keep their own differences. Use it whenever the shares matter. Requires profile. Every question then says what its numbers rest on: 'sourced' (same question, same people), 'near' (people near them), 'related' (another question) or 'assumed' (nothing found, an estimate).",
+            "description": "Looks up published survey figures for each question and sets the panel's totals from them; people keep their own differences. Requires profile. Every question then says what its numbers rest on: 'sourced' (same question, same people), 'near' (people near them), 'related' (another question) or 'assumed' (nothing found, an estimate).",
             "type": "boolean"
           },
           "language": {
@@ -1254,7 +1264,7 @@
             "type": "array"
           },
           "run_id": {
-            "description": "Only to collect a run that was still going. Starts nothing and bills nothing.",
+            "description": "Id of a run that was still going; returns its answers. Starts nothing and bills nothing.",
             "type": "string"
           },
           "title": {
@@ -1274,7 +1284,7 @@
             "type": "string"
           },
           "answersNext": {
-            "description": "Pass as answers_offset to read on.",
+            "description": "The answers_offset value for the next page of answers.",
             "type": "number"
           },
           "control": {
@@ -1321,9 +1331,10 @@
       "annotations": {
         "destructiveHint": false,
         "openWorldHint": true,
-        "readOnlyHint": false
+        "readOnlyHint": false,
+        "title": "Simulate reactions to a post"
       },
-      "description": "Run a post (X, LinkedIn, Instagram, Facebook) or email through a simulated audience and get predicted engagement, sentiment and representative reactions before publishing. Starts the run and waits briefly; collect with thesia_get_result kind 'post_simulation'. Results are SIMULATED reactions, not real engagement.",
+      "description": "Shows a post (X, LinkedIn, Instagram, Facebook) or email to a simulated audience before it is published. Returns predicted engagement, sentiment and sample reactions, or an id while it is still running. Spends simulation sessions when it starts, unless it returns 'needs_price_confirmation' first. Nothing is published. Results are simulated, not real engagement.",
       "execution": {
         "taskSupport": "forbidden"
       },
@@ -1332,7 +1343,7 @@
         "additionalProperties": false,
         "properties": {
           "accept_sessions": {
-            "description": "Only after a 'needs_price_confirmation' result: the exact requiredSessions value from it, re-sent to authorize the spend. Never guess it.",
+            "description": "Only after a 'needs_price_confirmation' result: the exact requiredSessions value from it, which authorizes the spend. Any other figure is not accepted.",
             "type": "number"
           },
           "audience_size": {
@@ -1356,7 +1367,7 @@
             "type": "string"
           },
           "persona_ids": {
-            "description": "Specific personas (from thesia_list_audiences) to use. Omit to use the workspace pool.",
+            "description": "Ids of specific personas to use. When omitted, the workspace pool is used.",
             "items": {
               "format": "uuid",
               "type": "string"
@@ -1438,16 +1449,17 @@
         ],
         "type": "object"
       },
-      "title": "Simulate how an audience reacts to a post"
+      "title": "Simulate reactions to a post"
     },
     {
       "annotations": {
         "destructiveHint": true,
         "idempotentHint": true,
         "openWorldHint": true,
-        "readOnlyHint": false
+        "readOnlyHint": false,
+        "title": "Cancel a run"
       },
-      "description": "Stop a study, instant read, plan, audit or post simulation that is still running. Use it when the user changes their mind or a run was started with the wrong inputs. Finished runs are not affected.",
+      "description": "Stops a study, instant read, plan, audit or post simulation that is still running. Finished runs are not affected.",
       "execution": {
         "taskSupport": "forbidden"
       },
@@ -1461,7 +1473,7 @@
             "type": "string"
           },
           "kind": {
-            "description": "The kind named in the run tool's response.",
+            "description": "The kind of run, as returned when it started.",
             "enum": [
               "study",
               "autopilot",
@@ -1503,14 +1515,15 @@
         ],
         "type": "object"
       },
-      "title": "Cancel a running Thesia run"
+      "title": "Cancel a run"
     },
     {
       "annotations": {
         "openWorldHint": true,
-        "readOnlyHint": true
+        "readOnlyHint": true,
+        "title": "List recent runs"
       },
-      "description": "List the workspace's recent simulations across studies, instant reads, plans, audits and post simulations, newest first, with the kind and id to pass to thesia_get_result or thesia_get_brief. Use it to find earlier work instead of re-running it. Page back with 'before' (or bound by 'after'). Lists only the signed-in account's workspace: runs made under another sign-in or API key are in that account.",
+      "description": "Lists the workspace's recent studies, instant reads, plans, audits and post simulations, newest first, each with its kind and id. 'before' and 'after' page through history. Covers only the signed-in account's workspace; runs made under another sign-in or API key are not included.",
       "execution": {
         "taskSupport": "forbidden"
       },
@@ -1523,7 +1536,7 @@
             "type": "string"
           },
           "before": {
-            "description": "Only runs created before this date or time (ISO, e.g. '2026-11-20' or a createdAt from an earlier page). Use it to page back through history.",
+            "description": "Only runs created before this date or time (ISO, e.g. '2026-11-20', or a createdAt from an earlier page).",
             "type": "string"
           },
           "kind": {
@@ -1552,7 +1565,7 @@
         "additionalProperties": true,
         "properties": {
           "nextBefore": {
-            "description": "Pass as 'before' to get the next, older page.",
+            "description": "The 'before' value for the next, older page.",
             "type": "string"
           },
           "runs": {
@@ -1578,14 +1591,15 @@
         ],
         "type": "object"
       },
-      "title": "List recent Thesia runs"
+      "title": "List recent runs"
     },
     {
       "annotations": {
         "openWorldHint": true,
-        "readOnlyHint": true
+        "readOnlyHint": true,
+        "title": "Get a run's result"
       },
-      "description": "Fetch the findings of a run started by thesia_run_study, thesia_test_copy, thesia_audit_site, thesia_plan_study, thesia_read, thesia_simulate_post, thesia_compare_creatives or thesia_pretest_video, using the kind and id from that tool's response. Simulations run longer than a single tool call, so this is the normal way to collect results. All results are SIMULATED predicted behaviour, not real-user data.",
+      "description": "Returns the findings of a run by its kind and id, or its status while it is still running. Covers studies, copy tests, instant reads, plans, audits, post simulations, creative comparisons and video analyses. Free, and starts nothing. Results are simulated, not real-user data.",
       "execution": {
         "taskSupport": "forbidden"
       },
@@ -1594,12 +1608,12 @@
         "additionalProperties": false,
         "properties": {
           "id": {
-            "description": "The id from the run tool — job_id for audits, run_id for studies and copy tests, autopilotId for plans, the simulation id for a post simulation, the comparisonId for a creative comparison, or the experimentId for a video analysis.",
+            "description": "The id returned when the run started: job_id for audits, run_id for studies and copy tests, autopilotId for plans, the simulation id for a post simulation, the comparisonId for a creative comparison, or the experimentId for a video analysis.",
             "minLength": 1,
             "type": "string"
           },
           "kind": {
-            "description": "Which kind of run to fetch. Use the kind named in the run tool's `next` hint.",
+            "description": "The kind of run, as returned when it started.",
             "enum": [
               "audit",
               "study",
@@ -1796,14 +1810,15 @@
         ],
         "type": "object"
       },
-      "title": "Get the result of a Thesia run"
+      "title": "Get a run's result"
     },
     {
       "annotations": {
         "openWorldHint": true,
-        "readOnlyHint": true
+        "readOnlyHint": true,
+        "title": "Get an audit's result"
       },
-      "description": "Fetch the result of an audit started by thesia_audit_site, using its job_id. Returns the full simulated behavioral findings once complete, or a 'running' status to poll again. Results are SIMULATED predicted behavior, not real users.",
+      "description": "Returns the result of a page audit by job_id: the full findings once it is complete, or a 'running' status before that. Free, and starts nothing. Findings are simulated, not from real visitors.",
       "execution": {
         "taskSupport": "forbidden"
       },
@@ -1812,7 +1827,7 @@
         "additionalProperties": false,
         "properties": {
           "include": {
-            "description": "Extra detail to fetch alongside the report. 'journeys' is the step-by-step path each simulated visitor took; 'heatmap' is where attention landed per page. Both are large — ask for them only when the summary is not enough to answer the question.",
+            "description": "Extra detail to return with the report. 'journeys' is the step-by-step path each simulated visitor took; 'heatmap' is where attention landed per page. Both are large.",
             "items": {
               "enum": [
                 "heatmap",
@@ -1823,7 +1838,7 @@
             "type": "array"
           },
           "job_id": {
-            "description": "The job_id returned by thesia_audit_site (or an audit report id).",
+            "description": "The job_id returned when an audit starts, or an audit report id.",
             "minLength": 1,
             "type": "string"
           }
@@ -1893,15 +1908,16 @@
         ],
         "type": "object"
       },
-      "title": "Get the result of a simulated-audience audit"
+      "title": "Get an audit's result"
     },
     {
       "annotations": {
-        "destructiveHint": false,
+        "destructiveHint": true,
         "openWorldHint": true,
-        "readOnlyHint": false
+        "readOnlyHint": false,
+        "title": "Get a decision brief"
       },
-      "description": "Turn a finished study, audit, read or post simulation into a short decision brief: the question, a direct answer, the reasoning with supporting simulated reactions, the risks, and what to do next. This is what you hand a human — use it instead of relaying raw metrics. Reuses the stored brief when one exists, so repeat calls are free (unless language, register or regulated is given: that writes a new brief with a model call). Everything in it comes from SIMULATED behaviour, not real-user research.",
+      "description": "Returns a short decision brief for a finished run: question, answer, reasoning with simulated reactions, risks and next steps. Writes the brief the first time, then reuses the stored one at no cost unless regenerate, language, register or regulated is set, which replaces it. Based on simulated reactions, not real-user data.",
       "execution": {
         "taskSupport": "forbidden"
       },
@@ -1915,7 +1931,7 @@
             "type": "string"
           },
           "kind": {
-            "description": "'study' for a run_study / test_copy / plan_study / read run id, 'audit' for an audit report id, 'post_simulation' for a simulate_post id.",
+            "description": "'study' for the run id of a study, copy test, plan or instant read, 'audit' for an audit report id, 'post_simulation' for a post simulation id.",
             "enum": [
               "study",
               "audit",
@@ -1928,7 +1944,7 @@
             "type": "string"
           },
           "regenerate": {
-            "description": "Re-write a brief that already exists. Costs another model call — leave unset to reuse the stored one. Passing language, register or regulated also writes a new brief.",
+            "description": "Rewrites a stored brief and replaces it, at the cost of another model call. By default the stored brief is returned. Passing language, register or regulated also writes a new brief.",
             "type": "boolean"
           },
           "register": {
@@ -1940,7 +1956,7 @@
             "type": "string"
           },
           "regulated": {
-            "description": "Optional. Set true for regulated sectors (claims are checked).",
+            "description": "Optional. True for regulated sectors (claims are checked).",
             "type": "boolean"
           }
         },
@@ -2008,15 +2024,16 @@
         ],
         "type": "object"
       },
-      "title": "Get the plain-language decision brief for a finished run"
+      "title": "Get a decision brief"
     },
     {
       "annotations": {
         "destructiveHint": false,
         "openWorldHint": true,
-        "readOnlyHint": false
+        "readOnlyHint": false,
+        "title": "Create a public results link"
       },
-      "description": "Mint a shareable URL for a completed study, audit or creative comparison so someone without a Thesia account can read the findings. Use it after thesia_get_brief when the user wants to send the results to a colleague or client, or post them. The link is PUBLIC to anyone who has it. A study shared without options gets its public link plus a preview card for posting; pass expires_in or a password for a private, expiring link instead.",
+      "description": "Creates a link to a finished study, audit or creative comparison that opens without a Thesia account. The link is public: anyone who has it can read the findings. A study shared without options gets a lasting link and a preview card; expires_in or password creates a separate link that expires or needs the password.",
       "execution": {
         "taskSupport": "forbidden"
       },
@@ -2040,7 +2057,7 @@
             "type": "string"
           },
           "kind": {
-            "description": "'study' for a research run id, 'audit' for an audit report id, 'creative_comparison' for a compare_creatives comparison id.",
+            "description": "'study' for a research run id, 'audit' for an audit report id, 'creative_comparison' for a creative comparison id.",
             "enum": [
               "study",
               "audit",
@@ -2049,7 +2066,7 @@
             "type": "string"
           },
           "password": {
-            "description": "Optional password required to open the link. Never returned in the response.",
+            "description": "Optional password required to open the link. Not returned in the response.",
             "type": "string"
           }
         },
@@ -2099,15 +2116,16 @@
         ],
         "type": "object"
       },
-      "title": "Create a public link to a finished run's findings"
+      "title": "Create a public results link"
     },
     {
       "annotations": {
         "destructiveHint": false,
         "openWorldHint": true,
-        "readOnlyHint": false
+        "readOnlyHint": false,
+        "title": "Build a pretest report"
       },
-      "description": "Assemble a markdown pretest report (how we worked, one section per set, what the results mean, sealed predictions appendix) from finished simulations. Deterministic unless generateFixes is true (then the model drafts fixes and a one-line summary per set, if enabled on the account); otherwise the recommended fixes are left as placeholders for the analyst. Returns the markdown plus claim-lint warnings to resolve before sending. Seals each set's prediction as a side effect. Results are simulated, not real-user data. For a branded PDF, open the same report in the app at /dashboard/ad-lab/pretest and use Download PDF.",
+      "description": "Assembles a markdown pretest report from 1-12 finished simulations: method, one section per set, what the results mean, and a sealed-predictions appendix. Also seals each set's prediction. Recommended fixes are placeholders unless generateFixes is true. Returns the markdown and any claim warnings. Results are simulated, not real-user data.",
       "execution": {
         "taskSupport": "forbidden"
       },
@@ -2116,7 +2134,7 @@
         "additionalProperties": false,
         "properties": {
           "generateFixes": {
-            "description": "Ask the model to draft 3-5 concrete fixes and a one-line summary per set. Default false.",
+            "description": "Has a model draft 3-5 concrete fixes and a one-line summary per set, when the account has this enabled. Default false.",
             "type": "boolean"
           },
           "language": {
@@ -2232,9 +2250,10 @@
       "annotations": {
         "destructiveHint": false,
         "openWorldHint": true,
-        "readOnlyHint": false
+        "readOnlyHint": false,
+        "title": "Compare image creatives"
       },
-      "description": "Compare 2+ image creatives (thumbnails, display banners, social images) against a simulated audience. Creates the experiment, uploads the images, attaches the audience and drafts the comparison (free). It then returns status 'needs_price_confirmation' with the quoted simulation sessions; nothing is spent until you re-call with accept_sessions >= the quote (pass accept_sessions up front to skip the pause). To confirm a draft already created, pass comparison_id + accept_sessions only. Cost scales with creatives x personas; an audience group is capped at 10 personas per segment. choice_task adds a forced-choice round (choiceCost in the quote). Collect the ranking with thesia_get_result kind 'creative_comparison'. Results are simulated, not real-user data.",
+      "description": "Compares 2-10 images (thumbnails, banners, social images) on a simulated audience. Uploads them, drafts the comparison for free and returns 'needs_price_confirmation' with the quote; nothing is spent until accept_sessions covers it. Cost scales with creatives x personas, with at most 10 personas per segment of an audience group. The finished ranking is simulated, not real-user data.",
       "execution": {
         "taskSupport": "forbidden"
       },
@@ -2243,12 +2262,12 @@
         "additionalProperties": false,
         "properties": {
           "accept_sessions": {
-            "description": "Sessions you accept to spend; must cover the quote.",
+            "description": "The number of sessions approved for this comparison. It runs only when this covers the quote.",
             "exclusiveMinimum": 0,
             "type": "number"
           },
           "audience_group_id": {
-            "description": "Audience group (see thesia_list_audiences).",
+            "description": "Id of a saved audience group. Either this or persona_ids is required for a new comparison.",
             "type": "string"
           },
           "choice_task": {
@@ -2256,11 +2275,11 @@
             "type": "boolean"
           },
           "comparison_id": {
-            "description": "Confirm and run a draft created by an earlier call.",
+            "description": "Id of a draft created earlier. With accept_sessions, runs that draft.",
             "type": "string"
           },
           "creatives": {
-            "description": "2-10 creatives to compare. Needed unless you pass comparison_id.",
+            "description": "2-10 creatives to compare. Required unless comparison_id is given.",
             "items": {
               "additionalProperties": false,
               "properties": {
@@ -2317,7 +2336,7 @@
             "type": "string"
           },
           "persona_ids": {
-            "description": "Persona ids (see thesia_list_audiences), instead of an audience group.",
+            "description": "Ids of individual personas, as an alternative to an audience group.",
             "items": {
               "type": "string"
             },
@@ -2375,9 +2394,10 @@
       "annotations": {
         "destructiveHint": false,
         "openWorldHint": true,
-        "readOnlyHint": false
+        "readOnlyHint": false,
+        "title": "Pretest a video"
       },
-      "description": "Pretest a short video (mp4, mov, webm; max 512 MB, 10 minutes) against a simulated audience: hook score, attention curve, drop-off points. Uploads the file (from video_url), splits it into scenes, then returns status 'needs_price_confirmation' with the quote. The quote exists only after preparing, and the draft is free EXCEPT speech-to-text: when you pass no transcript_srt, preparing charges 0.25 to 6 simulation sessions for transcription up front. Analysis cost is personas x 5 + scenes x 0.5 sessions, minimum 10, max 60 personas. Nothing more is spent until you re-call with accept_sessions >= the quote (pass it up front to skip the pause). If preparing is still running the tool returns 'preparing' with experiment_id, video_id and prepare_job_id: call again with those. Collect with thesia_get_result kind 'video_analysis'. Results are simulated, not real-user data.",
+      "description": "Tests a video (mp4, mov, webm; max 512 MB, 10 minutes) on a simulated audience: hook score, attention curve and drop-off points. Uploads and prepares it, then returns 'needs_price_confirmation' with the quote (personas x 5 + scenes x 0.5 sessions, minimum 10, max 60 personas). The analysis starts only when accept_sessions covers the quote. Without transcript_srt, preparing itself spends 0.25 to 6 sessions on transcription. Results are simulated, not real-user data.",
       "execution": {
         "taskSupport": "forbidden"
       },
@@ -2386,16 +2406,16 @@
         "additionalProperties": false,
         "properties": {
           "accept_sessions": {
-            "description": "Sessions you accept to spend; must cover the quote.",
+            "description": "The number of sessions approved for the analysis. It runs only when this covers the quote.",
             "exclusiveMinimum": 0,
             "type": "number"
           },
           "audience_group_id": {
-            "description": "Audience group (see thesia_list_audiences).",
+            "description": "Id of a saved audience group. Either this or persona_ids is required for a new pretest.",
             "type": "string"
           },
           "experiment_id": {
-            "description": "Resume: from an earlier call.",
+            "description": "Resumes a pretest that was still preparing: the experimentId it returned.",
             "type": "string"
           },
           "hook_windows": {
@@ -2409,7 +2429,7 @@
             "type": "string"
           },
           "persona_ids": {
-            "description": "Persona ids, instead of an audience group.",
+            "description": "Ids of individual personas, as an alternative to an audience group.",
             "items": {
               "type": "string"
             },
@@ -2429,7 +2449,7 @@
             "type": "string"
           },
           "prepare_job_id": {
-            "description": "Resume: from an earlier call.",
+            "description": "Resumes a pretest that was still preparing: the prepareJobId it returned.",
             "type": "string"
           },
           "segments": {
@@ -2450,7 +2470,7 @@
             "type": "string"
           },
           "video_id": {
-            "description": "Resume: from an earlier call.",
+            "description": "Resumes a pretest that was still preparing: the videoId it returned.",
             "type": "string"
           },
           "video_url": {
@@ -2505,9 +2525,10 @@
       "annotations": {
         "destructiveHint": false,
         "openWorldHint": true,
-        "readOnlyHint": false
+        "readOnlyHint": false,
+        "title": "Seal a prediction"
       },
-      "description": "Lock a prediction (a creative comparison ranking, a video analysis, a study or a manual payload) with a SHA-256 hash and timestamp, so it can later be compared with what really happened. Pass source_id to seal a finished simulation, or payload for a manual prediction. Returns the id, hash and sealed payload.",
+      "description": "Locks a prediction with a SHA-256 hash and timestamp so it can later be compared with what really happened. source_id seals a finished creative comparison or video analysis. A study or manual prediction needs its content in payload. Returns the id, hash and sealed payload.",
       "execution": {
         "taskSupport": "forbidden"
       },
@@ -2522,11 +2543,11 @@
           },
           "payload": {
             "additionalProperties": {},
-            "description": "Prediction content; required for 'manual'.",
+            "description": "Prediction content; required for 'manual' and 'research_study'.",
             "type": "object"
           },
           "source_id": {
-            "description": "Id of the comparison, video analysis or study run.",
+            "description": "Id of the comparison or video analysis to seal, or of the study run that payload describes.",
             "type": "string"
           },
           "source_kind": {
@@ -2570,14 +2591,15 @@
         ],
         "type": "object"
       },
-      "title": "Seal a prediction before the outcome is known"
+      "title": "Seal a prediction"
     },
     {
       "annotations": {
         "openWorldHint": true,
-        "readOnlyHint": true
+        "readOnlyHint": true,
+        "title": "Verify a sealed prediction"
       },
-      "description": "Recompute the hash of a sealed prediction and report whether it still matches the stored one.",
+      "description": "Recomputes the hash of a sealed prediction and reports whether it still matches the stored one. Changes nothing.",
       "execution": {
         "taskSupport": "forbidden"
       },
@@ -2628,9 +2650,10 @@
       "annotations": {
         "destructiveHint": false,
         "openWorldHint": true,
-        "readOnlyHint": false
+        "readOnlyHint": false,
+        "title": "Record a real outcome"
       },
-      "description": "Attach what actually happened to a sealed prediction (append-only) and get the evaluation. creative_comparison actual: {metric:'ctr', values:[{creativeId?|variant?, value, impressions?, clicks?}]}; impressions and clicks let Thesia record the result for calibration (see calibrationRecorded). video_analysis actual: {threeSecondHoldPct?, biggestDropSec?, watchedFullPct?}. Other kinds: any object.",
+      "description": "Attaches the real outcome to a sealed prediction and returns the evaluation. Outcomes are append-only: earlier ones are kept. Where the metrics allow it, the result also feeds Thesia's calibration (see calibrationRecorded).",
       "execution": {
         "taskSupport": "forbidden"
       },
@@ -2640,7 +2663,7 @@
         "properties": {
           "actual": {
             "additionalProperties": {},
-            "description": "The observed outcome.",
+            "description": "The observed outcome. creative_comparison: {metric:'ctr', values:[{creativeId?|variant?, value, impressions?, clicks?}]}. video_analysis: {threeSecondHoldPct?, biggestDropSec?, watchedFullPct?}. Other kinds: any object.",
             "type": "object"
           },
           "id": {
@@ -2682,15 +2705,16 @@
         ],
         "type": "object"
       },
-      "title": "Record the real outcome of a sealed prediction"
+      "title": "Record a real outcome"
     },
     {
       "annotations": {
         "destructiveHint": false,
         "openWorldHint": true,
-        "readOnlyHint": false
+        "readOnlyHint": false,
+        "title": "Create a file-upload link"
       },
-      "description": "Create a secret upload link to send a client so they can drop creative files (images, video) for pretesting. Returns the url and expiry; treat the url as a secret and share it only with the client. Needs a workspace admin or manager, and the feature must be enabled for the workspace (otherwise a clear 'not enabled' message).",
+      "description": "Creates a secret upload link through which a client can send creative files (images, video) for pretesting. Returns the url and its expiry. Anyone with the url can upload. Available to workspace admins and managers when the feature is enabled for the workspace.",
       "execution": {
         "taskSupport": "forbidden"
       },
@@ -2751,14 +2775,15 @@
         ],
         "type": "object"
       },
-      "title": "Create a client file-intake link"
+      "title": "Create a file-upload link"
     },
     {
       "annotations": {
         "openWorldHint": true,
-        "readOnlyHint": true
+        "readOnlyHint": true,
+        "title": "List uploaded client files"
       },
-      "description": "List the files a client uploaded through an intake link (name, type, size, status, set label, a short-lived download url). The feature must be enabled for the workspace.",
+      "description": "Lists the files a client uploaded through an upload link: name, type, size, status, set label and a short-lived download url. Available when the feature is enabled for the workspace.",
       "execution": {
         "taskSupport": "forbidden"
       },
@@ -2767,7 +2792,7 @@
         "additionalProperties": false,
         "properties": {
           "link_id": {
-            "description": "Intake link id from thesia_create_intake_link.",
+            "description": "The link id returned when the upload link was created.",
             "minLength": 1,
             "type": "string"
           }
@@ -2795,14 +2820,15 @@
         ],
         "type": "object"
       },
-      "title": "List files uploaded through an intake link"
+      "title": "List uploaded client files"
     },
     {
       "annotations": {
         "openWorldHint": true,
-        "readOnlyHint": true
+        "readOnlyHint": true,
+        "title": "List simulated audiences"
       },
-      "description": "List the simulated audiences (simulated personas) in this workspace: their overall shape (where they are, what they do, how much is actually filled in) plus a sample with ids. These are simulated personas, not real people, and a stored persona pool is usually narrower than the audience a decision is about — read the distribution before targeting by id, and prefer describing the audience you want in thesia_plan_study when the pool does not match it.",
+      "description": "Lists the simulated personas in this workspace: where they are, what they do, how complete their profiles are, and a sample with ids. They are simulated, not real people, and a workspace's pool is often narrower than the audience a decision is about.",
       "execution": {
         "taskSupport": "forbidden"
       },
@@ -2837,15 +2863,16 @@
         ],
         "type": "object"
       },
-      "title": "List your simulated audiences"
+      "title": "List simulated audiences"
     },
     {
       "annotations": {
         "destructiveHint": false,
         "openWorldHint": true,
-        "readOnlyHint": false
+        "readOnlyHint": false,
+        "title": "Create a simulated audience"
       },
-      "description": "Create simulated-audience personas to simulate against. Describe who you want to model and get back personas (with ids) you can then target as the 'audience' in thesia_audit_site, thesia_test_copy, or thesia_ask_audience. With pack_name the personas are also saved as an audience pack whose id thesia_run_study accepts. These are SIMULATED personas (engine-generated), not real people. Larger audiences can take a few minutes: the call then returns a job_id to pass back to collect them.",
+      "description": "Generates simulated personas from a description, segments or a website, and returns them with ids. With pack_name they are also saved as an audience pack with its own id. Every persona created is billed. Larger audiences can take a few minutes; a job_id is returned while they generate. The personas are simulated, not real people.",
       "execution": {
         "taskSupport": "forbidden"
       },
@@ -2854,12 +2881,16 @@
         "additionalProperties": false,
         "properties": {
           "age_max": {
-            "$ref": "#/properties/segments/items/properties/age_min",
-            "description": "Optional. Oldest age of every persona, e.g. 78."
+            "description": "Optional. Oldest age of every persona, e.g. 78.",
+            "maximum": 100,
+            "minimum": 18,
+            "type": "integer"
           },
           "age_min": {
-            "$ref": "#/properties/segments/items/properties/age_min",
-            "description": "Optional. Youngest age of every persona, as a number, e.g. 60. Use this rather than writing the age only in the description; a segment's own age_min/age_max narrows it."
+            "description": "Optional. Youngest age of every persona, as a number, e.g. 60. A segment's own age_min/age_max narrows it.",
+            "maximum": 100,
+            "minimum": 18,
+            "type": "integer"
           },
           "brand_context": {
             "additionalProperties": false,
@@ -2890,25 +2921,34 @@
             "type": "object"
           },
           "category": {
-            "description": "Optional. The product category these people buy in (e.g. 'bottled water', 'wine gifts'). It describes what they shop for, never their job.",
+            "description": "Optional. The product category these people buy in (e.g. 'bottled water', 'wine gifts'). It describes what they shop for, not their job.",
             "type": "string"
           },
           "count": {
-            "description": "How many simulated personas to create (1-25, default 3; up to 200 with quotas). Every person is billed, so check with the user before a large panel.",
+            "description": "How many simulated personas to create (1-25, default 3; up to 200 with quotas). Every person is billed.",
             "maximum": 200,
             "minimum": 1,
             "type": "integer"
           },
           "description": {
-            "description": "Who to simulate, in plain language (e.g. 'price-sensitive first-time SaaS buyers in Germany' or 'busy parents shopping for groceries online'). When provided, Thesia engine-generates personas matching it; omit for a general-consumer audience.",
+            "description": "Who to simulate, in plain language (e.g. 'price-sensitive first-time SaaS buyers in Germany' or 'busy parents shopping for groceries online'). Thesia generates personas matching it; when omitted, a general-consumer audience.",
             "type": "string"
           },
           "genders": {
-            "$ref": "#/properties/segments/items/properties/genders",
-            "description": "Optional. Sexes every persona is drawn from, e.g. ['female']. Omit for a mix."
+            "description": "Optional. Sexes every persona is drawn from, e.g. ['female']. Omit for a mix.",
+            "items": {
+              "enum": [
+                "female",
+                "male"
+              ],
+              "type": "string"
+            },
+            "maxItems": 2,
+            "minItems": 1,
+            "type": "array"
           },
           "job_id": {
-            "description": "Only to collect an audience that was still generating: pass the job_id an earlier call returned. Creates nothing new and bills nothing.",
+            "description": "The job_id of an audience that was still generating; returns that audience. Creates nothing new and bills nothing.",
             "type": "string"
           },
           "language": {
@@ -2930,7 +2970,7 @@
             "type": "string"
           },
           "quotas": {
-            "description": "Optional. Hard shares over the whole audience, e.g. a real survey's sample profile. They are filled by count, and the answer reports asked against got for every group. Needs a description or segments. Give ages and sexes here or as age_min/age_max/genders, not both.",
+            "description": "Optional. Hard shares over the whole audience, e.g. a real survey's sample profile. They are filled by count, and the answer reports asked against got for every group. Needs a description or segments. Ages and sexes are set either here or as age_min/age_max/genders, not both.",
             "items": {
               "additionalProperties": false,
               "properties": {
@@ -3009,17 +3049,19 @@
             "type": "array"
           },
           "research": {
-            "description": "Looks up who these people really are before making them: published figures on their roles, ages, places and situation, each checked against its source. On by default when you give a description on its own; adds one to two minutes. The result lists every share with its source and says which shares are estimates. Set false for a quick audience.",
+            "description": "Looks up who these people really are before making them: published figures on their roles, ages, places and situation, each checked against its source. On by default when only a description is given; adds one to two minutes. The result lists every share with its source and says which shares are estimates. False skips the lookup.",
             "type": "boolean"
           },
           "segments": {
-            "description": "Optional. Audience segments (max 12); weights follow 'size'. Give each segment occupations, locations, interests or goals and they are used exactly as written. With only a label and description, Thesia writes those details from your words, so the people fit the segment.",
+            "description": "Optional. Audience segments (max 12); weights follow 'size'. Occupations, locations, interests and goals are used exactly as written. For a segment with only a label and description, Thesia writes those details from the description.",
             "items": {
               "additionalProperties": false,
               "properties": {
                 "age_max": {
-                  "$ref": "#/properties/segments/items/properties/age_min",
-                  "description": "Oldest age in this segment."
+                  "description": "Oldest age in this segment.",
+                  "maximum": 100,
+                  "minimum": 18,
+                  "type": "integer"
                 },
                 "age_min": {
                   "description": "Youngest age in this segment. Every person is drawn inside age_min-age_max.",
@@ -3170,14 +3212,14 @@
             "type": "number"
           },
           "jobId": {
-            "description": "Pass as job_id to collect a 'running' audience.",
+            "description": "The job_id value that collects a 'running' audience.",
             "type": "string"
           },
           "next": {
             "type": "string"
           },
           "packId": {
-            "description": "Saved audience pack id; pass it as 'audience' to thesia_run_study.",
+            "description": "Id of the saved audience pack, accepted as 'audience' by research studies, copy tests, reads and surveys.",
             "type": "string"
           },
           "packName": {

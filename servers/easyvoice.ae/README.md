@@ -6,7 +6,7 @@ Observed by the [MCP Drift Observatory](../../README.md). We record what this se
 
 | Endpoint | Tools | Hash | Declared since |
 |---|---|---|---|
-| `https://easyvoice.ae/api/mcp` | 7 | [`86cae3b9eb31`](193ec671f4b3c2ec3e1e.json) | 2026-12-08 |
+| `https://easyvoice.ae/api/mcp` | 7 | [`e38f1a0ee89d`](193ec671f4b3c2ec3e1e.json) | 2026-12-19 |
 
 ## Tools at `https://easyvoice.ae/api/mcp`
 
@@ -20,6 +20,7 @@ Observed by the [MCP Drift Observatory](../../README.md). We record what this se
 
 ## Changes
 
+- 2026-12-19: [description changed, schema changed](../../deltas/2026-12-19/193ec671f4b3c2ec3e1e.json): `5 field(s) changed`
 - 2026-12-08: [description changed, instructions changed](../../deltas/2026-12-08/193ec671f4b3c2ec3e1e.json): `server instructions changed; 3 field(s) changed`
 - 2026-11-15: [description changed](../../deltas/2026-11-15/193ec671f4b3c2ec3e1e.json): `1 field(s) changed`
 - 2026-10-27: [description changed, schema changed](../../deltas/2026-10-27/193ec671f4b3c2ec3e1e.json): `3 field(s) changed`

@@ -6,7 +6,7 @@ Observed by the [MCP Drift Observatory](../../README.md). We record what this se
 
 | Endpoint | Tools | Hash | Declared since |
 |---|---|---|---|
-| `https://mcp.pantheon.ad/mcp` | 40 | [`57f9b9c1de28`](c385e5b261a52bf286e2.json) | 2026-12-18 |
+| `https://mcp.pantheon.ad/mcp` | 41 | [`55b4196e7494`](c385e5b261a52bf286e2.json) | 2026-12-19 |
 
 ## Tools at `https://mcp.pantheon.ad/mcp`
 
@@ -48,11 +48,13 @@ Observed by the [MCP Drift Observatory](../../README.md). We record what this se
 - `save_viral_analysis`: `Viral Content: save your 'why it works' analysis of a post (from get_viral_content) for the user, in one language. It appears in the app on…`
 - `search_ads_library`: `Search the Facebook and Instagram (Meta) ads already in Pantheon by brand, niche, sector or ad copy, in any market. This is the default way…`
 - `search_meta_ads_live`: `Search the Meta Ad Library right now by keyword, in any market and language: the ads currently running, one per Facebook page, the longest…`
+- `search_viral_feed`: `Viral Content: search outlier organic posts by niche, market, platform, keyword, format_tag, hook_type, active Meta Ads, or small accounts…`
 - `send_to_pantheon`: `Send a link to the user's Pantheon. Without a destination Pantheon picks it from the link: a TikTok, Instagram, YouTube or LinkedIn profile…`
 - `show_ad_cards`: `Show ads to the user as cards in the chat (image or video, the whole ad copy, CTA, link to the Meta Ad Library and a link to open them in P…`
 
 ## Changes
 
+- 2026-12-19: [count changed, schema changed, tool added](../../deltas/2026-12-19/c385e5b261a52bf286e2.json): `1 tool(s) added; 11 field(s) changed`
 - 2026-12-18: [count changed, description changed, tool added](../../deltas/2026-12-18/c385e5b261a52bf286e2.json): `2 tool(s) added; 2 field(s) changed`
 - 2026-12-03: [count changed, description changed, schema changed, tool added](../../deltas/2026-12-03/c385e5b261a52bf286e2.json): `1 tool(s) added; 2 field(s) changed`
 - 2026-11-28: [count changed, description changed, schema changed, tool removed](../../deltas/2026-11-28/c385e5b261a52bf286e2.json): `1 tool(s) removed; 3 field(s) changed`

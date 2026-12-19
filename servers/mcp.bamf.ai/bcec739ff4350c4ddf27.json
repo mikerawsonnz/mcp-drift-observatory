@@ -1,12 +1,12 @@
 {
   "canon_version": "1",
-  "full_hash": "33c0217d38d29b978330060e7752ad77c32617d638f270db48a0f1c4f8495b2c",
+  "full_hash": "0158d84647b240f9f085378b0ce8392eff055d75f48a6c520b67621966084386",
   "name": "ai.bamf/bamf",
-  "observed_at": "2026-12-18T02:02:51.482211Z",
+  "observed_at": "2026-12-19T02:02:37.889909Z",
   "sources": [
     "official"
   ],
-  "tool_count": 219,
+  "tool_count": 224,
   "tools": [
     {
       "annotations": {
@@ -166,6 +166,42 @@
         "type": "object"
       },
       "name": "bamf_list_site_workspaces"
+    },
+    {
+      "annotations": {
+        "destructiveHint": false,
+        "openWorldHint": false,
+        "readOnlyHint": true,
+        "title": "Get Site Analytics"
+      },
+      "description": "Read precomputed analytics for a managed site: visitors, sessions, top pages, sources, UTM campaigns, countries, funnel steps, conversions and leads. Pass site_id for one site, or omit it for the workspace overview of every site. days is 7, 30 (default) or 90. Requires sites:read; authorized managed client workspace required.",
+      "inputSchema": {
+        "additionalProperties": false,
+        "properties": {
+          "days": {
+            "default": 30,
+            "enum": [
+              7,
+              30,
+              90
+            ],
+            "type": "integer"
+          },
+          "site_id": {
+            "format": "uuid",
+            "type": "string"
+          },
+          "workspace_id": {
+            "format": "uuid",
+            "type": "string"
+          }
+        },
+        "required": [
+          "workspace_id"
+        ],
+        "type": "object"
+      },
+      "name": "bamf_get_site_analytics"
     },
     {
       "annotations": {
@@ -8321,7 +8357,7 @@
         "readOnlyHint": true,
         "title": "Get Outreach Campaign Status"
       },
-      "description": "Read redacted state, canonical workspace/list-version/connector bindings, readiness evidence, admission evidence, and any matching provider-confirmation receipt for one tenant- and principal-scoped campaign.",
+      "description": "Read redacted state, canonical workspace/list-version/connector bindings, readiness evidence, admission evidence, and any matching provider-confirmation receipt for one tenant- and principal-scoped campaign. For an explicit launch request, reuse current approval for the exact blank connection request or identical approved sequence when the workspace, sender, audience, campaign, and limits are authorized. Keep new copy, extra steps, and one-off DMs pending their separate approval. Use only an exposed launch action and verify its provider receipt.",
       "inputSchema": {
         "additionalProperties": false,
         "properties": {
@@ -9601,7 +9637,7 @@
         "readOnlyHint": false,
         "title": "Create Walkthrough Video"
       },
-      "description": "Make a draft walkthrough video: a screen recording of a page narrated in the creator's own voice clone (static photo, no AI face), with a script you can review first. Presets: growth_plan, weekly_report and daily_report (official LinkedIn numbers), client_answer (answers a client's question), prospect, product_guide. Returns the draft script and a private bamf.ai/watch link where viewers reply by text, voice note or video. It stays a draft until a person approves it in the app, and it is never sent to anyone.",
+      "description": "Make a draft walkthrough video: a screen recording of a page narrated in the creator's own voice clone (static photo, no AI face), with a script you can review first. With mode recorded and chapters, it instead sets up a walkthrough a person records chapter by chapter in bamf.ai. Presets: growth_plan, weekly_report and daily_report (official LinkedIn numbers), client_answer (answers a client's question), prospect, product_guide. Returns the draft script and a private bamf.ai/watch link where viewers reply by text, voice note or video. It stays a draft until a person approves it in the app, and it is never sent to anyone.",
       "inputSchema": {
         "properties": {
           "audience": {
@@ -9618,6 +9654,52 @@
             "description": "Extra direction for the script.",
             "type": "string"
           },
+          "chapters": {
+            "description": "With mode recorded: the chapter guide the recorder shows, in order. Up to 40.",
+            "items": {
+              "properties": {
+                "notes": {
+                  "description": "Optional notes for this chapter, up to 2,000 characters. An AI voice take speaks them after the lines.",
+                  "type": "string"
+                },
+                "open_label": {
+                  "description": "Label for the open link, e.g. Open Growth.",
+                  "type": "string"
+                },
+                "say": {
+                  "description": "The lines to say, shown as prompter text.",
+                  "items": {
+                    "type": "string"
+                  },
+                  "type": "array"
+                },
+                "seconds": {
+                  "description": "Target length of the chapter in seconds.",
+                  "type": "number"
+                },
+                "show": {
+                  "description": "What to show on screen.",
+                  "type": "string"
+                },
+                "thumbnail_url": {
+                  "description": "Optional https picture of the page this chapter opens.",
+                  "type": "string"
+                },
+                "title": {
+                  "type": "string"
+                },
+                "url": {
+                  "description": "The https page to open for this chapter.",
+                  "type": "string"
+                }
+              },
+              "required": [
+                "title"
+              ],
+              "type": "object"
+            },
+            "type": "array"
+          },
           "creator_id": {
             "description": "The narrator: whose voice clone and photo the video uses.",
             "type": "string"
@@ -9625,6 +9707,13 @@
           "length_seconds": {
             "description": "Rough length to aim for. Each kind keeps its own range: guides 45-240 s, growth plans 240-480 s, weekly reports, daily updates and answers 45-120 s, prospect walkthroughs 60-120 s.",
             "type": "number"
+          },
+          "mode": {
+            "description": "recorded: a walkthrough a person records chapter by chapter (camera bubble over the screen) instead of a voice-clone render. Needs no voice clone. Returns a record_url that opens the recorder in bamf.ai; the recorded chapters play back to back on the watch link as one video.",
+            "enum": [
+              "recorded"
+            ],
+            "type": "string"
           },
           "preset": {
             "enum": [
@@ -9887,6 +9976,182 @@
         "type": "object"
       },
       "name": "bamf_update_revenue_board"
+    },
+    {
+      "annotations": {
+        "destructiveHint": false,
+        "openWorldHint": false,
+        "readOnlyHint": true,
+        "title": "Get Client Package"
+      },
+      "description": "Read what a client's package contains: current engagement, added services with quantities, monthly total, months 1-3 when they differ, one-time builds, 12-month value, which prices are hidden from the client, and a proposal_summary that already leaves hidden prices out. client is a name, workspace slug or workspace id. With no client it lists the agency's clients, with the monthly total for those that have a saved package. A name matching zero or several clients returns the candidates instead of a guess. view full returns the whole package with the catalog. Team only.",
+      "inputSchema": {
+        "properties": {
+          "client": {
+            "description": "Client name, workspace slug or workspace id. Omit to list clients with a package.",
+            "type": "string"
+          },
+          "view": {
+            "default": "summary",
+            "enum": [
+              "summary",
+              "full"
+            ],
+            "type": "string"
+          }
+        },
+        "type": "object"
+      },
+      "name": "bamf_get_client_package"
+    },
+    {
+      "annotations": {
+        "destructiveHint": false,
+        "idempotentHint": false,
+        "openWorldHint": false,
+        "readOnlyHint": false,
+        "title": "Update Client Package"
+      },
+      "description": "Change a client's package. action set_lines edits services by id (each may set on, qty, rate, other, discountPct, discountMonths, favorite, hidden, title, tagline, includes); set_coupon sets the coupon; apply_package applies one of the client's offered packages by package_id (it also sets that package's trial discounts and fixed monthly discount); a monthly line never prices under its monthly_minimum; add_custom_service and remove_custom_service manage client-only services; save_version and restore_version manage saved versions. Team only. hidden: true means the price is NOT shown to the client and is left out of totals. Coming-soon services cannot be added. Nothing is sent to the client.",
+      "inputSchema": {
+        "properties": {
+          "action": {
+            "enum": [
+              "set_lines",
+              "set_coupon",
+              "apply_package",
+              "add_custom_service",
+              "remove_custom_service",
+              "save_version",
+              "restore_version"
+            ],
+            "type": "string"
+          },
+          "client": {
+            "description": "Client name, workspace slug or workspace id.",
+            "type": "string"
+          },
+          "coupon": {
+            "description": "set_coupon: the coupon object, or null to clear.",
+            "type": "object"
+          },
+          "lines": {
+            "additionalProperties": {
+              "type": "object"
+            },
+            "description": "set_lines: map of service id to { on, qty, rate, other, discountPct, discountMonths, favorite, hidden, title, tagline, includes }. includes is the list of bullet lines.",
+            "type": "object"
+          },
+          "note": {
+            "description": "save_version: what this version captures.",
+            "maxLength": 500,
+            "type": "string"
+          },
+          "package_id": {
+            "description": "apply_package: a package id from the packages list in bamf.get_client_package.",
+            "type": "string"
+          },
+          "service": {
+            "description": "add_custom_service: the client-only service (id, title, price and description fields).",
+            "type": "object"
+          },
+          "service_id": {
+            "description": "remove_custom_service: the custom service id.",
+            "type": "string"
+          },
+          "version_id": {
+            "description": "restore_version: a version id from get_client_package full.",
+            "type": "string"
+          }
+        },
+        "required": [
+          "client",
+          "action"
+        ],
+        "type": "object"
+      },
+      "name": "bamf_update_client_package"
+    },
+    {
+      "annotations": {
+        "destructiveHint": false,
+        "openWorldHint": false,
+        "readOnlyHint": true,
+        "title": "Get Service Catalog"
+      },
+      "description": "Read the agency's service catalog: service groups, services with suggested prices, and standard packages. Pass client (name, slug or workspace id) to resolve the agency, or agency_workspace_id. Catalog prices are suggestions until the agency owner sets them. Team only.",
+      "inputSchema": {
+        "properties": {
+          "agency_workspace_id": {
+            "type": "string"
+          },
+          "client": {
+            "description": "Client name, slug or workspace id, used to find the agency.",
+            "type": "string"
+          }
+        },
+        "type": "object"
+      },
+      "name": "bamf_get_service_catalog"
+    },
+    {
+      "annotations": {
+        "destructiveHint": false,
+        "idempotentHint": true,
+        "openWorldHint": false,
+        "readOnlyHint": false,
+        "title": "Update Service Catalog"
+      },
+      "description": "Edit the agency's service catalog: upsert services, remove services by id, upsert standard packages, remove packages by id, set groups, and set the monthly minimum (min_monthly for the catalog, min on a service). Agency owner or admin only. Catalog prices are suggestions until the owner sets them. Changes apply to every client's builder. Nothing is sent to a client.",
+      "inputSchema": {
+        "properties": {
+          "agency_workspace_id": {
+            "type": "string"
+          },
+          "groups": {
+            "items": {
+              "type": "object"
+            },
+            "type": "array"
+          },
+          "min_monthly": {
+            "description": "No monthly add-on is priced under this. A service's own min wins when set.",
+            "minimum": 0,
+            "type": "number"
+          },
+          "packages": {
+            "description": "Standard packages to add or update, by id.",
+            "items": {
+              "type": "object"
+            },
+            "type": "array"
+          },
+          "remove_package_ids": {
+            "items": {
+              "type": "string"
+            },
+            "type": "array"
+          },
+          "remove_service_ids": {
+            "items": {
+              "type": "string"
+            },
+            "type": "array"
+          },
+          "services": {
+            "description": "Services to add or update, by id.",
+            "items": {
+              "type": "object"
+            },
+            "type": "array"
+          }
+        },
+        "required": [
+          "agency_workspace_id"
+        ],
+        "type": "object"
+      },
+      "name": "bamf_update_service_catalog"
     },
     {
       "annotations": {

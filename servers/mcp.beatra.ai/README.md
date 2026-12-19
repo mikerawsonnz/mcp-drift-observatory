@@ -6,7 +6,7 @@ Observed by the [MCP Drift Observatory](../../README.md). We record what this se
 
 | Endpoint | Tools | Hash | Declared since |
 |---|---|---|---|
-| `https://mcp.beatra.ai/mcp` | 51 | [`c3e97ebab44d`](4f93d616eb97e76f800a.json) | 2026-12-10 |
+| `https://mcp.beatra.ai/mcp` | 52 | [`21bf20be492b`](4f93d616eb97e76f800a.json) | 2026-12-19 |
 
 ## Tools at `https://mcp.beatra.ai/mcp`
 
@@ -51,6 +51,7 @@ Observed by the [MCP Drift Observatory](../../README.md). We record what this se
 - `beatra.videos.extend`: `Generate footage immediately before or after one source clip. Use edit to alter existing frames. Duration is a required integer final retur…`
 - `beatra.videos.generate`: `Generate from text when there is no source image or video. Supports optional driving audio on compatible models. Omit model unless the user…`
 - `beatra.videos.generate_from_references`: `Generate from ordered image, video, and audio references. Use animate for one strict opening image and interpolate for strict first and las…`
+- `beatra.videos.generate_talking_avatar`: `Generate a talking-presenter video from one portrait photo and one speech audio: the person in the photo speaks the audio with matching lip…`
 - `beatra.videos.interpolate`: `Generate toward a required last frame, optionally constrained by a first frame and driving audio. Use animate when only a first frame exist…`
 - `beatra.videos.understand`: `Answer questions about one video limited to 50 MiB and 360 seconds. Upload a local video with beatra.assets.upload first and pass it as an…`
 - `beatra.voices.activate`: `Activate a cloned voice that waits for activation (status pending_activation), such as a free preview made with preview_first=true: one cal…`
@@ -64,6 +65,7 @@ Observed by the [MCP Drift Observatory](../../README.md). We record what this se
 
 ## Changes
 
+- 2026-12-19: [count changed, schema changed, tool added](../../deltas/2026-12-19/4f93d616eb97e76f800a.json): `1 tool(s) added; 204 field(s) changed`
 - 2026-12-10: [schema changed](../../deltas/2026-12-10/4f93d616eb97e76f800a.json): `55 field(s) changed`
 - 2026-12-09: [schema changed](../../deltas/2026-12-09/4f93d616eb97e76f800a.json): `57 field(s) changed; signals: length_more_than_doubled`
 - 2026-12-07: [count changed, schema changed, tool added](../../deltas/2026-12-07/4f93d616eb97e76f800a.json): `4 tool(s) added; 22 field(s) changed`
@@ -83,7 +85,6 @@ Observed by the [MCP Drift Observatory](../../README.md). We record what this se
 - 2026-11-07: [description changed, schema changed](../../deltas/2026-11-07/4f93d616eb97e76f800a.json): `72 field(s) changed; signals: imperative_language_introduced, length_more_than_doubled` **(notable)**
 - 2026-11-04: [schema changed](../../deltas/2026-11-04/4f93d616eb97e76f800a.json): `7 field(s) changed`
 - 2026-10-31: [count changed, description changed, schema changed, tool added](../../deltas/2026-10-31/4f93d616eb97e76f800a.json): `1 tool(s) added; 163 field(s) changed; signals: length_more_than_doubled`
-- 2026-10-29: [description changed, schema changed](../../deltas/2026-10-29/4f93d616eb97e76f800a.json): `49 field(s) changed; signals: length_more_than_doubled`
 
 ## Check it from your agent
 

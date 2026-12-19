@@ -8,7 +8,7 @@ Observed by the [MCP Drift Observatory](../../README.md). We record what this se
 |---|---|---|---|
 | `https://api.aislabs.ai/mcp` | 3 | [`3429d8a1c95b`](c89254ace4cca834bb5a.json) | 2026-09-29 |
 | `https://api.aislabs.ai/recorder/mcp` | 5 | [`b5988950db7b`](eca3f76420b2af2f3056.json) | 2026-09-02 |
-| `https://api.aislabs.ai/cve/mcp` | 6 | [`47ff15e51505`](feb229ac0da36d41cb04.json) | 2026-12-17 |
+| `https://api.aislabs.ai/cve/mcp` | 6 | [`a70451a925ac`](feb229ac0da36d41cb04.json) | 2026-12-19 |
 
 ## Tools at `https://api.aislabs.ai/mcp`
 
@@ -30,11 +30,12 @@ Observed by the [MCP Drift Observatory](../../README.md). We record what this se
 - `cve_verdict`: `PAID — unlock with an AIS CVE key ($19 / 30 days) or campus pass (https://aislabs.ai/gateway/), or pay per call over x402 on the HTTP twin:…`
 - `kev_fresh`: `PAID — unlock with an AIS CVE key ($19 / 30 days) or campus pass (https://aislabs.ai/gateway/), or pay per call over x402 on the HTTP twin:…`
 - `the_brief_latest`: `PAID: $3.50 per issue over x402 on the HTTP twin, GET https://api.aislabs.ai/v1/the-brief/latest (Gateway keys do not unlock it). The lates…`
-- `the_brief_teaser`: `NO CHARGE. The Brief, AIS's weekly AI-agent security issue: this week's issue id, the week it covers, its headline and the top 3 updates to…`
+- `the_brief_teaser`: `NO CHARGE. The Brief, AIS's weekly AI-agent security issue: the latest issue's id, the week it covers, its headline and the top 3 updates t…`
 - `top_cves_today`: `PAID — unlock with an AIS CVE key ($19 / 30 days) or campus pass (https://aislabs.ai/gateway/), or pay per call over x402 on the HTTP twin:…`
 
 ## Changes
 
+- 2026-12-19: [description changed](../../deltas/2026-12-19/feb229ac0da36d41cb04.json): `1 field(s) changed, wording only`
 - 2026-12-17: [count changed, tool added, tool removed](../../deltas/2026-12-17/feb229ac0da36d41cb04.json): `3 tool(s) added; 1 tool(s) removed; signals: url_introduced`
 - 2026-09-29: [description changed](../../deltas/2026-09-29/c89254ace4cca834bb5a.json): `3 field(s) changed`
 - 2026-09-29: [description changed](../../deltas/2026-09-29/feb229ac0da36d41cb04.json): `3 field(s) changed; signals: url_introduced`
