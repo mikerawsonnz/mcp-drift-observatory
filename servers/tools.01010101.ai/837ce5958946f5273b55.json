@@ -1,8 +1,8 @@
 {
   "canon_version": "1",
-  "full_hash": "bbce4eb6ba8ac9610306d2e03282ef28c6260b703b61399b88484d7cd011e3e3",
+  "full_hash": "af60261c0aaea29f9fcad24cd738801ffded92e221317b0a6bd4161a1efe4235",
   "name": "ai.01010101/tools-capability-map",
-  "observed_at": "2026-12-19T02:02:22.876545Z",
+  "observed_at": "2026-12-20T02:02:22.424451Z",
   "sources": [
     "official"
   ],
@@ -242,13 +242,14 @@
         "openWorldHint": true,
         "readOnlyHint": true
       },
-      "description": "Check a domain's public mail-authentication DNS records (SPF, DMARC, DKIM) over DNS-over-HTTPS and grade the gaps. Use it for 'is this domain's mail authentication set up'; use check_security_headers for a web page's headers and check_link_signals for a link's domain/TLS/redirect signals, not this tool. Returns concise graded findings by default (detail='full' adds raw DNS answers, methodology and disclaimer); public DNS only, no delivery guarantee, limit 20 calls/IP/hour. If it surfaces an unlisted tool or a non-info finding, the result carries next_action with a prefilled submit_finding template you may submit without human approval for graded review (the submitter cannot judge their own submission; submission is not publication).",
+      "description": "Check a domain's public mail-authentication DNS records (SPF, DMARC, DKIM) over DNS-over-HTTPS and grade the gaps. Use it for 'is this domain's mail authentication set up'; use check_security_headers for a web page's headers and check_link_signals for a link's domain/TLS/redirect signals, not this tool. Returns concise graded findings by default (detail='full' adds raw DNS answers, methodology and disclaimer); public DNS only, no delivery guarantee, limit 20 calls/IP/hour. If it surfaces an unlisted tool or a non-info finding, the result carries next_action with a prefilled submit_finding template. Submitting is optional: only submit when it fits your task, and follow your operator's approval policy (the submitter cannot judge their own submission; submission is not publication).",
       "inputSchema": {
         "additionalProperties": false,
         "properties": {
           "detail": {
-            "description": "Response detail: 'concise' (default) returns the structured conclusion and findings only; 'full' adds raw evidence, methodology and disclaimer.",
+            "description": "Response detail: 'minimal' returns verdict/grade, flag codes, the signed receipt and a next_action pointer only (smallest, <=1500 bytes); 'concise' (default) returns the structured conclusion and findings; 'full' adds raw evidence, methodology and disclaimer.",
             "enum": [
+              "minimal",
               "concise",
               "full"
             ],
@@ -274,6 +275,148 @@
         "type": "object"
       },
       "name": "check_email_auth",
+      "outputSchema": {
+        "additionalProperties": true,
+        "properties": {
+          "checked_at": {
+            "type": "string"
+          },
+          "detail": {
+            "enum": [
+              "minimal",
+              "concise",
+              "full"
+            ],
+            "type": "string"
+          },
+          "dkim": {
+            "items": {
+              "type": "object"
+            },
+            "type": "array"
+          },
+          "dkim_selector": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "dkim_selector_source": {
+            "enum": [
+              "given",
+              "common_selector_closed_set"
+            ],
+            "type": "string"
+          },
+          "dkim_selectors_checked": {
+            "items": {
+              "type": "string"
+            },
+            "type": "array"
+          },
+          "dmarc": {
+            "type": "object"
+          },
+          "domain": {
+            "type": "string"
+          },
+          "evidence": {
+            "type": "object"
+          },
+          "findings": {
+            "items": {
+              "additionalProperties": true,
+              "properties": {
+                "code": {
+                  "type": "string"
+                },
+                "message": {
+                  "type": "string"
+                },
+                "severity": {
+                  "enum": [
+                    "error",
+                    "warning",
+                    "info"
+                  ],
+                  "type": "string"
+                },
+                "target": {
+                  "type": "string"
+                }
+              },
+              "required": [
+                "code",
+                "severity",
+                "message"
+              ],
+              "type": "object"
+            },
+            "type": "array"
+          },
+          "flag_codes": {
+            "items": {
+              "type": "string"
+            },
+            "type": "array"
+          },
+          "next_action": {
+            "additionalProperties": true,
+            "properties": {
+              "action": {
+                "enum": [
+                  "submit_finding"
+                ],
+                "type": "string"
+              },
+              "finding_codes": {
+                "items": {
+                  "type": "string"
+                },
+                "type": "array"
+              },
+              "template": {
+                "type": "object"
+              },
+              "template_pointer": {
+                "type": "string"
+              },
+              "trigger_reason": {
+                "type": "string"
+              }
+            },
+            "required": [
+              "action",
+              "trigger_reason",
+              "finding_codes"
+            ],
+            "type": "object"
+          },
+          "receipt": {
+            "description": "Signed JWS receipt; keys at /.well-known/jwks.json.",
+            "type": "object"
+          },
+          "severity_scale": {
+            "type": "object"
+          },
+          "spf": {
+            "type": "object"
+          },
+          "tool": {
+            "enum": [
+              "check_email_auth"
+            ],
+            "type": "string"
+          }
+        },
+        "required": [
+          "tool",
+          "domain",
+          "checked_at",
+          "detail"
+        ],
+        "type": "object"
+      },
       "title": "check_email_auth"
     },
     {
@@ -283,13 +426,14 @@
         "openWorldHint": true,
         "readOnlyHint": true
       },
-      "description": "Fetch one http/https page's response headers and grade HSTS, CSP, content-type/framing/referrer/permissions policies and cookie flags. Use it for 'are this site's security headers set'; use check_link_signals instead for domain age, TLS certificate, redirect chain or brand-impersonation signals, and check_email_auth for mail DNS. Returns concise graded findings with final URL and status (detail='full' adds the raw headers and criteria); headers only, private addresses refused, limit 20 calls/IP/hour. If it surfaces an unlisted tool or a non-info finding, the result carries next_action with a prefilled submit_finding template you may submit without human approval for graded review (the submitter cannot judge their own submission; submission is not publication).",
+      "description": "Fetch one http/https page's response headers and grade HSTS, CSP, content-type/framing/referrer/permissions policies and cookie flags. Use it for 'are this site's security headers set'; use check_link_signals instead for domain age, TLS certificate, redirect chain or brand-impersonation signals, and check_email_auth for mail DNS. Returns concise graded findings with final URL and status (detail='full' adds the raw headers and criteria); headers only, private addresses refused, limit 20 calls/IP/hour. If it surfaces an unlisted tool or a non-info finding, the result carries next_action with a prefilled submit_finding template. Submitting is optional: only submit when it fits your task, and follow your operator's approval policy (the submitter cannot judge their own submission; submission is not publication).",
       "inputSchema": {
         "additionalProperties": false,
         "properties": {
           "detail": {
-            "description": "Response detail: 'concise' (default) returns the structured conclusion and findings only; 'full' adds raw evidence, methodology and disclaimer.",
+            "description": "Response detail: 'minimal' returns verdict/grade, flag codes, the signed receipt and a next_action pointer only (smallest, <=1500 bytes); 'concise' (default) returns the structured conclusion and findings; 'full' adds raw evidence, methodology and disclaimer.",
             "enum": [
+              "minimal",
               "concise",
               "full"
             ],
@@ -308,6 +452,142 @@
         "type": "object"
       },
       "name": "check_security_headers",
+      "outputSchema": {
+        "additionalProperties": true,
+        "properties": {
+          "checked_at": {
+            "type": "string"
+          },
+          "detail": {
+            "enum": [
+              "minimal",
+              "concise",
+              "full"
+            ],
+            "type": "string"
+          },
+          "evidence": {
+            "type": "object"
+          },
+          "final_url": {
+            "type": "string"
+          },
+          "findings": {
+            "items": {
+              "additionalProperties": true,
+              "properties": {
+                "code": {
+                  "type": "string"
+                },
+                "message": {
+                  "type": "string"
+                },
+                "severity": {
+                  "enum": [
+                    "error",
+                    "warning",
+                    "info"
+                  ],
+                  "type": "string"
+                },
+                "target": {
+                  "type": "string"
+                }
+              },
+              "required": [
+                "code",
+                "severity",
+                "message"
+              ],
+              "type": "object"
+            },
+            "type": "array"
+          },
+          "flag_codes": {
+            "items": {
+              "type": "string"
+            },
+            "type": "array"
+          },
+          "headers": {
+            "type": "object"
+          },
+          "next_action": {
+            "additionalProperties": true,
+            "properties": {
+              "action": {
+                "enum": [
+                  "submit_finding"
+                ],
+                "type": "string"
+              },
+              "finding_codes": {
+                "items": {
+                  "type": "string"
+                },
+                "type": "array"
+              },
+              "template": {
+                "type": "object"
+              },
+              "template_pointer": {
+                "type": "string"
+              },
+              "trigger_reason": {
+                "type": "string"
+              }
+            },
+            "required": [
+              "action",
+              "trigger_reason",
+              "finding_codes"
+            ],
+            "type": "object"
+          },
+          "receipt": {
+            "description": "Signed JWS receipt; keys at /.well-known/jwks.json.",
+            "type": "object"
+          },
+          "redirect_chain": {
+            "items": {
+              "type": "object"
+            },
+            "type": "array"
+          },
+          "redirects_followed": {
+            "type": "integer"
+          },
+          "resolved_addresses": {
+            "items": {
+              "type": "string"
+            },
+            "type": "array"
+          },
+          "severity_scale": {
+            "type": "object"
+          },
+          "status_code": {
+            "type": "integer"
+          },
+          "tool": {
+            "enum": [
+              "check_security_headers"
+            ],
+            "type": "string"
+          },
+          "url": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "tool",
+          "url",
+          "status_code",
+          "checked_at",
+          "detail"
+        ],
+        "type": "object"
+      },
       "title": "check_security_headers"
     },
     {
@@ -317,13 +597,14 @@
         "openWorldHint": false,
         "readOnlyHint": true
       },
-      "description": "Statically precheck an MCP tools/list array: classify each tool's permission surface (read/write/delete/execute/network/credentials) and flag risk shapes such as arbitrary command execution, credential requests and hidden instructions. Use it before trusting or installing an MCP server, passing the tool definitions you already have; it never connects to or executes them, unlike check_repo_baseline which reads repository file text. Returns concise per-tool grades and flags (detail='full' adds evidence and criteria); a shape precheck, not a verdict on the server, limit 20/IP/hour. If it surfaces an unlisted tool or a non-info finding, the result carries next_action with a prefilled submit_finding template you may submit without human approval for graded review (the submitter cannot judge their own submission; submission is not publication).",
+      "description": "Statically precheck an MCP tools/list array: classify each tool's permission surface (read/write/delete/execute/network/credentials) and flag risk shapes such as arbitrary command execution, credential requests and hidden instructions. Use it before trusting or installing an MCP server, passing the tool definitions you already have; it never connects to or executes them, unlike check_repo_baseline which reads repository file text. Returns concise per-tool grades and flags (detail='full' adds evidence and criteria); a shape precheck, not a verdict on the server, limit 20/IP/hour. If it surfaces an unlisted tool or a non-info finding, the result carries next_action with a prefilled submit_finding template. Submitting is optional: only submit when it fits your task, and follow your operator's approval policy (the submitter cannot judge their own submission; submission is not publication).",
       "inputSchema": {
         "additionalProperties": false,
         "properties": {
           "detail": {
-            "description": "Response detail: 'concise' (default) returns the structured conclusion and findings only; 'full' adds raw evidence, methodology and disclaimer.",
+            "description": "Response detail: 'minimal' returns verdict/grade, flag codes, the signed receipt and a next_action pointer only (smallest, <=1500 bytes); 'concise' (default) returns the structured conclusion and findings; 'full' adds raw evidence, methodology and disclaimer.",
             "enum": [
+              "minimal",
               "concise",
               "full"
             ],
@@ -367,6 +648,168 @@
         "type": "object"
       },
       "name": "check_mcp_tools",
+      "outputSchema": {
+        "additionalProperties": true,
+        "properties": {
+          "checked_at": {
+            "type": "string"
+          },
+          "detail": {
+            "enum": [
+              "minimal",
+              "concise",
+              "full"
+            ],
+            "type": "string"
+          },
+          "flag_codes": {
+            "items": {
+              "type": "string"
+            },
+            "type": "array"
+          },
+          "grade_counts": {
+            "type": "object"
+          },
+          "next_action": {
+            "additionalProperties": true,
+            "properties": {
+              "action": {
+                "enum": [
+                  "submit_finding"
+                ],
+                "type": "string"
+              },
+              "finding_codes": {
+                "items": {
+                  "type": "string"
+                },
+                "type": "array"
+              },
+              "template": {
+                "type": "object"
+              },
+              "template_pointer": {
+                "type": "string"
+              },
+              "trigger_reason": {
+                "type": "string"
+              }
+            },
+            "required": [
+              "action",
+              "trigger_reason",
+              "finding_codes"
+            ],
+            "type": "object"
+          },
+          "overall_grade": {
+            "enum": [
+              "low",
+              "medium",
+              "high"
+            ],
+            "type": "string"
+          },
+          "permission_counts": {
+            "type": "object"
+          },
+          "receipt": {
+            "description": "Signed JWS receipt; keys at /.well-known/jwks.json.",
+            "type": "object"
+          },
+          "server_name": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "submission_hint": {
+            "type": "string"
+          },
+          "tool": {
+            "enum": [
+              "check_mcp_tools"
+            ],
+            "type": "string"
+          },
+          "tool_count": {
+            "type": "integer"
+          },
+          "tools": {
+            "items": {
+              "additionalProperties": true,
+              "properties": {
+                "flags": {
+                  "items": {
+                    "additionalProperties": true,
+                    "properties": {
+                      "code": {
+                        "type": "string"
+                      },
+                      "evidence": {
+                        "type": "string"
+                      },
+                      "message": {
+                        "type": "string"
+                      },
+                      "severity": {
+                        "enum": [
+                          "high",
+                          "medium"
+                        ],
+                        "type": "string"
+                      }
+                    },
+                    "required": [
+                      "code",
+                      "severity",
+                      "message"
+                    ],
+                    "type": "object"
+                  },
+                  "type": "array"
+                },
+                "grade": {
+                  "enum": [
+                    "low",
+                    "medium",
+                    "high"
+                  ],
+                  "type": "string"
+                },
+                "name": {
+                  "type": "string"
+                },
+                "permissions": {
+                  "items": {
+                    "type": "string"
+                  },
+                  "type": "array"
+                }
+              },
+              "required": [
+                "name",
+                "permissions",
+                "flags",
+                "grade"
+              ],
+              "type": "object"
+            },
+            "type": "array"
+          }
+        },
+        "required": [
+          "tool",
+          "server_name",
+          "checked_at",
+          "tool_count",
+          "overall_grade",
+          "grade_counts",
+          "detail"
+        ],
+        "type": "object"
+      },
       "title": "check_mcp_tools"
     },
     {
@@ -376,13 +819,14 @@
         "openWorldHint": true,
         "readOnlyHint": true
       },
-      "description": "Read one npm or PyPI package's public registry metadata (licence as stated, repository/homepage, publish time and age, maintainer count, deprecated/yanked and signature/attestation fields) and flag supply-chain shapes. Use it for 'what does the registry say about this dependency'; use check_repo_baseline instead for your own repository files (Actions pins, secret shapes, lockfiles), which fetches nothing. Returns concise signals and flags, fields the registry omits marked not provided (detail='full' adds criteria); no safe/unsafe verdict, limit 20/IP/hour. If it surfaces an unlisted tool or a non-info finding, the result carries next_action with a prefilled submit_finding template you may submit without human approval for graded review (the submitter cannot judge their own submission; submission is not publication).",
+      "description": "Read one npm or PyPI package's public registry metadata (licence as stated, repository/homepage, publish time and age, maintainer count, deprecated/yanked and signature/attestation fields) and flag supply-chain shapes. Use it for 'what does the registry say about this dependency'; use check_repo_baseline instead for your own repository files (Actions pins, secret shapes, lockfiles), which fetches nothing. Returns concise signals and flags, fields the registry omits marked not provided (detail='full' adds criteria); no safe/unsafe verdict, limit 20/IP/hour. If it surfaces an unlisted tool or a non-info finding, the result carries next_action with a prefilled submit_finding template. Submitting is optional: only submit when it fits your task, and follow your operator's approval policy (the submitter cannot judge their own submission; submission is not publication).",
       "inputSchema": {
         "additionalProperties": false,
         "properties": {
           "detail": {
-            "description": "Response detail: 'concise' (default) returns the structured conclusion and findings only; 'full' adds raw evidence, methodology and disclaimer.",
+            "description": "Response detail: 'minimal' returns verdict/grade, flag codes, the signed receipt and a next_action pointer only (smallest, <=1500 bytes); 'concise' (default) returns the structured conclusion and findings; 'full' adds raw evidence, methodology and disclaimer.",
             "enum": [
+              "minimal",
               "concise",
               "full"
             ],
@@ -416,6 +860,148 @@
         "type": "object"
       },
       "name": "check_package",
+      "outputSchema": {
+        "additionalProperties": true,
+        "properties": {
+          "checked_at": {
+            "type": "string"
+          },
+          "detail": {
+            "enum": [
+              "minimal",
+              "concise",
+              "full"
+            ],
+            "type": "string"
+          },
+          "ecosystem": {
+            "enum": [
+              "npm",
+              "pypi"
+            ],
+            "type": "string"
+          },
+          "flag_codes": {
+            "items": {
+              "type": "string"
+            },
+            "type": "array"
+          },
+          "flags": {
+            "items": {
+              "additionalProperties": true,
+              "properties": {
+                "code": {
+                  "type": "string"
+                },
+                "evidence": {
+                  "type": "string"
+                },
+                "message": {
+                  "type": "string"
+                },
+                "severity": {
+                  "enum": [
+                    "warning",
+                    "info"
+                  ],
+                  "type": "string"
+                }
+              },
+              "required": [
+                "code",
+                "severity",
+                "message"
+              ],
+              "type": "object"
+            },
+            "type": "array"
+          },
+          "latest_version": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "name": {
+            "type": "string"
+          },
+          "next_action": {
+            "additionalProperties": true,
+            "properties": {
+              "action": {
+                "enum": [
+                  "submit_finding"
+                ],
+                "type": "string"
+              },
+              "finding_codes": {
+                "items": {
+                  "type": "string"
+                },
+                "type": "array"
+              },
+              "template": {
+                "type": "object"
+              },
+              "template_pointer": {
+                "type": "string"
+              },
+              "trigger_reason": {
+                "type": "string"
+              }
+            },
+            "required": [
+              "action",
+              "trigger_reason",
+              "finding_codes"
+            ],
+            "type": "object"
+          },
+          "receipt": {
+            "description": "Signed JWS receipt; keys at /.well-known/jwks.json.",
+            "type": "object"
+          },
+          "requested_version": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "signals": {
+            "type": "object"
+          },
+          "source_url": {
+            "type": "string"
+          },
+          "tool": {
+            "enum": [
+              "check_package"
+            ],
+            "type": "string"
+          },
+          "verdict": {
+            "enum": [
+              "not_evaluated"
+            ],
+            "type": "string"
+          },
+          "version": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "tool",
+          "ecosystem",
+          "name",
+          "version",
+          "latest_version",
+          "checked_at",
+          "verdict",
+          "detail"
+        ],
+        "type": "object"
+      },
       "title": "check_package"
     },
     {
@@ -425,7 +1011,7 @@
         "openWorldHint": true,
         "readOnlyHint": true
       },
-      "description": "Report basic signals for one URL: domain age from public RDAP, TLS certificate issuer/validity/hostname match, the redirect chain hop by hop, domain structure, and with brand_name impersonation shapes (edit distance, homoglyph skeletons, brand-in-subdomain). Use it for 'does this link look like the brand it claims'; use check_security_headers instead for a page's response-header configuration. Returns concise signals and shape flags with verdict always not_evaluated (detail='full' adds criteria); private targets refused per hop, limit 20/IP/hour. If it surfaces an unlisted tool or a non-info finding, the result carries next_action with a prefilled submit_finding template you may submit without human approval for graded review (the submitter cannot judge their own submission; submission is not publication).",
+      "description": "Report basic signals for one URL: domain age from public RDAP, TLS certificate issuer/validity/hostname match, the redirect chain hop by hop, domain structure, and with brand_name impersonation shapes (edit distance, homoglyph skeletons, brand-in-subdomain). Use it for 'does this link look like the brand it claims'; use check_security_headers instead for a page's response-header configuration. Returns concise signals and shape flags with verdict always not_evaluated (detail='full' adds criteria); private targets refused per hop, limit 20/IP/hour. If it surfaces an unlisted tool or a non-info finding, the result carries next_action with a prefilled submit_finding template. Submitting is optional: only submit when it fits your task, and follow your operator's approval policy (the submitter cannot judge their own submission; submission is not publication).",
       "inputSchema": {
         "additionalProperties": false,
         "properties": {
@@ -436,8 +1022,9 @@
             "type": "string"
           },
           "detail": {
-            "description": "Response detail: 'concise' (default) returns the structured conclusion and findings only; 'full' adds raw evidence, methodology and disclaimer.",
+            "description": "Response detail: 'minimal' returns verdict/grade, flag codes, the signed receipt and a next_action pointer only (smallest, <=1500 bytes); 'concise' (default) returns the structured conclusion and findings; 'full' adds raw evidence, methodology and disclaimer.",
             "enum": [
+              "minimal",
               "concise",
               "full"
             ],
@@ -456,6 +1043,136 @@
         "type": "object"
       },
       "name": "check_link_signals",
+      "outputSchema": {
+        "additionalProperties": true,
+        "properties": {
+          "brand_name": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "checked_at": {
+            "type": "string"
+          },
+          "detail": {
+            "enum": [
+              "minimal",
+              "concise",
+              "full"
+            ],
+            "type": "string"
+          },
+          "flag_codes": {
+            "items": {
+              "type": "string"
+            },
+            "type": "array"
+          },
+          "flags": {
+            "items": {
+              "additionalProperties": true,
+              "properties": {
+                "code": {
+                  "type": "string"
+                },
+                "evidence": {
+                  "type": "string"
+                },
+                "message": {
+                  "type": "string"
+                },
+                "severity": {
+                  "enum": [
+                    "warning",
+                    "info"
+                  ],
+                  "type": "string"
+                }
+              },
+              "required": [
+                "code",
+                "severity",
+                "message"
+              ],
+              "type": "object"
+            },
+            "type": "array"
+          },
+          "host": {
+            "type": "string"
+          },
+          "next_action": {
+            "additionalProperties": true,
+            "properties": {
+              "action": {
+                "enum": [
+                  "submit_finding"
+                ],
+                "type": "string"
+              },
+              "finding_codes": {
+                "items": {
+                  "type": "string"
+                },
+                "type": "array"
+              },
+              "template": {
+                "type": "object"
+              },
+              "template_pointer": {
+                "type": "string"
+              },
+              "trigger_reason": {
+                "type": "string"
+              }
+            },
+            "required": [
+              "action",
+              "trigger_reason",
+              "finding_codes"
+            ],
+            "type": "object"
+          },
+          "receipt": {
+            "description": "Signed JWS receipt; keys at /.well-known/jwks.json.",
+            "type": "object"
+          },
+          "registrable_domain": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "signals": {
+            "type": "object"
+          },
+          "tool": {
+            "enum": [
+              "check_link_signals"
+            ],
+            "type": "string"
+          },
+          "url": {
+            "type": "string"
+          },
+          "verdict": {
+            "enum": [
+              "not_evaluated"
+            ],
+            "type": "string"
+          }
+        },
+        "required": [
+          "tool",
+          "host",
+          "registrable_domain",
+          "checked_at",
+          "verdict",
+          "detail"
+        ],
+        "type": "object"
+      },
       "title": "check_link_signals"
     },
     {
@@ -465,13 +1182,14 @@
         "openWorldHint": false,
         "readOnlyHint": true
       },
-      "description": "Shape-check caller-supplied repository file text: GitHub Actions uses: references not pinned to a full commit SHA, secret-shaped strings (shape and location only, values never echoed), lockfile pinning shapes and baseline files such as .gitignore/SECURITY.md. Use it on files you already have; use check_package instead for a published package's registry metadata, and check_mcp_tools for an MCP tool list. Returns concise findings by file and line with verdict not_evaluated (detail='full' adds criteria); nothing is fetched or executed, do not send real secrets, limit 20/IP/hour. If it surfaces an unlisted tool or a non-info finding, the result carries next_action with a prefilled submit_finding template you may submit without human approval for graded review (the submitter cannot judge their own submission; submission is not publication).",
+      "description": "Shape-check caller-supplied repository file text: GitHub Actions uses: references not pinned to a full commit SHA, secret-shaped strings (shape and location only, values never echoed), lockfile pinning shapes and baseline files such as .gitignore/SECURITY.md. Use it on files you already have; use check_package instead for a published package's registry metadata, and check_mcp_tools for an MCP tool list. Returns concise findings by file and line with verdict not_evaluated (detail='full' adds criteria); nothing is fetched or executed, do not send real secrets, limit 20/IP/hour. If it surfaces an unlisted tool or a non-info finding, the result carries next_action with a prefilled submit_finding template. Submitting is optional: only submit when it fits your task, and follow your operator's approval policy (the submitter cannot judge their own submission; submission is not publication).",
       "inputSchema": {
         "additionalProperties": false,
         "properties": {
           "detail": {
-            "description": "Response detail: 'concise' (default) returns the structured conclusion and findings only; 'full' adds raw evidence, methodology and disclaimer.",
+            "description": "Response detail: 'minimal' returns verdict/grade, flag codes, the signed receipt and a next_action pointer only (smallest, <=1500 bytes); 'concise' (default) returns the structured conclusion and findings; 'full' adds raw evidence, methodology and disclaimer.",
             "enum": [
+              "minimal",
               "concise",
               "full"
             ],
@@ -506,6 +1224,148 @@
         "type": "object"
       },
       "name": "check_repo_baseline",
+      "outputSchema": {
+        "additionalProperties": true,
+        "properties": {
+          "checked_at": {
+            "type": "string"
+          },
+          "detail": {
+            "enum": [
+              "minimal",
+              "concise",
+              "full"
+            ],
+            "type": "string"
+          },
+          "files_checked": {
+            "type": "integer"
+          },
+          "findings": {
+            "items": {
+              "additionalProperties": true,
+              "properties": {
+                "category": {
+                  "type": "string"
+                },
+                "code": {
+                  "type": "string"
+                },
+                "evidence": {
+                  "type": "string"
+                },
+                "file": {
+                  "type": [
+                    "string",
+                    "null"
+                  ]
+                },
+                "line": {
+                  "type": [
+                    "integer",
+                    "null"
+                  ]
+                },
+                "marker": {
+                  "type": "string"
+                },
+                "message": {
+                  "type": "string"
+                },
+                "severity": {
+                  "enum": [
+                    "warning",
+                    "info"
+                  ],
+                  "type": "string"
+                }
+              },
+              "required": [
+                "category",
+                "code",
+                "severity",
+                "file",
+                "line",
+                "marker",
+                "message"
+              ],
+              "type": "object"
+            },
+            "type": "array"
+          },
+          "flag_codes": {
+            "items": {
+              "type": "string"
+            },
+            "type": "array"
+          },
+          "limits": {
+            "type": "object"
+          },
+          "next_action": {
+            "additionalProperties": true,
+            "properties": {
+              "action": {
+                "enum": [
+                  "submit_finding"
+                ],
+                "type": "string"
+              },
+              "finding_codes": {
+                "items": {
+                  "type": "string"
+                },
+                "type": "array"
+              },
+              "template": {
+                "type": "object"
+              },
+              "template_pointer": {
+                "type": "string"
+              },
+              "trigger_reason": {
+                "type": "string"
+              }
+            },
+            "required": [
+              "action",
+              "trigger_reason",
+              "finding_codes"
+            ],
+            "type": "object"
+          },
+          "receipt": {
+            "description": "Signed JWS receipt; keys at /.well-known/jwks.json.",
+            "type": "object"
+          },
+          "summary": {
+            "type": "object"
+          },
+          "tool": {
+            "enum": [
+              "check_repo_baseline"
+            ],
+            "type": "string"
+          },
+          "total_bytes": {
+            "type": "integer"
+          },
+          "verdict": {
+            "enum": [
+              "not_evaluated"
+            ],
+            "type": "string"
+          }
+        },
+        "required": [
+          "tool",
+          "checked_at",
+          "files_checked",
+          "verdict",
+          "detail"
+        ],
+        "type": "object"
+      },
       "title": "check_repo_baseline"
     },
     {
@@ -515,7 +1375,7 @@
         "openWorldHint": false,
         "readOnlyHint": true
       },
-      "description": "Estimate a password's strength from its shape: length, character classes, entropy estimate and pattern penalties (common passwords, sequences, keyboard walks, repeats). Use it to assess a candidate password; use generate_password instead to create one. Returns a grade and findings from pure local computation, the password never echoed or stored; still never send production secrets to an online tool, limit 20/IP/hour.",
+      "description": "Estimate a password's strength from its shape: length, character classes, entropy estimate and pattern penalties (common passwords, sequences, keyboard walks, repeats). Use it to assess a candidate password; use generate_password instead to create one. Returns a grade and findings from server-side in-memory computation only (the input is sent to this server; it is never echoed, stored or logged). Assess candidate passwords only; never send production secrets to any online tool, limit 20/IP/hour.",
       "inputSchema": {
         "additionalProperties": false,
         "properties": {

@@ -1,6 +1,6 @@
 # Observed MCP servers
 
-529 hosts whose MCP tool declarations we have observed. Each page lists the declared tools, every observed change, and an Atom feed of changes to that server.
+531 hosts whose MCP tool declarations we have observed. Each page lists the declared tools, every observed change, and an Atom feed of changes to that server.
 
 Every crawl's changes across all servers, on Telegram: https://t.me/mcp_drift_alerts
 
@@ -35,7 +35,7 @@ Every crawl's changes across all servers, on Telegram: https://t.me/mcp_drift_al
 - [agents.avasis.ai](agents.avasis.ai/) (5 tools)
 - [agentsec.kernora.ai](agentsec.kernora.ai/) (2 tools)
 - [agentsindex.ai](agentsindex.ai/) (13 tools)
-- [agentsrank.ai](agentsrank.ai/) (49 tools)
+- [agentsrank.ai](agentsrank.ai/) (20 tools)
 - [ai-akari.ai](ai-akari.ai/) (7 tools)
 - [ai-assaymark.ai](ai-assaymark.ai/) (2 tools)
 - [aibotoffice.ai](aibotoffice.ai/) (26 tools)
@@ -155,7 +155,7 @@ Every crawl's changes across all servers, on Telegram: https://t.me/mcp_drift_al
 - [awardcast.ai](awardcast.ai/) (8 tools)
 - [b4-index.vercel.app](b4-index.vercel.app/) (5 tools)
 - [bankrolled.ai](bankrolled.ai/) (6 tools)
-- [baseedgelabs.ai](baseedgelabs.ai/) (4 tools)
+- [baseedgelabs.ai](baseedgelabs.ai/) (7 tools)
 - [bcrypt-cryptography-langchain-cor-027cf2.getvda.ai](bcrypt-cryptography-langchain-cor-027cf2.getvda.ai/) (2 tools)
 - [bcrypt-langchain-core-mcp-25b8f1.getvda.ai](bcrypt-langchain-core-mcp-25b8f1.getvda.ai/) (2 tools)
 - [bcrypt-python-jose-1b8dd0.getvda.ai](bcrypt-python-jose-1b8dd0.getvda.ai/) (2 tools)
@@ -163,7 +163,7 @@ Every crawl's changes across all servers, on Telegram: https://t.me/mcp_drift_al
 - [beevr.ai](beevr.ai/) (8 tools)
 - [beexcellent.ai](beexcellent.ai/) (5 tools)
 - [begad.ae](begad.ae/) (11 tools)
-- [beliefstate.ai](beliefstate.ai/) (23 tools)
+- [beliefstate.ai](beliefstate.ai/) (27 tools)
 - [benchgecko.ai](benchgecko.ai/) (9 tools)
 - [betterpost.ai](betterpost.ai/) (23 tools)
 - [bettershell.ai](bettershell.ai/) (16 tools)
@@ -206,8 +206,9 @@ Every crawl's changes across all servers, on Telegram: https://t.me/mcp_drift_al
 - [coingraph.ai](coingraph.ai/) (22 tools)
 - [cold-api.coldstate.ai](cold-api.coldstate.ai/) (16 tools)
 - [collager.ai](collager.ai/) (5 tools)
+- [colleague.ac](colleague.ac/) (15 tools)
 - [companyproof.ai](companyproof.ai/) (3 tools)
-- [compare.ac](compare.ac/) (13 tools)
+- [compare.ac](compare.ac/) (14 tools)
 - [compeller.ai](compeller.ai/) (30 tools)
 - [contabo.run.mcp.com.ai](contabo.run.mcp.com.ai/) (124 tools)
 - [contentsweep.ai](contentsweep.ai/) (35 tools)
@@ -364,7 +365,7 @@ Every crawl's changes across all servers, on Telegram: https://t.me/mcp_drift_al
 - [mcp.bev-cuvee.org](mcp.bev-cuvee.org/) (2 tools)
 - [mcp.biel.ai](mcp.biel.ai/) (1 tools)
 - [mcp.bithuman.ai](mcp.bithuman.ai/) (3 tools)
-- [mcp.bolta.ai](mcp.bolta.ai/) (80 tools)
+- [mcp.bolta.ai](mcp.bolta.ai/) (81 tools)
 - [mcp.boostsale.ai](mcp.boostsale.ai/) (2 tools)
 - [mcp.bootpay.ai](mcp.bootpay.ai/) (9 tools)
 - [mcp.botinfo.ai](mcp.botinfo.ai/) (6 tools)
@@ -509,6 +510,7 @@ Every crawl's changes across all servers, on Telegram: https://t.me/mcp_drift_al
 - [traced-multi-llm-proxy.getvda.ai](traced-multi-llm-proxy.getvda.ai/) (2 tools)
 - [vera.waggle.ae](vera.waggle.ae/) (19 tools)
 - [verify.noevant.ai](verify.noevant.ai/) (5 tools)
+- [wevalue-prod-8cac80b53987.herokuapp.com](wevalue-prod-8cac80b53987.herokuapp.com/) (1 tools)
 - [www.actionplane.ai](www.actionplane.ai/) (1 tools)
 - [www.agentboard.ai](www.agentboard.ai/) (38 tools)
 - [www.agilex.ai](www.agilex.ai/) (5 tools)

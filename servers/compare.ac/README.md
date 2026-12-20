@@ -6,7 +6,7 @@ Observed by the [MCP Drift Observatory](../../README.md). We record what this se
 
 | Endpoint | Tools | Hash | Declared since |
 |---|---|---|---|
-| `https://compare.ac/api/mcp` | 13 | [`6969266c635b`](1cf28775fc4a4e235114.json) | 2026-12-10 |
+| `https://compare.ac/api/mcp` | 14 | [`b604ee98c980`](1cf28775fc4a4e235114.json) | 2026-12-20 |
 
 ## Tools at `https://compare.ac/api/mcp`
 
@@ -19,13 +19,15 @@ Observed by the [MCP Drift Observatory](../../README.md). We record what this se
 - `find_humidifiers`: `Finds US humidifiers in stock at a tracked store today, cheapest first: plug-in room and console humidifiers and furnace humidifiers. Each…`
 - `find_replacement_filter`: `Finds in-stock OEM replacement HEPA air purifier filters and humidifier water panels or wicks by brand, appliance model, or part number (e.…`
 - `find_space_heaters`: `Finds US electric space heaters in stock at a tracked store today, cheapest first, with each one's wattage, voltage, type (ceramic, fan, oi…`
+- `find_winter_deals`: `Finds live US clearance markdowns and verified checkout promo codes across space heaters, propane and garage heaters, air purifiers, humidi…`
 - `get_air_conditioner`: `Everything compare.ac holds on one US air conditioner, mini split or heat pump, found by its model number (e.g. "LW1022RD", "DIY-12-HP-WM-1…`
 - `get_appliance`: `Looks up one US space heater, air purifier, humidifier or dehumidifier by its model number (e.g. "HPA5300", "HCE840B") or its brand and nam…`
-- `search_hvac_prices`: `Searches live US store prices across air conditioners, mini-splits, heat pumps, space heaters, crawlspace and basement dehumidifiers, humid…`
+- `search_hvac_prices`: `Searches live US store prices across air conditioners, mini-splits, heat pumps, electric and propane/kerosene space heaters, crawlspace and…`
 - `size_air_conditioner`: `Calculates what size air conditioner a room needs: the cooling capacity in BTU per hour for a room of a given floor area in square feet, on…`
 
 ## Changes
 
+- 2026-12-20: [count changed, description changed, instructions changed, schema changed, tool added](../../deltas/2026-12-20/1cf28775fc4a4e235114.json): `1 tool(s) added; server instructions changed; 8 field(s) changed`
 - 2026-12-10: [count changed, tool added](../../deltas/2026-12-10/1cf28775fc4a4e235114.json): `5 tool(s) added`
 - 2026-12-01: [count changed, description changed, schema changed, tool added](../../deltas/2026-12-01/1cf28775fc4a4e235114.json): `4 tool(s) added; 3 field(s) changed`
 

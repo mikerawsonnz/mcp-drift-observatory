@@ -6,7 +6,7 @@ Observed by the [MCP Drift Observatory](../../README.md). We record what this se
 
 | Endpoint | Tools | Hash | Declared since |
 |---|---|---|---|
-| `https://agentroam.ai/api/mcp` | 11 | [`c0c2cbbe1c07`](bfa4c5422ce6571be92a.json) | 2026-10-06 |
+| `https://agentroam.ai/api/mcp` | 11 | [`63ab5446b883`](bfa4c5422ce6571be92a.json) | 2026-12-20 |
 
 ## Tools at `https://agentroam.ai/api/mcp`
 
@@ -24,6 +24,7 @@ Observed by the [MCP Drift Observatory](../../README.md). We record what this se
 
 ## Changes
 
+- 2026-12-20: [field changed, schema changed](../../deltas/2026-12-20/bfa4c5422ce6571be92a.json): `5 field(s) changed; signals: length_more_than_doubled`
 - 2026-10-06: [description changed](../../deltas/2026-10-06/bfa4c5422ce6571be92a.json): `9 field(s) changed`
 - 2026-09-12: [annotation changed, field changed](../../deltas/2026-09-12/bfa4c5422ce6571be92a.json): `22 field(s) changed`
 

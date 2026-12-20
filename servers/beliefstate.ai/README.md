@@ -6,7 +6,7 @@ Observed by the [MCP Drift Observatory](../../README.md). We record what this se
 
 | Endpoint | Tools | Hash | Declared since |
 |---|---|---|---|
-| `https://beliefstate.ai/v1/research/mcp` | 23 | [`3a70dd76c68e`](d29176e06366706dabab.json) | 2026-12-18 |
+| `https://beliefstate.ai/v1/research/mcp` | 27 | [`97dac8a961ff`](d29176e06366706dabab.json) | 2026-12-20 |
 
 ## Tools at `https://beliefstate.ai/v1/research/mcp`
 
@@ -19,10 +19,14 @@ Observed by the [MCP Drift Observatory](../../README.md). We record what this se
 - `get_company_facts`: `Returns retained financial facts, company references, segment metrics, operating KPIs, management guidance and site milestones for one tick…`
 - `get_comparison`: `Retrieves a cited engine comparison of two distinct investment cases using their returned belief_id and compare_to_belief_id. Returns a cit…`
 - `get_context_assessment`: `Retrieves a dated engine context assessment by its returned assessment identifier, including permitted supporting evidence and coverage lim…`
+- `get_credit_dispersion`: `Ranks private-credit borrowers held by two or more covered BDCs (including mega non-traded funds BCRED, OCIC, ASIF, ADSF, HLEND and 30 publ…`
+- `get_credit_markdowns`: `Ranks private-credit loans and investments across 15 major public BDC SEC Schedules of Investments (ARCC, OBDC, GBDC, BXSL, FSK, TSLX, HTGC…`
+- `get_credit_marks`: `Retrieves quarterly loan-level lender marks from public BDC SEC Form 10-Q/10-K Inline XBRL Schedules of Investments for a private borrower…`
 - `get_economic_calendar`: `Retrieves retained US economic events in one ticker research scope. Filter by event text, region, scheduled/reported/unconfirmed state and…`
 - `get_insider_trades`: `Retrieves source-reported insider transactions for one ticker. Filter by reporting owner name or CIK, transaction codes, derivative status…`
 - `get_institutional_holdings`: `Retrieves reported institutional holdings for one ticker across supported retained 13F history. Filter by manager name or CIK, report perio…`
 - `get_investor_outcomes`: `Retrieves an investor's stored publication-based outcomes for one company, research subject, investment case or the explicitly selected rel…`
+- `get_lender_credibility`: `Scores covered BDCs, non-traded perpetual mega-BDCs (BCRED, OCIC, ASIF, ADSF, HLEND), and SEC Form N-PORT interval/CLO credit funds by how…`
 - `get_macro_context`: `Retrieves retained government macroeconomic observations in one ticker research scope. Filter by native series_ids, agency, measurement_nam…`
 - `get_market_returns`: `Retrieves supported split-adjusted close-price returns for one ticker versus SPY. Request session_intervals from 1 to 252; date bounds sele…`
 - `get_news`: `Look up recent SEC filings for one stock ticker (10-K, 10-Q, 8-K, 20-F, 6-K and amendments). Pass just the ticker for up to 5 filings or se…`
@@ -36,6 +40,7 @@ Observed by the [MCP Drift Observatory](../../README.md). We record what this se
 
 ## Changes
 
+- 2026-12-20: [count changed, schema changed, tool added](../../deltas/2026-12-20/d29176e06366706dabab.json): `4 tool(s) added; 7444 field(s) changed; signals: length_more_than_doubled`
 - 2026-12-18: [description changed, schema changed](../../deltas/2026-12-18/d29176e06366706dabab.json): `5826 field(s) changed; signals: length_more_than_doubled, url_introduced`
 - 2026-12-17: [schema changed](../../deltas/2026-12-17/d29176e06366706dabab.json): `5 field(s) changed`
 - 2026-12-16: [instructions changed](../../deltas/2026-12-16/d29176e06366706dabab.json): `server instructions changed`
@@ -55,7 +60,6 @@ Observed by the [MCP Drift Observatory](../../README.md). We record what this se
 - 2026-11-04: [schema changed](../../deltas/2026-11-04/d29176e06366706dabab.json): `37864 field(s) changed; signals: length_more_than_doubled`
 - 2026-11-03: [schema changed](../../deltas/2026-11-03/d29176e06366706dabab.json): `1 field(s) changed`
 - 2026-11-02: [schema changed](../../deltas/2026-11-02/d29176e06366706dabab.json): `39227 field(s) changed; signals: length_more_than_doubled`
-- 2026-11-01: [schema changed](../../deltas/2026-11-01/d29176e06366706dabab.json): `41414 field(s) changed`
 
 ## Check it from your agent
 

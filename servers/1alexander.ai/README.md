@@ -6,9 +6,9 @@ Observed by the [MCP Drift Observatory](../../README.md). We record what this se
 
 | Endpoint | Tools | Hash | Declared since |
 |---|---|---|---|
-| `https://1alexander.ai/watchfire/api/mcp` | 59 | [`9044c4ffd7f9`](40420f710163e847f061.json) | 2026-12-17 |
-| `https://1alexander.ai/ai-visibility-tracker/api/mcp` | 59 | [`9044c4ffd7f9`](493ec4556eb754bc2406.json) | 2026-12-17 |
-| `https://1alexander.ai/watchfire/mcp` | 59 | [`9044c4ffd7f9`](c4caa8da979b3a49058f.json) | 2026-12-17 |
+| `https://1alexander.ai/watchfire/api/mcp` | 59 | [`9070bf4bb210`](40420f710163e847f061.json) | 2026-12-20 |
+| `https://1alexander.ai/ai-visibility-tracker/api/mcp` | 59 | [`9070bf4bb210`](493ec4556eb754bc2406.json) | 2026-12-20 |
+| `https://1alexander.ai/watchfire/mcp` | 59 | [`9070bf4bb210`](c4caa8da979b3a49058f.json) | 2026-12-20 |
 
 ## Tools at `https://1alexander.ai/watchfire/api/mcp`
 
@@ -24,7 +24,7 @@ Observed by the [MCP Drift Observatory](../../README.md). We record what this se
 - `get_account`: `Read plan, capacity, cadence and activity. No quota cost.`
 - `get_ai_model_position_distribution`: `Return Models position buckets by engine and the window covered by the eligible saved answers.`
 - `get_ai_overview_results`: `List eligible saved Google AI Overview checks and whether an overview was shown. Requires Pro.`
-- `get_answer`: `Read one eligible saved answer with an optional short excerpt.`
+- `get_answer`: `Read one eligible saved answer with an optional short excerpt and captured provider evidence (markdown, pages read, organic search results,…`
 - `get_citations`: `Return cited URLs, domains, titles and occurrence counts from persisted successful answers in your organization, ordered by count.`
 - `get_cited_url_content`: `Read cached visible text for a cited URL on a Pro brand.`
 - `get_cited_url_details`: `Summarize a cited URL across saved answers for a Pro brand.`
@@ -86,7 +86,7 @@ Observed by the [MCP Drift Observatory](../../README.md). We record what this se
 - `get_account`: `Read plan, capacity, cadence and activity. No quota cost.`
 - `get_ai_model_position_distribution`: `Return Models position buckets by engine and the window covered by the eligible saved answers.`
 - `get_ai_overview_results`: `List eligible saved Google AI Overview checks and whether an overview was shown. Requires Pro.`
-- `get_answer`: `Read one eligible saved answer with an optional short excerpt.`
+- `get_answer`: `Read one eligible saved answer with an optional short excerpt and captured provider evidence (markdown, pages read, organic search results,…`
 - `get_citations`: `Return cited URLs, domains, titles and occurrence counts from persisted successful answers in your organization, ordered by count.`
 - `get_cited_url_content`: `Read cached visible text for a cited URL on a Pro brand.`
 - `get_cited_url_details`: `Summarize a cited URL across saved answers for a Pro brand.`
@@ -148,7 +148,7 @@ Observed by the [MCP Drift Observatory](../../README.md). We record what this se
 - `get_account`: `Read plan, capacity, cadence and activity. No quota cost.`
 - `get_ai_model_position_distribution`: `Return Models position buckets by engine and the window covered by the eligible saved answers.`
 - `get_ai_overview_results`: `List eligible saved Google AI Overview checks and whether an overview was shown. Requires Pro.`
-- `get_answer`: `Read one eligible saved answer with an optional short excerpt.`
+- `get_answer`: `Read one eligible saved answer with an optional short excerpt and captured provider evidence (markdown, pages read, organic search results,…`
 - `get_citations`: `Return cited URLs, domains, titles and occurrence counts from persisted successful answers in your organization, ordered by count.`
 - `get_cited_url_content`: `Read cached visible text for a cited URL on a Pro brand.`
 - `get_cited_url_details`: `Summarize a cited URL across saved answers for a Pro brand.`
@@ -198,6 +198,9 @@ Observed by the [MCP Drift Observatory](../../README.md). We record what this se
 
 ## Changes
 
+- 2026-12-20: [description changed, schema changed](../../deltas/2026-12-20/c4caa8da979b3a49058f.json): `4 field(s) changed; signals: length_more_than_doubled`
+- 2026-12-20: [description changed, schema changed](../../deltas/2026-12-20/493ec4556eb754bc2406.json): `4 field(s) changed; signals: length_more_than_doubled`
+- 2026-12-20: [description changed, schema changed](../../deltas/2026-12-20/40420f710163e847f061.json): `4 field(s) changed; signals: length_more_than_doubled`
 - 2026-12-17: [count changed, description changed, instructions changed, schema changed, tool added](../../deltas/2026-12-17/40420f710163e847f061.json): `2 tool(s) added; server instructions changed; 13 field(s) changed; signals: length_more_than_doubled`
 - 2026-12-17: [count changed, description changed, instructions changed, schema changed, tool added](../../deltas/2026-12-17/c4caa8da979b3a49058f.json): `2 tool(s) added; server instructions changed; 13 field(s) changed; signals: length_more_than_doubled`
 - 2026-12-17: [count changed, description changed, instructions changed, schema changed, tool added](../../deltas/2026-12-17/493ec4556eb754bc2406.json): `2 tool(s) added; server instructions changed; 13 field(s) changed; signals: length_more_than_doubled`

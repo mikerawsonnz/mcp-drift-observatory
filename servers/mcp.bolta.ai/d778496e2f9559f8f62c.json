@@ -1,12 +1,12 @@
 {
   "canon_version": "1",
-  "full_hash": "d80d572ad9ce7db2ae9c9c86478e6130d4af3cb623177dbccfe7625f374f4cc0",
+  "full_hash": "50714f849dea106d73fc63bd0a1f35d2c350337be8519e8ea2ef1fc03bf78b28",
   "name": "ai.bolta/bolta",
-  "observed_at": "2026-12-15T02:03:21.653052Z",
+  "observed_at": "2026-12-20T02:02:40.289572Z",
   "sources": [
     "official"
   ],
-  "tool_count": 80,
+  "tool_count": 81,
   "tools": [
     {
       "_meta": {
@@ -6030,7 +6030,7 @@
         "readOnlyHint": false,
         "title": "Create Voice Profile"
       },
-      "description": "Create a new brand voice profile for a workspace: for a person's own voice or a second voice. A brand's first voice comes from extract-business-dna setup=true. Requires voice:write permission.\n\nThe server completes the profile for you: it links the workspace's default Business DNA and copies its brand values / tone of voice / tone constraints / dos / donts into any field you left empty, defaults the content intent, assigns the workspace's unassigned connected social accounts to this voice, seeds starter platform rules and content structures for the platforms those accounts publish to, and derives the workspace's first Product from the Business DNA. Anything you pass explicitly is kept as-is. The response includes a 'bootstrapped' object listing what was filled in — report it to the user so they know what was set up. When the brand has a website, prefer extract-business-dna with setup=true: it makes the voice the way bolta.ai does, from Bolta's own reading of the site. Use this call when there is no website (a writing_sample the user pastes) or for a second voice.",
+      "description": "Create a new brand voice profile for a workspace: for a person's own voice or a second voice. A brand's first voice comes from extract-business-dna setup=true. Requires voice:write permission.\n\nThe server completes the profile for you: it links the workspace's default Business DNA and copies its brand values / tone of voice / tone constraints / dos / donts into any field you left empty, defaults the content intent, assigns the workspace's unassigned connected social accounts to this voice, seeds starter platform rules and content structures for the platforms those accounts publish to, and derives the workspace's first Product from the Business DNA. Anything you pass explicitly is kept as-is. The response includes a 'bootstrapped' object listing what was filled in — report it to the user so they know what was set up. When the brand has a website, prefer extract-business-dna with setup=true: it makes the voice the way bolta.ai does, from Bolta's own reading of the site. Use this call when there is no website (a writing_sample the user pastes) or for a second voice.\n\nTwo calls: preview=true saves nothing and returns the voice and a preview_id; after the user's yes, call again with preview_id.",
       "inputSchema": {
         "additionalProperties": false,
         "properties": {
@@ -6109,6 +6109,14 @@
           },
           "perspective": {
             "description": "For a founder voice: whose eyes the posts see through, in a sentence (e.g. 'a second-time founder who sold to ops teams'). Up to 500 characters.",
+            "type": "string"
+          },
+          "preview": {
+            "description": "true: save nothing; return the voice as it would be asked for, with a preview_id.",
+            "type": "boolean"
+          },
+          "preview_id": {
+            "description": "Required to create: the preview_id of the preview (same details) the user said yes to.",
             "type": "string"
           },
           "speaker_mode": {
@@ -6617,7 +6625,7 @@
         "readOnlyHint": false,
         "title": "Extract Business DNA"
       },
-      "description": "Read a brand's website. Three modes:\n1. preview=true: return what Bolta read (dna_preview), saving nothing. Show it and ask.\n2. setup=true (the way to set up a brand, after the user's yes): runs the same setup bolta.ai runs on a website. It saves the Business DNA, creates and links the voice, detects the language, fills voice characteristics, audience, persona and topics from the site, assigns social accounts, seeds platform rules and adds the site's product. Add what the user already told you in this chat (notes, writing_samples, audience, goals, products, favorite_creators; only what they said or shared): it is saved the way bolta.ai saves the user's documents and fills what a website cannot. Starts in the background (status started); poll with check=true every ~15s until succeeded, reused or failed (about a minute). The finished result lists what was made, the Voice and Business setup scores the Brand page shows, and a dashboard_url. Uses AI credits.\nNo website? setup=true without url sets the brand up from notes and writing_samples (the user's own words only); the result lists what a website would add.\n3. Neither: save only the Business DNA (and a first product when there is none), no voice.\nReaches the public internet and writes to the workspace.",
+      "description": "Read a brand's website. Three modes:\n1. preview=true: return what Bolta read (dna_preview), saving nothing, with a preview_id and suggested_business_type (null when unsure, or when they already chose one: business_type_locked, so leave it). Show it and ask. Setup never saves the type: after their yes, set it with update-business-dna. Modes 2 and 3 save and need that preview_id (same url, or with no url the same words; good for an hour).\n2. setup=true (the way to set up a brand, after the user's yes): runs the same setup bolta.ai runs on a website. It saves the Business DNA, creates and links the voice, detects the language, fills voice characteristics, audience, persona and topics from the site, assigns social accounts, seeds platform rules and adds the site's product. Add what the user already told you in this chat (notes, writing_samples, audience, goals, products, favorite_creators; only what they said or shared): it is saved the way bolta.ai saves the user's documents and fills what a website cannot. Starts in the background (status started); poll with check=true every ~15s until succeeded, reused or failed (about a minute). The finished result lists what was made, the Voice and Business setup scores the Brand page shows, and a dashboard_url. Uses AI credits.\nNo website? preview=true, then setup=true, both without url, set the brand up from notes and writing_samples (the user's own words only); the result lists what a website would add.\n3. Neither: save only the Business DNA (and a first product when there is none), no voice.\nReaches the public internet and writes to the workspace.",
       "inputSchema": {
         "additionalProperties": false,
         "properties": {
@@ -6666,8 +6674,12 @@
             "description": "true: read the site and return what would be saved (dna_preview), saving nothing. Show it to the user and call again with setup=true only after they say yes. would_update_existing true means saving replaces the DNA of the same name. Credits are still used.",
             "type": "boolean"
           },
+          "preview_id": {
+            "description": "Required to save (setup=true, or neither mode): the preview_id of the preview the user has seen and said yes to.",
+            "type": "string"
+          },
           "products": {
-            "description": "With setup=true: up to 5 products or services the user named, as {name, description?, url?}. Added to the brand.",
+            "description": "With setup=true: up to 5 products or services the user named, as {name, description?, url?}. Added to the brand. For a catalog, use the products tool instead.",
             "items": {
               "anyOf": [
                 {
@@ -6822,7 +6834,7 @@
         "readOnlyHint": false,
         "title": "Update Business DNA"
       },
-      "description": "Partial update — omitted fields preserved (merge handled server-side). Read it with list-business-dna first to see current values. Edits the brand identity that drives image generation and voice context: tagline, colors, fonts, aesthetics, values, overview, local identity, story, image settings. Pass only the fields to change as a `fields` object.",
+      "description": "Partial update — omitted fields preserved (merge handled server-side). Read it with list-business-dna first to see current values. Edits the brand identity that drives image generation and voice context: tagline, colors, fonts, aesthetics, values, overview, business type, objectives, local identity, story, image settings. Pass only the fields to change as a `fields` object.",
       "inputSchema": {
         "additionalProperties": false,
         "properties": {
@@ -6832,7 +6844,7 @@
             "type": "string"
           },
           "fields": {
-            "description": "The fields to change, as a flat object. Only keys you send are applied; every omitted field keeps its current value. Brand basics: name (string), tagline (string), tagline_on_images (boolean), business_overview (string), website_url (string). Visual identity: colors (string[] hex), fonts (string[]), visual_aesthetics (string[]), brand_values (string[]), logo_url (string). Image settings: logo_placement ('bottom-right'|'top-left'|'center'|'subtle-background'|'none'), custom_image_instructions (string). Local identity: city, neighborhood, service_area (string[]), years_in_business, owner_name, staff_names (string[]). Story & social proof: origin_story, community_involvement, testimonials (array of {name, quote}). Example: {\"tagline\": \"Ship faster\", \"colors\": [\"#0F172A\", \"#38BDF8\"]}.",
+            "description": "The fields to change, as a flat object. Only keys you send are applied; every omitted field keeps its current value. Brand basics: name (string), tagline (string), tagline_on_images (boolean), business_overview (string), website_url (string), business_type (what the business markets: ecommerce, saas, local_services, professional_services, personal_brand or general; \"\" for not set), objectives (what the owner wants from social, up to 3 in order, first is primary: brand-awareness, customer-acquisition, client-retention, appointment-booking, lead-generation, thought-leadership, product-adoption; [] for not set; sending back the suggested list unchanged saves nothing, the owner confirms a suggestion in Bolta). Visual identity: colors (string[] hex), fonts (string[]), visual_aesthetics (string[]), brand_values (string[]), logo_url (string). Image settings: logo_placement ('bottom-right'|'top-left'|'center'|'subtle-background'|'none'), custom_image_instructions (string). Local identity: city, neighborhood, service_area (string[]), years_in_business, owner_name, staff_names (string[]). Story & social proof: origin_story, community_involvement, testimonials (array of {name, quote}). Example: {\"tagline\": \"Ship faster\", \"colors\": [\"#0F172A\", \"#38BDF8\"]}.",
             "type": "object"
           },
           "workspace_id": {
@@ -6923,6 +6935,172 @@
         "type": "object"
       },
       "title": "Update Business DNA"
+    },
+    {
+      "_meta": {
+        "openai/toolInvocation/invoked": "Products done",
+        "openai/toolInvocation/invoking": "Working on products…"
+      },
+      "annotations": {
+        "destructiveHint": true,
+        "idempotentHint": false,
+        "openWorldHint": true,
+        "readOnlyHint": false,
+        "title": "Products"
+      },
+      "description": "A brand's product catalog. action=list: its products (q, page). action=scan_site: read a public website's catalog (url), then scan_status (scan_id) until status is done. action=preview_import: check the user's product file without writing (csv = its text; a name column is required; Shopify and WooCommerce exports work). A preview or finished scan returns proposal_id, counts and numbered rows: show them. action=apply_import: only after the user's yes, write the chosen rows (proposal_id, rows; resolutions for rows marked review). A proposal applies once, so send every chosen row together. Stories and prices come from the user's own source; never write them yourself.",
+      "inputSchema": {
+        "additionalProperties": false,
+        "properties": {
+          "action": {
+            "description": "list, scan_site, scan_status, preview_import or apply_import.",
+            "enum": [
+              "list",
+              "scan_site",
+              "scan_status",
+              "preview_import",
+              "apply_import"
+            ],
+            "type": "string"
+          },
+          "csv": {
+            "description": "preview_import: the CSV text, header row first, as the user gave it.",
+            "type": "string"
+          },
+          "page": {
+            "description": "list: page, from 1.",
+            "minimum": 1,
+            "type": "integer"
+          },
+          "page_size": {
+            "description": "list: up to 100. Default 25.",
+            "maximum": 100,
+            "minimum": 1,
+            "type": "integer"
+          },
+          "proposal_id": {
+            "description": "apply_import: from preview_import or a finished scan's preview.",
+            "format": "uuid",
+            "type": "string"
+          },
+          "q": {
+            "description": "list: search name, SKU, description, category, collection or url.",
+            "type": "string"
+          },
+          "resolutions": {
+            "additionalProperties": {
+              "type": "string"
+            },
+            "description": "apply_import: for each row marked review, the user's choice: {\"5\": \"new\"} or {\"5\": \"<candidate product_id>\"}.",
+            "type": "object"
+          },
+          "resume_scan_id": {
+            "description": "scan_site: carry on a scan that says can_resume, instead of url.",
+            "format": "uuid",
+            "type": "string"
+          },
+          "rows": {
+            "description": "apply_import: the row numbers the user chose.",
+            "items": {
+              "type": "integer"
+            },
+            "type": "array"
+          },
+          "scan_id": {
+            "description": "scan_status: the id scan_site returned.",
+            "format": "uuid",
+            "type": "string"
+          },
+          "url": {
+            "description": "scan_site: the website, like shop.example.com.",
+            "type": "string"
+          },
+          "workspace_id": {
+            "description": "The brand to act on (an id from list-workspaces). Needed when the connection reaches more than one brand.",
+            "format": "uuid",
+            "type": "string"
+          }
+        },
+        "required": [
+          "action"
+        ],
+        "type": "object"
+      },
+      "name": "products",
+      "outputSchema": {
+        "description": "Uniform structured-output envelope for every MCP tool (MCP\nstructuredContent + outputSchema). FastMCP derives the tool's outputSchema\nfrom this model and returns `data` as structuredContent; the JSON text is\nkept as fallback content. `data` holds the underlying API response (object,\nlist, etc.); on failure `ok` is false and `error` carries the message.",
+        "properties": {
+          "data": {
+            "default": null,
+            "description": "The tool's result payload (shape varies by tool)",
+            "title": "Data"
+          },
+          "error": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "default": null,
+            "description": "Error message when ok is false",
+            "title": "Error"
+          },
+          "error_kind": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "default": null,
+            "description": "Error class when ok is false",
+            "title": "Error Kind"
+          },
+          "meta": {
+            "anyOf": [
+              {
+                "additionalProperties": true,
+                "type": "object"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "default": null,
+            "description": "Scope and active filters for this call",
+            "title": "Meta"
+          },
+          "next_step": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "default": null,
+            "description": "Set when the call succeeded but the user's request is not yet complete. Do the action it names, or tell the user plainly what is still unfinished. Never report the request as done while this is present.",
+            "title": "Next Step"
+          },
+          "ok": {
+            "description": "True if the tool call succeeded",
+            "title": "Ok",
+            "type": "boolean"
+          }
+        },
+        "required": [
+          "ok"
+        ],
+        "title": "ToolResult",
+        "type": "object"
+      },
+      "title": "Products"
     },
     {
       "_meta": {
@@ -11408,7 +11586,7 @@
                 "type": "array"
               },
               "editorial": {
-                "description": "Typed contentPillars, contentTypes, hashtagStrategy, promotionalAngle, includeProductCta and productId. Omitted keys preserve saved preferences; null clears.",
+                "description": "Typed contentPillars, contentTypes, hashtagStrategy, promotionalAngle, includeProductCta, productId, or productScope ({mode: all|ids|category}; rotates through the catalog, review only). Omitted keys preserve saved preferences; null clears.",
                 "type": [
                   "object",
                   "null"
@@ -11532,7 +11710,7 @@
                     ]
                   },
                   "editorial": {
-                    "description": "Typed contentPillars, contentTypes, hashtagStrategy, promotionalAngle, includeProductCta and productId. Omitted keys preserve saved preferences; null clears.",
+                    "description": "Typed contentPillars, contentTypes, hashtagStrategy, promotionalAngle, includeProductCta, productId, or productScope ({mode: all|ids|category}; rotates through the catalog, review only). Omitted keys preserve saved preferences; null clears.",
                     "type": [
                       "object",
                       "null"

@@ -6,7 +6,7 @@ Observed by the [MCP Drift Observatory](../../README.md). We record what this se
 
 | Endpoint | Tools | Hash | Declared since |
 |---|---|---|---|
-| `https://mcp.bolta.ai/mcp` | 80 | [`d80d572ad9ce`](d778496e2f9559f8f62c.json) | 2026-12-15 |
+| `https://mcp.bolta.ai/mcp` | 81 | [`50714f849dea`](d778496e2f9559f8f62c.json) | 2026-12-20 |
 
 ## Tools at `https://mcp.bolta.ai/mcp`
 
@@ -25,7 +25,7 @@ Observed by the [MCP Drift Observatory](../../README.md). We record what this se
 - `delete-post`: `Delete a post. Recoverable for 7 days — the post is hidden immediately and permanently destroyed after the undo window.`
 - `draft-engagement-reply`: `Generate a Voice Context-aware reply for a persisted opportunity. READ THE THREAD FIRST with get-social-content. Search returns a title and…`
 - `draft-inbound-reply`: `Draft a reply to a comment or mention left on OUR OWN content. ALWAYS call this rather than composing the reply yourself. A reply you write…`
-- `extract-business-dna`: `Read a brand's website. Three modes: 1. preview=true: return what Bolta read (dna_preview), saving nothing. Show it and ask. 2. setup=true…`
+- `extract-business-dna`: `Read a brand's website. Three modes: 1. preview=true: return what Bolta read (dna_preview), saving nothing, with a preview_id and suggested…`
 - `find-repeated-openings`: `Finds posts in a Calendar range that open with the same phrase ("Am I repeating myself this week?") and highlights those words on the posts…`
 - `generate-team-post-drafts`: `Write the drafts of a team version the user has seen and said yes to: one draft per row, saved together as one group for review. Drafts onl…`
 - `get-account-analytics`: `Daily time series for one account — followers and engagement over the last N days, one point per day, plus total followers change and growt…`
@@ -60,6 +60,7 @@ Observed by the [MCP Drift Observatory](../../README.md). We record what this se
 - `plan-campaign`: `Have Bolta plan one campaign (1 to 4 weeks about one thing: a launch, an event, a sale) the way Bolta's own chat does: dates, posts per wee…`
 - `plan-routine`: `Have Bolta plan one routine from what the user wants, the way Bolta's own chat does: it reads the brand's accounts, voices, existing routin…`
 - `plan-team-posts`: `Plan a team version: one idea written as one post per person or function, each in that person's voice, for the account that voice posts fro…`
+- `products`: `A brand's product catalog. action=list: its products (q, page). action=scan_site: read a public website's catalog (url), then scan_status (…`
 - `propose-post-edit`: `Shows a proposed caption beside a post in the open Bolta Calendar: Original and the new version side by side, with Use this version / Keep…`
 - `publish-engagement-reply`: `Explicitly approve and queue a stored reply through Bolta's existing execute_approved_reply task and platform adapter. Idempotent for an al…`
 - `publish-post`: `The ONE tool that makes a post public: publish it now, or schedule it. Every post type, WordPress articles included. Call it only after the…`
@@ -69,12 +70,11 @@ Observed by the [MCP Drift Observatory](../../README.md). We record what this se
 - `refresh-post-metrics`: `Refresh one live post's metrics. Threads counts are checked immediately. Other supported platforms sync in the background. Read the post ag…`
 - `reject-post`: `Turn down a post that is waiting for review, with the user's reason, so Bolta learns what not to write. Works for drafts a Bolta routine or…`
 - `reply-to-social-content`: `Reply to an existing third-party social post or comment using a connected Bolta account. THE TARGET DOES NOT NEED TO HAVE BEEN DISCOVERED B…`
-- `resolve-post-proposal`: `The user's choice on a propose-post-edit proposal; the Calendar's buttons call it too. decision=use saves the proposed caption to the post…`
-- and 20 more in [d778496e2f9559f8f62c.json](d778496e2f9559f8f62c.json)
+- and 21 more in [d778496e2f9559f8f62c.json](d778496e2f9559f8f62c.json)
 
 ## Changes
 
-- None observed since we started watching.
+- 2026-12-20: [count changed, description changed, schema changed, tool added](../../deltas/2026-12-20/d778496e2f9559f8f62c.json): `1 tool(s) added; 13 field(s) changed`
 
 ## Check it from your agent
 

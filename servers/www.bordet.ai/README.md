@@ -6,7 +6,7 @@ Observed by the [MCP Drift Observatory](../../README.md). We record what this se
 
 | Endpoint | Tools | Hash | Declared since |
 |---|---|---|---|
-| `https://www.bordet.ai/api/mcp/mcp` | 11 | [`f97ffdc1394a`](b6645c04a8099c1d0c84.json) | 2026-12-18 |
+| `https://www.bordet.ai/api/mcp/mcp` | 11 | [`4f67ef2f14d9`](b6645c04a8099c1d0c84.json) | 2026-12-20 |
 
 ## Tools at `https://www.bordet.ai/api/mcp/mcp`
 
@@ -24,6 +24,7 @@ Observed by the [MCP Drift Observatory](../../README.md). We record what this se
 
 ## Changes
 
+- 2026-12-20: [field changed, schema changed](../../deltas/2026-12-20/b6645c04a8099c1d0c84.json): `30 field(s) changed; signals: url_introduced`
 - 2026-12-18: [description changed](../../deltas/2026-12-18/b6645c04a8099c1d0c84.json): `3 field(s) changed, wording only`
 - 2026-12-15: [annotation changed, description changed, schema changed](../../deltas/2026-12-15/b6645c04a8099c1d0c84.json): `48 field(s) changed; signals: length_more_than_doubled`
 - 2026-11-10: [description changed](../../deltas/2026-11-10/b6645c04a8099c1d0c84.json): `2 field(s) changed; signals: length_more_than_doubled`

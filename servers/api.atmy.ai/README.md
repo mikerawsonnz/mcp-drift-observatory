@@ -6,25 +6,26 @@ Observed by the [MCP Drift Observatory](../../README.md). We record what this se
 
 | Endpoint | Tools | Hash | Declared since |
 |---|---|---|---|
-| `https://api.atmy.ai/mcp` | 12 | [`416638487f29`](5f23f4a4f55342a166a0.json) | 2026-12-19 |
+| `https://api.atmy.ai/mcp` | 12 | [`86067831d161`](5f23f4a4f55342a166a0.json) | 2026-12-20 |
 
 ## Tools at `https://api.atmy.ai/mcp`
 
 - `find_sensors`: `Single sensors with their latest reading (PM1, PM2.5, PM10, temperature, humidity, pressure), network and quality check: status, rating 0–1…`
-- `get_air_quality`: `PM2.5 now in a city (mean of the latest reading of each eligible sensor, at most 60 minutes old; a government station hour up to 3 hours ol…`
+- `get_air_quality`: `PM2.5 now in a city (the median of the latest reading of each eligible sensor, at most 60 minutes old; a government station hour up to 3 ho…`
 - `get_air_quality_history`: `Daily PM2.5 of a city from the Atmy Data Hub (UTC days, sensors after the quality check) with the day's weather from 2026-01-19, Krasnoyars…`
 - `get_air_quality_monthly`: `The whole measurement history of a city from the Atmy Data Hub: PM2.5 per month with the month's weather from 2026-01, yearly means (comple…`
 - `get_city_forecast`: `The next hours of a city: temperature, wind, humidity, precipitation and the pollution accumulation index 0–100 (how strongly the weather k…`
 - `get_country_ranking`: `Cities of a country ranked by daily PM2.5 for the last completed day (Atmy Data Hub), most polluted or cleanest first. A city with composit…`
 - `get_home_environment`: `Greenery and emission sources around a point (a home): tree canopy share within 300 m, green land share and summer NDVI within 500 m with a…`
-- `get_sensor`: `One sensor by its id: location, network, license, quality check with rating and reasons, and the latest reading.`
+- `get_sensor`: `One sensor by its id: location, network, license, quality check with rating and reasons, and the latest reading. Example arguments: {"id":7…`
 - `get_sensor_readings`: `Readings of one sensor: raw (the last 31 days, at most 7 days a call), 5-minute means (the same windows), hourly means (the last 366 days,…`
 - `get_sensors_average`: `The mean of up to 100 sensors per 5 minutes, hour or UTC day, each sensor counted once per bucket, with the number of sensors in each bucke…`
 - `list_sensor_networks`: `The sensor networks in Atmy (Sensor.Community, AirGradient, Atmy, Kyrgyzhydromet, AirQuality.am, AirQo, and government stations of official…`
-- `search_cities`: `Find the cities with an Atmy air-quality summary by name (any language) or country. Returns slugs to pass to the other tools.`
+- `search_cities`: `Find the cities with an Atmy air-quality summary by name (any language) or country. Returns slugs to pass to the other tools. Example argum…`
 
 ## Changes
 
+- 2026-12-20: [description changed, instructions changed, schema changed](../../deltas/2026-12-20/5f23f4a4f55342a166a0.json): `server instructions changed; 19 field(s) changed; signals: length_more_than_doubled`
 - 2026-12-19: [description changed, instructions changed, schema changed](../../deltas/2026-12-19/5f23f4a4f55342a166a0.json): `server instructions changed; 6 field(s) changed; signals: length_more_than_doubled`
 - 2026-12-18: [description changed, schema changed](../../deltas/2026-12-18/5f23f4a4f55342a166a0.json): `3 field(s) changed`
 - 2026-12-15: [description changed, instructions changed](../../deltas/2026-12-15/5f23f4a4f55342a166a0.json): `server instructions changed; 1 field(s) changed`
