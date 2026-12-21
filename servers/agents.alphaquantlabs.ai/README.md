@@ -6,7 +6,7 @@ Observed by the [MCP Drift Observatory](../../README.md). We record what this se
 
 | Endpoint | Tools | Hash | Declared since |
 |---|---|---|---|
-| `https://agents.alphaquantlabs.ai/v1/mcp` | 2 | [`a643363e9a6b`](c307148b3e77d7c2db4d.json) | 2026-10-25 |
+| `https://agents.alphaquantlabs.ai/v1/mcp` | 2 | [`d89a7ddd191f`](c307148b3e77d7c2db4d.json) | 2026-12-21 |
 
 ## Tools at `https://agents.alphaquantlabs.ai/v1/mcp`
 
@@ -15,6 +15,7 @@ Observed by the [MCP Drift Observatory](../../README.md). We record what this se
 
 ## Changes
 
+- 2026-12-21: [description changed](../../deltas/2026-12-21/c307148b3e77d7c2db4d.json): `2 field(s) changed, wording only`
 - 2026-10-25: [description changed, schema changed](../../deltas/2026-10-25/c307148b3e77d7c2db4d.json): `4 field(s) changed`
 - 2026-10-14: [description changed](../../deltas/2026-10-14/c307148b3e77d7c2db4d.json): `2 field(s) changed`
 - 2026-10-13: [description changed, schema changed](../../deltas/2026-10-13/c307148b3e77d7c2db4d.json): `11 field(s) changed`

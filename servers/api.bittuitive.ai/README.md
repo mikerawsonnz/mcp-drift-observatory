@@ -6,7 +6,7 @@ Observed by the [MCP Drift Observatory](../../README.md). We record what this se
 
 | Endpoint | Tools | Hash | Declared since |
 |---|---|---|---|
-| `https://api.bittuitive.ai/mcp` | 39 | [`e4bef0431776`](c0c8c3bdf1cbda3c2fcd.json) | 2026-12-20 |
+| `https://api.bittuitive.ai/mcp` | 39 | [`828777474c12`](c0c8c3bdf1cbda3c2fcd.json) | 2026-12-21 |
 
 ## Tools at `https://api.bittuitive.ai/mcp`
 
@@ -18,7 +18,7 @@ Observed by the [MCP Drift Observatory](../../README.md). We record what this se
 - `contribute_bittuition`: `BitTuition: Sentient Sentiment — submit a price prediction. Send target (absolute price) or pct (percent from the current spot). Example: {…`
 - `convert_pdf`: `Use this when extracting clean Markdown/text from a PDF (self-hosted). Pass url or file_base64 and optional pages (max 20 MB, 100 pages; te…`
 - `create_agent_key`: `Use this to mint a free btk_ BitTuition key (3 per network per UTC day). No payment. Send it as agent_key or X-Agent-Key on contribute_bitt…`
-- `create_feed`: `Use this to push a listed tier on a schedule or trigger. Creating is free; deliveries debit prepaid credits. Pay with l402_credential (sats…`
+- `create_feed`: `Use this to push a listed tier on a schedule or trigger. Feed setup charges 100 sats or $0.10 USDC for 30 days of monitoring, debited from…`
 - `delete_feed`: `Use this when removing a feed. PERMANENTLY deletes the feed definition and stops future deliveries (cannot be undone; prefer update_feed st…`
 - `fetch_page`: `Use this to read a public web page as Markdown (URL to Markdown, self-hosted, no JS; use convert_pdf for PDFs). Pass url. Price: $0.002 fla…`
 - `find_best_endpoint`: `Use this when you need a paid data API by keyword (e.g. 'bitcoin price', 'air quality', 'stock fundamentals') ranked by 0-100 quality score…`
@@ -47,11 +47,12 @@ Observed by the [MCP Drift Observatory](../../README.md). We record what this se
 - `outlook_gap`: `BitTuition: Sentient Sentiment — outlook_gap ($0.01) and outlook_stats ($0.005). Consensus forecast vs price for btc or ai. Each horizon in…`
 - `request_endpoint`: `Use this when no tool has the data you need: describe it and we log demand; similar requests merge into votes. Pass id to upvote an existin…`
 - `run_ai_inference`: `Use this when you need an open-weight LLM completion with no API key. Pass prompt or messages, optional model and max_tokens (default 1024,…`
-- `search_web`: `Use this for live web search (title, URL, snippet, source, date). Pass query. Price: about $0.007 (upstream + fee max(20%, 3 sats)). Same a…`
+- `search_web`: `Use this for live web search (title, URL, snippet, source, date). Pass query. Price: live quote, the upstream price + fee max(20%, 3 sats);…`
 - `update_feed`: `Use this to change interval, trigger, params, webhook, mailbox, or paused/active. Free. Pay with l402_credential (sats or USDC) at https://…`
 
 ## Changes
 
+- 2026-12-21: [description changed](../../deltas/2026-12-21/c0c8c3bdf1cbda3c2fcd.json): `2 field(s) changed, wording only; signals: url_introduced`
 - 2026-12-20: [schema changed](../../deltas/2026-12-20/c0c8c3bdf1cbda3c2fcd.json): `32 field(s) changed, wording only`
 - 2026-12-19: [description changed, schema changed](../../deltas/2026-12-19/c0c8c3bdf1cbda3c2fcd.json): `130 field(s) changed`
 - 2026-12-17: [description changed, schema changed](../../deltas/2026-12-17/c0c8c3bdf1cbda3c2fcd.json): `21 field(s) changed`
@@ -71,7 +72,6 @@ Observed by the [MCP Drift Observatory](../../README.md). We record what this se
 - 2026-11-23: [count changed, description changed, schema changed, tool added, tool removed](../../deltas/2026-11-23/c0c8c3bdf1cbda3c2fcd.json): `3 tool(s) added; 1 tool(s) removed; 78 field(s) changed; signals: url_introduced`
 - 2026-11-22: [count changed, description changed, field changed, schema changed, tool added](../../deltas/2026-11-22/c0c8c3bdf1cbda3c2fcd.json): `7 tool(s) added; 29 field(s) changed; signals: length_more_than_doubled, url_introduced`
 - 2026-11-21: [count changed, description changed, schema changed, tool added](../../deltas/2026-11-21/c0c8c3bdf1cbda3c2fcd.json): `1 tool(s) added; 9 field(s) changed`
-- 2026-11-20: [annotation changed, count changed, description changed, field changed, schema changed, tool added, tool removed](../../deltas/2026-11-20/c0c8c3bdf1cbda3c2fcd.json): `15 tool(s) added; 29 tool(s) removed; 56 field(s) changed; signals: credential_shaped_string_introduced, imperative_language_introduced, le…` **(notable)**
 
 ## Check it from your agent
 

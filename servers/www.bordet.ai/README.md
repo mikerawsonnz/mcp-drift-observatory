@@ -6,7 +6,7 @@ Observed by the [MCP Drift Observatory](../../README.md). We record what this se
 
 | Endpoint | Tools | Hash | Declared since |
 |---|---|---|---|
-| `https://www.bordet.ai/api/mcp/mcp` | 11 | [`4f67ef2f14d9`](b6645c04a8099c1d0c84.json) | 2026-12-20 |
+| `https://www.bordet.ai/api/mcp/mcp` | 11 | [`a533632dee3e`](b6645c04a8099c1d0c84.json) | 2026-12-21 |
 
 ## Tools at `https://www.bordet.ai/api/mcp/mcp`
 
@@ -17,13 +17,14 @@ Observed by the [MCP Drift Observatory](../../README.md). We record what this se
 - `get_decisions`: `Read the room's decisions log, newest first: each decision with its rationale, who logged it, whether a person has confirmed it, and which…`
 - `get_project_state`: `Read the room's curated project state, which Bordet keeps up to date as the room works: objective, status, constraints, active focus and op…`
 - `get_recent_messages`: `Read the latest messages in the room's main conversation: who said what, and when. Each message is cut at 4,000 characters; attachments are…`
-- `list_members`: `List the AI members of this Bordet room: each member's name, role, model, mode (chat or agentic) and web-search setting.`
+- `list_members`: `List the AI members of this Bordet room: each member's name, role, model, mode (chat or agentic) and web-search setting, with the room's na…`
 - `log_decision`: `Add a decision to the room's decisions log. It is saved as unconfirmed until a person confirms it in the room, and it leaves the decisions…`
 - `post_update`: `Post a message to the room's conversation as this seat: progress, a result, or a question for the people in the room. A message that opens…`
 - `search_memory`: `Search the room's long-term memory (facts saved from its conversations) by meaning, and return the closest facts with a relevance score.`
 
 ## Changes
 
+- 2026-12-21: [description changed](../../deltas/2026-12-21/b6645c04a8099c1d0c84.json): `3 field(s) changed, wording only`
 - 2026-12-20: [field changed, schema changed](../../deltas/2026-12-20/b6645c04a8099c1d0c84.json): `30 field(s) changed; signals: url_introduced`
 - 2026-12-18: [description changed](../../deltas/2026-12-18/b6645c04a8099c1d0c84.json): `3 field(s) changed, wording only`
 - 2026-12-15: [annotation changed, description changed, schema changed](../../deltas/2026-12-15/b6645c04a8099c1d0c84.json): `48 field(s) changed; signals: length_more_than_doubled`

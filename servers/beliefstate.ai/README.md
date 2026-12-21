@@ -6,7 +6,7 @@ Observed by the [MCP Drift Observatory](../../README.md). We record what this se
 
 | Endpoint | Tools | Hash | Declared since |
 |---|---|---|---|
-| `https://beliefstate.ai/v1/research/mcp` | 27 | [`97dac8a961ff`](d29176e06366706dabab.json) | 2026-12-20 |
+| `https://beliefstate.ai/v1/research/mcp` | 27 | [`38de6a6e9b78`](d29176e06366706dabab.json) | 2026-12-21 |
 
 ## Tools at `https://beliefstate.ai/v1/research/mcp`
 
@@ -40,6 +40,7 @@ Observed by the [MCP Drift Observatory](../../README.md). We record what this se
 
 ## Changes
 
+- 2026-12-21: [schema changed](../../deltas/2026-12-21/d29176e06366706dabab.json): `12787 field(s) changed; signals: length_more_than_doubled, url_introduced`
 - 2026-12-20: [count changed, schema changed, tool added](../../deltas/2026-12-20/d29176e06366706dabab.json): `4 tool(s) added; 7444 field(s) changed; signals: length_more_than_doubled`
 - 2026-12-18: [description changed, schema changed](../../deltas/2026-12-18/d29176e06366706dabab.json): `5826 field(s) changed; signals: length_more_than_doubled, url_introduced`
 - 2026-12-17: [schema changed](../../deltas/2026-12-17/d29176e06366706dabab.json): `5 field(s) changed`
@@ -59,7 +60,6 @@ Observed by the [MCP Drift Observatory](../../README.md). We record what this se
 - 2026-11-05: [schema changed](../../deltas/2026-11-05/d29176e06366706dabab.json): `25644 field(s) changed; signals: length_more_than_doubled`
 - 2026-11-04: [schema changed](../../deltas/2026-11-04/d29176e06366706dabab.json): `37864 field(s) changed; signals: length_more_than_doubled`
 - 2026-11-03: [schema changed](../../deltas/2026-11-03/d29176e06366706dabab.json): `1 field(s) changed`
-- 2026-11-02: [schema changed](../../deltas/2026-11-02/d29176e06366706dabab.json): `39227 field(s) changed; signals: length_more_than_doubled`
 
 ## Check it from your agent
 

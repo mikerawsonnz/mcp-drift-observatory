@@ -6,8 +6,8 @@ Observed by the [MCP Drift Observatory](../../README.md). We record what this se
 
 | Endpoint | Tools | Hash | Declared since |
 |---|---|---|---|
-| `https://api.bowmark.ai/mcp` | 19 | [`af5d74b339de`](5f2d24be930573ed8878.json) | 2026-12-20 |
-| `https://api.bowmark.ai/mcp/registry` | 19 | [`af5d74b339de`](e742a173e323c903336e.json) | 2026-12-20 |
+| `https://api.bowmark.ai/mcp` | 19 | [`0f0d912c467a`](5f2d24be930573ed8878.json) | 2026-12-21 |
+| `https://api.bowmark.ai/mcp/registry` | 19 | [`0f0d912c467a`](e742a173e323c903336e.json) | 2026-12-21 |
 
 ## Tools at `https://api.bowmark.ai/mcp`
 
@@ -55,6 +55,8 @@ Observed by the [MCP Drift Observatory](../../README.md). We record what this se
 
 ## Changes
 
+- 2026-12-21: [description changed, schema changed](../../deltas/2026-12-21/e742a173e323c903336e.json): `2 field(s) changed`
+- 2026-12-21: [description changed, schema changed](../../deltas/2026-12-21/5f2d24be930573ed8878.json): `2 field(s) changed`
 - 2026-12-20: [schema changed](../../deltas/2026-12-20/e742a173e323c903336e.json): `19 field(s) changed`
 - 2026-12-20: [schema changed](../../deltas/2026-12-20/5f2d24be930573ed8878.json): `19 field(s) changed`
 - 2026-12-19: [field changed](../../deltas/2026-12-19/e742a173e323c903336e.json): `2 field(s) changed`
@@ -73,8 +75,6 @@ Observed by the [MCP Drift Observatory](../../README.md). We record what this se
 - 2026-12-12: [schema changed](../../deltas/2026-12-12/5f2d24be930573ed8878.json): `3 field(s) changed`
 - 2026-12-11: [schema changed](../../deltas/2026-12-11/5f2d24be930573ed8878.json): `8 field(s) changed`
 - 2026-12-11: [schema changed](../../deltas/2026-12-11/e742a173e323c903336e.json): `8 field(s) changed`
-- 2026-12-09: [count changed, description changed, tool removed](../../deltas/2026-12-09/5f2d24be930573ed8878.json): `1 tool(s) removed; 1 field(s) changed`
-- 2026-12-09: [count changed, description changed, tool removed](../../deltas/2026-12-09/e742a173e323c903336e.json): `1 tool(s) removed; 1 field(s) changed`
 
 ## Check it from your agent
 
