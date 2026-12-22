@@ -6,7 +6,7 @@ Observed by the [MCP Drift Observatory](../../README.md). We record what this se
 
 | Endpoint | Tools | Hash | Declared since |
 |---|---|---|---|
-| `https://mcp.augmap.ai/mcp` | 11 | [`477a1379e0a1`](84a4400d881dca99e201.json) | 2026-12-21 |
+| `https://mcp.augmap.ai/mcp` | 11 | [`f52214fa24dc`](84a4400d881dca99e201.json) | 2026-12-22 |
 
 ## Tools at `https://mcp.augmap.ai/mcp`
 
@@ -17,13 +17,14 @@ Observed by the [MCP Drift Observatory](../../README.md). We record what this se
 - `map_get_state`: `Read a map: lists, places, save_state, version, pending_changes.`
 - `map_list`: `List the traveler's saved maps, and maps shared with them, with their map_id and map_url.`
 - `map_save`: `Save a map to the traveler's account.`
-- `map_search_places`: `Find places and street addresses in the continental US for an existing map_id. Returns places and fields_granted per query.`
+- `map_search_places`: `Find places and street addresses in the continental US for an existing map_id. Returns places and fields_granted per query; a place_id look…`
 - `map_set_view`: `Pan/zoom the live map.`
 - `map_share`: `Publish or unpublish a saved map's public view link, create, list or revoke links that let other people view it or join it as editors, chan…`
 - `map_update`: `Change a map's title, context, travel mode, interests, day noun or whether it routes between stops.`
 
 ## Changes
 
+- 2026-12-22: [description changed, instructions changed, schema changed](../../deltas/2026-12-22/84a4400d881dca99e201.json): `server instructions changed; 6 field(s) changed; signals: length_more_than_doubled`
 - 2026-12-21: [description changed, instructions changed](../../deltas/2026-12-21/84a4400d881dca99e201.json): `server instructions changed; 1 field(s) changed`
 - 2026-12-17: [schema changed](../../deltas/2026-12-17/84a4400d881dca99e201.json): `7 field(s) changed`
 - 2026-12-10: [instructions changed, schema changed](../../deltas/2026-12-10/84a4400d881dca99e201.json): `server instructions changed; 31 field(s) changed`

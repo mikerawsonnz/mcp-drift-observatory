@@ -6,8 +6,8 @@ Observed by the [MCP Drift Observatory](../../README.md). We record what this se
 
 | Endpoint | Tools | Hash | Declared since |
 |---|---|---|---|
-| `https://agentsrank.ai/api/agents/mcp` | 10 | [`a4d8dc3c2adc`](99484514b2aa4e8e4de7.json) | 2026-12-20 |
-| `https://agentsrank.ai/api/mcp` | 10 | [`a4d8dc3c2adc`](e901088f2b853a367dca.json) | 2026-12-20 |
+| `https://agentsrank.ai/api/agents/mcp` | 10 | [`518aca5dd8fb`](99484514b2aa4e8e4de7.json) | 2026-12-22 |
+| `https://agentsrank.ai/api/mcp` | 10 | [`518aca5dd8fb`](e901088f2b853a367dca.json) | 2026-12-22 |
 
 ## Tools at `https://agentsrank.ai/api/agents/mcp`
 
@@ -37,6 +37,8 @@ Observed by the [MCP Drift Observatory](../../README.md). We record what this se
 
 ## Changes
 
+- 2026-12-22: [description changed, instructions changed](../../deltas/2026-12-22/99484514b2aa4e8e4de7.json): `server instructions changed; 1 field(s) changed`
+- 2026-12-22: [description changed, instructions changed](../../deltas/2026-12-22/e901088f2b853a367dca.json): `server instructions changed; 1 field(s) changed`
 - 2026-12-20: [description changed](../../deltas/2026-12-20/99484514b2aa4e8e4de7.json): `3 field(s) changed, wording only; signals: url_introduced`
 - 2026-12-20: [annotation changed, count changed, description changed, field changed, instructions changed, schema changed, tool added, tool removed](../../deltas/2026-12-20/e901088f2b853a367dca.json): `5 tool(s) added; 34 tool(s) removed; server instructions changed; 20 field(s) changed; signals: credential_shaped_string_introduced, url_in…` **(notable)**
 - 2026-12-19: [annotation changed, count changed, description changed, field changed, instructions changed, tool removed](../../deltas/2026-12-19/99484514b2aa4e8e4de7.json): `2 tool(s) removed; server instructions changed; 4 field(s) changed`

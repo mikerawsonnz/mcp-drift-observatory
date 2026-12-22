@@ -1,0 +1,556 @@
+{
+  "canon_version": "1",
+  "full_hash": "d8c0870cc868c52233ab484b8a7d73ca97d1855634e5d06d653a651d41deab60",
+  "name": "ai.bigo/engineering",
+  "observed_at": "2026-12-22T02:03:16.874037Z",
+  "sources": [
+    "official"
+  ],
+  "tool_count": 12,
+  "tools": [
+    {
+      "annotations": {
+        "destructiveHint": false,
+        "idempotentHint": true,
+        "openWorldHint": false,
+        "readOnlyHint": true
+      },
+      "description": "Calculate conditional operation-level asymptotic upper bounds from a restricted JSON workload tree; separate reference and available individual worst-case bounds. No arbitrary source execution or recurrence inference.",
+      "inputSchema": {
+        "$defs": {
+          "node": {
+            "oneOf": [
+              {
+                "additionalProperties": false,
+                "properties": {
+                  "type": {
+                    "const": "unit"
+                  }
+                },
+                "required": [
+                  "type"
+                ],
+                "type": "object"
+              },
+              {
+                "additionalProperties": false,
+                "properties": {
+                  "body": {
+                    "$ref": "#/$defs/node"
+                  },
+                  "count": {
+                    "oneOf": [
+                      {
+                        "maximum": 1000000000,
+                        "minimum": 1,
+                        "type": "integer"
+                      },
+                      {
+                        "enum": [
+                          "n",
+                          "m",
+                          "k",
+                          "log_n",
+                          "log_m",
+                          "log_k"
+                        ],
+                        "type": "string"
+                      }
+                    ]
+                  },
+                  "type": {
+                    "const": "repeat"
+                  }
+                },
+                "required": [
+                  "type",
+                  "count",
+                  "body"
+                ],
+                "type": "object"
+              },
+              {
+                "additionalProperties": false,
+                "properties": {
+                  "steps": {
+                    "items": {
+                      "$ref": "#/$defs/node"
+                    },
+                    "maxItems": 12,
+                    "minItems": 1,
+                    "type": "array"
+                  },
+                  "type": {
+                    "const": "sequence"
+                  }
+                },
+                "required": [
+                  "type",
+                  "steps"
+                ],
+                "type": "object"
+              },
+              {
+                "additionalProperties": false,
+                "properties": {
+                  "alternatives": {
+                    "items": {
+                      "$ref": "#/$defs/node"
+                    },
+                    "maxItems": 12,
+                    "minItems": 1,
+                    "type": "array"
+                  },
+                  "type": {
+                    "const": "branch"
+                  }
+                },
+                "required": [
+                  "type",
+                  "alternatives"
+                ],
+                "type": "object"
+              },
+              {
+                "additionalProperties": false,
+                "properties": {
+                  "collection": {
+                    "maxLength": 120,
+                    "type": "string"
+                  },
+                  "language": {
+                    "enum": [
+                      "python",
+                      "java",
+                      "scala",
+                      "javascript",
+                      "go",
+                      "rust",
+                      "cpp"
+                    ],
+                    "type": "string"
+                  },
+                  "library_version": {
+                    "maxLength": 120,
+                    "type": "string"
+                  },
+                  "operation": {
+                    "maxLength": 120,
+                    "type": "string"
+                  },
+                  "size": {
+                    "enum": [
+                      "n",
+                      "m",
+                      "k"
+                    ],
+                    "type": "string"
+                  },
+                  "type": {
+                    "const": "operation"
+                  }
+                },
+                "required": [
+                  "type",
+                  "language",
+                  "collection",
+                  "operation",
+                  "library_version",
+                  "size"
+                ],
+                "type": "object"
+              }
+            ]
+          }
+        },
+        "additionalProperties": false,
+        "properties": {
+          "workload": {
+            "$ref": "#/$defs/node"
+          }
+        },
+        "required": [
+          "workload"
+        ],
+        "type": "object"
+      },
+      "name": "analyze_workload"
+    },
+    {
+      "annotations": {
+        "destructiveHint": false,
+        "idempotentHint": true,
+        "openWorldHint": false,
+        "readOnlyHint": true
+      },
+      "description": "Look up documented or modeled operation-level collection complexity for a selected language and library version. Omit filters to discover available languages; unknown versions or operations are rejected.",
+      "inputSchema": {
+        "additionalProperties": false,
+        "properties": {
+          "collection": {
+            "maxLength": 80,
+            "type": "string"
+          },
+          "language": {
+            "enum": [
+              "python",
+              "java",
+              "scala",
+              "javascript",
+              "go",
+              "rust",
+              "cpp"
+            ],
+            "type": "string"
+          },
+          "library_version": {
+            "maxLength": 120,
+            "type": "string"
+          },
+          "operation": {
+            "maxLength": 80,
+            "type": "string"
+          }
+        },
+        "type": "object"
+      },
+      "name": "lookup_language_collection"
+    },
+    {
+      "annotations": {
+        "destructiveHint": false,
+        "idempotentHint": true,
+        "openWorldHint": false,
+        "readOnlyHint": true
+      },
+      "description": "List catalog structures, optionally filter by core/composite and name or slug.",
+      "inputSchema": {
+        "additionalProperties": false,
+        "properties": {
+          "group": {
+            "enum": [
+              "core",
+              "composite"
+            ],
+            "type": "string"
+          },
+          "query": {
+            "maxLength": 100,
+            "type": "string"
+          }
+        },
+        "type": "object"
+      },
+      "name": "list_structures"
+    },
+    {
+      "annotations": {
+        "destructiveHint": false,
+        "idempotentHint": true,
+        "openWorldHint": false,
+        "readOnlyHint": true
+      },
+      "description": "Get a structure's operation-specific complexity, worst case, assumptions and source links. Optionally select one operation by its anchor.",
+      "inputSchema": {
+        "additionalProperties": false,
+        "properties": {
+          "method": {
+            "type": "string"
+          },
+          "slug": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "slug"
+        ],
+        "type": "object"
+      },
+      "name": "lookup_structure"
+    },
+    {
+      "annotations": {
+        "destructiveHint": false,
+        "idempotentHint": true,
+        "openWorldHint": false,
+        "readOnlyHint": true
+      },
+      "description": "Compare up to four structures, including method-specific complexity and tradeoffs.",
+      "inputSchema": {
+        "additionalProperties": false,
+        "properties": {
+          "slugs": {
+            "items": {
+              "type": "string"
+            },
+            "maxItems": 4,
+            "minItems": 2,
+            "type": "array",
+            "uniqueItems": true
+          }
+        },
+        "required": [
+          "slugs"
+        ],
+        "type": "object"
+      },
+      "name": "compare_structures"
+    },
+    {
+      "annotations": {
+        "destructiveHint": false,
+        "idempotentHint": true,
+        "openWorldHint": false,
+        "readOnlyHint": true
+      },
+      "description": "Recommend exact top-K architecture from explicit update, delete, rank, identity and memory requirements. Returns unsupported when constraints conflict.",
+      "inputSchema": {
+        "additionalProperties": false,
+        "properties": {
+          "deletions": {
+            "type": "boolean"
+          },
+          "k": {
+            "maximum": 1000000000000,
+            "minimum": 1,
+            "type": "integer"
+          },
+          "n": {
+            "maximum": 1000000000000,
+            "minimum": 1,
+            "type": "integer"
+          },
+          "rank_queries": {
+            "type": "boolean"
+          },
+          "retain_all": {
+            "description": "Permitted to retain every active record in the system.",
+            "type": "boolean"
+          },
+          "score_updates": {
+            "type": "boolean"
+          },
+          "unique_records": {
+            "description": "Every incoming record has a unique ID, or full deduplication is handled externally.",
+            "type": "boolean"
+          }
+        },
+        "required": [
+          "n",
+          "k",
+          "score_updates",
+          "deletions",
+          "rank_queries",
+          "unique_records",
+          "retain_all"
+        ],
+        "type": "object"
+      },
+      "name": "design_top_k"
+    },
+    {
+      "annotations": {
+        "destructiveHint": false,
+        "idempotentHint": true,
+        "openWorldHint": false,
+        "readOnlyHint": true
+      },
+      "description": "Design an entry-bounded cache with eviction and expiration constraints.",
+      "inputSchema": {
+        "additionalProperties": false,
+        "properties": {
+          "capacity": {
+            "maximum": 1000000000000,
+            "minimum": 1,
+            "type": "integer"
+          },
+          "eviction": {
+            "enum": [
+              "lru",
+              "lfu"
+            ],
+            "type": "string"
+          },
+          "expiration": {
+            "enum": [
+              "none",
+              "lazy",
+              "eager"
+            ],
+            "type": "string"
+          },
+          "strict_constant_time": {
+            "description": "Require expected constant time for each request including expiration cleanup.",
+            "type": "boolean"
+          }
+        },
+        "required": [
+          "capacity",
+          "eviction",
+          "expiration",
+          "strict_constant_time"
+        ],
+        "type": "object"
+      },
+      "name": "design_cache"
+    },
+    {
+      "annotations": {
+        "destructiveHint": false,
+        "idempotentHint": true,
+        "openWorldHint": false,
+        "readOnlyHint": true
+      },
+      "description": "Select a conventional structure for a supported workload. Returns architecture, tradeoffs and limitations; not general-purpose synthesis.",
+      "inputSchema": {
+        "additionalProperties": false,
+        "properties": {
+          "workload": {
+            "enum": [
+              "key_lookup",
+              "key_sorted_range",
+              "index_append",
+              "membership",
+              "approximate_membership",
+              "fifo",
+              "priority",
+              "mutable_priority",
+              "prefix",
+              "connectivity_add_only",
+              "range_sum_point_update",
+              "recency_cache",
+              "frequency_cache",
+              "expiry_cache",
+              "median_mutable",
+              "sliding_sum",
+              "unit_frequency",
+              "graph_traversal"
+            ],
+            "type": "string"
+          }
+        },
+        "required": [
+          "workload"
+        ],
+        "type": "object"
+      },
+      "name": "recommend_structure"
+    },
+    {
+      "annotations": {
+        "destructiveHint": false,
+        "idempotentHint": true,
+        "openWorldHint": false,
+        "readOnlyHint": true
+      },
+      "description": "List searching and sorting algorithms with exact complexity assumptions, optional category and name/ID filter.",
+      "inputSchema": {
+        "additionalProperties": false,
+        "properties": {
+          "category": {
+            "enum": [
+              "searching",
+              "sorting"
+            ],
+            "type": "string"
+          },
+          "query": {
+            "maxLength": 100,
+            "type": "string"
+          }
+        },
+        "type": "object"
+      },
+      "name": "list_algorithms"
+    },
+    {
+      "annotations": {
+        "destructiveHint": false,
+        "idempotentHint": true,
+        "openWorldHint": false,
+        "readOnlyHint": true
+      },
+      "description": "Get one algorithm's best, average and worst time, auxiliary space, assumptions, use cases and first-party/source links.",
+      "inputSchema": {
+        "additionalProperties": false,
+        "properties": {
+          "id": {
+            "maxLength": 100,
+            "type": "string"
+          }
+        },
+        "required": [
+          "id"
+        ],
+        "type": "object"
+      },
+      "name": "lookup_algorithm"
+    },
+    {
+      "annotations": {
+        "destructiveHint": false,
+        "idempotentHint": true,
+        "openWorldHint": false,
+        "readOnlyHint": true
+      },
+      "description": "Compare two to four distinct algorithms from the same category with complexity, stability, space and assumptions. Does not rank unlike cost models.",
+      "inputSchema": {
+        "additionalProperties": false,
+        "properties": {
+          "ids": {
+            "items": {
+              "maxLength": 100,
+              "type": "string"
+            },
+            "maxItems": 4,
+            "minItems": 2,
+            "type": "array",
+            "uniqueItems": true
+          }
+        },
+        "required": [
+          "ids"
+        ],
+        "type": "object"
+      },
+      "name": "compare_algorithms"
+    },
+    {
+      "annotations": {
+        "destructiveHint": false,
+        "idempotentHint": true,
+        "openWorldHint": false,
+        "readOnlyHint": true
+      },
+      "description": "Choose a conventional search or sort algorithm for one explicitly defined workload. Alternatives may require different constraints. Not a general code analyzer.",
+      "inputSchema": {
+        "additionalProperties": false,
+        "properties": {
+          "workload": {
+            "enum": [
+              "unsorted_one_off_lookup",
+              "sorted_random_access_lookup",
+              "sorted_near_front_lookup",
+              "unweighted_shortest_path",
+              "graph_reachability",
+              "stable_general_sort",
+              "stable_nearly_sorted_sort",
+              "stable_small_or_low_inversion_sort",
+              "worst_case_low_memory_sort",
+              "worst_case_general_sort",
+              "dense_bounded_integer_stable_sort",
+              "fixed_width_digit_stable_sort"
+            ],
+            "type": "string"
+          }
+        },
+        "required": [
+          "workload"
+        ],
+        "type": "object"
+      },
+      "name": "recommend_algorithm"
+    }
+  ],
+  "url": "https://bigo.ai/mcp"
+}

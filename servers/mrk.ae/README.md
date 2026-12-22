@@ -6,19 +6,19 @@ Observed by the [MCP Drift Observatory](../../README.md). We record what this se
 
 | Endpoint | Tools | Hash | Declared since |
 |---|---|---|---|
-| `https://mrk.ae/api/mcp` | 22 | [`28007e7234a4`](bb43c026bcc1ebed4e48.json) | 2026-12-21 |
+| `https://mrk.ae/api/mcp` | 22 | [`852d6ffaf611`](bb43c026bcc1ebed4e48.json) | 2026-12-22 |
 
 ## Tools at `https://mrk.ae/api/mcp`
 
 - `ask`: `Answer a free-text Dubai property question (e.g. '2 bed off-plan in Dubai Hills under 3M handover 2027'). Parses community, developer, bedr…`
-- `calculate_dld_buying_costs`: `Calculate Dubai Land Department transfer fees and total buying costs for a Dubai property purchase.`
+- `calculate_dld_buying_costs`: `Dubai Land Department transfer fee and total buying costs for a purchase. Earlier name for calculate_purchase_costs, kept for existing clie…`
 - `calculate_mortgage`: `Monthly repayment, total interest and loan-to-value for a repayment mortgage. Pure arithmetic on the rate you supply; UAE Central Bank base…`
 - `calculate_purchase_costs`: `Itemised one-off costs of buying in Dubai using MRK's verified fee schedule: DLD 4% transfer fee, DLD admin fee, title deed, registration t…`
-- `check_golden_visa_eligibility`: `Check if a Dubai property investment qualifies for UAE Golden Visa (10-year residency). Minimum threshold is AED 2 million.`
+- `check_golden_visa_eligibility`: `Indicative check against the UAE 10-year Golden Visa property route (AED 2 million). Earlier name for golden_visa_eligibility, kept for exi…`
 - `compare_projects`: `Side-by-side comparison of 2 to 5 projects by slug: developer, community, stage, handover, starting price, unit types, payment plan.`
 - `get_community`: `Community stats: project count, off-plan/ready split, developers, starting-price bands (lowest/median/highest) and top projects.`
 - `get_developer`: `Developer profile: project count, off-plan/ready split, communities, starting-price statistics and its top projects.`
-- `get_dubai_community_facts`: `Get key facts about a Dubai community including price per sqft, rental yield and Golden Visa qualifying status.`
+- `get_dubai_community_facts`: `Key facts about a Dubai community from MRK's project records: number of projects, developers, starting-price range and leading projects. Sa…`
 - `get_insight`: `Full insight article by slug: summary, key numbers with sources, body sections, FAQs and source list.`
 - `get_listing`: `Full details of one live MRK sale listing by web slug or reference.`
 - `get_project`: `Full facts for one project by slug or exact name: developer, community, status, handover, starting prices by unit type, payment plan, highl…`
@@ -35,6 +35,7 @@ Observed by the [MCP Drift Observatory](../../README.md). We record what this se
 
 ## Changes
 
+- 2026-12-22: [description changed, instructions changed, schema changed](../../deltas/2026-12-22/bb43c026bcc1ebed4e48.json): `server instructions changed; 4 field(s) changed`
 - 2026-12-21: [description changed](../../deltas/2026-12-21/bb43c026bcc1ebed4e48.json): `1 field(s) changed, wording only`
 - 2026-12-12: [description changed, schema changed](../../deltas/2026-12-12/bb43c026bcc1ebed4e48.json): `2 field(s) changed, wording only; signals: length_more_than_doubled`
 - 2026-11-28: [annotation changed, description changed, field changed](../../deltas/2026-11-28/bb43c026bcc1ebed4e48.json): `44 field(s) changed`

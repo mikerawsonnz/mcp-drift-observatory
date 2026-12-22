@@ -6,7 +6,7 @@ Observed by the [MCP Drift Observatory](../../README.md). We record what this se
 
 | Endpoint | Tools | Hash | Declared since |
 |---|---|---|---|
-| `https://api.atmy.ai/mcp` | 12 | [`86067831d161`](5f23f4a4f55342a166a0.json) | 2026-12-20 |
+| `https://api.atmy.ai/mcp` | 12 | [`ce47bdee84aa`](5f23f4a4f55342a166a0.json) | 2026-12-22 |
 
 ## Tools at `https://api.atmy.ai/mcp`
 
@@ -25,6 +25,7 @@ Observed by the [MCP Drift Observatory](../../README.md). We record what this se
 
 ## Changes
 
+- 2026-12-22: [description changed, instructions changed](../../deltas/2026-12-22/5f23f4a4f55342a166a0.json): `server instructions changed; 1 field(s) changed`
 - 2026-12-20: [description changed, instructions changed, schema changed](../../deltas/2026-12-20/5f23f4a4f55342a166a0.json): `server instructions changed; 19 field(s) changed; signals: length_more_than_doubled`
 - 2026-12-19: [description changed, instructions changed, schema changed](../../deltas/2026-12-19/5f23f4a4f55342a166a0.json): `server instructions changed; 6 field(s) changed; signals: length_more_than_doubled`
 - 2026-12-18: [description changed, schema changed](../../deltas/2026-12-18/5f23f4a4f55342a166a0.json): `3 field(s) changed`
