@@ -1,6 +1,6 @@
 # Observed MCP servers
 
-537 hosts whose MCP tool declarations we have observed. Each page lists the declared tools, every observed change, and an Atom feed of changes to that server.
+538 hosts whose MCP tool declarations we have observed. Each page lists the declared tools, every observed change, and an Atom feed of changes to that server.
 
 Every crawl's changes across all servers, on Telegram: https://t.me/mcp_drift_alerts
 
@@ -62,7 +62,7 @@ Every crawl's changes across all servers, on Telegram: https://t.me/mcp_drift_al
 - [api.aislabs.ai](api.aislabs.ai/) (14 tools)
 - [api.algofinix.ai](api.algofinix.ai/) (4 tools)
 - [api.alphabazaar.ai](api.alphabazaar.ai/) (25 tools)
-- [api.amavie.ai](api.amavie.ai/) (3 tools)
+- [api.amavie.ai](api.amavie.ai/) (4 tools)
 - [api.appgoat.ai](api.appgoat.ai/) (26 tools)
 - [api.arcopolis.ai](api.arcopolis.ai/) (72 tools)
 - [api.arknode.ai](api.arknode.ai/) (4 tools)
@@ -173,7 +173,7 @@ Every crawl's changes across all servers, on Telegram: https://t.me/mcp_drift_al
 - [bettershell.ai](bettershell.ai/) (16 tools)
 - [bidbetter.ai](bidbetter.ai/) (2 tools)
 - [bidclub.ai](bidclub.ai/) (6 tools)
-- [bigo.ai](bigo.ai/) (12 tools)
+- [bigo.ai](bigo.ai/) (14 tools)
 - [bigredbutton.ai](bigredbutton.ai/) (3 tools)
 - [bixia.ai](bixia.ai/) (11 tools)
 - [bizmoon.ai](bizmoon.ai/) (6 tools)
@@ -235,6 +235,7 @@ Every crawl's changes across all servers, on Telegram: https://t.me/mcp_drift_al
 - [data.azquo.ai](data.azquo.ai/) (46 tools)
 - [datacenterindex.ai](datacenterindex.ai/) (8 tools)
 - [dataecho.ai](dataecho.ai/) (26 tools)
+- [dataservices.ataccama.ai](dataservices.ataccama.ai/) (9 tools)
 - [datephotos.ai](datephotos.ai/) (3 tools)
 - [deepdna.ai](deepdna.ai/) (6 tools)
 - [deskcrew.ai](deskcrew.ai/) (4 tools)

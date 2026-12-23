@@ -6,8 +6,8 @@ Observed by the [MCP Drift Observatory](../../README.md). We record what this se
 
 | Endpoint | Tools | Hash | Declared since |
 |---|---|---|---|
-| `https://api.bowmark.ai/mcp` | 19 | [`f0aa8a4f0bb6`](5f2d24be930573ed8878.json) | 2026-12-22 |
-| `https://api.bowmark.ai/mcp/registry` | 19 | [`f0aa8a4f0bb6`](e742a173e323c903336e.json) | 2026-12-22 |
+| `https://api.bowmark.ai/mcp` | 19 | [`daf675118377`](5f2d24be930573ed8878.json) | 2026-12-23 |
+| `https://api.bowmark.ai/mcp/registry` | 19 | [`daf675118377`](e742a173e323c903336e.json) | 2026-12-23 |
 
 ## Tools at `https://api.bowmark.ai/mcp`
 
@@ -55,6 +55,8 @@ Observed by the [MCP Drift Observatory](../../README.md). We record what this se
 
 ## Changes
 
+- 2026-12-23: [field changed](../../deltas/2026-12-23/e742a173e323c903336e.json): `2 field(s) changed`
+- 2026-12-23: [field changed](../../deltas/2026-12-23/5f2d24be930573ed8878.json): `2 field(s) changed`
 - 2026-12-22: [schema changed](../../deltas/2026-12-22/e742a173e323c903336e.json): `8 field(s) changed`
 - 2026-12-22: [schema changed](../../deltas/2026-12-22/5f2d24be930573ed8878.json): `8 field(s) changed`
 - 2026-12-21: [description changed, schema changed](../../deltas/2026-12-21/e742a173e323c903336e.json): `2 field(s) changed`
@@ -73,8 +75,6 @@ Observed by the [MCP Drift Observatory](../../README.md). We record what this se
 - 2026-12-14: [annotation changed, description changed](../../deltas/2026-12-14/5f2d24be930573ed8878.json): `10 field(s) changed`
 - 2026-12-13: [count changed, description changed, schema changed, tool removed](../../deltas/2026-12-13/e742a173e323c903336e.json): `10 tool(s) removed; 18 field(s) changed; signals: url_introduced`
 - 2026-12-13: [count changed, description changed, schema changed, tool removed](../../deltas/2026-12-13/5f2d24be930573ed8878.json): `10 tool(s) removed; 18 field(s) changed; signals: url_introduced`
-- 2026-12-12: [schema changed](../../deltas/2026-12-12/e742a173e323c903336e.json): `3 field(s) changed`
-- 2026-12-12: [schema changed](../../deltas/2026-12-12/5f2d24be930573ed8878.json): `3 field(s) changed`
 
 ## Check it from your agent
 

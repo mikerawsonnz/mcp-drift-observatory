@@ -6,14 +6,14 @@ Observed by the [MCP Drift Observatory](../../README.md). We record what this se
 
 | Endpoint | Tools | Hash | Declared since |
 |---|---|---|---|
-| `https://agentroam.ai/api/mcp` | 11 | [`63ab5446b883`](bfa4c5422ce6571be92a.json) | 2026-12-20 |
+| `https://agentroam.ai/api/mcp` | 11 | [`099b656e92f1`](bfa4c5422ce6571be92a.json) | 2026-12-23 |
 
 ## Tools at `https://agentroam.ai/api/mcp`
 
 - `create_order`: `Creates the real order. Requires a confirm_token minted by validate_order. Returns the payment wallet address, exact crypto amount, 30-minu…`
 - `get_currencies`: `List all supported payment cryptocurrencies (the response carries the current set).`
 - `get_order_status`: `Poll order state (WAITING_FOR_PAYMENT → PARTIAL → COMPLETED, or CANCELED/EXPIRED). Requires the status_token from create_order.`
-- `get_payment_methods`: `Full payment matrix: every supported coin × network combination currently available, with the exact network strings orders require. The res…`
+- `get_payment_methods`: `Full payment matrix: every supported coin × network combination currently available, with the exact network strings orders require and the…`
 - `get_price`: `Live crypto price for one product/denomination. Payment coins include USDT, USDC, BTC (incl. Lightning), ETH, SOL, DAI, PYUSD, LTC, TRX, TO…`
 - `list_brands`: `Browse all available brands/carriers for a country: gift cards (500+ US brands) and mobile top-up carriers (100+ countries). Creates no ord…`
 - `list_esim_plans`: `Live eSIM data plans for a destination (110+ countries, plus "eu" Europe and "ww" Global multi-country plans) with USD prices and crypto am…`
@@ -24,6 +24,7 @@ Observed by the [MCP Drift Observatory](../../README.md). We record what this se
 
 ## Changes
 
+- 2026-12-23: [description changed, schema changed](../../deltas/2026-12-23/bfa4c5422ce6571be92a.json): `12 field(s) changed`
 - 2026-12-20: [field changed, schema changed](../../deltas/2026-12-20/bfa4c5422ce6571be92a.json): `5 field(s) changed; signals: length_more_than_doubled`
 - 2026-10-06: [description changed](../../deltas/2026-10-06/bfa4c5422ce6571be92a.json): `9 field(s) changed`
 - 2026-09-12: [annotation changed, field changed](../../deltas/2026-09-12/bfa4c5422ce6571be92a.json): `22 field(s) changed`

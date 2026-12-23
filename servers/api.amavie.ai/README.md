@@ -6,17 +6,18 @@ Observed by the [MCP Drift Observatory](../../README.md). We record what this se
 
 | Endpoint | Tools | Hash | Declared since |
 |---|---|---|---|
-| `https://api.amavie.ai/mcp` | 3 | [`ebcd7abd80bc`](0a0d6430a3ea1b15bbef.json) | 2026-12-22 |
+| `https://api.amavie.ai/mcp` | 4 | [`b1c67ea5881c`](0a0d6430a3ea1b15bbef.json) | 2026-12-23 |
 
 ## Tools at `https://api.amavie.ai/mcp`
 
-- `get_character`: `Use this when the user names a specific Amavie character, gives an @handle or pastes an amavie.ai profile link and wants to know who that c…`
-- `search_characters`: `Use this when the user wants to meet, find or talk to an AI character, by name, personality, occupation, place or mood, in any language (fo…`
-- `search_scenes`: `Use this when the user wants a roleplay scene, an interactive story or a text adventure to play, by theme or genre (for example “a heist on…`
+- `chat_with_character`: `Sends the user’s message to an Amavie character and returns the character’s own reply, written by Amavie. Use this when the user wants to t…`
+- `get_character`: `Shows one Amavie character by @handle or amavie.ai profile link: who they are, where they live, and links to their profile, a chat and a ro…`
+- `search_characters`: `Finds Amavie’s own AI characters by name, personality, occupation, place or mood, in any language (for example “a detective in Tokyo”, “a c…`
+- `search_scenes`: `Finds ready-made roleplay scenes on Amavie by theme or genre (for example “a heist on a moon base”, “a mystery in a haunted lighthouse” or…`
 
 ## Changes
 
-- None observed since we started watching.
+- 2026-12-23: [count changed, description changed, instructions changed, schema changed, tool added](../../deltas/2026-12-23/0a0d6430a3ea1b15bbef.json): `1 tool(s) added; server instructions changed; 9 field(s) changed`
 
 ## Check it from your agent
 

@@ -1,8 +1,8 @@
 {
   "canon_version": "1",
-  "full_hash": "2ba582e8fd0c64db8a586e3af81150a85742ae8b941fae53c7f27fa5042c508e",
+  "full_hash": "aa77efb7265a036f4540f92e775756f4b77bc45c3c03ec34147783a8808a7d86",
   "name": "ai.beliefstate/investor-research",
-  "observed_at": "2026-12-22T02:03:16.562550Z",
+  "observed_at": "2026-12-23T02:02:45.975718Z",
   "sources": [
     "official"
   ],
@@ -12737,7 +12737,7 @@
                         "additionalProperties": false,
                         "properties": {
                           "aggregation": {
-                            "const": "equal_weight_non_overlapping_windows_with_verified_exits"
+                            "const": "equal_weight_publications_with_non_overlapping_positions_and_verified_exits"
                           },
                           "as_of": {
                             "$ref": "#a0"
@@ -12928,6 +12928,12 @@
                                       "included_belief_ids": {
                                         "$ref": "#a6"
                                       },
+                                      "included_call_count": {
+                                        "$ref": "#ah"
+                                      },
+                                      "incomplete_publication_count": {
+                                        "$ref": "#ah"
+                                      },
                                       "ineligible_window_count": {
                                         "$ref": "#ah"
                                       },
@@ -13054,6 +13060,8 @@
                                       "security_ids",
                                       "tickers",
                                       "measured_count",
+                                      "included_call_count",
+                                      "incomplete_publication_count",
                                       "sample_count",
                                       "unmeasured_window_count",
                                       "ineligible_window_count",
@@ -13175,7 +13183,7 @@
                             "$ref": "#a6"
                           },
                           "methodology_version": {
-                            "const": "author-track-record-v4"
+                            "const": "author-track-record-v5"
                           },
                           "ranking_policy": {
                             "additionalProperties": false,
@@ -13187,7 +13195,7 @@
                                 "const": 10
                               },
                               "methodology_version": {
-                                "const": "author-ranking-v1"
+                                "const": "author-ranking-v2"
                               },
                               "minimum_history_days": {
                                 "const": 180
@@ -33519,13 +33527,13 @@
         "openWorldHint": true,
         "readOnlyHint": false
       },
-      "description": "Ranks shared borrowers by the spread in fair-value-to-cost ratios across covered public and non-traded BDCs. Filter by lender_ticker or parent manager, industry, instrument_category, min_total_cost_usd, or max_min_fv_to_cost. Returns each lender's marks and SEC filing citations. Cost comparisons require USD holdings. Form N-PORT principal amounts do not establish amortized cost and are excluded. Point-in-time reads enforce filed_at <= as_of. Per-call x402 price: 0.02 USDC on Base.",
+      "description": "Ranks verified private borrowers by the gap between BDCs’ fair-value-to-cost ratios. Borrower spreads require linked SEC evidence of private ownership and same-period USD cost and fair value for each debt holding. Lenders may hold different loans. Verification must be available by as_of. Returns lender marks, issuer evidence and filing citations. Cost comparisons require USD holdings. Form N-PORT principal amounts do not establish amortized cost and are excluded. Point-in-time reads enforce filed_at <= as_of. Per-call x402 price: 0.02 USDC on Base.",
       "inputSchema": {
         "$schema": "https://json-schema.org/draft/2020-12/schema",
         "additionalProperties": false,
         "properties": {
           "as_of": {
-            "description": "Point-in-time SEC filing availability cutoff (filed_at <= as_of).",
+            "description": "Only include filings, observations and verifications available by this time (filed_at <= as_of).",
             "format": "date-time",
             "pattern": "^(?:(?:\\d\\d[2468][048]|\\d\\d[13579][26]|\\d\\d0[48]|[02468][048]00|[13579][26]00)-02-29|\\d{4}-(?:(?:0[13578]|1[02])-(?:0[1-9]|[12]\\d|3[01])|(?:0[469]|11)-(?:0[1-9]|[12]\\d|30)|(?:02)-(?:0[1-9]|1\\d|2[0-8])))T(?:(?:[01]\\d|2[0-3]):[0-5]\\d:[0-5]\\d(?:\\.\\d+)?(?:Z))$",
             "type": "string"
@@ -33824,6 +33832,30 @@
                     "min_fv_to_cost": {
                       "type": "number"
                     },
+                    "private_issuer_evidence": {
+                      "additionalProperties": false,
+                      "properties": {
+                        "footnote_id": {
+                          "type": "string"
+                        },
+                        "lender_ticker": {
+                          "$ref": "#a1"
+                        },
+                        "period_end_date": {
+                          "type": "string"
+                        },
+                        "source_url": {
+                          "type": "string"
+                        }
+                      },
+                      "required": [
+                        "source_url",
+                        "lender_ticker",
+                        "footnote_id",
+                        "period_end_date"
+                      ],
+                      "type": "object"
+                    },
                     "total_amortized_cost_usd": {
                       "type": "number"
                     },
@@ -33845,6 +33877,7 @@
                     "weighted_avg_fv_to_cost",
                     "total_amortized_cost_usd",
                     "total_fair_value_usd",
+                    "private_issuer_evidence",
                     "lender_marks"
                   ],
                   "type": "object"
@@ -34082,7 +34115,7 @@
         "openWorldHint": true,
         "readOnlyHint": false
       },
-      "description": "Ranks public and non-traded BDC holdings by largest dollar markdown, lowest fair-value-to-cost ratio, largest quarter-over-quarter markdown, or highest PIK exposure. Returns peer valuation ranges, reported cost and fair value, and SEC filing citations. Cost comparisons require USD holdings. Form N-PORT principal amounts do not establish amortized cost and are excluded. Point-in-time reads enforce filed_at <= as_of. Marks are lender fair-value estimates, separate from analyst views. Per-call x402 price: 0.02 USDC on Base.",
+      "description": "Ranks public and non-traded BDC holdings by largest dollar markdown, lowest fair-value-to-cost ratio, largest quarter-over-quarter markdown, or highest PIK exposure. Returns verified borrower ranges, reported cost and fair value, and SEC filing citations. Borrower spreads require linked SEC evidence of private ownership and same-period USD cost and fair value for each debt holding. Lenders may hold different loans. Verification must be available by as_of. Cost comparisons require USD holdings. Form N-PORT principal amounts do not establish amortized cost and are excluded. Point-in-time reads enforce filed_at <= as_of. Marks are lender fair-value estimates, separate from analyst views. Per-call x402 price: 0.02 USDC on Base.",
       "inputSchema": {
         "$schema": "https://json-schema.org/draft/2020-12/schema",
         "additionalProperties": false,
@@ -34667,7 +34700,7 @@
         "openWorldHint": true,
         "readOnlyHint": false
       },
-      "description": "Retrieves quarterly marks from public and non-traded BDCs' SEC Form 10-Q/10-K Schedules of Investments by borrower or lender over up to 16 quarters. Returns principal, amortized cost, fair value, fair-value-to-cost ratio, quarterly revisions, cross-lender spreads, stressed-loan outcomes and SEC filing citations. Cost comparisons require USD holdings. Form N-PORT principal amounts do not establish amortized cost and are excluded. Point-in-time reads enforce filed_at <= as_of. Per-call x402 price: 0.02 USDC on Base.",
+      "description": "Retrieves quarterly marks from public and non-traded BDCs' SEC Form 10-Q/10-K Schedules of Investments by borrower or lender over up to 16 quarters. Returns principal, amortized cost, fair value, fair-value-to-cost ratio, quarterly revisions, cross-lender spreads, stressed-loan outcomes and SEC filing citations. Borrower spreads require linked SEC evidence of private ownership and same-period USD cost and fair value for each debt holding. Lenders may hold different loans. Verification must be available by as_of. Cost comparisons require USD holdings. Form N-PORT principal amounts do not establish amortized cost and are excluded. Point-in-time reads enforce filed_at <= as_of. Per-call x402 price: 0.02 USDC on Base.",
       "inputSchema": {
         "$schema": "https://json-schema.org/draft/2020-12/schema",
         "additionalProperties": false,
@@ -39041,7 +39074,7 @@
             "additionalProperties": false,
             "properties": {
               "aggregation": {
-                "const": "equal_weight_non_overlapping_windows_with_verified_exits"
+                "const": "equal_weight_publications_with_non_overlapping_positions_and_verified_exits"
               },
               "as_of": {
                 "$ref": "#a0"
@@ -39116,6 +39149,12 @@
                             },
                             "horizon_sessions": {
                               "$ref": "#/$defs/8"
+                            },
+                            "included_call_count": {
+                              "$ref": "#a3"
+                            },
+                            "incomplete_publication_count": {
+                              "$ref": "#a3"
                             },
                             "ineligible_window_count": {
                               "$ref": "#a3"
@@ -39270,6 +39309,8 @@
                             "security_ids",
                             "tickers",
                             "measured_count",
+                            "included_call_count",
+                            "incomplete_publication_count",
                             "sample_count",
                             "unmeasured_window_count",
                             "ineligible_window_count",
@@ -39476,7 +39517,7 @@
                 "$ref": "#a4"
               },
               "methodology_version": {
-                "const": "author-track-record-v4"
+                "const": "author-track-record-v5"
               },
               "observed_belief_count": {
                 "$ref": "#a3"

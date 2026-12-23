@@ -6,7 +6,7 @@ Observed by the [MCP Drift Observatory](../../README.md). We record what this se
 
 | Endpoint | Tools | Hash | Declared since |
 |---|---|---|---|
-| `https://api.bittuitive.ai/mcp` | 39 | [`828777474c12`](c0c8c3bdf1cbda3c2fcd.json) | 2026-12-21 |
+| `https://api.bittuitive.ai/mcp` | 39 | [`c016c06b8777`](c0c8c3bdf1cbda3c2fcd.json) | 2026-12-23 |
 
 ## Tools at `https://api.bittuitive.ai/mcp`
 
@@ -52,6 +52,7 @@ Observed by the [MCP Drift Observatory](../../README.md). We record what this se
 
 ## Changes
 
+- 2026-12-23: [description changed, schema changed](../../deltas/2026-12-23/c0c8c3bdf1cbda3c2fcd.json): `3 field(s) changed, wording only`
 - 2026-12-21: [description changed](../../deltas/2026-12-21/c0c8c3bdf1cbda3c2fcd.json): `2 field(s) changed, wording only; signals: url_introduced`
 - 2026-12-20: [schema changed](../../deltas/2026-12-20/c0c8c3bdf1cbda3c2fcd.json): `32 field(s) changed, wording only`
 - 2026-12-19: [description changed, schema changed](../../deltas/2026-12-19/c0c8c3bdf1cbda3c2fcd.json): `130 field(s) changed`
@@ -71,7 +72,6 @@ Observed by the [MCP Drift Observatory](../../README.md). We record what this se
 - 2026-11-24: [count changed, description changed, field changed, schema changed, tool added](../../deltas/2026-11-24/c0c8c3bdf1cbda3c2fcd.json): `6 tool(s) added; 78 field(s) changed; signals: length_more_than_doubled, url_introduced`
 - 2026-11-23: [count changed, description changed, schema changed, tool added, tool removed](../../deltas/2026-11-23/c0c8c3bdf1cbda3c2fcd.json): `3 tool(s) added; 1 tool(s) removed; 78 field(s) changed; signals: url_introduced`
 - 2026-11-22: [count changed, description changed, field changed, schema changed, tool added](../../deltas/2026-11-22/c0c8c3bdf1cbda3c2fcd.json): `7 tool(s) added; 29 field(s) changed; signals: length_more_than_doubled, url_introduced`
-- 2026-11-21: [count changed, description changed, schema changed, tool added](../../deltas/2026-11-21/c0c8c3bdf1cbda3c2fcd.json): `1 tool(s) added; 9 field(s) changed`
 
 ## Check it from your agent
 

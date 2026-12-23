@@ -6,7 +6,7 @@ Observed by the [MCP Drift Observatory](../../README.md). We record what this se
 
 | Endpoint | Tools | Hash | Declared since |
 |---|---|---|---|
-| `https://almutun.ai/mcp` | 2 | [`02b0a469ec57`](eb9b0ebb9c2ce4ed5845.json) | 2026-12-16 |
+| `https://almutun.ai/mcp` | 2 | [`02b0a469ec57`](eb9b0ebb9c2ce4ed5845.json) | 2026-12-23 |
 
 ## Tools at `https://almutun.ai/mcp`
 
@@ -15,7 +15,7 @@ Observed by the [MCP Drift Observatory](../../README.md). We record what this se
 
 ## Changes
 
-- None observed since we started watching.
+- 2026-12-23: [instructions changed](../../deltas/2026-12-23/eb9b0ebb9c2ce4ed5845.json): `server instructions changed`
 
 ## Check it from your agent
 
