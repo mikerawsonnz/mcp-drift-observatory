@@ -6,7 +6,7 @@ Observed by the [MCP Drift Observatory](../../README.md). We record what this se
 
 | Endpoint | Tools | Hash | Declared since |
 |---|---|---|---|
-| `https://compare.ac/api/mcp` | 14 | [`b604ee98c980`](1cf28775fc4a4e235114.json) | 2026-12-20 |
+| `https://compare.ac/api/mcp` | 17 | [`1dcdba5288f7`](1cf28775fc4a4e235114.json) | 2026-12-24 |
 
 ## Tools at `https://compare.ac/api/mcp`
 
@@ -15,7 +15,9 @@ Observed by the [MCP Drift Observatory](../../README.md). We record what this se
 - `check_25c_tax_credit`: `Checks Federal Section 25C heat pump tax credit rules (noting P.L. 119-21 ended federal 25C after Dec 31, 2025 for new installs while 2025…`
 - `find_air_conditioners`: `US air conditioners and heat pumps in stock at a tracked store today, cheapest first: window units, portables, through-the-wall units and m…`
 - `find_air_purifiers`: `Finds US air purifiers in stock at a tracked store today, cheapest first, with the filter each listing states (True HEPA, HEPA, HEPA-type o…`
+- `find_central_heat_pumps`: `Finds whole-house ducted central heat pump systems (MRCOOL VersaPro, MRCOOL Hyper Heat, MRCOOL Universal, Senville, Friedrich Breeze) by to…`
 - `find_dehumidifiers`: `Finds US dehumidifiers in stock at a tracked store today, cheapest first, with the pints a day each removes (ENERGY STAR's DOE test figure…`
+- `find_heat_pump_rebates`: `Lists the 2026/2027 rebates US states and utilities pay towards a heat pump or mini split: who pays, how much, for which equipment and inco…`
 - `find_humidifiers`: `Finds US humidifiers in stock at a tracked store today, cheapest first: plug-in room and console humidifiers and furnace humidifiers. Each…`
 - `find_replacement_filter`: `Finds in-stock OEM replacement HEPA air purifier filters and humidifier water panels or wicks by brand, appliance model, or part number (e.…`
 - `find_space_heaters`: `Finds US electric space heaters in stock at a tracked store today, cheapest first, with each one's wattage, voltage, type (ceramic, fan, oi…`
@@ -24,9 +26,11 @@ Observed by the [MCP Drift Observatory](../../README.md). We record what this se
 - `get_appliance`: `Looks up one US space heater, air purifier, humidifier or dehumidifier by its model number (e.g. "HPA5300", "HCE840B") or its brand and nam…`
 - `search_hvac_prices`: `Searches live US store prices across air conditioners, mini-splits, heat pumps, electric and propane/kerosene space heaters, crawlspace and…`
 - `size_air_conditioner`: `Calculates what size air conditioner a room needs: the cooling capacity in BTU per hour for a room of a given floor area in square feet, on…`
+- `size_backup_power`: `Sizes a portable generator or indoor-safe battery power station for any combination of air conditioners (window, portable, through-the-wall…`
 
 ## Changes
 
+- 2026-12-24: [count changed, instructions changed, schema changed, tool added](../../deltas/2026-12-24/1cf28775fc4a4e235114.json): `3 tool(s) added; server instructions changed; 10 field(s) changed; signals: imperative_language_introduced, length_more_than_doubled` **(notable)**
 - 2026-12-20: [count changed, description changed, instructions changed, schema changed, tool added](../../deltas/2026-12-20/1cf28775fc4a4e235114.json): `1 tool(s) added; server instructions changed; 8 field(s) changed`
 - 2026-12-10: [count changed, tool added](../../deltas/2026-12-10/1cf28775fc4a4e235114.json): `5 tool(s) added`
 - 2026-12-01: [count changed, description changed, schema changed, tool added](../../deltas/2026-12-01/1cf28775fc4a4e235114.json): `4 tool(s) added; 3 field(s) changed`

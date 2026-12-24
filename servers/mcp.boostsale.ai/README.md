@@ -6,7 +6,7 @@ Observed by the [MCP Drift Observatory](../../README.md). We record what this se
 
 | Endpoint | Tools | Hash | Declared since |
 |---|---|---|---|
-| `https://mcp.boostsale.ai/free` | 2 | [`844f83d7f87c`](c1c5a3766feefcf9d938.json) | 2026-12-12 |
+| `https://mcp.boostsale.ai/free` | 2 | [`91a5d2421a2e`](c1c5a3766feefcf9d938.json) | 2026-12-24 |
 
 ## Tools at `https://mcp.boostsale.ai/free`
 
@@ -15,6 +15,7 @@ Observed by the [MCP Drift Observatory](../../README.md). We record what this se
 
 ## Changes
 
+- 2026-12-24: [field changed, schema changed](../../deltas/2026-12-24/c1c5a3766feefcf9d938.json): `4 field(s) changed; signals: url_introduced`
 - 2026-12-12: [instructions changed](../../deltas/2026-12-12/c1c5a3766feefcf9d938.json): `server instructions changed`
 
 ## Check it from your agent

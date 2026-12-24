@@ -6,7 +6,7 @@ Observed by the [MCP Drift Observatory](../../README.md). We record what this se
 
 | Endpoint | Tools | Hash | Declared since |
 |---|---|---|---|
-| `https://app.aqta.ai/api/mcp` | 12 | [`99f08ce6c0e2`](93d7e519637ecfb275e1.json) | 2026-12-06 |
+| `https://app.aqta.ai/api/mcp` | 12 | [`7690661c87ff`](93d7e519637ecfb275e1.json) | 2026-12-24 |
 
 ## Tools at `https://app.aqta.ai/api/mcp`
 
@@ -25,6 +25,7 @@ Observed by the [MCP Drift Observatory](../../README.md). We record what this se
 
 ## Changes
 
+- 2026-12-24: [schema changed](../../deltas/2026-12-24/93d7e519637ecfb275e1.json): `12 field(s) changed`
 - 2026-12-06: [count changed, schema changed, tool added](../../deltas/2026-12-06/93d7e519637ecfb275e1.json): `2 tool(s) added; 1 field(s) changed`
 - 2026-10-23: [schema changed](../../deltas/2026-10-23/93d7e519637ecfb275e1.json): `2 field(s) changed`
 - 2026-10-10: [description changed, schema changed](../../deltas/2026-10-10/93d7e519637ecfb275e1.json): `3 field(s) changed`

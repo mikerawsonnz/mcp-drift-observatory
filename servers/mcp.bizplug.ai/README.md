@@ -1,0 +1,34 @@
+# mcp.bizplug.ai: declared MCP tools
+
+Observed by the [MCP Drift Observatory](../../README.md). We record what this server **declared** (tool names, descriptions, schemas), byte-exactly, and when that changed. Declarations, not behaviour.
+
+**Follow changes to this server:** [Atom feed](https://github.com/mikerawsonnz/mcp-drift-observatory/commits/main/servers/mcp.bizplug.ai.atom): one entry each time its declared tools change, nothing otherwise.
+
+| Endpoint | Tools | Hash | Declared since |
+|---|---|---|---|
+| `https://mcp.bizplug.ai/plugin/consulting/rethink-labs` | 6 | [`ca1488cbfcef`](ff5e5c4ed171481cae91.json) | 2026-12-24 |
+
+## Tools at `https://mcp.bizplug.ai/plugin/consulting/rethink-labs`
+
+- `find_call_slots`: `List the discovery calls this firm offers and its open times on a day, from its published hours. Creates nothing.`
+- `get_business_info`: `Answer one specific question about this consulting & professional services business using only its published profile: practice areas, proce…`
+- `get_call_status`: `Look up a discovery call request sent with this plugin, by the reference it returned when it was sent (BP- and six letters or digits, e.g.…`
+- `get_contact`: `Return the business's published contact details and opening hours for anything the other tools cannot do.`
+- `request_discovery_call`: `Send a discovery call request at an open time to the firm. The firm confirms the call.`
+- `show_menu`: `Show the overview of this business: a menu of everything the customer can see and do here, each with a short title, a one-line description…`
+
+## Changes
+
+- None observed since we started watching.
+
+## Check it from your agent
+
+Free, no key, over MCP (`https://drift.getvda.ai/mcp`) or A2A (`https://drift.getvda.ai/a2a/`): call `drift_check` with
+
+```json
+{"action": "check", "url": "https://mcp.bizplug.ai/plugin/consulting/rethink-labs"}
+```
+
+It answers whether the declaration changed, when, and the Witness seal of our observation. Every crawl's changes across all servers: [the observatory's feed on the RSS-A board](https://hub.rssa.getvda.ai/network/@getvda-mcp-drift-observa-e131.atom?via=drift-page).
+
+_Not affiliated with this server. Generated from the archive's own data._

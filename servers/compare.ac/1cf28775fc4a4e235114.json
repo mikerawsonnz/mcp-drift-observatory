@@ -1,12 +1,12 @@
 {
   "canon_version": "1",
-  "full_hash": "b604ee98c9808804bd65e7800cae66416fa8dfd392cfa59756d35253e992c9a0",
+  "full_hash": "1dcdba5288f70bb2ca7e872d2fd71fcaa6072547cb6d7a9a18ed45540492a139",
   "name": "ac.compare/air-conditioners",
-  "observed_at": "2026-12-20T02:02:17.428504Z",
+  "observed_at": "2026-12-24T02:02:42.548170Z",
   "sources": [
     "official"
   ],
-  "tool_count": 14,
+  "tool_count": 17,
   "tools": [
     {
       "annotations": {
@@ -555,18 +555,7 @@
             "type": "number"
           },
           "region": {
-            "description": "US state/rebate region. Defaults to other_us.",
-            "enum": [
-              "maine",
-              "massachusetts",
-              "new_york",
-              "california",
-              "vermont",
-              "colorado",
-              "washington",
-              "minnesota",
-              "other_us"
-            ],
+            "description": "The US state, by name or two-letter code, for example \"New York\" or \"NY\". Without one no state rebate is estimated.",
             "type": "string"
           },
           "seer2": {
@@ -731,6 +720,142 @@
       },
       "name": "find_winter_deals",
       "title": "Find live winter clearance deals, gift-card picks, and verified store promo codes"
+    },
+    {
+      "annotations": {
+        "destructiveHint": false,
+        "idempotentHint": true,
+        "openWorldHint": false,
+        "readOnlyHint": true,
+        "title": "Find heat pump and mini split rebates by state or utility"
+      },
+      "description": "Lists the 2026/2027 rebates US states and utilities pay towards a heat pump or mini split: who pays, how much, for which equipment and income, until when, how to claim, and whether the homeowner may install it or a contractor has to, each read from the program's own page on the date given. With self_install it returns only programs that may pay on a mini split you install yourself, in their own words, and what is left to pay after the rebate on DIY kits in stock today. Also states whether the federal HEAR and HOMES rebates are open there, which public loans there are for one, and any state tax credit or days without sales tax.",
+      "inputSchema": {
+        "additionalProperties": false,
+        "properties": {
+          "self_install": {
+            "description": "True when the homeowner wants to install the mini split themselves (a DIY kit such as MRCOOL DIY).",
+            "type": "boolean"
+          },
+          "state": {
+            "description": "The US state, by name or two-letter code, for example \"Colorado\" or \"CO\".",
+            "type": "string"
+          },
+          "utility": {
+            "description": "Optional: who sends the electric bill, for example \"Xcel Energy\". Utilities pay their own customers only. Without a match the state's other programs are returned.",
+            "type": "string"
+          }
+        },
+        "required": [
+          "state"
+        ],
+        "type": "object"
+      },
+      "name": "find_heat_pump_rebates",
+      "title": "Find heat pump and mini split rebates by state or utility"
+    },
+    {
+      "annotations": {
+        "destructiveHint": false,
+        "idempotentHint": true,
+        "openWorldHint": false,
+        "readOnlyHint": true,
+        "title": "Find whole-house central heat pump systems and live prices"
+      },
+      "description": "Finds whole-house ducted central heat pump systems (MRCOOL VersaPro, MRCOOL Hyper Heat, MRCOOL Universal, Senville, Friedrich Breeze) by tonnage (1.5 to 5 ton), cold-climate 5F heating capacity, homeowner self-install warranty eligibility, line set length, and electric backup heat kit, returning live daily prices and ENERGY STAR AHRI ratings on compare.ac.",
+      "inputSchema": {
+        "additionalProperties": false,
+        "properties": {
+          "backup_heat_kw": {
+            "description": "Optional electric backup heat strip size in kW (0 for none; defaults to 0).",
+            "enum": [
+              0,
+              5,
+              8,
+              10,
+              15,
+              20
+            ],
+            "type": "integer"
+          },
+          "cold_climate": {
+            "description": "True to require at least 85% of rated heating capacity at 5F on ENERGY STAR's certified ducted list.",
+            "type": "boolean"
+          },
+          "line_set_ft": {
+            "description": "Pre-charged or standard line set length in feet (0 for none; defaults to 25 when tons is set).",
+            "enum": [
+              0,
+              15,
+              25,
+              35,
+              50
+            ],
+            "type": "integer"
+          },
+          "self_install": {
+            "description": "True when the homeowner plans to do the installation and needs a maker warranty that allows it with a pre-charged line set.",
+            "type": "boolean"
+          },
+          "tons": {
+            "description": "System cooling tonnage (1.5, 2, 2.5, 3, 4, or 5 ton). Omit to compare the best buys across every available size.",
+            "enum": [
+              1.5,
+              2,
+              2.5,
+              3,
+              4,
+              5
+            ],
+            "type": "number"
+          }
+        },
+        "type": "object"
+      },
+      "name": "find_central_heat_pumps",
+      "title": "Find whole-house central heat pump systems and live prices"
+    },
+    {
+      "annotations": {
+        "destructiveHint": false,
+        "idempotentHint": true,
+        "openWorldHint": false,
+        "readOnlyHint": true,
+        "title": "Size a generator or portable power station for an AC, furnace, or space heater"
+      },
+      "description": "Sizes a portable generator or indoor-safe battery power station for any combination of air conditioners (window, portable, through-the-wall, mini split, central AC), gas furnace blower, space heater, refrigerator, freezer, sump pump, and lights, using verified model wattage draws instead of inflated charts, and returns live in-stock models on compare.ac.",
+      "inputSchema": {
+        "additionalProperties": false,
+        "properties": {
+          "indoor_only": {
+            "description": "True to return only indoor-safe battery power stations with no carbon monoxide fumes, plus estimated runtime hours.",
+            "type": "boolean"
+          },
+          "loads": {
+            "description": "Appliances to run during an outage, e.g. ['window-12000', 'fridge', 'lights'] or ['furnace', 'fridge', 'lights'] or ['space-heater'] or ['split-12000']. Accepts IDs like window-8000, window-12000, portable-12000, split-12000, central-ac, furnace, space-heater, fridge, freezer, sump-pump, lights, or plain names like '12000 btu window ac'.",
+            "items": {
+              "type": "string"
+            },
+            "maxItems": 8,
+            "minItems": 1,
+            "type": "array"
+          },
+          "volts": {
+            "description": "Voltage for loads sold in both 120V and 240V (defaults to 120).",
+            "enum": [
+              120,
+              240
+            ],
+            "type": "integer"
+          }
+        },
+        "required": [
+          "loads"
+        ],
+        "type": "object"
+      },
+      "name": "size_backup_power",
+      "title": "Size a generator or portable power station for an AC, furnace, or space heater"
     }
   ],
   "url": "https://compare.ac/api/mcp"

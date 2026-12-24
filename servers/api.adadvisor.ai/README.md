@@ -6,7 +6,7 @@ Observed by the [MCP Drift Observatory](../../README.md). We record what this se
 
 | Endpoint | Tools | Hash | Declared since |
 |---|---|---|---|
-| `https://api.adadvisor.ai/mcp` | 60 | [`479108796aa5`](c151597f0d7058b04027.json) | 2026-12-23 |
+| `https://api.adadvisor.ai/mcp` | 60 | [`b3c7d4c504c8`](c151597f0d7058b04027.json) | 2026-12-24 |
 
 ## Tools at `https://api.adadvisor.ai/mcp`
 
@@ -31,7 +31,7 @@ Observed by the [MCP Drift Observatory](../../README.md). We record what this se
 - `duplicate_campaign`: `Duplicate a Meta campaign, creating a new copy in the same ad account. NOT idempotent — each call creates a new campaign. By default duplic…`
 - `estimate_audience_size`: `Estimate the audience size for a targeting spec without creating anything. Use this to explore how big an audience would be before committi…`
 - `get_ad_concept`: `One ad in full: every Revision, Verdict and Meta ad made from it. Returns the Intent, where the ad stands, each Revision (the oldest first;…`
-- `get_credit_balance`: `The Credits a Business can spend on ads now, and what one ad costs. Credits pay for the ads AdAdvisor draws (request_ads). A Business has I…`
+- `get_credit_balance`: `The Credits a Business can spend on ads now, and what one ad costs. Credits pay for the ads AdAdvisor draws (request_ads) and for videos (t…`
 - `get_lead_form`: `Inspect one Meta Lead Form in full — every question, disclaimer and screen. Use this whenever you need to know what a form actually ASKS. A…`
 - `get_performance`: `Get performance metrics — how are my campaigns/ads doing? Use this to compare entities, find top or bottom performers, check spend and ROAS…`
 - `get_pixel_health`: `Get pixel health for a Meta ad account — metadata, event counts, source and host breakdown. Returns the account's pixel(s) with: - Metadata…`
@@ -73,6 +73,7 @@ Observed by the [MCP Drift Observatory](../../README.md). We record what this se
 
 ## Changes
 
+- 2026-12-24: [description changed, schema changed](../../deltas/2026-12-24/c151597f0d7058b04027.json): `11 field(s) changed; signals: length_more_than_doubled`
 - 2026-12-23: [description changed, schema changed](../../deltas/2026-12-23/c151597f0d7058b04027.json): `2 field(s) changed, wording only`
 - 2026-11-26: [count changed, description changed, schema changed, tool added](../../deltas/2026-11-26/c151597f0d7058b04027.json): `17 tool(s) added; 5 field(s) changed`
 - 2026-10-31: [description changed](../../deltas/2026-10-31/c151597f0d7058b04027.json): `1 field(s) changed`

@@ -6,7 +6,7 @@ Observed by the [MCP Drift Observatory](../../README.md). We record what this se
 
 | Endpoint | Tools | Hash | Declared since |
 |---|---|---|---|
-| `https://ainativeoperators.ai/design-hub/mcp` | 2 | [`5fddf3cfa1da`](6a8df927c98efe782893.json) | 2026-12-22 |
+| `https://ainativeoperators.ai/design-hub/mcp` | 2 | [`5fddf3cfa1da`](6a8df927c98efe782893.json) | 2026-12-24 |
 
 ## Tools at `https://ainativeoperators.ai/design-hub/mcp`
 
@@ -15,6 +15,7 @@ Observed by the [MCP Drift Observatory](../../README.md). We record what this se
 
 ## Changes
 
+- 2026-12-24: [instructions changed](../../deltas/2026-12-24/6a8df927c98efe782893.json): `server instructions changed`
 - 2026-12-22: [schema changed](../../deltas/2026-12-22/6a8df927c98efe782893.json): `15 field(s) changed; signals: length_more_than_doubled`
 - 2026-12-18: [description changed, instructions changed, schema changed](../../deltas/2026-12-18/6a8df927c98efe782893.json): `server instructions changed; 36 field(s) changed; signals: length_more_than_doubled`
 
