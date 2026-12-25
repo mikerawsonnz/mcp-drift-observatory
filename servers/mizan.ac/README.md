@@ -6,7 +6,7 @@ Observed by the [MCP Drift Observatory](../../README.md). We record what this se
 
 | Endpoint | Tools | Hash | Declared since |
 |---|---|---|---|
-| `https://mizan.ac/mcp` | 6 | [`01e0b933b434`](70c77423ed2d6ce6e69e.json) | 2026-11-27 |
+| `https://mizan.ac/mcp` | 6 | [`b0bd3153e102`](70c77423ed2d6ce6e69e.json) | 2026-12-25 |
 
 ## Tools at `https://mizan.ac/mcp`
 
@@ -19,6 +19,7 @@ Observed by the [MCP Drift Observatory](../../README.md). We record what this se
 
 ## Changes
 
+- 2026-12-25: [schema changed](../../deltas/2026-12-25/70c77423ed2d6ce6e69e.json): `9 field(s) changed; signals: length_more_than_doubled`
 - 2026-11-27: [count changed, tool added](../../deltas/2026-11-27/70c77423ed2d6ce6e69e.json): `1 tool(s) added`
 - 2026-11-12: [schema changed](../../deltas/2026-11-12/70c77423ed2d6ce6e69e.json): `19 field(s) changed; signals: length_more_than_doubled`
 - 2026-11-10: [schema changed](../../deltas/2026-11-10/70c77423ed2d6ce6e69e.json): `5 field(s) changed`

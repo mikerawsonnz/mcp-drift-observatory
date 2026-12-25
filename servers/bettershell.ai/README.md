@@ -6,7 +6,7 @@ Observed by the [MCP Drift Observatory](../../README.md). We record what this se
 
 | Endpoint | Tools | Hash | Declared since |
 |---|---|---|---|
-| `https://bettershell.ai/mcp` | 16 | [`85a073ad01df`](68243e6e3554c247bb83.json) | 2026-12-10 |
+| `https://bettershell.ai/mcp` | 16 | [`2a0f1944c713`](68243e6e3554c247bb83.json) | 2026-12-25 |
 
 ## Tools at `https://bettershell.ai/mcp`
 
@@ -29,6 +29,7 @@ Observed by the [MCP Drift Observatory](../../README.md). We record what this se
 
 ## Changes
 
+- 2026-12-25: [instructions changed, schema changed](../../deltas/2026-12-25/68243e6e3554c247bb83.json): `server instructions changed; 1 field(s) changed; signals: length_more_than_doubled`
 - 2026-12-10: [schema changed](../../deltas/2026-12-10/68243e6e3554c247bb83.json): `3 field(s) changed`
 - 2026-11-30: [count changed, description changed, schema changed, tool added](../../deltas/2026-11-30/68243e6e3554c247bb83.json): `3 tool(s) added; 38 field(s) changed; signals: imperative_language_introduced` **(notable)**
 

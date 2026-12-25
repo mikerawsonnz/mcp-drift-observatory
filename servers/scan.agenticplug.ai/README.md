@@ -6,7 +6,7 @@ Observed by the [MCP Drift Observatory](../../README.md). We record what this se
 
 | Endpoint | Tools | Hash | Declared since |
 |---|---|---|---|
-| `https://scan.agenticplug.ai/mcp` | 2 | [`f13d7ca92d9f`](9401a81874daab05fd72.json) | 2026-10-10 |
+| `https://scan.agenticplug.ai/mcp` | 2 | [`032d8537e3c0`](9401a81874daab05fd72.json) | 2026-12-25 |
 
 ## Tools at `https://scan.agenticplug.ai/mcp`
 
@@ -15,7 +15,7 @@ Observed by the [MCP Drift Observatory](../../README.md). We record what this se
 
 ## Changes
 
-- None observed since we started watching.
+- 2026-12-25: [description changed, schema changed](../../deltas/2026-12-25/9401a81874daab05fd72.json): `33 field(s) changed; signals: length_more_than_doubled`
 
 ## Check it from your agent
 

@@ -1,8 +1,8 @@
 {
   "canon_version": "1",
-  "full_hash": "0ade0bfca7acf1d78e81273b21cddabfea0ef04abee5ce94c10854b39a5ae6ab",
+  "full_hash": "e874d48dfa42c8de1b072c3fce6bac3934544dcbf3af3b0820a86a8c45df5098",
   "name": "ai.bowmark/bowmark",
-  "observed_at": "2026-12-24T02:03:11.801290Z",
+  "observed_at": "2026-12-25T02:03:28.371045Z",
   "sources": [
     "official"
   ],
@@ -669,7 +669,7 @@
         "readOnlyHint": false,
         "title": "Request and manage custom site builds"
       },
-      "description": "Custom site builds (invite-only): Bowmark builds typed functions for a site the library does not cover, then rechecks it so they keep working. `action` picks the operation. `create`: `url` (https), `functions` [{ name, description }] and/or `discover: true` (Bowmark looks for more functions; may take longer), optional `authMode` ('none' | 'own_login'), `visibility` ('private' | 'public'), `recheck`. Functions that change data need `writesOptIn: true`, `writesRiskAccepted: true` and a `guardrail` naming what may not be sent. `list`, `get` (`id`): stage, status, stage history, test plan, live function names. `approve` (`id`): approve the test plan; safe to repeat. `changes` (`id`, `note`): ask for changes to the plan instead. `recrawl` (`id`): start a recrawl now; it runs once the build is live. `schedule` (`id`, `recheck`: { cadence: 'daily' | 'errors' | 'both', errors, minutes }): 'both' runs the daily check AND the error trigger; 'errors' rechecks after `errors` failures within `minutes`. `feedback` (`id`, `text`, optional `function`): on a live build, say which answer is wrong and what you expected; the build is rebuilt with it and tested again, up to 5 rounds, after which the feedback goes to a person. `approve_update` (`id`): approve the extra update a `get` shows under `pendingUpdate` (it says the price); the rebuild then starts. An account without access is answered 'Not found'. The same operations are at /v1/builds over HTTP.",
+      "description": "Custom site builds (invite-only): Bowmark builds typed functions for a site the library does not cover, then rechecks it so they keep working. `action` picks the operation. `create`: `url` (https), `functions` [{ name, description }] and/or `discover: true` (Bowmark looks for more functions; may take longer), optional `authMode` ('none' | 'own_login'), `visibility` ('private' | 'public'), `recheck`. Functions that change data need `writesOptIn: true`, `writesRiskAccepted: true` and a `guardrail` naming what may not be sent. `list`, `get` (`id`): stage, status, stage history, test plan, live function names; an 'own_login' build's `get` also returns `signIn`, and when its `state` is 'signed_out' call `add_connection` with its `connection` so the user signs in again. `approve` (`id`): approve the test plan; safe to repeat. `changes` (`id`, `note`): ask for changes to the plan instead. `recrawl` (`id`): start a recrawl now; it runs once the build is live. `schedule` (`id`, `recheck`: { cadence: 'daily' | 'errors' | 'both', errors, minutes }): 'both' runs the daily check AND the error trigger; 'errors' rechecks after `errors` failures within `minutes`. `feedback` (`id`, `text`, optional `function`): on a live build, say which answer is wrong and what you expected; the build is rebuilt with it and tested again, up to 5 rounds, after which the feedback goes to a person. `approve_update` (`id`): approve the extra update a `get` shows under `pendingUpdate` (it says the price); the rebuild then starts. An account without access is answered 'Not found'. The same operations are at /v1/builds over HTTP.",
       "execution": {
         "taskSupport": "forbidden"
       },
@@ -815,6 +815,39 @@
           },
           "recrawl": {
             "description": "`recrawl`: when it was asked for and when it runs."
+          },
+          "signIn": {
+            "additionalProperties": false,
+            "description": "`get`, for a build that reads your own account: are you signed in to the site? On `signed_out`, call `add_connection` with this `connection` to sign in again into the same connection.",
+            "properties": {
+              "connection": {
+                "type": [
+                  "string",
+                  "null"
+                ]
+              },
+              "message": {
+                "type": "string"
+              },
+              "state": {
+                "enum": [
+                  "signed_in",
+                  "signed_out",
+                  "not_connected"
+                ],
+                "type": "string"
+              },
+              "staysSignedIn": {
+                "type": "boolean"
+              }
+            },
+            "required": [
+              "state",
+              "connection",
+              "staysSignedIn",
+              "message"
+            ],
+            "type": "object"
           }
         },
         "type": "object"

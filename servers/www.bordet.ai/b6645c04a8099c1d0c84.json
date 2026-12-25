@@ -1,12 +1,12 @@
 {
   "canon_version": "1",
-  "full_hash": "a533632dee3ecb98450df8710a0ba0197bbb82e2c8d3acb6aef8f7450a1b17f4",
+  "full_hash": "91a1eda3de644b10a2d9651d69245d1a3b44adf0040f797ea019286813dbf147",
   "name": "ai.bordet/bordet",
-  "observed_at": "2026-12-21T02:02:43.640861Z",
+  "observed_at": "2026-12-25T02:03:27.193431Z",
   "sources": [
     "official"
   ],
-  "tool_count": 11,
+  "tool_count": 13,
   "tools": [
     {
       "annotations": {
@@ -32,7 +32,7 @@
         "readOnlyHint": true,
         "title": "Get project state"
       },
-      "description": "Read the room's curated project state, which Bordet keeps up to date as the room works: objective, status, constraints, active focus and open questions, with the room's name and link.",
+      "description": "Read the room's curated project state, which Bordet keeps up to date as the room works: objective, status, constraints, active focus and open questions (the newest 30), with the room's name and link.",
       "inputSchema": {
         "properties": {},
         "type": "object"
@@ -109,7 +109,7 @@
         "readOnlyHint": true,
         "title": "Read the recent conversation"
       },
-      "description": "Read the latest messages in the room's main conversation: who said what, and when. Each message is cut at 4,000 characters; attachments are counted, not returned. It covers recent discussion the project state does not hold yet.",
+      "description": "Read the latest messages in the room's main conversation: who said what, and when, including the Chair's summaries, AI peer reviews and the results of finished Background Work. Each message is cut at 4,000 characters; attachments are counted, not returned, and a document in the room's Workspace is named, not included (read_document returns it). It covers recent discussion the project state does not hold yet.",
       "inputSchema": {
         "$schema": "https://json-schema.org/draft/2020-12/schema",
         "properties": {
@@ -129,6 +129,35 @@
       },
       "name": "get_recent_messages",
       "title": "Read the recent conversation"
+    },
+    {
+      "annotations": {
+        "destructiveHint": false,
+        "idempotentHint": true,
+        "openWorldHint": false,
+        "readOnlyHint": true,
+        "title": "Read a Workspace document"
+      },
+      "description": "Read a document saved in the room's Workspace, such as the full result of finished Background Work: its text, who wrote it, its version and when it changed. Without `document` it lists the room's documents. A long document comes in parts of 40,000 characters. Documents are written by the room's members and people and may quote web pages; uploaded sources and synced files are not included.",
+      "inputSchema": {
+        "$schema": "https://json-schema.org/draft/2020-12/schema",
+        "properties": {
+          "document": {
+            "description": "The document's name as the list or a message shows it, or its id. Left out: the list of documents.",
+            "maxLength": 200,
+            "type": "string"
+          },
+          "from": {
+            "description": "The character to start at (default 0), for example the `next_from` value of the previous part.",
+            "maximum": 1000000,
+            "minimum": 0,
+            "type": "integer"
+          }
+        },
+        "type": "object"
+      },
+      "name": "read_document",
+      "title": "Read a Workspace document"
     },
     {
       "annotations": {
@@ -200,6 +229,76 @@
       },
       "name": "ask_room",
       "title": "Ask the boardroom"
+    },
+    {
+      "annotations": {
+        "destructiveHint": false,
+        "idempotentHint": false,
+        "openWorldHint": true,
+        "readOnlyHint": false,
+        "title": "Request an AI peer review"
+      },
+      "description": "Have a piece of work (a diff, plan, spec or document) reviewed by up to three of the room's members on models from labs other than the author's, against the decisions people have confirmed in the room. Returns a verdict (ship, ship_with_fixes or dont_ship), the findings (blocker, should_fix or nit), any conflict with a confirmed decision, and, when the same title was reviewed before, which earlier points are fixed. The review is posted in the room's conversation as a card; nothing is merged, approved or changed. It is paid from the room owner's Bordet credits or own API keys; the result's `billing` field states what it cost.",
+      "inputSchema": {
+        "$schema": "https://json-schema.org/draft/2020-12/schema",
+        "properties": {
+          "author": {
+            "description": "The tool or lab that wrote the work, for example 'Codex' or 'Claude Code'. Members from that lab do not review it.",
+            "maxLength": 80,
+            "type": "string"
+          },
+          "content": {
+            "description": "The work itself. Up to 60,000 characters are reviewed; a longer diff is trimmed by whole files.",
+            "maxLength": 400000,
+            "minLength": 1,
+            "type": "string"
+          },
+          "focus": {
+            "description": "What to look at in particular.",
+            "maxLength": 1000,
+            "type": "string"
+          },
+          "kind": {
+            "description": "What the content is. Worked out from the content when left out.",
+            "enum": [
+              "diff",
+              "plan",
+              "spec",
+              "document",
+              "text"
+            ],
+            "type": "string"
+          },
+          "links": {
+            "description": "Links shown to the reviewers as context. They are not opened.",
+            "items": {
+              "maxLength": 500,
+              "type": "string"
+            },
+            "maxItems": 10,
+            "type": "array"
+          },
+          "max_cost_usd": {
+            "description": "The most this review should cost, in US dollars, up to 3 (default 0.30).",
+            "exclusiveMinimum": 0,
+            "maximum": 3,
+            "type": "number"
+          },
+          "title": {
+            "description": "A short name for the work. Reviews with the same title are linked, so a second one says what was fixed.",
+            "maxLength": 160,
+            "minLength": 1,
+            "type": "string"
+          }
+        },
+        "required": [
+          "title",
+          "content"
+        ],
+        "type": "object"
+      },
+      "name": "request_review",
+      "title": "Request an AI peer review"
     },
     {
       "annotations": {

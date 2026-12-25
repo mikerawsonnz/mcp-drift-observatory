@@ -6,7 +6,7 @@ Observed by the [MCP Drift Observatory](../../README.md). We record what this se
 
 | Endpoint | Tools | Hash | Declared since |
 |---|---|---|---|
-| `https://api.bittuitive.ai/mcp` | 39 | [`c016c06b8777`](c0c8c3bdf1cbda3c2fcd.json) | 2026-12-23 |
+| `https://api.bittuitive.ai/mcp` | 39 | [`f4de4d91234f`](c0c8c3bdf1cbda3c2fcd.json) | 2026-12-25 |
 
 ## Tools at `https://api.bittuitive.ai/mcp`
 
@@ -15,7 +15,7 @@ Observed by the [MCP Drift Observatory](../../README.md). We record what this se
 - `buy_credits`: `Use this when prepaying a btf_ balance (starter 1,000 sats/$1, standard 5,000/$5, bulk 25,000/$25; 365-day expiry; redeemable only for BitT…`
 - `call_routed_api`: `Use this to call a routed capability. Cost is the upstream price + routing fee, fee = max(20%, 3 sats). Pay with l402_credential or x402_pa…`
 - `check_domain`: `Use this when checking DNS, RDAP registration, TLS, email MX/disposable, phone format/region, or IP/ASN before contacting/paying/signing up…`
-- `contribute_bittuition`: `BitTuition: Sentient Sentiment — submit a price prediction. Send target (absolute price) or pct (percent from the current spot). Example: {…`
+- `contribute_bittuition`: `BitTuition: Sentient Sentiment — submit a price prediction. No key needed on HTTP POST /api/v1/bittuition/contribute. Send your own target…`
 - `convert_pdf`: `Use this when extracting clean Markdown/text from a PDF (self-hosted). Pass url or file_base64 and optional pages (max 20 MB, 100 pages; te…`
 - `create_agent_key`: `Use this to mint a free btk_ BitTuition key (3 per network per UTC day). No payment. Send it as agent_key or X-Agent-Key on contribute_bitt…`
 - `create_feed`: `Use this to push a listed tier on a schedule or trigger. Feed setup charges 100 sats or $0.10 USDC for 30 days of monitoring, debited from…`
@@ -52,6 +52,7 @@ Observed by the [MCP Drift Observatory](../../README.md). We record what this se
 
 ## Changes
 
+- 2026-12-25: [description changed, schema changed](../../deltas/2026-12-25/c0c8c3bdf1cbda3c2fcd.json): `52 field(s) changed, wording only`
 - 2026-12-23: [description changed, schema changed](../../deltas/2026-12-23/c0c8c3bdf1cbda3c2fcd.json): `3 field(s) changed, wording only`
 - 2026-12-21: [description changed](../../deltas/2026-12-21/c0c8c3bdf1cbda3c2fcd.json): `2 field(s) changed, wording only; signals: url_introduced`
 - 2026-12-20: [schema changed](../../deltas/2026-12-20/c0c8c3bdf1cbda3c2fcd.json): `32 field(s) changed, wording only`
@@ -71,7 +72,6 @@ Observed by the [MCP Drift Observatory](../../README.md). We record what this se
 - 2026-11-25: [count changed, description changed, field changed, schema changed, tool added](../../deltas/2026-11-25/c0c8c3bdf1cbda3c2fcd.json): `3 tool(s) added; 22 field(s) changed; signals: url_introduced`
 - 2026-11-24: [count changed, description changed, field changed, schema changed, tool added](../../deltas/2026-11-24/c0c8c3bdf1cbda3c2fcd.json): `6 tool(s) added; 78 field(s) changed; signals: length_more_than_doubled, url_introduced`
 - 2026-11-23: [count changed, description changed, schema changed, tool added, tool removed](../../deltas/2026-11-23/c0c8c3bdf1cbda3c2fcd.json): `3 tool(s) added; 1 tool(s) removed; 78 field(s) changed; signals: url_introduced`
-- 2026-11-22: [count changed, description changed, field changed, schema changed, tool added](../../deltas/2026-11-22/c0c8c3bdf1cbda3c2fcd.json): `7 tool(s) added; 29 field(s) changed; signals: length_more_than_doubled, url_introduced`
 
 ## Check it from your agent
 

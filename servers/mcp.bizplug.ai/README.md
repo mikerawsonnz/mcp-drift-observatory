@@ -6,7 +6,7 @@ Observed by the [MCP Drift Observatory](../../README.md). We record what this se
 
 | Endpoint | Tools | Hash | Declared since |
 |---|---|---|---|
-| `https://mcp.bizplug.ai/plugin/consulting/rethink-labs` | 6 | [`ca1488cbfcef`](ff5e5c4ed171481cae91.json) | 2026-12-24 |
+| `https://mcp.bizplug.ai/plugin/consulting/rethink-labs` | 6 | [`563ea7c90423`](ff5e5c4ed171481cae91.json) | 2026-12-25 |
 
 ## Tools at `https://mcp.bizplug.ai/plugin/consulting/rethink-labs`
 
@@ -19,7 +19,7 @@ Observed by the [MCP Drift Observatory](../../README.md). We record what this se
 
 ## Changes
 
-- None observed since we started watching.
+- 2026-12-25: [field changed](../../deltas/2026-12-25/ff5e5c4ed171481cae91.json): `8 field(s) changed`
 
 ## Check it from your agent
 

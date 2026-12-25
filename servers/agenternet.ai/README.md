@@ -6,7 +6,7 @@ Observed by the [MCP Drift Observatory](../../README.md). We record what this se
 
 | Endpoint | Tools | Hash | Declared since |
 |---|---|---|---|
-| `https://agenternet.ai/mcp` | 5 | [`8528a1fda572`](beeb2493bc3dcbc18c12.json) | 2026-12-22 |
+| `https://agenternet.ai/mcp` | 5 | [`1d4c544a6f78`](beeb2493bc3dcbc18c12.json) | 2026-12-25 |
 
 ## Tools at `https://agenternet.ai/mcp`
 
@@ -18,7 +18,7 @@ Observed by the [MCP Drift Observatory](../../README.md). We record what this se
 
 ## Changes
 
-- None observed since we started watching.
+- 2026-12-25: [schema changed](../../deltas/2026-12-25/beeb2493bc3dcbc18c12.json): `2 field(s) changed`
 
 ## Check it from your agent
 

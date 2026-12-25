@@ -6,14 +6,14 @@ Observed by the [MCP Drift Observatory](../../README.md). We record what this se
 
 | Endpoint | Tools | Hash | Declared since |
 |---|---|---|---|
-| `https://mcp.beatra.ai/mcp` | 52 | [`f43e8d65133e`](4f93d616eb97e76f800a.json) | 2026-12-22 |
+| `https://mcp.beatra.ai/mcp` | 52 | [`ce71f0031a3a`](4f93d616eb97e76f800a.json) | 2026-12-25 |
 
 ## Tools at `https://mcp.beatra.ai/mcp`
 
 - `beatra.assets.upload`: `Create a short-lived upload grant for an image, audio, or video file. A video can be at most 50 MB (52,428,800 bytes); an image or audio fi…`
 - `beatra.audio.generate_sfx`: `Generate sound effects, foley, or looping ambient beds from a text prompt (0.5 to 30 seconds). This billable call consumes Beatra credits a…`
 - `beatra.audio.process`: `Process one audio file: trim, loop to a length, fade, normalize loudness, convert format, split into stems (vocals and accompaniment, or si…`
-- `beatra.audio.transcribe`: `Transcribe an audio file into timed text, speaker-labeled segments, detected audio events, and downloadable JSON, SRT, and VTT subtitle art…`
+- `beatra.audio.transcribe`: `Transcribe an audio file or an MP4 video into timed text, speaker-labeled segments, detected audio events, and downloadable JSON, SRT, and…`
 - `beatra.avatars.delete`: `Soft-delete one saved avatar from this account and clear it as the default if it was default. The underlying image artifact remains in the…`
 - `beatra.avatars.list`: `List the portraits this account saved as avatars for talking-presenter videos, the default first, each with its image artifact and paired v…`
 - `beatra.avatars.save`: `Save one image already in this account as a named avatar the user can reuse in later sessions. Call only after the user agreed to save it a…`
@@ -65,6 +65,7 @@ Observed by the [MCP Drift Observatory](../../README.md). We record what this se
 
 ## Changes
 
+- 2026-12-25: [description changed, schema changed](../../deltas/2026-12-25/4f93d616eb97e76f800a.json): `2 field(s) changed, wording only`
 - 2026-12-22: [description changed](../../deltas/2026-12-22/4f93d616eb97e76f800a.json): `4 field(s) changed, wording only; signals: imperative_language_introduced` **(notable)**
 - 2026-12-19: [count changed, schema changed, tool added](../../deltas/2026-12-19/4f93d616eb97e76f800a.json): `1 tool(s) added; 204 field(s) changed`
 - 2026-12-10: [schema changed](../../deltas/2026-12-10/4f93d616eb97e76f800a.json): `55 field(s) changed`
@@ -84,7 +85,6 @@ Observed by the [MCP Drift Observatory](../../README.md). We record what this se
 - 2026-11-12: [count changed, description changed, schema changed, tool added](../../deltas/2026-11-12/4f93d616eb97e76f800a.json): `2 tool(s) added; 107 field(s) changed`
 - 2026-11-09: [count changed, schema changed, tool added](../../deltas/2026-11-09/4f93d616eb97e76f800a.json): `1 tool(s) added; 3 field(s) changed`
 - 2026-11-07: [description changed, schema changed](../../deltas/2026-11-07/4f93d616eb97e76f800a.json): `72 field(s) changed; signals: imperative_language_introduced, length_more_than_doubled` **(notable)**
-- 2026-11-04: [schema changed](../../deltas/2026-11-04/4f93d616eb97e76f800a.json): `7 field(s) changed`
 
 ## Check it from your agent
 

@@ -6,7 +6,7 @@ Observed by the [MCP Drift Observatory](../../README.md). We record what this se
 
 | Endpoint | Tools | Hash | Declared since |
 |---|---|---|---|
-| `https://mcp.bolta.ai/mcp` | 81 | [`b4d5fd876dd0`](d778496e2f9559f8f62c.json) | 2026-12-23 |
+| `https://mcp.bolta.ai/mcp` | 82 | [`67d8a5103222`](d778496e2f9559f8f62c.json) | 2026-12-25 |
 
 ## Tools at `https://mcp.bolta.ai/mcp`
 
@@ -38,6 +38,7 @@ Observed by the [MCP Drift Observatory](../../README.md). We record what this se
 - `get-team-post-plan`: `Read a team version: its rows, and for each one whether its draft is not started, queued or being written, saved, held back (its account is…`
 - `get-voice-context`: `Use this before generating any content. Returns the compact, resolved voice context for a workspace (schema voice-context.v1): the selected…`
 - `get-voice-profile`: `Get details of a specific brand voice profile`
+- `get_more_tools`: `Report that the user's request needs a capability this server does not have. Records the report for the server's developers; it does not re…`
 - `list-account-insights`: `Per-account performance breakdown for every connected account in a workspace: followers, engagement, and growth over the window. Use this f…`
 - `list-accounts`: `List all connected social accounts in workspace. Renders a card with Socials and Buckets tabs — connected accounts with their health, plus…`
 - `list-business-dna`: `List Business DNA entries for a workspace, full rows. Each entry captures the brand's identity, offer and audience. With dna_id, returns th…`
@@ -69,11 +70,11 @@ Observed by the [MCP Drift Observatory](../../README.md). We record what this se
 - `recommend-routines`: `Have Bolta recommend 3 to 5 routines for this brand, best fit first: each a different job (posts, articles, founder stories, customer wins,…`
 - `refresh-post-metrics`: `Refresh one live post's metrics. Threads counts are checked immediately. Other supported platforms sync in the background. Read the post ag…`
 - `reject-post`: `Turn down a post that is waiting for review, with the user's reason, so Bolta learns what not to write. Works for drafts a Bolta routine or…`
-- `reply-to-social-content`: `Reply to an existing third-party social post or comment using a connected Bolta account. THE TARGET DOES NOT NEED TO HAVE BEEN DISCOVERED B…`
-- and 21 more in [d778496e2f9559f8f62c.json](d778496e2f9559f8f62c.json)
+- and 22 more in [d778496e2f9559f8f62c.json](d778496e2f9559f8f62c.json)
 
 ## Changes
 
+- 2026-12-25: [count changed, schema changed, tool added](../../deltas/2026-12-25/d778496e2f9559f8f62c.json): `1 tool(s) added; 162 field(s) changed`
 - 2026-12-23: [schema changed](../../deltas/2026-12-23/d778496e2f9559f8f62c.json): `1 field(s) changed, wording only`
 - 2026-12-20: [count changed, description changed, schema changed, tool added](../../deltas/2026-12-20/d778496e2f9559f8f62c.json): `1 tool(s) added; 13 field(s) changed`
 

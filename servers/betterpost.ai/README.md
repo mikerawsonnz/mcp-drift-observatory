@@ -6,12 +6,12 @@ Observed by the [MCP Drift Observatory](../../README.md). We record what this se
 
 | Endpoint | Tools | Hash | Declared since |
 |---|---|---|---|
-| `https://betterpost.ai/mcp` | 23 | [`d48d252c7935`](229d08d9b0c396cb5176.json) | 2026-12-02 |
+| `https://betterpost.ai/mcp` | 23 | [`fbfa449065d6`](229d08d9b0c396cb5176.json) | 2026-12-25 |
 
 ## Tools at `https://betterpost.ai/mcp`
 
 - `betterpost_add_source`: `Adds a source to a project and fetches it immediately (bounded by a few seconds), returning 'storiesAdded' so the next generate_content can…`
-- `betterpost_add_story`: `Manually imports a story you read about from its URL (pinned relevance, flagged is_manual) so generation can draw on it.`
+- `betterpost_add_story`: `Manually imports a story you read about from its URL (pinned relevance, flagged is_manual) so generation can draw on it. If the project alr…`
 - `betterpost_create_project`: `Create a content project. Slow, one-shot: infers config (criteria, industry, tone), discovers sources, and gathers/ranks an initial set of…`
 - `betterpost_delete_content`: `Delete a piece of content and its hosted images.`
 - `betterpost_delete_project`: `Permanently deletes a project and everything in it — its sources, stories, and content. Cannot be undone.`
@@ -36,6 +36,7 @@ Observed by the [MCP Drift Observatory](../../README.md). We record what this se
 
 ## Changes
 
+- 2026-12-25: [description changed](../../deltas/2026-12-25/229d08d9b0c396cb5176.json): `1 field(s) changed, wording only`
 - 2026-12-02: [schema changed](../../deltas/2026-12-02/229d08d9b0c396cb5176.json): `108 field(s) changed`
 
 ## Check it from your agent
