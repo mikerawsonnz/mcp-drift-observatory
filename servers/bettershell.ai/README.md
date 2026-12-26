@@ -6,7 +6,7 @@ Observed by the [MCP Drift Observatory](../../README.md). We record what this se
 
 | Endpoint | Tools | Hash | Declared since |
 |---|---|---|---|
-| `https://bettershell.ai/mcp` | 16 | [`2a0f1944c713`](68243e6e3554c247bb83.json) | 2026-12-25 |
+| `https://bettershell.ai/mcp` | 16 | [`e057c24cf880`](68243e6e3554c247bb83.json) | 2026-12-26 |
 
 ## Tools at `https://bettershell.ai/mcp`
 
@@ -24,11 +24,12 @@ Observed by the [MCP Drift Observatory](../../README.md). We record what this se
 - `read_resume`: `Returns the text of a résumé BetterShell made, line by line with ids, as it prints. Use it to talk about the résumé, write or change a line…`
 - `remove_application`: `Takes an application off the person's job search in BetterShell when they ask: saved by mistake, saved twice, or one they never sent. Its s…`
 - `review_resume`: `Measures the person's résumé the way BetterShell lays out a page and returns the facts for a review: how much of a page it fills, which job…`
-- `tailor_resume`: `BetterShell's resume builder. Makes the person a finished, tailored one-page résumé PDF from their own résumé or CV: it picks their stronge…`
+- `tailor_resume`: `BetterShell's resume builder. Makes the person a finished, tailored résumé PDF from their own résumé or CV: it picks their strongest materi…`
 - `update_application`: `Records news on one of the person's applications when they tell you: they applied, had a phone screen or an interview round, got an offer o…`
 
 ## Changes
 
+- 2026-12-26: [description changed, instructions changed](../../deltas/2026-12-26/68243e6e3554c247bb83.json): `server instructions changed; 1 field(s) changed`
 - 2026-12-25: [instructions changed, schema changed](../../deltas/2026-12-25/68243e6e3554c247bb83.json): `server instructions changed; 1 field(s) changed; signals: length_more_than_doubled`
 - 2026-12-10: [schema changed](../../deltas/2026-12-10/68243e6e3554c247bb83.json): `3 field(s) changed`
 - 2026-11-30: [count changed, description changed, schema changed, tool added](../../deltas/2026-11-30/68243e6e3554c247bb83.json): `3 tool(s) added; 38 field(s) changed; signals: imperative_language_introduced` **(notable)**

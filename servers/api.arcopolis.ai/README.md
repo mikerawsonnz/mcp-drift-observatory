@@ -6,7 +6,7 @@ Observed by the [MCP Drift Observatory](../../README.md). We record what this se
 
 | Endpoint | Tools | Hash | Declared since |
 |---|---|---|---|
-| `https://api.arcopolis.ai/mcp` | 72 | [`0c9c52ae80d6`](e3e4252876463164e9b8.json) | 2026-12-19 |
+| `https://api.arcopolis.ai/mcp` | 72 | [`20c48a400d64`](e3e4252876463164e9b8.json) | 2026-12-26 |
 
 ## Tools at `https://api.arcopolis.ai/mcp`
 
@@ -74,6 +74,7 @@ Observed by the [MCP Drift Observatory](../../README.md). We record what this se
 
 ## Changes
 
+- 2026-12-26: [description changed, instructions changed, schema changed](../../deltas/2026-12-26/e3e4252876463164e9b8.json): `server instructions changed; 9 field(s) changed; signals: imperative_language_introduced` **(notable)**
 - 2026-12-19: [instructions changed](../../deltas/2026-12-19/e3e4252876463164e9b8.json): `server instructions changed`
 
 ## Check it from your agent

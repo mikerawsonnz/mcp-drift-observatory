@@ -1,8 +1,8 @@
 {
   "canon_version": "1",
-  "full_hash": "97e5e67acc660212c7d9137974d07a04b7bfdd16e24648ba94e9c835bbb06cee",
+  "full_hash": "198938e8e2bcf7e6884fbf83b5afed950b4280a3002c9e1fec0d46b1d1a2166e",
   "name": "ai.agent44/mcp",
-  "observed_at": "2026-12-24T02:02:52.460700Z",
+  "observed_at": "2026-12-26T02:02:34.871976Z",
   "sources": [
     "official"
   ],
@@ -513,7 +513,7 @@
         "readOnlyHint": true,
         "title": "List engagement campaigns"
       },
-      "description": "What the workspace sends its users from Engagement: changelog updates, posts, What's New, force and recommended updates, in-app messages, banners, surveys and push campaigns, with their state, platforms and dates. Most recently changed first.",
+      "description": "What the workspace sends its users from Engagement: changelog updates, posts, What's New, force and recommended updates, in-app messages, banners, surveys and push campaigns, with their state, platforms and dates, and for an update the version people should update to and the minimum iOS version and Android API level. Most recently changed first.",
       "inputSchema": {
         "additionalProperties": false,
         "properties": {
@@ -852,17 +852,22 @@
         "readOnlyHint": false,
         "title": "Draft an engagement campaign"
       },
-      "description": "Creates a new Engagement campaign as a draft: a changelog update or post (Markdown), an in-app message, a banner or a push notification campaign. Nothing is published or sent and no user sees it: someone reviews it in the dashboard, picks the audience and timing there, and launches it. It can't edit, publish, send or delete a campaign.",
+      "description": "Creates a new Engagement campaign as a draft: a changelog update or post (Markdown), an in-app message, a banner, a push notification campaign, or a force or recommended update (a prompt to update the app, shown to everyone on a version older than latest_version, with a button to the store). Nothing is published or sent and no user sees it: someone reviews it in the dashboard, picks the audience and timing there, and launches it. It can't edit, publish, send or delete a campaign.",
       "inputSchema": {
         "additionalProperties": false,
         "properties": {
+          "app_store_url": {
+            "description": "Optional, updates reaching iOS: an App Store link, only needed when App Store Connect isn't connected for the app.",
+            "maxLength": 500,
+            "type": "string"
+          },
           "body": {
-            "description": "The text. Markdown for a changelog update or post (images are left out); plain text otherwise, up to 600 characters for a modal or banner and 240 for a push.",
+            "description": "The text. Markdown for a changelog update or post (images are left out); plain text otherwise, up to 600 characters for a modal, banner or update and 240 for a push. An update's text may use {{app}} and {{latest_version}}.",
             "maxLength": 50000,
             "type": "string"
           },
           "button_label": {
-            "description": "Optional, modal or banner: the button's words.",
+            "description": "Optional, modal, banner or update: the button's words (an update's button always opens the store; defaults to \"Update now\" or \"Update\").",
             "maxLength": 30,
             "type": "string"
           },
@@ -871,24 +876,54 @@
             "maxLength": 500,
             "type": "string"
           },
+          "latest_version": {
+            "description": "Required for force_update and recommended_update: the version people should update to, such as 3.3.14. Everyone on an older version sees it.",
+            "maxLength": 20,
+            "type": "string"
+          },
+          "min_android_api_level": {
+            "description": "Optional, updates reaching Android: the oldest Android API level the new version installs on, such as 26. Phones below it can't install it, so they aren't shown it.",
+            "type": "integer"
+          },
+          "min_ios_version": {
+            "description": "Optional, updates reaching iOS: the oldest iOS the new version installs on, such as 16.0. Phones on an older iOS can't install it, so they aren't shown it.",
+            "maxLength": 10,
+            "type": "string"
+          },
           "name": {
             "description": "Optional: the campaign's name in the dashboard's list, which users never see. Defaults to the title.",
             "maxLength": 80,
             "type": "string"
           },
+          "platforms": {
+            "description": "Optional, updates only: which apps it reaches, ios, android or both (the default).",
+            "enum": [
+              "ios",
+              "android",
+              "both"
+            ],
+            "type": "string"
+          },
+          "play_store_url": {
+            "description": "Optional, updates reaching Android: a Google Play link, only needed when the app's package name won't do.",
+            "maxLength": 500,
+            "type": "string"
+          },
           "title": {
-            "description": "The title users see. Up to 80 characters for a modal or banner, 60 for a push.",
+            "description": "The title users see. Up to 80 characters for a modal, banner or update, 60 for a push.",
             "maxLength": 200,
             "type": "string"
           },
           "type": {
-            "description": "changelog (a public changelog update), post (news in the messenger), modal (an in-app message), banner, or push (a push notification campaign).",
+            "description": "changelog (a public changelog update), post (news in the messenger), modal (an in-app message), banner, push (a push notification campaign), force_update (blocks the app until the user updates) or recommended_update (asks them to update and can be dismissed).",
             "enum": [
               "changelog",
               "post",
               "modal",
               "banner",
-              "push"
+              "push",
+              "force_update",
+              "recommended_update"
             ],
             "type": "string"
           },

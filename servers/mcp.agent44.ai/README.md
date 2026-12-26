@@ -6,13 +6,13 @@ Observed by the [MCP Drift Observatory](../../README.md). We record what this se
 
 | Endpoint | Tools | Hash | Declared since |
 |---|---|---|---|
-| `https://mcp.agent44.ai/mcp` | 26 | [`97e5e67acc66`](84dfe51bdfad72c51795.json) | 2026-12-24 |
+| `https://mcp.agent44.ai/mcp` | 26 | [`198938e8e2bc`](84dfe51bdfad72c51795.json) | 2026-12-26 |
 
 ## Tools at `https://mcp.agent44.ai/mcp`
 
 - `add_internal_note`: `Adds an internal note to an inbox conversation, as you. Only teammates see notes; the customer never does. Write @Name to mention a teammat…`
 - `add_saved_reply`: `Adds a saved reply (canned response) to the inbox, for the whole team or only you. Text can use {{first_name}}, {{name}} and {{workspace}},…`
-- `create_campaign_draft`: `Creates a new Engagement campaign as a draft: a changelog update or post (Markdown), an in-app message, a banner or a push notification cam…`
+- `create_campaign_draft`: `Creates a new Engagement campaign as a draft: a changelog update or post (Markdown), an in-app message, a banner, a push notification campa…`
 - `create_help_article_draft`: `Creates a new, unpublished help center article from a title and Markdown text (headings, lists, links, code, tables; images are left out).…`
 - `draft_review_reply`: `Asks Ana, the workspace's AI agent, to draft a reply to a store review from the help center and what she's been taught. The draft is kept o…`
 - `get_contact`: `One customer (a user of the workspace's app or a person who emailed): name, email, user ID, whether their identity is verified, app attribu…`
@@ -39,7 +39,7 @@ Observed by the [MCP Drift Observatory](../../README.md). We record what this se
 
 ## Changes
 
-- None observed since we started watching.
+- 2026-12-26: [description changed, schema changed](../../deltas/2026-12-26/84dfe51bdfad72c51795.json): `27 field(s) changed; signals: length_more_than_doubled`
 
 ## Check it from your agent
 

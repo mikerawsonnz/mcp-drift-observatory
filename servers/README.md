@@ -1,6 +1,6 @@
 # Observed MCP servers
 
-540 hosts whose MCP tool declarations we have observed. Each page lists the declared tools, every observed change, and an Atom feed of changes to that server.
+544 hosts whose MCP tool declarations we have observed. Each page lists the declared tools, every observed change, and an Atom feed of changes to that server.
 
 Every crawl's changes across all servers, on Telegram: https://t.me/mcp_drift_alerts
 
@@ -42,10 +42,12 @@ Every crawl's changes across all servers, on Telegram: https://t.me/mcp_drift_al
 - [ai-assaymark.ai](ai-assaymark.ai/) (2 tools)
 - [aibotoffice.ai](aibotoffice.ai/) (26 tools)
 - [aient.ai](aient.ai/) (4 tools)
+- [ailattice.ai](ailattice.ai/) (10 tools)
 - [ainativeoperators.ai](ainativeoperators.ai/) (2 tools)
 - [aiphotoanimator.ai](aiphotoanimator.ai/) (10 tools)
 - [airboxship.ai](airboxship.ai/) (3 tools)
 - [aircaps.ai](aircaps.ai/) (3 tools)
+- [aizona.ai](aizona.ai/) (10 tools)
 - [akinly.ai](akinly.ai/) (3 tools)
 - [alcock.ai](alcock.ai/) (9 tools)
 - [aldro.ai](aldro.ai/) (8 tools)
@@ -185,7 +187,7 @@ Every crawl's changes across all servers, on Telegram: https://t.me/mcp_drift_al
 - [booqer.ai](booqer.ai/) (9 tools)
 - [botappetit.ai](botappetit.ai/) (21 tools)
 - [botpatch.ai](botpatch.ai/) (4 tools)
-- [botpolis.ai](botpolis.ai/) (49 tools)
+- [botpolis.ai](botpolis.ai/) (54 tools)
 - [bougietrip.ai](bougietrip.ai/) (4 tools)
 - [bounty.brevium.ai](bounty.brevium.ai/) (13 tools)
 - [brainz.brownmatter.ai](brainz.brownmatter.ai/) (17 tools)
@@ -203,6 +205,7 @@ Every crawl's changes across all servers, on Telegram: https://t.me/mcp_drift_al
 - [centralcity.ai](centralcity.ai/) (60 tools)
 - [cerebrium.ai](cerebrium.ai/) (3 tools)
 - [certifikit.ai](certifikit.ai/) (4 tools)
+- [chef.brainy.ae](chef.brainy.ae/) (3 tools)
 - [childadhd.ai](childadhd.ai/) (6 tools)
 - [childanxiety.ai](childanxiety.ai/) (6 tools)
 - [childpsychiatry.ai](childpsychiatry.ai/) (6 tools)
@@ -213,7 +216,7 @@ Every crawl's changes across all servers, on Telegram: https://t.me/mcp_drift_al
 - [collager.ai](collager.ai/) (5 tools)
 - [colleague.ac](colleague.ac/) (15 tools)
 - [companyproof.ai](companyproof.ai/) (3 tools)
-- [compare.ac](compare.ac/) (20 tools)
+- [compare.ac](compare.ac/) (40 tools)
 - [compeller.ai](compeller.ai/) (30 tools)
 - [contabo.run.mcp.com.ai](contabo.run.mcp.com.ai/) (124 tools)
 - [contentsweep.ai](contentsweep.ai/) (35 tools)
@@ -317,6 +320,7 @@ Every crawl's changes across all servers, on Telegram: https://t.me/mcp_drift_al
 - [lenny-rachitsky.run.mcp.com.ai](lenny-rachitsky.run.mcp.com.ai/) (8 tools)
 - [license-changes-mcp.ottobot2025.workers.dev](license-changes-mcp.ottobot2025.workers.dev/) (2 tools)
 - [linkedin.run.mcp.com.ai](linkedin.run.mcp.com.ai/) (3 tools)
+- [lipslay.ae](lipslay.ae/) (3 tools)
 - [llm-observability-orchestration-agent-langchai-c1a755.getvda.ai](llm-observability-orchestration-agent-langchai-c1a755.getvda.ai/) (2 tools)
 - [llm-observability-orchestration.getvda.ai](llm-observability-orchestration.getvda.ai/) (2 tools)
 - [llm-orchestration-agent-2-df5979.getvda.ai](llm-orchestration-agent-2-df5979.getvda.ai/) (2 tools)
@@ -511,7 +515,7 @@ Every crawl's changes across all servers, on Telegram: https://t.me/mcp_drift_al
 - [thebureauoflostcontext.agency](thebureauoflostcontext.agency/) (5 tools)
 - [thirdhemisphere.agency](thirdhemisphere.agency/) (12 tools)
 - [tipline.brainy.ae](tipline.brainy.ae/) (6 tools)
-- [tools.01010101.ai](tools.01010101.ai/) (58 tools)
+- [tools.01010101.ai](tools.01010101.ai/) (59 tools)
 - [tools.campaignpack.ai](tools.campaignpack.ai/) (13 tools)
 - [traced-llm-mcp-proxy.getvda.ai](traced-llm-mcp-proxy.getvda.ai/) (2 tools)
 - [traced-llm-proxy-anthropic.getvda.ai](traced-llm-proxy-anthropic.getvda.ai/) (2 tools)

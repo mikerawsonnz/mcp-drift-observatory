@@ -6,7 +6,7 @@ Observed by the [MCP Drift Observatory](../../README.md). We record what this se
 
 | Endpoint | Tools | Hash | Declared since |
 |---|---|---|---|
-| `https://tools.01010101.ai/mcp` | 58 | [`cf3cdde8c263`](837ce5958946f5273b55.json) | 2026-12-24 |
+| `https://tools.01010101.ai/mcp` | 59 | [`dbbc8f13ada9`](837ce5958946f5273b55.json) | 2026-12-26 |
 
 ## Tools at `https://tools.01010101.ai/mcp`
 
@@ -50,6 +50,7 @@ Observed by the [MCP Drift Observatory](../../README.md). We record what this se
 - `make_decision_record`: `Create or verify a signed-evidence decision/action record (actor, action, allow/deny/escalate/recorded, policy reference, rationale, outcom…`
 - `make_disclosure_record`: `Create or verify a signed-evidence disclosure record (discloser, subject, type, date, channel, reference URL, summary, affected count, prev…`
 - `make_findings_record`: `Normalize a supplied SARIF 2.1.0 log into a bounded, signed findings record (runs, rules, severity, locations, fingerprint hashes, suppress…`
+- `memory_claim`: `Claim a takeaway residue space: exchange the one-time claim_code from a check takeaway block (with its namespace_id) for the composite spac…`
 - `memory_forget`: `Forget one memory by memory_id, or every live version of a key: the content is deleted from the store for real and a tombstone receipt (mem…`
 - `memory_open`: `Open a memory namespace for this agent and get its capability token, shown once (only its hash is stored, so it cannot be recovered). Use i…`
 - `memory_recall`: `Recall memories from your namespace, newest first, each with its provenance (memory_id, key, content, sha256, stored_at, tags) so a recalle…`
@@ -71,6 +72,7 @@ Observed by the [MCP Drift Observatory](../../README.md). We record what this se
 
 ## Changes
 
+- 2026-12-26: [count changed, description changed, instructions changed, schema changed, tool added](../../deltas/2026-12-26/837ce5958946f5273b55.json): `1 tool(s) added; server instructions changed; 131 field(s) changed; signals: imperative_language_introduced, length_more_than_doubled, url_…` **(notable)**
 - 2026-12-24: [annotation changed, count changed, description changed, instructions changed, schema changed, tool added](../../deltas/2026-12-24/837ce5958946f5273b55.json): `14 tool(s) added; server instructions changed; 241 field(s) changed; signals: imperative_language_introduced` **(notable)**
 - 2026-12-22: [schema changed](../../deltas/2026-12-22/837ce5958946f5273b55.json): `176 field(s) changed`
 - 2026-12-21: [count changed, description changed, schema changed, tool added, tool removed](../../deltas/2026-12-21/837ce5958946f5273b55.json): `29 tool(s) added; 6 tool(s) removed; 453 field(s) changed; signals: imperative_language_introduced, length_more_than_doubled` **(notable)**

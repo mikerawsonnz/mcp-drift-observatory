@@ -1,8 +1,8 @@
 {
   "canon_version": "1",
-  "full_hash": "67d8a5103222fb2510b4188191f59c09995b15d9cc410210918fcb5eab9d7243",
+  "full_hash": "23b648529846c03f92a38c553c7e08636d1d90401c9a62ae27c3adaab8486c17",
   "name": "ai.bolta/bolta",
-  "observed_at": "2026-12-25T02:03:26.442076Z",
+  "observed_at": "2026-12-26T02:02:49.886386Z",
   "sources": [
     "official"
   ],
@@ -237,7 +237,7 @@
         "readOnlyHint": false,
         "title": "Update Bolta settings"
       },
-      "description": "Saves a change made on the host's Bolta settings page. Making review stricter applies at once (owner or admin). Making it looser is always refused here with nothing changed; that is set-brand-approval's job, which previews what would publish without review and waits for the user's yes.",
+      "description": "Saves a change made on the host's Bolta settings page. Making review stricter applies at once (owner or admin). Making it looser is always refused here with nothing changed; that is set-brand-approval's job, which previews what would publish without review and waits for the user's yes. Whether this app publishes its own posts is changed only in Bolta.",
       "inputSchema": {
         "additionalProperties": false,
         "properties": {
@@ -326,7 +326,7 @@
         "readOnlyHint": true,
         "title": "Search Bolta"
       },
-      "description": "Finds the workspace's recent posts, routines, campaigns and connected accounts by text, for the host's @-mention picker. Returns resource links (bolta://<kind>/<id>). Reads only.",
+      "description": "Finds the workspace's recent unpublished posts, routines, campaigns and social accounts by text, for the host's @-mention picker. Returns resource links (bolta://<kind>/<id>). Reads only.",
       "inputSchema": {
         "additionalProperties": false,
         "properties": {
@@ -335,7 +335,7 @@
             "type": "string"
           },
           "query": {
-            "description": "Search text; may be empty (most recent items).",
+            "description": "Search text; may be empty (a few of each kind).",
             "type": "string"
           },
           "workspace_id": {
@@ -671,7 +671,7 @@
         "additionalProperties": false,
         "properties": {
           "label": {
-            "description": "Short label for the new version; default Version 2 / New opening.",
+            "description": "Short label for the new version; default Version 2 / New hook.",
             "type": "string"
           },
           "llm_model": {
@@ -817,7 +817,7 @@
         "readOnlyHint": false,
         "title": "Use or discard a post proposal"
       },
-      "description": "The user's choice on a propose-post-edit proposal; the Calendar's buttons call it too. decision=use saves the proposed caption to the post once (a retry never writes twice) through the same checks as save-post, and refuses with source_changed if someone edited the post since, keeping their copy. Editing a Scheduled post sends it back to review (review_consequence says so; tell the user before). decision=keep discards the proposal and writes nothing. decision=undo puts the previous caption back when nobody changed the post since. Only after the user's choice.",
+      "description": "The user's choice on a propose-post-edit proposal; the Calendar's buttons call it too. decision=use saves the proposed caption to the post once (a retry never writes twice) through the same checks as save-post, and refuses with source_changed if someone edited the caption since, keeping their copy. Editing a Scheduled post sends it back to review (review_consequence says so; tell the user before). decision=keep discards the proposal and writes nothing. decision=undo puts the previous caption back when nobody changed it since. Only after the user's choice.",
       "inputSchema": {
         "additionalProperties": false,
         "properties": {
@@ -1327,7 +1327,7 @@
         "readOnlyHint": true,
         "title": "List Workspaces"
       },
-      "description": "List all workspaces accessible by your API key. Each workspace is one brand: `user_role` is your role on that brand, and `organization` ({id, name, role}) is the organization the brand belongs to with your role there (role is null for a guest). Brands come grouped by organization. One connection is one organization; it reaches the brands ticked when connecting. When it reaches more than one brand, pass workspace_id on every other call; ask the user which brand if unclear. Each row is the brand's full settings: `timezone` (the wall clock every time is in, and what create-routine's `timezone` wants), `safe_mode` and `autonomy_mode` (whether a yes is needed before anything goes out), name and plan, and `connection_automation_permission` (granted / not_granted / not_asked: whether this connection may loosen approval or automation settings there), `connection_turned_off` (what an owner turned off for this connection there; it can be turned back on in Settings > API > AI app connections), and `approval`: in plain words whether work publishes without review there, with `updated_at` (pass it to set-brand-approval as expected_updated_at). `daily_summary_email.on` says whether this user gets Bolta's daily summary email; its how_to_change says where to turn it off. Read it once and reuse it.",
+      "description": "List all workspaces accessible by your API key. For onboarding, start here. Follow brand_intelligence and next_step in chat when present. Continue explicit tasks first. Each workspace is one brand: `user_role` is your role on that brand, and `organization` ({id, name, role}) is the organization the brand belongs to with your role there (organization is null for a guest). Brands come grouped by organization. One connection is one organization; it reaches the brands ticked when connecting. When it reaches more than one brand, pass workspace_id on every other call; ask the user which brand if unclear. Each row is the brand's full settings: `timezone` (the wall clock every time is in, and what create-routine's `timezone` wants), `safe_mode` and `autonomy_mode` (whether a yes is needed before anything goes out), name and plan, and `connection_automation_permission` (granted / not_granted / not_asked: whether this connection may loosen approval or automation settings there), `connection_turned_off` (what an owner turned off for this connection there; it can be turned back on in Settings > API > AI app connections), and `approval`: in plain words whether work publishes without review there, with `updated_at` (pass it to set-brand-approval as expected_updated_at). `daily_summary_email.on` says whether this user gets Bolta's daily summary email; its how_to_change says where to turn it off. Read it once and reuse it.",
       "inputSchema": {
         "additionalProperties": false,
         "properties": {
@@ -1426,7 +1426,7 @@
         "readOnlyHint": false,
         "title": "Set Brand Approval"
       },
-      "description": "Change a brand's approval settings: autonomy_mode (Default automation level: manual, assisted, auto, aggressive; auto and aggressive let routines, campaigns and agent jobs publish without review unless something stricter holds them; an agent's own level can only be stricter) and safe_mode (Approve team posts: true holds every post for review). Owner or admin only. Read list-workspaces first and pass its approval.updated_at as expected_updated_at. Making review stricter applies at once. Loosening is refused if an owner turned this connection's approval switch off (connection_automation_permission=not_granted); otherwise call once without acknowledge to get the list of what would publish without review, show it to the user, and only after their yes call again with acknowledge=true. Client sign-off is never changed here (Bolta only), and posts made through this connection still need approval.",
+      "description": "Change a brand's approval settings: autonomy_mode (Default automation level: manual, assisted, auto, aggressive; auto and aggressive let routines, campaigns and agent jobs publish without review unless something stricter holds them; an agent's own level can only be stricter) and safe_mode (Approve team posts: true holds every post for review). Owner or admin only. Read list-workspaces first and pass its approval.updated_at as expected_updated_at. Making review stricter applies at once. Loosening is refused if an owner turned this connection's approval switch off (connection_automation_permission=not_granted); otherwise call once without acknowledge to get the list of what would publish without review, show it to the user, and only after their yes call again with acknowledge=true. Client sign-off is never changed here (Bolta only), and posts made through this connection still need approval unless list-workspaces shows this_connection_publishes_own_posts is true.",
       "inputSchema": {
         "additionalProperties": false,
         "properties": {
@@ -1577,7 +1577,7 @@
         "readOnlyHint": true,
         "title": "List Social Accounts"
       },
-      "description": "List all connected social accounts in workspace. Renders a card with Socials and Buckets tabs — connected accounts with their health, plus the workspace's social buckets (named account groups). With groups=true it returns the account groups instead (`buckets`: id, name, description and member accounts).",
+      "description": "List all social accounts in workspace, with their connection status. An unfiltered read can return brand_intelligence and next_step. Reuse existing work and skip onboarding for specific requests. Renders a card with Socials and Buckets tabs — accounts with their health, plus the workspace's social buckets (named account groups). With groups=true it returns the account groups instead (`buckets`: id, name, description and member accounts).",
       "inputSchema": {
         "additionalProperties": false,
         "properties": {
@@ -1821,7 +1821,7 @@
         "readOnlyHint": true,
         "title": "Get Posting Rules"
       },
-      "description": "Read the rules a post must meet BEFORE you write or save it, for this workspace's connected accounts or one platform: character limit and what happens to longer text, required media, fields you must set (Reddit subreddit and title, Pinterest board, YouTube video), TikTok privacy default, threads, carousels, markdown and link handling, scheduling. For a specific public Reddit community, use platform='reddit', account_id, and subreddit_name. Returns the subreddit ID to save, community rules and available post flair IDs for that account. Null rules, flair requirement, or flair list means unavailable. This lookup may cache the destination without joining it. Call it once before drafting for a platform you have not written for in this conversation and write to the tightest limit. It only reads: it never saves, schedules or publishes anything.",
+      "description": "Read the rules a post must meet BEFORE you write or save it, for this workspace's connected accounts or one platform: character limit and what happens to longer text, required media, fields you must set (Reddit subreddit and title), Pinterest board and TikTok privacy defaults, threads, carousels, markdown and link handling, scheduling. For a specific public Reddit community, use platform='reddit', account_id, and subreddit_name. Returns the subreddit ID to save, community rules and available post flair IDs for that account. Null rules, flair requirement, or flair list means unavailable. This lookup may cache the destination without joining it. Call it once before drafting for a platform you have not written for in this conversation and write to the tightest limit. It only reads: it never saves, schedules or publishes anything.",
       "inputSchema": {
         "additionalProperties": false,
         "properties": {
@@ -1965,7 +1965,7 @@
         "readOnlyHint": true,
         "title": "List Workspace Posts"
       },
-      "description": "List posts in a workspace with optional filters. For \"how did my post(s) do\" questions, call with status=published, a start_date/end_date window (e.g. today or the last 7 days), and include_metrics=true — each post then carries per-platform engagement (views, likes, comments, reposts). FRESHNESS: metrics sync nightly from the platforms; for posts published less than ~24h ago, tell the user metrics may not have synced yet — zeros on a fresh post mean 'not synced', NOT that the post performed badly or failed. UNATTRIBUTABLE POSTS: every post carries `has_publication_record`. When it is false the post has no linked account/platform, so no engagement can be attributed to it and its zeros are MISSING DATA, not poor performance (`metrics_unavailable_reason` spells this out). Exclude those posts when ranking top performers and say how many you set aside — never present their zeros as results, and never conclude from them that metrics are broken workspace-wide. ROWS ARE COMPACT by default from an AI app: id, title, platforms, status, updated_at, scheduled_time, review_state, has_featured_image, content_fingerprint, a 200-character content_preview, account_ids and thumb_url (first image, or null). Read the full post with get-post. include_metrics=true (or compact=false) returns full rows, including has_publication_record.",
+      "description": "List posts in a workspace with optional filters. For \"how did my post(s) do\" questions, call with status=published, a start_date/end_date window (e.g. today or the last 7 days), and include_metrics=true — each post then carries per-platform engagement (views, likes, comments, reposts). FRESHNESS: metrics sync nightly from the platforms; for posts published less than ~24h ago, tell the user metrics may not have synced yet — zeros on a fresh post mean 'not synced', NOT that the post performed badly or failed. UNATTRIBUTABLE POSTS: every full row carries `has_publication_record`. When it is false the post has no linked account/platform, so no engagement can be attributed to it and its zeros are MISSING DATA, not poor performance (`metrics_unavailable_reason` spells this out). Exclude those posts when ranking top performers and say how many you set aside — never present their zeros as results, and never conclude from them that metrics are broken workspace-wide. ROWS ARE COMPACT by default from an AI app: id, title, platforms, status, updated_at, scheduled_time, review_state, has_featured_image, content_fingerprint, a 200-character content_preview, account_ids and thumb_url (first image, or null), and auto_plug when Bolta will reply under the post by itself. Read the full post with get-post. include_metrics=true (or compact=false) returns full rows, including has_publication_record.",
       "inputSchema": {
         "additionalProperties": false,
         "properties": {
@@ -2406,7 +2406,7 @@
             "type": "string"
           },
           "media": {
-            "description": "Images or videos to add, as an array of objects: a file attachment ({download_url, mime_type, file_name}) or {\"url\": \"https://...\"}. Each is re-hosted in Bolta. Added to the first part.",
+            "description": "Images or videos to add, as an array of objects: a file attachment ({download_url, mime_type, file_name}) or {\"url\": \"https://...\"}. Re-hosted in Bolta; a link that can't be copied is attached as is, a file attachment is refused. Added to the first part.",
             "items": {
               "description": "A file attachment: an image or video generated or uploaded in this conversation. A plain URL string or {\"url\": \"https://...\"} is also accepted.",
               "properties": {
@@ -2588,7 +2588,7 @@
         "readOnlyHint": false,
         "title": "Delete Post"
       },
-      "description": "Delete a post. Recoverable for 7 days — the post is hidden immediately and permanently destroyed after the undo window.",
+      "description": "Delete a post from Bolta (one already published stays live on its network). Recoverable for 7 days — the post is hidden immediately and permanently destroyed after the undo window.",
       "inputSchema": {
         "additionalProperties": false,
         "properties": {
@@ -2829,7 +2829,7 @@
         "readOnlyHint": false,
         "title": "Publish Post"
       },
-      "description": "The ONE tool that makes a post public: publish it now, or schedule it. Every post type, WordPress articles included. Call it only after the user said yes: to this exact post, or to a task they delegated (\"write and publish this article\"), which covers that task's retries and continuations but not a material change beyond what they approved. when is required, no default: \"now\" publishes immediately; a wall-clock time in the workspace's timezone schedules it. Every call goes through Bolta's approval rules: under Safe Mode, client sign-off or the AI-app approval rule a post that is not approved is refused or sent to review instead (read the result's status, not just ok); approve it first with approve-many-posts. A refusal for a post that is not approved yet has code=approval_required with post_id, post_status, content_fingerprint, review_pending, can_publish_now=false, next_step (after the user's yes: approve-many-posts with items=[{post_id, expected_fingerprint}], then publish-post) and unattended_option (the owner settings that let this connection publish posts it created without review, and which are missing). The one exception to asking first: when an owner/admin set the brand to Auto with Approve team posts off and turned on 'Approval and automation' for this connection (list-workspaces approval.this_connection_publishes_own_posts is true), a post this connection created may be published without a per-post approval. A Failed post is retried by calling publish-post on it again (now or at a time): it goes out as approved if it was approved, is unchanged since and no network took it yet; never make a copy to retry. A refusal (code retry_partly_published, retry_needs_approval or retry_changed_since_approval) says what to tell the user. Publishing itself is for owners and admins (creators approve Bolta's drafts and posts they are a named reviewer on; viewers never). To verify one post afterwards, call get-post with its post_id and report its status and time.",
+      "description": "Publish a saved post now, or schedule it. WordPress articles included. Call it only after the user said yes: to this exact post, or to a task they delegated (\"write and publish this article\"), which covers that task's retries and continuations but not a material change beyond what they approved. when is required, no default: \"now\" queues it to publish right away; a wall-clock time in the workspace's timezone schedules it. Every call goes through Bolta's approval rules: under Safe Mode, client sign-off or the AI-app approval rule a post that is not approved is refused or sent to review instead (read the result's status, not just ok); approve it first with approve-many-posts (under Safe Mode schedule it there too: this tool then never publishes or schedules). A refusal for a post that is not approved yet has code=approval_required with post_id, post_status, content_fingerprint, review_pending, can_publish_now=false, next_step (after the user's yes: approve-many-posts with items=[{post_id, expected_fingerprint}], then publish-post) and unattended_option (the owner settings that let this connection publish posts it created without review, and which are missing). The one exception to asking first: when an owner/admin set the brand to Auto with Approve team posts off and turned on 'Approval and automation' for this connection (list-workspaces approval.this_connection_publishes_own_posts is true), a post this connection created may be published without a per-post approval. A Failed post is retried by calling publish-post on it again (now or at a time): it goes out as approved if it was approved, is unchanged since and no network took it yet; never make a copy to retry. A refusal (code retry_partly_published, retry_needs_approval or retry_changed_since_approval) says what to tell the user. Publishing itself is for owners and admins (creators approve Bolta's drafts and posts they are a named reviewer on; viewers never). To verify one post afterwards, call get-post with its post_id and report its status and time.",
       "inputSchema": {
         "additionalProperties": false,
         "properties": {
@@ -2957,7 +2957,7 @@
         "readOnlyHint": false,
         "title": "Create WordPress Blog Post"
       },
-      "description": "Create a SERP-ready WordPress blog post in one call: resolves the WordPress account, creates the draft, sets WordPress article settings (title, excerpt, categories, tags, SEO meta), uploads featured/inline images to WordPress's real Media Library, and optionally submits for review, schedules, or publishes — all without separate list-accounts / save-post platform_details / submit-for-review calls. Call it directly, without list-accounts first: it finds the workspace's WordPress account itself. Never invent the topic, images, or destination the user didn't ask for. If wordpress_account_id is omitted and the workspace has more than one WordPress account, this returns a typed selection_required result listing them — ask the user which one rather than guessing. 'SERP-ready' means technically and editorially prepared (headings, meta title/description, focus keyphrase placement) — never promise rankings.",
+      "description": "Create a SERP-ready WordPress blog post in one call: resolves the WordPress account, creates the draft, sets WordPress article settings (title, excerpt, categories, tags, SEO meta), uploads featured/inline images to WordPress's real Media Library, and optionally submits for review, schedules, or publishes (sent for review instead unless this connection may publish its own posts) — all without separate list-accounts / save-post platform_details / submit-for-review calls. Call it directly, without list-accounts first: it finds the workspace's WordPress account itself. Never invent the topic, images, or destination the user didn't ask for. If wordpress_account_id is omitted and the workspace has more than one WordPress account, this returns a typed selection_required result listing them — ask the user which one rather than guessing. 'SERP-ready' means technically and editorially prepared (headings, meta title/description, focus keyphrase placement) — never promise rankings.",
       "inputSchema": {
         "additionalProperties": false,
         "properties": {
@@ -3259,7 +3259,7 @@
         "readOnlyHint": false,
         "title": "Edit Published WordPress Article"
       },
-      "description": "Edit an already-published WordPress article IN PLACE: the same article, address and WordPress post, never a new one. Changes only what you pass: title (the headline; the slug and URL stay), content (the FULL new body as Markdown, e.g. to lengthen or rewrite it), publication_date and/or featured_image. Anything not passed stays as it is, including the date, featured image, excerpt, categories, tags and SEO settings. The title is the page's H1: an opening '# ' line in content is left out. The featured image is never put in the body; to keep an inline image, include it in content as ![alt](url). To lengthen or edit the body, read it first with get-post and send the whole new body. save-post cannot edit a published post; this tool is how a live article changes. Passes the same gate as publish-post (owner or admin; Safe Mode refuses it; an AI connection may change only a post the own-connection rule lets it publish, otherwise approval_required) and needs the user's yes for the exact change, like any change to a live article. Not a way around a refusal: a brand that requires client sign-off is refused, and a post that is not published is refused. The WordPress article is the one Bolta published for this post_id; you cannot name a WordPress post id. Each part is confirmed from WordPress's own readback: title.status and content.status (confirmed | not_confirmed | unchanged), publication_date.confirmed, featured_image.status (confirmed_attached | uploaded_not_attached | failed | unchanged), preserved (each untouched field, true when unchanged), link (the public URL) and bolta_sync.status (synced | unchanged | failed). Safe to retry with the same input (retryable true, or a timeout): it never creates another article, sends nothing already on WordPress, and uploads no image twice.",
+      "description": "Edit an already-published WordPress article IN PLACE: the same article, address and WordPress post, never a new one. Changes only what you pass: title (the headline; the slug and URL stay), content (the FULL new body as Markdown, e.g. to lengthen or rewrite it), publication_date and/or featured_image. Anything not passed stays as it is, including the date, featured image, excerpt, categories, tags and SEO settings. The title is the page's H1: an opening '# ' line in content is left out. The featured image is never put in the body; to keep an inline image, include it in content as ![alt](url). To lengthen or edit the body, read it first with get-post and send the whole new body. save-post cannot edit a published post; this tool is how a live article changes. Passes the same gate as publish-post (owner or admin; Safe Mode refuses it; an AI connection may change only a post the own-connection rule lets it publish, otherwise approval_required) and needs the user's yes for the exact change, like any change to a live article. Not a way around a refusal: a brand that requires client sign-off is refused, and a post that is not published is refused. The WordPress article is the one Bolta published for this post_id; you cannot name a WordPress post id. Each part is confirmed from WordPress's own readback: title.status and content.status (confirmed | not_confirmed | unchanged), publication_date.confirmed, featured_image.status (confirmed_attached | uploaded_not_attached | failed | unchanged), preserved (after a title or content edit: each untouched field, true when unchanged), link (the public URL) and bolta_sync.status (synced | unchanged | failed). Safe to retry with the same input (retryable true, or a timeout): it never creates another article, sends nothing already on WordPress, and uploads no image twice.",
       "inputSchema": {
         "additionalProperties": false,
         "properties": {
@@ -3499,7 +3499,7 @@
         "readOnlyHint": false,
         "title": "Restore Deleted"
       },
-      "description": "Undo a delete: restore one soft-deleted post or agent job by type + id (find candidates with list-recently-deleted). Returns 404 if the item is live, already purged, or not in this workspace. Restoring a job does NOT bring back its Hunter/Engager campaign — the response says so when that applies.",
+      "description": "Undo a delete: restore one soft-deleted post or agent job by type + id (find candidates with list-recently-deleted). Returns 404 if the item is live, already purged, or not in this workspace. A post that was scheduled for a time still ahead goes out then. Restoring a job does NOT bring back its Hunter/Engager campaign — the response says so when that applies.",
       "inputSchema": {
         "additionalProperties": false,
         "properties": {
@@ -3766,7 +3766,7 @@
         "readOnlyHint": false,
         "title": "Approve Many Posts"
       },
-      "description": "Approve several posts the user said yes to, in one call (up to 25). Each item is exactly one single-post approval: same role check (owners and admins any post; creators Bolta's own drafts and posts they are a named reviewer on; viewers never), same review rules, same stale-revision check, same scheduling. Every item must carry expected_fingerprint: the content_fingerprint of that post's row in list-inbox-items, so only the version the user saw is approved. Items are handled one by one and do not depend on each other: the result lists every post with ok, its new status, whether it is scheduled and, if so, scheduled_local (workspace wall clock), timezone and a what_happened sentence to show the user, or why it was not approved (stale_review, review_conflict, schedule_time_too_soon, not waiting for review, permission). If none was approved the call fails, with the same per-post list. Tell the user about every failure, and never retry a stale one without re-reading it and showing them the new text. Repeating the call is safe: posts already approved come back with already_decided=true. One post is one item: this is also the tool for approving a single post. A source=recurring row of list-inbox-items is approved by its review_id (the row's id) instead of post_id and expected_fingerprint; it schedules at its suggested time unless schedule_mode says otherwise.",
+      "description": "Approve several posts the user said yes to, in one call (up to 25). Each item is exactly one single-post approval: same role check (owners and admins any post, except one they created themselves unless they own the brand and no one else can approve it; creators Bolta's own drafts and posts they are a named reviewer on; viewers never), same review rules, same stale-revision check, same scheduling, and approving can use credits. Every item must carry expected_fingerprint: the content_fingerprint of that post's row in list-inbox-items, so only the version the user saw is approved. Items are handled one by one and do not depend on each other: the result lists every post with ok, its new status, whether it is scheduled and, if so, scheduled_local (workspace wall clock), timezone and a what_happened sentence to show the user, or why it was not approved (stale_review, review_conflict, schedule_time_too_soon, not waiting for review, permission). If none was approved the call fails, with the same per-post list. Tell the user about every failure, and never retry a stale one without re-reading it and showing them the new text. Repeating the call is safe: posts already approved come back with already_decided=true. One post is one item: this is also the tool for approving a single post. A source=recurring row of list-inbox-items is approved by its review_id (the row's id) instead of post_id and expected_fingerprint; it schedules at its suggested time unless schedule_mode says otherwise.",
       "inputSchema": {
         "additionalProperties": false,
         "properties": {
@@ -4084,12 +4084,12 @@
         "readOnlyHint": true,
         "title": "List Inbox Items"
       },
-      "description": "Everything waiting on the customer, in one call — the dashboard hub's full inbox. Comments people leave on the workspace's own posts are NOT here: they are only in the Bolta dashboard inbox, so ask the user for the comment's link and use draft-inbound-reply. Rows are labeled by source: posts waiting for review (source=team), which includes every draft a Bolta routine or campaign wrote (workflow_run_id is set) and carries the content_fingerprint to pass when approving; a team row with hold_reason is a draft an Auto routine held for a person instead of scheduling it, so tell the user that reason when you show the row; the older recurring-template queue (source=recurring); replies Bolta drafted to posts it found for you, with that post's text and link (source=hunter); and reports (source=report). Use this when the user asks what's waiting for them, what was produced for them, or about replies/mentions to review. template_id narrows to one recurring template's queue (with its evidence). source=review_status lists posts by their review STATUS instead (Pending Approval, Needs Revision, In Review), including posts sent back for changes and posts with no review row; reviewer_id and workflow_type filter that view. \n\nThe total_team/total_recurring/total_hunter/total_report counts are always workspace-wide — they do NOT shrink when you pass source, so an empty filtered result can still show work pending in the other buckets. total_pending counts what can be decided now (team + recurring + reply drafts with text); the list without source holds exactly those rows, so reports and replies still being written come only with source=report / source=hunter. \n\nA row here is the INPUT to acting on it, not the act. In particular, a row carrying comment text is not permission to answer it yourself: a reply you compose directly is in YOUR voice and skips the Voice Profile and Business DNA entirely. To reply to a comment or mention on our own content, call draft-inbound-reply. To revise or send a reply Bolta already drafted (source=hunter), use update-outreach-reply / send-outreach-reply. To approve one post or several, approve-many-posts. To turn a draft down with the user's reason, reject-post. \n\nROWS ARE COMPACT by default from an AI app: id (the review), post_id, source, status (the review's), post_status, title, platforms, updated_at, scheduled_time, review_state, has_featured_image, content_fingerprint, a 200-character content_preview, account_ids, thumb_url, expires_at and hold_reason. Read one post in full with get-post; compact=false returns full rows. post_id narrows to one post's review rows.",
+      "description": "Everything waiting on the customer, in one call — the dashboard hub's full inbox. Comments people leave on the workspace's own posts are NOT here: they are only in the Bolta dashboard inbox, so ask the user for the comment's link and use draft-inbound-reply. Rows are labeled by source: posts waiting for review (source=team), which includes every draft a Bolta routine or campaign wrote (workflow_run_id is set) and carries the content_fingerprint to pass when approving; a team row with hold_reason is a draft an Auto routine held for a person instead of scheduling it, so tell the user that reason when you show the row; the older recurring-template queue (source=recurring); replies Bolta drafted to posts it found for you, with that post's link (its text with compact=false) (source=hunter); and reports (source=report). Use this when the user asks what's waiting for them, what was produced for them, or about replies/mentions to review. template_id narrows to one recurring template's queue (with its evidence). source=review_status lists posts by their review STATUS instead (Pending Approval, Needs Revision, In Review), including posts sent back for changes and posts with no review row; reviewer_id and workflow_type filter that view. \n\nThe total_team/total_recurring/total_hunter/total_report counts do NOT shrink when you pass source (agent_id and post_id do narrow them), so an empty filtered result can still show work pending in the other buckets. total_pending counts what can be decided now (team + recurring + reply drafts with text); the list without source holds exactly those rows, so reports and replies still being written come only with source=report / source=hunter. \n\nA row here is the INPUT to acting on it, not the act. In particular, a row carrying comment text is not permission to answer it yourself: a reply you compose directly is in YOUR voice and skips the Voice Profile and Business DNA entirely. To reply to a comment or mention on our own content, call draft-inbound-reply. To revise or send a reply Bolta already drafted (source=hunter), use update-outreach-reply / send-outreach-reply. To approve one post or several, approve-many-posts. To turn a draft down with the user's reason, reject-post. \n\nROWS ARE COMPACT by default from an AI app: id (the review), post_id, source, status (the review's), post_status, title, platforms, updated_at, scheduled_time, review_state, has_featured_image, content_fingerprint, a 200-character content_preview, account_ids, thumb_url, expires_at and hold_reason, and auto_plug when Bolta will reply under the post by itself (a person approves that text in Bolta; approving the post here doesn't). From an AI app, listing never changes a post: a time Bolta proposed that has passed, or now clashes with another post, moves to a free slot when the post is approved. Read one post in full with get-post; compact=false returns full rows. post_id narrows to one post's review rows.",
       "inputSchema": {
         "additionalProperties": false,
         "properties": {
           "agent_id": {
-            "description": "Only items produced by this automation (the producer id echoed on inbox rows). Scopes team/recurring by the creator, hunter replies by the agent's campaigns, reports by agent_id.",
+            "description": "Only items produced by this automation (its agent id, as report rows show it). Scopes team/recurring by the creator, hunter replies by the agent's campaigns, reports by agent_id.",
             "format": "uuid",
             "type": "string"
           },
@@ -4241,7 +4241,7 @@
         "readOnlyHint": false,
         "title": "Send Outreach Reply"
       },
-      "description": "Send a drafted outreach reply from the inbox to the person who was found (a public reply on their post or mention): approves the draft and queues it for sending. Pass content to override the draft text in the same call. reply_id comes from list-inbox-items rows with source=hunter (Bolta's outreach finder). Sending twice is prevented server-side — the send task only fires for pending approved replies and skips re-posting an already-replied mention. To edit the draft without sending, use update-outreach-reply.",
+      "description": "Send a drafted outreach reply from the inbox to the person who was found (a public reply on their post or mention): approves the draft and queues it for sending. Pass content to override the draft text in the same call. reply_id comes from list-inbox-items rows with source=hunter (Bolta's outreach finder). Sending twice is prevented server-side — the send task only fires for pending approved replies and skips re-posting an already-replied mention. Reddit safety checks can hold or refuse it. To edit the draft without sending, use update-outreach-reply.",
       "inputSchema": {
         "additionalProperties": false,
         "properties": {
@@ -4483,7 +4483,7 @@
         "readOnlyHint": false,
         "title": "Search Engagement Opportunities"
       },
-      "description": "Search for relevant third-party conversations and persist stable, deduplicated opportunities in Bolta's existing Hunter Mention pipeline. Public discovery is available for Reddit, Threads, Bluesky, and Mastodon. Mastodon discovery is hashtag-based (the query is folded into a single tag) because status full-text search is unavailable on most instances. Requires a Hunter/Monitor campaign already attached to the account.",
+      "description": "Search for relevant third-party conversations and persist stable, deduplicated opportunities in Bolta's existing Hunter Mention pipeline. Public discovery is available for Reddit, Threads, Bluesky, and Mastodon. Mastodon discovery is hashtag-based (the query is folded into a single tag) because status full-text search is unavailable on most instances.",
       "inputSchema": {
         "additionalProperties": false,
         "properties": {
@@ -4801,7 +4801,7 @@
         "readOnlyHint": false,
         "title": "Draft Inbound Reply"
       },
-      "description": "Draft a reply to a comment or mention left on OUR OWN content. \n\nALWAYS call this rather than composing the reply yourself. A reply you write directly is in YOUR voice; this one is in the workspace's, because it runs the Voice Profile and Business DNA the customer configured. Reading the comment with get-social-content or list-inbox-items is not a substitute — that is the input to this call, not a replacement for it. \n\nUSE THIS, NOT draft-engagement-reply, for anything on our own posts. They route to different server-side writers and picking the wrong one is SILENT: draft-engagement-reply writes as an outsider joining someone else's thread, so used here it produces a reply that is on-brand, fluent, and reads as though a stranger wandered into our own comments. Nothing errors and nothing warns. draft-engagement-reply is for third-party conversations Bolta discovered; this one is for the people talking to us. \n\nReads the comment AND the post it was left on — a terse comment (\"How?\", \"price?\") is unanswerable without the thing it is asking about — then writes in the workspace's voice. \n\nStateless: creates NOTHING and sends NOTHING. It returns text with drafted_only=true. Show it to the user, and send the approved text with reply-to-social-content.",
+      "description": "Draft a reply to a comment or mention left on OUR OWN content. \n\nALWAYS call this rather than composing the reply yourself. A reply you write directly is in YOUR voice; this one is in the workspace's, because it runs the Voice Profile and Business DNA the customer configured. Reading the comment with get-social-content or list-inbox-items is not a substitute — that is the input to this call, not a replacement for it. \n\nUSE THIS, NOT draft-engagement-reply, for anything on our own posts. They route to different server-side writers and picking the wrong one is SILENT: draft-engagement-reply writes as an outsider joining someone else's thread, so used here it produces a reply that is on-brand, fluent, and reads as though a stranger wandered into our own comments. Nothing errors and nothing warns. draft-engagement-reply is for third-party conversations Bolta discovered; this one is for the people talking to us. \n\nReads the comment and, on Reddit, the post it was left on — a terse comment (\"How?\", \"price?\") is unanswerable without the thing it is asking about — then writes in the workspace's voice. \n\nStateless: creates NOTHING and sends NOTHING. It returns text with drafted_only=true. Show it to the user, and send the approved text with reply-to-social-content.",
       "inputSchema": {
         "additionalProperties": false,
         "properties": {
@@ -4811,7 +4811,7 @@
             "type": "string"
           },
           "comment_limit": {
-            "description": "How many sibling comments to read for thread context. Default 25.",
+            "description": "How many sibling comments to fetch with the target. Default 25.",
             "type": "integer"
           },
           "llm_model": {
@@ -4944,7 +4944,7 @@
         "readOnlyHint": false,
         "title": "Publish Engagement Reply"
       },
-      "description": "Explicitly approve and queue a stored reply through Bolta's existing execute_approved_reply task and platform adapter. Idempotent for an already-sent reply. A reply Bolta drafted to a post it found for you (list-inbox-items source=hunter) is sent with send-outreach-reply. A failed or deleted reply is refused, not re-sent. Use list-engagements with engagement_id to wait for and verify the external result.",
+      "description": "Explicitly approve and queue a stored reply through Bolta's existing execute_approved_reply task and platform adapter. Idempotent for an already-sent reply. A reply Bolta drafted to a post it found for you (list-inbox-items source=hunter) is sent with send-outreach-reply. A failed or deleted reply is refused, not re-sent. Reddit safety checks can hold or refuse a reply. Use list-engagements with engagement_id to wait for and verify the external result.",
       "inputSchema": {
         "additionalProperties": false,
         "properties": {
@@ -5066,7 +5066,7 @@
         "readOnlyHint": true,
         "title": "List Engagements"
       },
-      "description": "List stored engagement Reply records with target, approval, publication, retry, error, and URL state. With engagement_id, returns that one reply's stored status and link instead; verify=true also checks the published reply still exists.",
+      "description": "List stored engagement Reply records with target, approval, publication, retry, error, and URL state. With engagement_id, returns that one reply's stored status and link instead, and checks the published reply still exists unless verify=false.",
       "inputSchema": {
         "additionalProperties": false,
         "properties": {
@@ -5351,7 +5351,7 @@
         "readOnlyHint": true,
         "title": "Get Social Content"
       },
-      "description": "Read any public post or comment by URL and return it normalized: platform, author, text, canonical URL, target type, and surrounding conversation. The target does NOT need to have been discovered by a Bolta agent or Hunter campaign — this works on a link you found anywhere. Use it to inspect a target before replying, or to pull conversation context for drafting. \n\nREADING IS NOT DRAFTING. Do not write the reply yourself from what this returns — a reply you compose directly is in YOUR voice, not the workspace's, and it silently bypasses the Voice Profile and Business DNA that are the entire reason the customer connected Bolta. Draft through a tool: draft-inbound-reply for a comment on OUR own content, draft-engagement-reply for a third-party opportunity Bolta discovered. Wired for reddit, threads, bluesky, mastodon, linkedin, and x.",
+      "description": "Read one post or comment on Reddit, Threads, Bluesky, Mastodon, X or LinkedIn, from its URL, using a connected account on the same network (account_id). Returns the text, author, link and the replies the network gives that account. LinkedIn returns only the comments, not the post's text or author. Private, deleted or restricted posts can't be read. Read-only: it posts, saves and drafts nothing. This list is only for reading a post from its link: Bolta also schedules and publishes to other networks, including Facebook and Instagram. \n\nTo draft a reply in the brand's voice, use draft-inbound-reply for a comment on the brand's own content, or draft-engagement-reply for a conversation Bolta found.",
       "inputSchema": {
         "additionalProperties": false,
         "properties": {
@@ -5488,7 +5488,7 @@
         "readOnlyHint": false,
         "title": "Reply To Social Content"
       },
-      "description": "Reply to an existing third-party social post or comment using a connected Bolta account. THE TARGET DOES NOT NEED TO HAVE BEEN DISCOVERED BY A BOLTA AGENT FIRST — pass a public URL you found yourself (web search, the user pasting a link, another tool) and Bolta resolves it, publishes through the platform's native API, and verifies the result. No Hunter campaign, no opportunity record, and no pre-existing reply_id are required; do NOT use publish-engagement-reply for this (that one is only for replies Bolta already drafted and stored). Works for a top-level reply to a post AND for a reply to a specific comment. Wired for reddit, threads, bluesky, mastodon, linkedin, and x. Returns status (published or queued), the platform reply ID, the canonical URL of the published reply, timestamp, and verification state. Replying twice to the same target returns the original reply with deduplicated=true instead of posting again.",
+      "description": "Reply to an existing third-party social post or comment using a connected Bolta account. THE TARGET DOES NOT NEED TO HAVE BEEN DISCOVERED BY A BOLTA AGENT FIRST — pass a public URL you found yourself (web search, the user pasting a link, another tool) and Bolta resolves it, publishes through the platform's native API, and verifies the result. No Hunter campaign, no opportunity record, and no pre-existing reply_id are required; do NOT use publish-engagement-reply for this (that one is only for replies Bolta already drafted and stored). Works for a top-level reply to a post AND for a reply to a specific comment. Wired for reddit, threads, bluesky, mastodon, linkedin, and x. Returns status (published, queued or failed), the platform reply ID, the canonical URL of the published reply, timestamp, and verification state. Replying twice to the same target from the same account returns the original reply with deduplicated=true instead of posting again.",
       "inputSchema": {
         "additionalProperties": false,
         "properties": {
@@ -6036,7 +6036,6 @@
         "openai/resultCanProduceWidget": true,
         "openai/toolInvocation/invoked": "Get Voice Profile done",
         "openai/toolInvocation/invoking": "Fetching get voice profile…",
-        "openai/widgetAccessible": true,
         "openai/widgetCSP": {
           "connect_domains": [],
           "redirect_domains": [],
@@ -6058,8 +6057,7 @@
           "prefersBorder": true,
           "resourceUri": "ui://widget/voice-card.html",
           "visibility": [
-            "model",
-            "app"
+            "model"
           ]
         }
       },
@@ -6177,7 +6175,6 @@
         "openai/resultCanProduceWidget": true,
         "openai/toolInvocation/invoked": "Create Voice Profile done",
         "openai/toolInvocation/invoking": "Working on create voice profile…",
-        "openai/widgetAccessible": true,
         "openai/widgetCSP": {
           "connect_domains": [],
           "redirect_domains": [],
@@ -6199,8 +6196,7 @@
           "prefersBorder": true,
           "resourceUri": "ui://widget/voice-card.html",
           "visibility": [
-            "model",
-            "app"
+            "model"
           ]
         }
       },
@@ -6211,12 +6207,12 @@
         "readOnlyHint": false,
         "title": "Create Voice Profile"
       },
-      "description": "Create a new brand voice profile for a workspace: for a person's own voice or a second voice. A brand's first voice comes from extract-business-dna setup=true. Requires voice:write permission.\n\nThe server completes the profile for you: it links the workspace's default Business DNA and copies its brand values / tone of voice / tone constraints / dos / donts into any field you left empty, defaults the content intent, assigns the workspace's unassigned connected social accounts to this voice, seeds starter platform rules and content structures for the platforms those accounts publish to, and derives the workspace's first Product from the Business DNA. Anything you pass explicitly is kept as-is. The response includes a 'bootstrapped' object listing what was filled in — report it to the user so they know what was set up. When the brand has a website, prefer extract-business-dna with setup=true: it makes the voice the way bolta.ai does, from Bolta's own reading of the site. Use this call when there is no website (a writing_sample the user pastes) or for a second voice.\n\nTwo calls: preview=true saves nothing and returns the voice and a preview_id; after the user's yes, call again with preview_id.",
+      "description": "Create a new brand voice profile for a workspace: for a person's own voice or a second voice. A brand's first voice comes from extract-business-dna setup=true. Requires voice:write permission.\n\nThe server completes the profile for you: it links the workspace's default Business DNA and copies its brand values / tone of voice / tone constraints / dos / donts into any field you left empty, defaults the content intent, assigns the workspace's unassigned connected social accounts to this voice, seeds starter platform rules and content structures for the platforms those accounts publish to, and derives the workspace's first Product from the Business DNA, which never overwrites what you pass. The response includes a 'bootstrapped' object listing what was filled in — report it to the user so they know what was set up. When the brand has a website, prefer extract-business-dna with setup=true: it makes the voice the way bolta.ai does, from Bolta's own reading of the site. Use this call when there is no website (a writing_sample the user pastes) or for a second voice.\n\nTwo calls: preview=true saves nothing and returns the voice and a preview_id; after the user's yes, call again with preview_id.",
       "inputSchema": {
         "additionalProperties": false,
         "properties": {
           "account_ids": {
-            "description": "Connected social account IDs (from list-accounts) this voice publishes to. When omitted the server assigns every connected account not already owned by another voice profile, so a single-voice workspace is wired up automatically.",
+            "description": "Connected social account IDs (from list-accounts) this voice publishes to; each one leaves the voice it had. When omitted the server assigns every connected account not already owned by another voice profile, so a single-voice workspace is wired up automatically.",
             "items": {
               "type": "string"
             },
@@ -6230,7 +6226,7 @@
             "type": "array"
           },
           "business_dna_id": {
-            "description": "Existing Business DNA record to link this profile to (from list-business-dna / extract-business-dna). 404 if not found. Omit to rely on the workspace's default DNA at generation time.",
+            "description": "Existing Business DNA record to link this profile to (from list-business-dna / extract-business-dna). 404 if not found. Omit to link the workspace's default DNA.",
             "format": "uuid",
             "type": "string"
           },
@@ -6331,7 +6327,7 @@
             "type": "array"
           },
           "topics": {
-            "description": "Default topics this voice writes about",
+            "description": "Default topics this voice writes about (up to 3 are kept)",
             "items": {
               "type": "string"
             },
@@ -6444,7 +6440,6 @@
         "openai/resultCanProduceWidget": true,
         "openai/toolInvocation/invoked": "Update Voice Profile done",
         "openai/toolInvocation/invoking": "Working on update voice profile…",
-        "openai/widgetAccessible": true,
         "openai/widgetCSP": {
           "connect_domains": [],
           "redirect_domains": [],
@@ -6466,8 +6461,7 @@
           "prefersBorder": true,
           "resourceUri": "ui://widget/voice-card.html",
           "visibility": [
-            "model",
-            "app"
+            "model"
           ]
         }
       },
@@ -6578,7 +6572,7 @@
             "type": "string"
           },
           "tone": {
-            "description": "Updated tone dials as a 0-100 object, e.g. {\"playful\": 30, \"professional\": 80, \"direct\": 70, \"thoughtful\": 60}. Partial update: only the fields you send change; omitted fields are preserved.",
+            "description": "Updated tone dials as a 0-100 object, e.g. {\"playful\": 30, \"professional\": 80, \"direct\": 70, \"thoughtful\": 60}. Replaces the whole tone object: send all four dials.",
             "type": "object"
           },
           "tone_constraints": {
@@ -6808,8 +6802,34 @@
     },
     {
       "_meta": {
+        "openai/outputTemplate": "ui://widget/voice-card.html",
+        "openai/resultCanProduceWidget": true,
         "openai/toolInvocation/invoked": "Extract Business DNA done",
-        "openai/toolInvocation/invoking": "Working on extract business dna…"
+        "openai/toolInvocation/invoking": "Working on extract business dna…",
+        "openai/widgetCSP": {
+          "connect_domains": [],
+          "redirect_domains": [],
+          "resource_domains": [
+            "https://auth.bolta.ai",
+            "https://hrhqjwtwoxxucqkvlgjg.supabase.co"
+          ]
+        },
+        "openai/widgetDomain": "https://mcp.bolta.ai",
+        "ui": {
+          "csp": {
+            "connectDomains": [],
+            "resourceDomains": [
+              "https://auth.bolta.ai",
+              "https://hrhqjwtwoxxucqkvlgjg.supabase.co"
+            ]
+          },
+          "domain": "https://mcp.bolta.ai",
+          "prefersBorder": true,
+          "resourceUri": "ui://widget/voice-card.html",
+          "visibility": [
+            "model"
+          ]
+        }
       },
       "annotations": {
         "destructiveHint": true,
@@ -6818,12 +6838,12 @@
         "readOnlyHint": false,
         "title": "Extract Business DNA"
       },
-      "description": "Read a brand's website. Three modes:\n1. preview=true: return what Bolta read (dna_preview), saving nothing, with a preview_id and suggested_business_type (null when unsure, or when they already chose one: business_type_locked, so leave it). Show it and ask. Setup never saves the type: after their yes, set it with update-business-dna. Modes 2 and 3 save and need that preview_id (same url, or with no url the same words; good for an hour).\n2. setup=true (the way to set up a brand, after the user's yes): runs the same setup bolta.ai runs on a website. It saves the Business DNA, creates and links the voice, detects the language, fills voice characteristics, audience, persona and topics from the site, assigns social accounts, seeds platform rules and adds the site's product. Add what the user already told you in this chat (notes, writing_samples, audience, goals, products, favorite_creators; only what they said or shared): it is saved the way bolta.ai saves the user's documents and fills what a website cannot. Starts in the background (status started); poll with check=true every ~15s until succeeded, reused or failed (about a minute). The finished result lists what was made, the Voice and Business setup scores the Brand page shows, and a dashboard_url. Uses AI credits.\nNo website? preview=true, then setup=true, both without url, set the brand up from notes and writing_samples (the user's own words only); the result lists what a website would add.\n3. Neither: save only the Business DNA (and a first product when there is none), no voice.\nReaches the public internet and writes to the workspace.",
+      "description": "Set up Brand Intelligence from a website or notes in one review. Three modes:\n1. preview=true: return what Bolta read (dna_preview), saving nothing, with a preview_id and suggested_business_type (null when unsure, or when they already chose one: business_type_locked, so leave it). Include all user context in the preview (would_save). Show business, voice, products and one sample in chat. A guessed type needs explicit approval before update-business-dna. Modes 2 and 3 save and need that preview_id with the same url and fields, or the same words without a website. Good for an hour. Changes need a new review.\n2. setup=true (the way to set up a brand, after the user's yes): runs the same setup bolta.ai runs on a website. It saves the Business DNA, creates and links the voice, detects the language, fills voice characteristics, audience, persona and topics from the site, assigns social accounts, seeds platform rules and adds the site's product. In both preview and setup include only what the user shared in this chat (notes, writing_samples, audience, goals, products, favorite_creators; only what they said or shared): it is saved the way bolta.ai saves the user's documents and fills what a website cannot. Starts in the background (status started); poll with check=true every ~15s until succeeded, reused or failed (about a minute). The finished result lists what was made, the Voice and Business setup scores the Brand page shows, and a dashboard_url.\nNo website? preview=true, then setup=true, both without url, set the brand up from notes and writing_samples (the user's own words only); the result lists what a website would add.\n3. Neither: save only the Business DNA (and a first product when there is none), no voice.\nReaches the public internet and writes to the workspace.",
       "inputSchema": {
         "additionalProperties": false,
         "properties": {
           "audience": {
-            "description": "With setup=true: who the user said they reach. Used as the voice's audience instead of the site's guess.",
+            "description": "With both preview=true and the later setup=true call: who the user said they reach. Used as the voice's audience instead of the site's guess.",
             "type": "string"
           },
           "check": {
@@ -6831,7 +6851,7 @@
             "type": "boolean"
           },
           "favorite_creators": {
-            "description": "With setup=true: creators the user said they admire, as {platform, username}. Added as the voice's inspiration.",
+            "description": "With both preview=true and the later setup=true call: creators the user said they admire, as {platform, username}. Added as the voice's inspiration.",
             "items": {
               "additionalProperties": false,
               "properties": {
@@ -6852,7 +6872,7 @@
             "type": "array"
           },
           "goals": {
-            "description": "With setup=true: the user's stated goals for social.",
+            "description": "With both preview=true and the later setup=true call: the user's stated goals for social.",
             "type": "string"
           },
           "llm_model": {
@@ -6864,11 +6884,11 @@
             "type": "string"
           },
           "notes": {
-            "description": "With setup=true: what the user has told you about their business, in their words (what it does, how it talks, what to avoid). Only what they said; never your guesses. Saved as a document the voice reads and used to build it.",
+            "description": "With both preview=true and the later setup=true call: what the user has told you about their business, in their words (what it does, how it talks, what to avoid). Only what they said; never your guesses. Saved as a document the voice reads and used to build it.",
             "type": "string"
           },
           "preview": {
-            "description": "true: read the site and return what would be saved (dna_preview), saving nothing. Show it to the user and call again with setup=true only after they say yes. would_update_existing true means saving replaces the DNA of the same name. Credits are still used.",
+            "description": "true: read the site and return what would be saved (dna_preview), saving nothing. Show it to the user and call again with setup=true only after they say yes. would_update_existing true means the plain save replaces the DNA of the same name.",
             "type": "boolean"
           },
           "preview_id": {
@@ -6876,7 +6896,7 @@
             "type": "string"
           },
           "products": {
-            "description": "With setup=true: up to 5 products or services the user named, as {name, description?, url?}. Added to the brand. For a catalog, use the products tool instead.",
+            "description": "With both preview=true and the later setup=true call: up to 5 products or services the user named, as {name, description?, url?}. Added to the brand. For a catalog, use the products tool instead.",
             "items": {
               "anyOf": [
                 {
@@ -6906,7 +6926,7 @@
             "type": "array"
           },
           "replace_voice": {
-            "description": "With setup=true: true lets a different website replace what the previous website set up on a voice the user edited or trained. Only after the user says yes to that.",
+            "description": "With both preview=true and the later setup=true call: true lets a different website replace what the previous website set up on a voice the user edited or trained. Only after the user says yes to that.",
             "type": "boolean"
           },
           "set_as_default": {
@@ -6918,11 +6938,11 @@
             "type": "boolean"
           },
           "url": {
-            "description": "Public brand URL to read (e.g. the marketing homepage). Required for preview and the plain save. For setup, leave it out when there is no website: the brand is set up from notes / writing_samples the user shared.",
+            "description": "Public brand URL to read (e.g. the marketing homepage). Required for the plain save, and for a preview without notes or writing_samples. For setup, leave it out when there is no website: the brand is set up from notes / writing_samples the user shared.",
             "type": "string"
           },
           "voice_name": {
-            "description": "With setup=true: the name for the voice it sets up. Leave out to name it after the brand.",
+            "description": "With both preview=true and the later setup=true call: the name for the voice it sets up. Leave out to name it after the brand.",
             "type": "string"
           },
           "workspace_id": {
@@ -6931,7 +6951,7 @@
             "type": "string"
           },
           "writing_samples": {
-            "description": "With setup=true: up to 10 pieces the user wrote and shared (posts, emails), verbatim. The voice is built to sound like them, and they are saved as a document.",
+            "description": "With both preview=true and the later setup=true call: up to 10 pieces the user wrote and shared (posts, emails), verbatim. The voice is built to sound like them, and they are saved as a document.",
             "items": {
               "type": "string"
             },
@@ -7041,7 +7061,7 @@
             "type": "string"
           },
           "fields": {
-            "description": "The fields to change, as a flat object. Only keys you send are applied; every omitted field keeps its current value. Brand basics: name (string), tagline (string), tagline_on_images (boolean), business_overview (string), website_url (string), business_type (what the business markets: ecommerce, saas, local_services, professional_services, personal_brand or general; \"\" for not set), objectives (what the owner wants from social, up to 3 in order, first is primary: brand-awareness, customer-acquisition, client-retention, appointment-booking, lead-generation, thought-leadership, product-adoption; [] for not set; sending back the suggested list unchanged saves nothing, the owner confirms a suggestion in Bolta). Visual identity: colors (string[] hex), fonts (string[]), visual_aesthetics (string[]), brand_values (string[]), logo_url (string). Image settings: logo_placement ('top-left'|'top-center'|'top-right'|'center-left'|'center'|'center-right'|'bottom-left'|'bottom-center'|'bottom-right'|'subtle-background'|'none'), custom_image_instructions (string). Local identity: city, neighborhood, service_area (string[]), years_in_business, owner_name, staff_names (string[]). Story & social proof: origin_story, community_involvement, testimonials (array of {name, quote}). Example: {\"tagline\": \"Ship faster\", \"colors\": [\"#0F172A\", \"#38BDF8\"]}.",
+            "description": "The fields to change, as a flat object. Only keys you send are applied; every omitted field keeps its current value. Brand basics: name (string), tagline (string), tagline_on_images (boolean), business_overview (string), website_url (string), business_type (what the business markets: ecommerce, saas, local_services, local_shop (a shop, cafe or restaurant), professional_services, personal_brand or general; \"\" for not set; when business_type_origin is inferred it is only a suggestion, so send business_type on its own to confirm it), objectives (what the owner wants from social, up to 3 in order, first is primary: brand-awareness, customer-acquisition, client-retention, appointment-booking, lead-generation, thought-leadership, product-adoption; [] for not set; when objectives_origin is suggested and the user says yes to them, send objectives on its own to confirm). Visual identity: colors (string[] hex), fonts (string[]), visual_aesthetics (string[]), brand_values (string[]), logo_url (string). Image settings: logo_placement ('top-left'|'top-center'|'top-right'|'center-left'|'center'|'center-right'|'bottom-left'|'bottom-center'|'bottom-right'|'subtle-background'|'none'), custom_image_instructions (string). Local identity: city, neighborhood, service_area (string[]), years_in_business, owner_name, staff_names (string[]). Story & social proof: origin_story, community_involvement, testimonials (array of {name, quote}). Example: {\"tagline\": \"Ship faster\", \"colors\": [\"#0F172A\", \"#38BDF8\"]}.",
             "type": "object"
           },
           "llm_model": {
@@ -7149,7 +7169,7 @@
         "readOnlyHint": false,
         "title": "Products"
       },
-      "description": "A brand's product catalog. action=list: its products (q, page). action=scan_site: read a public website's catalog (url), then scan_status (scan_id) until status is done. action=preview_import: check the user's product file without writing (csv = its text; a name column is required; Shopify and WooCommerce exports work). A preview or finished scan returns proposal_id, counts and numbered rows: show them. action=apply_import: only after the user's yes, write the chosen rows (proposal_id, rows; resolutions for rows marked review). A proposal applies once, so send every chosen row together. Stories and prices come from the user's own source; never write them yourself.",
+      "description": "A brand's product catalog. action=list: its products (q, page). action=scan_site: read a public website's catalog (url), then scan_status (scan_id) until status is done or failed. action=preview_import: check the user's product file without writing (csv = its text; a name column is required; Shopify and WooCommerce exports work). A preview or finished scan returns proposal_id, counts and numbered rows: show them. action=apply_import: only after the user's yes, write the chosen rows (proposal_id, rows; resolutions for rows marked review). A proposal applies once, so send every chosen row together. Stories and prices come from the user's own source; never write them yourself.",
       "inputSchema": {
         "additionalProperties": false,
         "properties": {
@@ -7319,7 +7339,7 @@
         "readOnlyHint": false,
         "title": "Generate Brand Voice Content"
       },
-      "description": "Generate AI content using brand voice. Supports two modes:\n1. Profile mode: provide voice_profile_id to use a saved voice profile.\n2. Scratch mode: omit voice_profile_id and provide 'context' + 'niche' + 'business_name' to generate content inline from DNA/business context — no profile required. Ideal for outreach pipelines, demos, and cold prospecting. Consumes AI credits on every call.",
+      "description": "Generate AI content using brand voice. Supports two modes:\n1. Profile mode: provide voice_profile_id to use a saved voice profile.\n2. Scratch mode: omit voice_profile_id and provide 'context' + 'niche' + 'business_name' to generate content inline from DNA/business context — no profile required. Ideal for outreach pipelines, demos, and cold prospecting. Consumes AI credits for each post written.",
       "inputSchema": {
         "additionalProperties": false,
         "properties": {
@@ -7358,7 +7378,7 @@
             "type": "boolean"
           },
           "generate_images": {
-            "description": "Also generate an on-brand image per post (consumes extra AI credits)",
+            "description": "Also write an image prompt for each post; no image is made",
             "type": "boolean"
           },
           "language": {
@@ -7370,7 +7390,7 @@
             "type": "string"
           },
           "max_posts": {
-            "description": "Maximum number of posts to generate (server default 7)",
+            "description": "Maximum number of posts to generate (server default 7; the server may cap it lower)",
             "type": "number"
           },
           "niche": {
@@ -7378,7 +7398,7 @@
             "type": "string"
           },
           "platform": {
-            "description": "Target platform — pins example loading, platform-native style, and the target word range used in the generation prompt. One of: linkedin, x, threads, bluesky, facebook, instagram, reddit. Omit only for cross-platform generation (use enableMultiPlatform instead). Without a platform, example selection is non-deterministic and biased toward the most-recently-analyzed account — set this for reproducible single-platform generation.",
+            "description": "Target platform — pins example loading, platform-native style, and the target word range used in the generation prompt. One of: linkedin, x, threads, bluesky, facebook, instagram, reddit. Omit only for cross-platform generation (use enable_multi_platform instead). Without a platform, example selection is non-deterministic and biased toward the most-recently-analyzed account — set this for reproducible single-platform generation.",
             "type": "string"
           },
           "post_intent": {
@@ -7515,7 +7535,7 @@
         "readOnlyHint": true,
         "title": "List Routine Templates"
       },
-      "description": "Read the fixed first-party routine template catalog. Returns configuration data, not new tool definitions or executable operations. Selecting a template does not execute it. Use create-routine to save its configuration, update-routine to edit it, activate-routine to enable future triggers, and run-routine-now to start a run. Browse the first-party routine library. A RoutineTemplate is the USER-FACING behavior description: what outcome it produces, which triggers it supports, which sources it can consume, which approval policies are legal for it, and the default instructions it seeds. Start here when the user describes an outcome they want to happen repeatedly (\"post a weekly recap\", \"reply to relevant Reddit threads every morning\"), then pass the chosen `key` to create-routine as `template_key`. Read-only. Templates whose `available_in_workspace` is false cannot be created here yet — say so rather than attempting it.",
+      "description": "Read the fixed first-party routine template catalog. Returns configuration data, not new tool definitions or executable operations. Selecting a template does not execute it. Use create-routine to save its configuration, update-routine to edit it, activate-routine to enable future triggers, and run-routine-now to start a run. Browse the first-party routine library. A RoutineTemplate is the USER-FACING behavior description: what outcome it produces, which triggers it supports, which sources it can consume, which approval policies are legal for it, and the default instructions it seeds. Start here when the user describes an outcome they want to happen repeatedly (\"post a weekly recap\", \"reply to relevant Reddit threads every morning\"), then pass the chosen `template_key` to create-routine. Read-only. Templates whose `available_in_workspace` is false cannot be created here yet — say so rather than attempting it.",
       "inputSchema": {
         "additionalProperties": false,
         "properties": {
@@ -7795,7 +7815,7 @@
         "readOnlyHint": true,
         "title": "Get Routine"
       },
-      "description": "Get one routine's full configuration: outcome, trigger and schedule, instructions, capabilities, approval policy, source bindings, recent runs and performance summary. posting_times.summary says when posts go out at set times (absent = best times). Read-only. Includes updated_at and effective_policy. execution_preview uses the same resolver as the routine editor: check available before describing tasks, field origins, pending runtime choices, destinations and blockers. An unavailable preview is not an empty configuration. Read this after saving a plan or updating a routine; report explicit choices, inherited settings and decisions pending at run time without inventing values. effective_policy is a preview, not a grant or delivery guarantee: resolution_status preview (no run yet, worked out from the saved settings) or current_adapter; not_resolved means approval is unknown. For routines whose output_config.artifact_type is reply or report, review_queue is always empty; pending drafts for reply routines are in list-engagements status=pending (web: Hub > Approvals).",
+      "description": "Get one routine's full configuration: outcome, trigger and schedule, instructions, capabilities, approval policy, source bindings, last run and performance summary. posting_times.summary says when posts go out at set times (absent = best times). Read-only. Includes updated_at and effective_policy. execution_preview uses the same resolver as the routine editor: check available before describing tasks, field origins, pending runtime choices, destinations and blockers. An unavailable preview is not an empty configuration. Read this after saving a plan or updating a routine; report explicit choices, inherited settings and decisions pending at run time without inventing values. effective_policy is a preview, not a grant or delivery guarantee: resolution_status preview (no run yet, worked out from the saved settings) or current_adapter; not_resolved means approval is unknown. For routines whose output_config.artifact_type is reply or report, review_queue is always empty; pending drafts for reply routines are in list-engagements status=pending (web: Hub > Approvals).",
       "inputSchema": {
         "additionalProperties": false,
         "properties": {
@@ -7933,7 +7953,7 @@
         "readOnlyHint": false,
         "title": "Create Routine"
       },
-      "description": "Create one saved routine configuration from a first-party template; this operation does not run the template or invoke a caller-selected tool. Save a repeatable outcome as a routine. This is the tool for \"do this every weekday morning\", \"run this weekly\", \"keep doing this\". It is the only automation doorway on this surface. Pass a `template_key` from list-routine-templates — that is how routines are made. \n\nThe routine is always created as a DRAFT and never fires until activate-routine is called — creating one is not arming one. Approval follows one rule: the brand's automation level and Safe Mode are the ceiling, and `approval_policy` may only ever TIGHTEN it: 'review_every_artifact' always forces human approval, 'inherit' follows the brand, and 'auto' is honoured only where the brand already allows it. Client sign-off still applies. Ask the user whether replies/posts need approval and set it explicitly rather than assuming.",
+      "description": "Create one saved routine configuration from a first-party template; this operation does not run the template or invoke a caller-selected tool. Save a repeatable outcome as a routine. This is the tool for \"do this every weekday morning\", \"run this weekly\", \"keep doing this\". Pass a `template_key` from list-routine-templates — that is how routines are made. \n\nThe routine is always created as a DRAFT and never fires until activate-routine is called — creating one is not arming one. Approval follows one rule: the brand's automation level and Safe Mode are the ceiling, and `approval_policy` may only ever TIGHTEN it: 'review_every_artifact' always forces human approval, 'inherit' follows the brand, and 'auto' is honoured only where the brand already allows it. Client sign-off still applies. Ask the user whether replies/posts need approval and set it explicitly rather than assuming.",
       "inputSchema": {
         "additionalProperties": false,
         "properties": {
@@ -8057,7 +8077,7 @@
           },
           "output_config": {
             "additionalProperties": true,
-            "description": "Template-specific output settings (platforms, counts). Honor the user's network; ask when unclear rather than inventing one. The web form's displayed draft network is a client choice; omission does not select LinkedIn. If sending this object, include artifact_type; omitted count uses the template default. settings.contentGenerationMode: \"cross-platform\" posts the same post on every selected account, \"platform-specific\" writes a separate post for each account. count is distinct pieces per run: cross-platform sends each piece to every selected account (count drafts); platform-specific writes one draft per account for each piece (count x accounts drafts). posting_times: when posts GO OUT (the schedule only decides when drafts are written). [{\"time\": \"09:00\"}] = every day at 9:00; add \"day\" (\"monday\"..\"sunday\") for one weekday. 24-hour wall clock in the workspace's timezone (list-workspaces shows it); never add a UTC offset. Each post takes the next free time after the run within 14 days, one post per account per time: a run's posts for different accounts share a time. Leave it out (or send []) for Bolta's best times. get-routine reads it back as posting_times.summary (no posting_times there = best times).",
+            "description": "Template-specific output settings (platforms, counts). Honor the user's network; ask when unclear rather than inventing one. The web form's displayed draft network is a client choice; omission does not select LinkedIn. If sending this object, include artifact_type; omitted count uses the template default. settings.contentGenerationMode: \"cross-platform\" posts the same post on every selected account, \"platform-specific\" writes a separate post for each account. count is distinct pieces per run: cross-platform sends each piece to every selected account (count drafts); platform-specific writes one draft per account for each piece (count x accounts drafts). posting_times: when posts GO OUT (the schedule only decides when drafts are written). [{\"time\": \"09:00\"}] = every day at 9:00; add \"day\" (\"monday\"..\"sunday\") for one weekday. 24-hour wall clock in the workspace's timezone (list-workspaces shows it); never add a UTC offset. Each post takes the next free time after the run within 14 days, one post per account per time: a run's posts for different accounts share a time. Send [] for Bolta's best times (the default for a new routine; an update that leaves it out keeps the saved times). get-routine reads it back as posting_times.summary (no posting_times there = best times).",
             "properties": {
               "artifact_type": {
                 "enum": [
@@ -8067,6 +8087,27 @@
                   "report"
                 ],
                 "type": "string"
+              },
+              "auto_plug": {
+                "additionalProperties": false,
+                "description": "Post routines only, off unless the user asks. One reply Bolta posts under a post of this routine once it reaches that many likes (default 10) on Threads, Bluesky or Mastodon. text is the exact reply, never cut. A person approves it with each post in Bolta first, and an account gets the same reply at most once in 7 days. null turns it off.",
+                "properties": {
+                  "likes": {
+                    "minimum": 1,
+                    "type": "integer"
+                  },
+                  "text": {
+                    "maxLength": 300,
+                    "type": "string"
+                  }
+                },
+                "required": [
+                  "text"
+                ],
+                "type": [
+                  "object",
+                  "null"
+                ]
               },
               "carousel_config": {
                 "type": "object"
@@ -8316,11 +8357,11 @@
             "type": "string"
           },
           "trigger_type": {
-            "description": "manual | schedule | source_event. Default: manual. Honor the user's cadence; send schedule and timezone when they requested a schedule. The web form's visible schedule is a client choice, not a server default.",
+            "description": "manual | schedule | source_event. Default: manual, or schedule when you send a schedule. Honor the user's cadence; send schedule and timezone when they requested a schedule. The web form's visible schedule is a client choice, not a server default.",
             "type": "string"
           },
           "workflow_definition_key": {
-            "description": "Advanced escape hatch: bind a runtime contract directly instead of via a template. Prefer template_key — the templates cover every supported outcome and carry sensible defaults, and there is no tool that lists valid keys for this field. Immutable after creation.",
+            "description": "Advanced escape hatch: bind a runtime contract directly instead of via a template. Prefer template_key — the templates cover every supported outcome and carry sensible defaults. Immutable after creation.",
             "type": "string"
           },
           "workspace_id": {
@@ -8445,7 +8486,7 @@
       "annotations": {
         "destructiveHint": true,
         "idempotentHint": true,
-        "openWorldHint": false,
+        "openWorldHint": true,
         "readOnlyHint": false,
         "title": "Update Routine"
       },
@@ -8587,7 +8628,7 @@
           },
           "output_config": {
             "additionalProperties": true,
-            "description": "Template-specific output settings. Replaces the whole object: send get-routine's output_config back with your change. Saved posting_times are kept when you leave the key out. settings.contentGenerationMode: \"cross-platform\" posts the same post on every selected account, \"platform-specific\" writes a separate post for each account. count is distinct pieces per run: cross-platform sends each piece to every selected account (count drafts); platform-specific writes one draft per account for each piece (count x accounts drafts). posting_times: when posts GO OUT (the schedule only decides when drafts are written). [{\"time\": \"09:00\"}] = every day at 9:00; add \"day\" (\"monday\"..\"sunday\") for one weekday. 24-hour wall clock in the workspace's timezone (list-workspaces shows it); never add a UTC offset. Each post takes the next free time after the run within 14 days, one post per account per time: a run's posts for different accounts share a time. Leave it out (or send []) for Bolta's best times. get-routine reads it back as posting_times.summary (no posting_times there = best times).",
+            "description": "Template-specific output settings. Replaces the whole object: send get-routine's output_config back with your change. Saved posting_times and auto_plug are kept when you leave the key out. settings.contentGenerationMode: \"cross-platform\" posts the same post on every selected account, \"platform-specific\" writes a separate post for each account. count is distinct pieces per run: cross-platform sends each piece to every selected account (count drafts); platform-specific writes one draft per account for each piece (count x accounts drafts). posting_times: when posts GO OUT (the schedule only decides when drafts are written). [{\"time\": \"09:00\"}] = every day at 9:00; add \"day\" (\"monday\"..\"sunday\") for one weekday. 24-hour wall clock in the workspace's timezone (list-workspaces shows it); never add a UTC offset. Each post takes the next free time after the run within 14 days, one post per account per time: a run's posts for different accounts share a time. Send [] for Bolta's best times (the default for a new routine; an update that leaves it out keeps the saved times). get-routine reads it back as posting_times.summary (no posting_times there = best times).",
             "properties": {
               "artifact_type": {
                 "enum": [
@@ -8597,6 +8638,27 @@
                   "report"
                 ],
                 "type": "string"
+              },
+              "auto_plug": {
+                "additionalProperties": false,
+                "description": "Post routines only, off unless the user asks. One reply Bolta posts under a post of this routine once it reaches that many likes (default 10) on Threads, Bluesky or Mastodon. text is the exact reply, never cut. A person approves it with each post in Bolta first, and an account gets the same reply at most once in 7 days. null turns it off.",
+                "properties": {
+                  "likes": {
+                    "minimum": 1,
+                    "type": "integer"
+                  },
+                  "text": {
+                    "maxLength": 300,
+                    "type": "string"
+                  }
+                },
+                "required": [
+                  "text"
+                ],
+                "type": [
+                  "object",
+                  "null"
+                ]
               },
               "carousel_config": {
                 "type": "object"
@@ -9337,7 +9399,7 @@
         "readOnlyHint": false,
         "title": "Run Routine Now"
       },
-      "description": "Start one run of an existing routine with its saved template and configuration. The server executes that bounded automation, which can generate content and, where the workspace permits, schedule posts or send replies. It does not accept a new operation or tool definition. Dispatch an active routine immediately, off-schedule. Identical execution to a scheduled run — same runtime, same approval policy, same idempotency — differing only in the recorded trigger. Calls in the same 30-second time bucket return the same run with started=false. A call while a run is still going is refused with 409 workflow_already_running: say it is already running. After completion, a repeat in a later bucket can start a new run and spend credits. After a timeout or uncertain response, check list-routine-runs before retrying; do not infer that nothing started. Each run spends credits. Drafts and paused routines cannot be run; arm them first. Returns immediately with the run inline — `run.id` plus `run.status`, derived on every read — and `started`. Call list-routine-runs for that routine to see how the run progressed; there is no per-run polling tool.",
+      "description": "Start one run of an existing routine with its saved template and configuration. The server executes that bounded automation, which can generate content and, where the workspace permits, schedule posts or send replies. It does not accept a new operation or tool definition. Dispatch an active routine immediately, off-schedule. Identical execution to a scheduled run — same runtime, same approval policy, same idempotency — differing only in the recorded trigger. Calls in the same 30-second time bucket return the same run with started=false. A call while a run is still going is refused with 409 workflow_already_running: say it is already running. After completion, a repeat in a later bucket can start a new run and spend credits. After a timeout or uncertain response, check list-routine-runs before retrying; do not infer that nothing started. Each run spends credits. Drafts and paused routines cannot be run; arm them first. Usually returns immediately with the run inline — `run.id` plus `run.status`, derived on every read — and `started`; `run` is null for story, team cascade, Library and outreach routines. Call list-routine-runs for that routine to see how the run progressed; there is no per-run polling tool.",
       "inputSchema": {
         "additionalProperties": false,
         "properties": {
@@ -9449,7 +9511,7 @@
         "readOnlyHint": true,
         "title": "List Routine Runs"
       },
-      "description": "Execution history for one routine: each run's derived status (running | awaiting_approval | scheduled | completed | partial | failed), what it produced, and any error. Run status is derived from the authoritative records on every read and is never a stored field. Read-only.",
+      "description": "Execution history for one routine: each run's derived status (running | awaiting_approval | scheduled | completed | partial | failed | cancelled), what it produced, and any error. Run status is derived from the authoritative records on every read and is never a stored field. Read-only.",
       "inputSchema": {
         "additionalProperties": false,
         "properties": {
@@ -9604,7 +9666,7 @@
             "type": "string"
           },
           "status": {
-            "description": "Comma-separated statuses to include: draft, scheduled, active, paused, completed, archived. Default: all.",
+            "description": "Comma-separated statuses to include: draft, scheduled, active, paused, completed, archived. Default: all except archived.",
             "type": "string"
           },
           "workspace_id": {
@@ -9734,7 +9796,7 @@
         "additionalProperties": false,
         "properties": {
           "campaign_id": {
-            "description": "The content campaign to read. Must be a UUID — anything else does not match the route and returns 404.",
+            "description": "The content campaign to read. Must be a UUID.",
             "format": "uuid",
             "type": "string"
           },
@@ -9963,7 +10025,7 @@
             "type": "string"
           },
           "strategy_key": {
-            "description": "The editorial stance, from a fixed registry. One of: problem_solution, offer_promotion, product_education, thought_leadership, lifestyle, quick_tips. Anything else is rejected. Blank is legal — a campaign may be drafted before its angle is chosen. Setting this seeds content_mix from the strategy's suggested mix.",
+            "description": "The editorial stance, from a fixed registry. One of: problem_solution, offer_promotion, product_education, thought_leadership, lifestyle, quick_tips. Anything else is rejected. Setting this seeds content_mix from the strategy's suggested mix, unless you send a mix or the brand has Content defaults. Blank with neither uses problem_solution.",
             "examples": [
               "offer_promotion"
             ],
@@ -10101,11 +10163,11 @@
       "annotations": {
         "destructiveHint": true,
         "idempotentHint": true,
-        "openWorldHint": false,
+        "openWorldHint": true,
         "readOnlyHint": false,
         "title": "Update Content Campaign"
       },
-      "description": "Edit a content campaign's brief — any of name, strategy_key, theme, audience, cta_text, cta_url, starts_on, ends_on, content_mix. Send only what changes. Also what Bolta needs to write it: account_ids (the accounts to post from), duration_weeks, context_notes, context_sources (pages or files to read) and voice_profile_id. Each field you send replaces what is there, and a list replaces the whole list. On an active campaign stuck on 'needs accounts', setting accounts re-arms it and Bolta writes the owed week on its next pass. New sources start as pending, and the writer does not use them until analyze-content-campaign-source has read each one. This call generates, schedules and publishes nothing now. Approval follows one rule: the brand's automation level and Safe Mode are the ceiling, the campaign's approval_policy and autonomy_override can only tighten it, and client sign-off still applies. Changing them is an owner/admin decision: read get-content-campaign, confirm the exact change with the user, and send expected_updated_at from that read. Changing review to inherit/auto can let future runs schedule without per-post approval; it is never a default and never approves existing drafts. On configuration_changed, reread and ask again; do not silently refresh the revision. \n\nStatus is NOT writable here: lifecycle moves are set-content-campaign-status, and results are derived, never set. Sending either is rejected by name rather than ignored. post_ids, sent alone, attaches existing posts to the campaign.",
+      "description": "Edit a content campaign's brief — any of name, strategy_key, theme, audience, cta_text, cta_url, starts_on, ends_on, content_mix. Send only what changes. Also what Bolta needs to write it: account_ids (the accounts to post from), duration_weeks, context_notes, context_sources (pages or files to read) and voice_profile_id. Each field you send replaces what is there, and a list replaces the whole list. On an active campaign stuck on 'needs accounts', setting accounts re-arms it and Bolta writes the owed week on its next pass. New sources start as pending, and the writer does not use them until analyze-content-campaign-source has read each one. This call generates, schedules and publishes nothing now, but on an active campaign it shapes the posts Bolta writes later, which can go out to the connected social accounts where review allows. Approval follows one rule: the brand's automation level and Safe Mode are the ceiling, the campaign's approval_policy and autonomy_override can only tighten it, and client sign-off still applies. Changing them is an owner/admin decision: read get-content-campaign, confirm the exact change with the user, and send expected_updated_at from that read. Changing review to inherit/auto can let future runs schedule without per-post approval; it is never a default and never approves existing drafts. On configuration_changed, reread and ask again; do not silently refresh the revision. \n\nStatus is NOT writable here: lifecycle moves are set-content-campaign-status, and results are derived, never set. post_ids, sent alone, attaches existing posts to the campaign.",
       "inputSchema": {
         "additionalProperties": false,
         "properties": {
@@ -10492,12 +10554,12 @@
         "readOnlyHint": false,
         "title": "Set Content Campaign Status"
       },
-      "description": "Move a content campaign through its lifecycle. One tool, five actions, because the legal move depends on where the campaign is now:\n- activate — draft or scheduled -> active. THIS IS WHAT STARTS GENERATION for a campaign that has never run; it is not a bookkeeping flag. Give the campaign accounts first (update-content-campaign account_ids): if the workspace has connected accounts and the campaign names none, it still switches to active but can then refuse with no_accounts and make nothing until accounts are set.\n- pause — active or scheduled -> paused.\n- resume — paused -> active. A campaign that already produced content resumes as a pure lifecycle move and does not regenerate.\n- complete — active -> completed. It ran its course; reporting still reads it and nothing new attaches. Does not lead back.\n- archive — TERMINAL from any state. Non-destructive: the campaign and its posts are preserved, and restoring means cloning. Confirm with the user first; pause is almost always what they meant.\n\nAn illegal transition is refused with the legal targets named, so read the campaign's current status first if unsure.",
+      "description": "Move a content campaign through its lifecycle. One tool, five actions, because the legal move depends on where the campaign is now:\n- activate — draft or scheduled -> active. THIS IS WHAT STARTS GENERATION for a campaign that has never run; it is not a bookkeeping flag. Give the campaign accounts first (update-content-campaign account_ids): if the workspace has connected accounts and the campaign names none, it still switches to active but can then refuse with no_accounts and make nothing until accounts are set.\n- pause — active or scheduled -> paused.\n- resume — paused -> active. A campaign that already produced content goes on to its next owed week and does not redo past ones.\n- complete — active or paused -> completed. It ran its course; reporting still reads it and Bolta writes nothing new for it. Does not lead back.\n- archive — TERMINAL from any state. Non-destructive: the campaign and its posts are preserved, and restoring means cloning. Confirm with the user first; pause is almost always what they meant.\n\nAn illegal transition is refused with the legal targets named, so read the campaign's current status first if unsure.",
       "inputSchema": {
         "additionalProperties": false,
         "properties": {
           "action": {
-            "description": "Exactly one of: activate, pause, resume, complete, archive. Any other value matches no route and returns 404.",
+            "description": "Exactly one of: activate, pause, resume, complete, archive. Any other value is refused.",
             "examples": [
               "activate"
             ],
@@ -10649,7 +10711,7 @@
             "type": "integer"
           },
           "idea": {
-            "description": "What every version is about, in the user's words: a sentence or two, at most 600 characters. Facts, numbers and names in the drafts come from here.",
+            "description": "What every version is about, in the user's words: a sentence or two, at most 600 characters. Facts, numbers and names in the drafts come from here and the brand's own sources.",
             "type": "string"
           },
           "llm_model": {
@@ -11680,7 +11742,7 @@
         "readOnlyHint": false,
         "title": "Recommend Routines"
       },
-      "description": "Have Bolta recommend 3 to 5 routines for this brand, best fit first: each a different job (posts, articles, founder stories, customer wins, reusing top posts, replies, reports, routines fed by a connected source), none repeating a routine the brand already runs, each with one line on why it fits from the brand's own posts, routines and sources. Sized to review_load (drafts per week, waiting, decided lately): a full review queue gets fewer, smaller routines and why says so. Each comes back as a plan card with its own id; nothing is created. skipped says what was left out and why. Image routines are proposed as Inspired by my brand (same fonts and colors, a fresh scene each post) unless the user asked to match a template. When the brand has Library examples, those examples are the shared look. Show them and ask which to save; save each with confirm-plan.",
+      "description": "Have Bolta recommend up to 5 routines for this brand, best fit first: each a different job (posts, articles, founder stories, customer wins, reusing top posts, replies, reports, routines fed by a connected source), none repeating a routine the brand already runs, each with one line on why it fits from the brand's own posts, routines and sources. Sized to review_load (drafts per week, waiting, decided lately): a full review queue gets fewer, smaller routines and why says so. Each comes back as a plan card with its own id; nothing is created. skipped says what was left out and why. Image routines are proposed as Inspired by my brand (same fonts and colors, a fresh scene each post) unless the user asked to match a template. When the brand has Library examples, those examples are the shared look. Show them and ask which to save; save each with confirm-plan.",
       "inputSchema": {
         "additionalProperties": false,
         "properties": {
@@ -11831,13 +11893,12 @@
         "additionalProperties": false,
         "properties": {
           "change": {
-            "description": "What to change, in the user's words. Send this, changes, or both.",
+            "description": "What to change, in the user's words. Send this, non-empty changes, or both. For edits that are not structured fields for this plan kind, use change.",
             "type": "string"
           },
           "changes": {
             "additionalProperties": false,
-            "description": "Exact fields to set. Routine: goal, instructions, name, count (1 to the template's max: 10 posts, 5 deep dives, 8 repurposed, 2 articles), platforms, account_ids, schedule ({interval: daily|weekly|monthly, days, time HH:MM, day_of_month} or {cron}), timezone, media_mode (none|image|video|carousel), media_prompt, visual_style, carousel_config ({slideCount 2-10, visualStyle, aspectRatio, continuity, useBrand}), voice_profile_id, default_reviewer_ids, approval_policy, source_urls, template_key (any routine template from list-routine-templates except product_launch_sequence; a source-driven one stays unsaved until its source is connected), topics and subreddits (reply routines), keywords and subreddits (outreach_listening). Campaign: goal, instructions, name, platforms, account_ids, voice_profile_id, source_urls.",
-            "minProperties": 1,
+            "description": "Exact fields for the stored plan's kind. Campaign: only goal, instructions, name, platforms, account_ids, voice_profile_id, source_urls; use change for a campaign's duration or content mix. Routine: goal, instructions, name, count (1 to the template's max: 10 posts, 5 deep dives, 8 repurposed, 2 articles), platforms, account_ids, schedule ({interval: daily|weekly|monthly, days, time HH:MM, day_of_month} or {cron}), timezone, media_mode (none|image|video|carousel), media_prompt, visual_style, carousel_config ({slideCount 2-10, visualStyle, aspectRatio, continuity, useBrand}), voice_profile_id, default_reviewer_ids, approval_policy, source_urls, template_key (any routine template from list-routine-templates except product_launch_sequence; a source-driven one stays unsaved until its source is connected), topics and subreddits (reply routines), keywords and subreddits (outreach_listening). Omit changes, or send {}, when using change alone. Never send unrequested or unsupported fields.",
             "properties": {
               "account_ids": {
                 "items": {
@@ -12290,7 +12351,7 @@
         "readOnlyHint": false,
         "title": "Confirm Plan"
       },
-      "description": "Accept one stored proposal by proposal_id and materialize its already-previewed routine or campaign configuration. It cannot accept arbitrary operations or tool definitions. Save a plan the user said yes to, exactly as Bolta planned it (by its id). switch_on false (default): a routine is saved and off, a campaign is saved as a draft; nothing runs. switch_on true: saved, switched on and the first run or generation starts, which uses credits and leads to posts. Ask first, and ask separately before switch_on true. Confirming the same id again returns what was saved and runs nothing. A plan that still needs something (a connection, reply topics, keywords, the real material) is refused as plan_not_ready, naming what is missing.",
+      "description": "Accept one stored proposal by proposal_id and materialize its already-previewed routine or campaign configuration. It cannot accept arbitrary operations or tool definitions. Save a plan the user said yes to, exactly as Bolta planned it (by its id). switch_on false (default): a routine is saved and off, a campaign is saved as a draft; nothing runs. switch_on true: saved, switched on and the first run or generation starts (a campaign that starts later is written shortly before it starts), which uses credits and leads to posts. Ask first, and ask separately before switch_on true. Confirming the same id again returns what was saved and runs nothing. A plan that still needs something (a connection, reply topics, keywords, the real material) is refused as plan_not_ready, naming what is missing.",
       "inputSchema": {
         "additionalProperties": false,
         "properties": {
@@ -12451,7 +12512,7 @@
             "type": "integer"
           },
           "kind": {
-            "description": "Optional override. Leave it out and Bolta decides routine or campaign from ask. recommend: 3 to 5 routines that fit the brand.",
+            "description": "Optional override. Leave it out and Bolta decides routine or campaign from ask. recommend: up to 5 routines that fit the brand.",
             "enum": [
               "routine",
               "campaign",
@@ -12567,7 +12628,7 @@
         "readOnlyHint": true,
         "title": "List Suggestions"
       },
-      "description": "What Bolta suggests changing, from what people approved, edited and rejected. Two kinds, both returned unless kind narrows it. routine_recommendations (kind=routine): per routine, from how its drafts did (many rejected, heavily edited, piling up unreviewed, nothing published, ready to do more, idle); each row says what it would change (proposed_change), why, its routine_id and status (proposed, or applied and still undoable). bolta_suggestions (kind=brand): brand-wide, for example use only your own photos, avoid a repeated phrase, post less often, move a routine's time, add to a brief, start a seasonal campaign; each has a title, the reason and evidence, the changes it would make, its status and can_decide (only the brand's owner or an admin may accept). Use it after a review pass, or when the user asks why drafts keep missing. Changes nothing.",
+      "description": "What Bolta suggests changing, from what people approved, edited and rejected. Two kinds, both returned unless kind narrows it. routine_recommendations (kind=routine): per routine, from how its drafts did (many rejected, heavily edited, piling up unreviewed, nothing published, ready to do more, idle); each row says what it would change, if anything (proposed_change), why, its routine_id and status (proposed, or applied and still undoable). bolta_suggestions (kind=brand): brand-wide, for example use only your own photos, avoid a repeated phrase, post less often, move a routine's time, add to a brief, start a seasonal campaign; each has a title, the reason and evidence, the changes it would make, its status and can_decide (only the brand's owner or an admin may accept). Use it after a review pass, or when the user asks why drafts keep missing. Changes nothing.",
       "inputSchema": {
         "additionalProperties": false,
         "properties": {
@@ -12684,7 +12745,7 @@
         "readOnlyHint": false,
         "title": "Decide Suggestion"
       },
-      "description": "Answer one of Bolta's suggestions (any row of list-suggestions) after the user has seen what it changes and said what to do. Ask first; never accept on your own. accept makes the change: a routine recommendation edits its routine as if the user did; a brand-wide suggestion makes every change it lists (it can change a voice, a routine's schedule, switch a routine on or off, or start a campaign; only the brand's owner or an admin may). decline turns it down and keeps the record. undo reverses an accepted one (a brand suggestion within 7 days). Bolta works out which kind the id is and which routine it is for.",
+      "description": "Answer one of Bolta's suggestions (any row of list-suggestions) after the user has seen what it changes and said what to do. Ask first; never accept on your own. accept makes the change: a routine recommendation edits its routine as if the user did (one with no proposed_change is only marked approved); a brand-wide suggestion makes every change it lists (it can change a voice, a routine's schedule, create a routine and switch it on, switch a routine on or off, or start a campaign; only the brand's owner or an admin may). decline turns it down and keeps the record. undo reverses an accepted one (a brand suggestion within 7 days). Bolta works out which kind the id is and which routine it is for.",
       "inputSchema": {
         "additionalProperties": false,
         "properties": {
