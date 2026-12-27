@@ -6,7 +6,7 @@ Observed by the [MCP Drift Observatory](../../README.md). We record what this se
 
 | Endpoint | Tools | Hash | Declared since |
 |---|---|---|---|
-| `https://beliefstate.ai/v1/research/mcp` | 27 | [`d71acff161b8`](d29176e06366706dabab.json) | 2026-12-24 |
+| `https://beliefstate.ai/v1/research/mcp` | 27 | [`205fd5f7c7a1`](d29176e06366706dabab.json) | 2026-12-27 |
 
 ## Tools at `https://beliefstate.ai/v1/research/mcp`
 
@@ -40,6 +40,7 @@ Observed by the [MCP Drift Observatory](../../README.md). We record what this se
 
 ## Changes
 
+- 2026-12-27: [schema changed](../../deltas/2026-12-27/d29176e06366706dabab.json): `5068 field(s) changed; signals: length_more_than_doubled, url_introduced`
 - 2026-12-24: [description changed, schema changed](../../deltas/2026-12-24/d29176e06366706dabab.json): `6937 field(s) changed; signals: length_more_than_doubled, url_introduced`
 - 2026-12-23: [description changed, schema changed](../../deltas/2026-12-23/d29176e06366706dabab.json): `73 field(s) changed; signals: length_more_than_doubled`
 - 2026-12-22: [description changed, schema changed](../../deltas/2026-12-22/d29176e06366706dabab.json): `6 field(s) changed, wording only`
@@ -59,7 +60,6 @@ Observed by the [MCP Drift Observatory](../../README.md). We record what this se
 - 2026-11-10: [schema changed](../../deltas/2026-11-10/d29176e06366706dabab.json): `4959 field(s) changed; signals: length_more_than_doubled`
 - 2026-11-09: [annotation changed, count changed, description changed, field changed, schema changed, tool added, tool removed](../../deltas/2026-11-09/d29176e06366706dabab.json): `20 tool(s) added; 15 tool(s) removed; 9574 field(s) changed; signals: length_more_than_doubled, url_introduced`
 - 2026-11-08: [schema changed](../../deltas/2026-11-08/d29176e06366706dabab.json): `32408 field(s) changed; signals: length_more_than_doubled`
-- 2026-11-06: [schema changed](../../deltas/2026-11-06/d29176e06366706dabab.json): `31954 field(s) changed; signals: length_more_than_doubled`
 
 ## Check it from your agent
 

@@ -6,7 +6,7 @@ Observed by the [MCP Drift Observatory](../../README.md). We record what this se
 
 | Endpoint | Tools | Hash | Declared since |
 |---|---|---|---|
-| `https://ai-assaymark.ai/mcp` | 2 | [`e4173c780dd7`](9e96e8d3012afa3374e7.json) | 2026-12-08 |
+| `https://ai-assaymark.ai/mcp` | 2 | [`55f2f506922b`](9e96e8d3012afa3374e7.json) | 2026-12-27 |
 
 ## Tools at `https://ai-assaymark.ai/mcp`
 
@@ -15,7 +15,7 @@ Observed by the [MCP Drift Observatory](../../README.md). We record what this se
 
 ## Changes
 
-- None observed since we started watching.
+- 2026-12-27: [schema changed](../../deltas/2026-12-27/9e96e8d3012afa3374e7.json): `3 field(s) changed`
 
 ## Check it from your agent
 

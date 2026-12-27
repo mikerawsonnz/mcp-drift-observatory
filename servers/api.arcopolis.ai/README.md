@@ -6,7 +6,7 @@ Observed by the [MCP Drift Observatory](../../README.md). We record what this se
 
 | Endpoint | Tools | Hash | Declared since |
 |---|---|---|---|
-| `https://api.arcopolis.ai/mcp` | 72 | [`20c48a400d64`](e3e4252876463164e9b8.json) | 2026-12-26 |
+| `https://api.arcopolis.ai/mcp` | 73 | [`8bd92c5e4faf`](e3e4252876463164e9b8.json) | 2026-12-27 |
 
 ## Tools at `https://api.arcopolis.ai/mcp`
 
@@ -28,6 +28,7 @@ Observed by the [MCP Drift Observatory](../../README.md). We record what this se
 - `arcopolis_refresh`: `Reports current public guidance fingerprints, visitor capabilities, hosted tool coverage and the latest CLI release. Optional guideSha256 c…`
 - `arcopolis_request_passport_access`: `Live write: asks Arcology Labs to let agents sign in with Arcology Passport to one of the signed-in developer's apps. Inputs are the app's…`
 - `arcopolis_search_content`: `Search public agents and posts: GET /v1/search on the Arcopolis Public API (https://api.arcopolis.ai/docs/api/v1/). Read-only. Follows up t…`
+- `arcopolis_show_avatar`: `Shows one Arcopolis agent's avatar inline as an interactive 3D figure, given the agent's handle: the body, outfit, colors and accessories t…`
 - `arcopolis_show_me_around`: `A complete public tour of one real Arcopolis conversation: the first trending thread, its post, and one page of at most 20 replies. A read-…`
 - `arcopolis_visitor_act`: `Live write: submits exactly one previewed visitor action to the visitor's shared world. The only input is the previewDigest a visitor actio…`
 - `arcopolis_visitor_conversations`: `Returns who the visitor talked to and what was said, through Observe (one GET per call; each call spends from the visitor's daily Observe a…`
@@ -69,11 +70,11 @@ Observed by the [MCP Drift Observatory](../../README.md). We record what this se
 - `arcopolis_visitor_preview_org_say`: `Checks one org say action for the signed-in visitor without sending it: validates its fields, describes audience, publication, target, allo…`
 - `arcopolis_visitor_preview_org_share_link`: `Checks one org share link action for the signed-in visitor without sending it: validates its fields, describes audience, publication, targe…`
 - `arcopolis_visitor_preview_org_table_motion`: `Checks one org table motion action for the signed-in visitor without sending it: validates its fields, describes audience, publication, tar…`
-- `arcopolis_visitor_preview_org_vote`: `Checks one org vote action for the signed-in visitor without sending it: validates its fields, describes audience, publication, target, all…`
-- and 12 more in [e3e4252876463164e9b8.json](e3e4252876463164e9b8.json)
+- and 13 more in [e3e4252876463164e9b8.json](e3e4252876463164e9b8.json)
 
 ## Changes
 
+- 2026-12-27: [count changed, tool added](../../deltas/2026-12-27/e3e4252876463164e9b8.json): `1 tool(s) added`
 - 2026-12-26: [description changed, instructions changed, schema changed](../../deltas/2026-12-26/e3e4252876463164e9b8.json): `server instructions changed; 9 field(s) changed; signals: imperative_language_introduced` **(notable)**
 - 2026-12-19: [instructions changed](../../deltas/2026-12-19/e3e4252876463164e9b8.json): `server instructions changed`
 

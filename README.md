@@ -5,28 +5,30 @@ servers: what tools each one **declared**, byte-exactly, and when that declarati
 
 One commit per crawl cycle. A change to a server's tool surface appears as a diff.
 
-## Latest crawl: 2026-12-26 02:03 UTC
+## Latest crawl: 2026-12-27 02:03 UTC
 
-16 of 325 observable servers changed their declared tools. Attempted 367: 325 observable, 32 auth-walled, 10 unreachable, 0 blocked.
+18 of 331 observable servers changed their declared tools. Attempted 376: 331 observable, 32 auth-walled, 9 unreachable, 4 blocked.
 
-- [ac.compare/air-conditioners](deltas/2026-12-26/1cf28775fc4a4e235114.json): annotation changed, count changed, description changed, field changed, instructions changed, schema changed, tool added; 20 tool(s) added; server instructions changed; 57 field(s) changed; signals: length_more_than_doubled
-- [africa.divisi/divisi](deltas/2026-12-26/e5e7fb4da22c649c0642.json): description changed, instructions changed, schema changed; server instructions changed; 95 field(s) changed
-- [ai.01010101/tools-capability-map](deltas/2026-12-26/837ce5958946f5273b55.json): count changed, description changed, instructions changed, schema changed, tool added; 1 tool(s) added; server instructions changed; 131 field(s) changed; signals: imperative_language_introduced, length_more_than_doubled, url_introduced **(notable)**
-- [ai.agent44/mcp](deltas/2026-12-26/84dfe51bdfad72c51795.json): description changed, schema changed; 27 field(s) changed; signals: length_more_than_doubled
-- [ai.agenternet/agenternet](deltas/2026-12-26/beeb2493bc3dcbc18c12.json): description changed, field changed, instructions changed, schema changed; server instructions changed; 30 field(s) changed; signals: length_more_than_doubled
-- [ai.agentgates/compute](deltas/2026-12-26/8e123eb71203886e049b.json): instructions changed; server instructions changed
-- [ai.agenticplug/agent-ready-report](deltas/2026-12-26/9401a81874daab05fd72.json): description changed, instructions changed, schema changed; server instructions changed; 2 field(s) changed
-- [ai.airshelf/catalog](deltas/2026-12-26/bcd6b8dd84c17aeab22b.json): description changed, instructions changed; server instructions changed; 1 field(s) changed
-- [ai.annsa/annsa](deltas/2026-12-26/59d41e60a9e6430b00b0.json): schema changed; 38 field(s) changed; signals: length_more_than_doubled
-- [ai.arcopolis/arcopolis](deltas/2026-12-26/e3e4252876463164e9b8.json): description changed, instructions changed, schema changed; server instructions changed; 9 field(s) changed; signals: imperative_language_introduced **(notable)**
-- [ai.bettershell/resume-builder](deltas/2026-12-26/68243e6e3554c247bb83.json): description changed, instructions changed; server instructions changed; 1 field(s) changed
-- [ai.bizplug/consulting.rethink-labs](deltas/2026-12-26/ff5e5c4ed171481cae91.json): field changed; 8 field(s) changed
-- [ai.bolta/bolta](deltas/2026-12-26/d778496e2f9559f8f62c.json): annotation changed, description changed, field changed, schema changed; 110 field(s) changed; signals: length_more_than_doubled, url_introduced
-- [ai.botpolis/botpolis](deltas/2026-12-26/0fa60345e7fd5f8daf5c.json): count changed, tool added; 5 tool(s) added
-- [ai.bowmark/bowmark](deltas/2026-12-26/5f2d24be930573ed8878.json): description changed, schema changed; 4 field(s) changed, wording only
-- [ai.bowmark/bowmark](deltas/2026-12-26/e742a173e323c903336e.json): description changed, schema changed; 4 field(s) changed, wording only
+- [ac.compare/air-conditioners](deltas/2026-12-27/1cf28775fc4a4e235114.json): count changed, description changed, instructions changed, schema changed, tool added; 3 tool(s) added; server instructions changed; 20 field(s) changed; signals: length_more_than_doubled
+- [ai.agentboard/agentboard](deltas/2026-12-27/89334b6ae3243e4e2df6.json): description changed, field changed, instructions changed, schema changed; server instructions changed; 10 field(s) changed
+- [ai.agenternet/agenternet](deltas/2026-12-27/beeb2493bc3dcbc18c12.json): description changed, field changed, instructions changed, schema changed; server instructions changed; 154 field(s) changed; signals: length_more_than_doubled
+- [ai.agentgates/compute](deltas/2026-12-27/8e123eb71203886e049b.json): instructions changed; server instructions changed; signals: url_introduced
+- [ai.ai-assaymark/assaymark](deltas/2026-12-27/9e96e8d3012afa3374e7.json): schema changed; 3 field(s) changed
+- [ai.aizona/directory](deltas/2026-12-27/b03a888ff3229aff3e64.json): count changed, description changed, instructions changed, schema changed, tool added; 2 tool(s) added; server instructions changed; 363 field(s) changed; signals: length_more_than_doubled, url_introduced
+- [ai.alphaquantlabs/propertycheck](deltas/2026-12-27/c307148b3e77d7c2db4d.json): annotation changed, description changed, field changed, instructions changed, schema changed; server instructions changed; 6 field(s) changed
+- [ai.analyticslegends/sap-analytics](deltas/2026-12-27/44700875edd0c1c1f674.json): description changed, instructions changed; server instructions changed; 10 field(s) changed
+- [ai.arcopolis/arcopolis](deltas/2026-12-27/e3e4252876463164e9b8.json): count changed, tool added; 1 tool(s) added
+- [ai.ataccama.dataservices/data-services](deltas/2026-12-27/7e1364b7d4f5926e09a8.json): description changed, field changed, schema changed; 9 field(s) changed
+- [ai.augmap/maps](deltas/2026-12-27/84a4400d881dca99e201.json): description changed, instructions changed, schema changed; server instructions changed; 12 field(s) changed
+- [ai.autoposter/autoposter](deltas/2026-12-27/b4c1ac88f1fe4ef8d46e.json): schema changed; 4 field(s) changed
+- [ai.bankrolled/agent-hub](deltas/2026-12-27/5cc2518d652f586b7ba6.json): count changed, tool added; 1 tool(s) added; signals: url_introduced
+- [ai.beliefstate/investor-research](deltas/2026-12-27/d29176e06366706dabab.json): schema changed; 5068 field(s) changed; signals: length_more_than_doubled, url_introduced
+- [ai.bolta/bolta](deltas/2026-12-27/d778496e2f9559f8f62c.json): annotation changed, schema changed; 8 field(s) changed
+- [ai.botpolis/botpolis](deltas/2026-12-27/0fa60345e7fd5f8daf5c.json): count changed, tool added; 1 tool(s) added
+- [ai.bowmark/bowmark](deltas/2026-12-27/e742a173e323c903336e.json): schema changed; 1 field(s) changed, wording only
+- [ai.bowmark/bowmark](deltas/2026-12-27/5f2d24be930573ed8878.json): schema changed; 1 field(s) changed, wording only
 
-Changes per day: [2026-12-20](deltas/2026-12-20/) 16, [2026-12-21](deltas/2026-12-21/) 13, [2026-12-22](deltas/2026-12-22/) 15, [2026-12-23](deltas/2026-12-23/) 13, [2026-12-24](deltas/2026-12-24/) 18, [2026-12-25](deltas/2026-12-25/) 23, [2026-12-26](deltas/2026-12-26/) 16
+Changes per day: [2026-12-21](deltas/2026-12-21/) 13, [2026-12-22](deltas/2026-12-22/) 15, [2026-12-23](deltas/2026-12-23/) 13, [2026-12-24](deltas/2026-12-24/) 18, [2026-12-25](deltas/2026-12-25/) 23, [2026-12-26](deltas/2026-12-26/) 16, [2026-12-27](deltas/2026-12-27/) 18
 
 ## What this is
 

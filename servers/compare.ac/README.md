@@ -6,7 +6,7 @@ Observed by the [MCP Drift Observatory](../../README.md). We record what this se
 
 | Endpoint | Tools | Hash | Declared since |
 |---|---|---|---|
-| `https://compare.ac/api/mcp` | 40 | [`cd2e44e47654`](1cf28775fc4a4e235114.json) | 2026-12-26 |
+| `https://compare.ac/api/mcp` | 43 | [`9698b2c235ae`](1cf28775fc4a4e235114.json) | 2026-12-27 |
 
 ## Tools at `https://compare.ac/api/mcp`
 
@@ -30,9 +30,10 @@ Observed by the [MCP Drift Observatory](../../README.md). We record what this se
 - `estimate_hvac_breaker_and_wire_size`: `Estimates NEC Article 440 breaker size (MOP), copper wire gauge (MCA), and disconnect rating for 1.5 to 5 ton central ACs, 9k to 36k BTU mi…`
 - `estimate_hvac_cost`: `Estimates what a US homeowner pays to replace a furnace, a central air conditioner, both, a heat pump or a mini split, installed and before…`
 - `estimate_hvac_repair_cost`: `Gives the usual US price of one furnace, central air conditioner or heat pump repair, part and work together, or of a service call or tune-…`
-- `explain_hvac_error_code`: `Explains the blinking light or error code of a gas furnace, mini split, dehumidifier, portable or window air conditioner, PTAC, RV air cond…`
+- `explain_hvac_error_code`: `Explains the blinking light or error code of a gas furnace, boiler, central heat pump or central air conditioner, mini split, dehumidifier,…`
 - `find_air_conditioners`: `US air conditioners and heat pumps in stock at a tracked store today, cheapest first: window units, portables, through-the-wall units and m…`
 - `find_air_purifiers`: `Finds US air purifiers in stock at a tracked store today, cheapest first, with the filter each listing states (True HEPA, HEPA, HEPA-type o…`
+- `find_australian_portable_air_conditioners`: `Compares 12 refrigerated portable air conditioners sold in Australia (De'Longhi, Dimplex and Midea, 230 V) on their makers' own figures: co…`
 - `find_central_heat_pumps`: `Finds whole-house ducted central heat pump systems (MRCOOL VersaPro, MRCOOL Hyper Heat, MRCOOL Universal, Senville, Friedrich Breeze) by to…`
 - `find_dehumidifiers`: `Finds US dehumidifiers in stock at a tracked store today, cheapest first, with the pints a day each removes (ENERGY STAR's DOE test figure…`
 - `find_heat_pump_rebates`: `Lists the 2026/2027 rebates US states and utilities pay towards a heat pump or mini split: who pays, how much, for which equipment and inco…`
@@ -40,11 +41,13 @@ Observed by the [MCP Drift Observatory](../../README.md). We record what this se
 - `find_humidifiers`: `Finds US humidifiers in stock at a tracked store today, cheapest first: plug-in room and console humidifiers and furnace humidifiers. Each…`
 - `find_replacement_filter`: `Finds in-stock OEM replacement HEPA air purifier filters, humidifier water panels or wicks, crawl-space/whole-house dehumidifier MERV filte…`
 - `find_space_heaters`: `Finds US electric space heaters in stock at a tracked store today, cheapest first, with each one's wattage, voltage, type (ceramic, fan, oi…`
+- `find_vevor_diesel_heaters`: `Compares all 38 VEVOR US diesel air heaters by DOE-calculated real heat output (debunking 8 kW listing titles: actual output is 3.1 to 4.3…`
 - `find_winter_deals`: `Finds live US clearance markdowns and verified checkout promo codes across space heaters, propane and garage heaters, air purifiers, humidi…`
 - `get_air_conditioner`: `Everything compare.ac holds on one US air conditioner, mini split or heat pump, found by its model number (e.g. "LW1022RD", "DIY-12-HP-WM-1…`
 - `get_appliance`: `Looks up one US space heater, air purifier, humidifier or dehumidifier by its model number (e.g. "HPA5300", "HCE840B") or its brand and nam…`
 - `look_up_heat_pump_model`: `Identifies a US central heat pump from the outdoor unit's model number, the beginning of it, or the AHRI certificate number, on ENERGY STAR…`
 - `look_up_hvac_permit_rules`: `Answers whether a mini split, central air conditioner, heat pump or furnace needs a permit in a US state, whether the homeowner may install…`
+- `match_hvac_quiz`: `Matches a US shopper's room size, climate, priority (quietest, lowest energy bill, lowest price, or DIY), budget, and optional state to the…`
 - `search_hvac_prices`: `Searches live US store prices across air conditioners, mini-splits, heat pumps, electric and propane/kerosene space heaters, crawlspace and…`
 - `size_air_conditioner`: `Calculates what size air conditioner a room needs: the cooling capacity in BTU per hour for a room of a given floor area in square feet, on…`
 - `size_backup_power`: `Sizes a portable generator or indoor-safe battery power station for any combination of air conditioners (window, portable, through-the-wall…`
@@ -53,6 +56,7 @@ Observed by the [MCP Drift Observatory](../../README.md). We record what this se
 
 ## Changes
 
+- 2026-12-27: [count changed, description changed, instructions changed, schema changed, tool added](../../deltas/2026-12-27/1cf28775fc4a4e235114.json): `3 tool(s) added; server instructions changed; 20 field(s) changed; signals: length_more_than_doubled`
 - 2026-12-26: [annotation changed, count changed, description changed, field changed, instructions changed, schema changed, tool added](../../deltas/2026-12-26/1cf28775fc4a4e235114.json): `20 tool(s) added; server instructions changed; 57 field(s) changed; signals: length_more_than_doubled`
 - 2026-12-25: [annotation changed, count changed, description changed, field changed, instructions changed, schema changed, tool added](../../deltas/2026-12-25/1cf28775fc4a4e235114.json): `3 tool(s) added; server instructions changed; 5 field(s) changed`
 - 2026-12-24: [count changed, instructions changed, schema changed, tool added](../../deltas/2026-12-24/1cf28775fc4a4e235114.json): `3 tool(s) added; server instructions changed; 10 field(s) changed; signals: imperative_language_introduced, length_more_than_doubled` **(notable)**

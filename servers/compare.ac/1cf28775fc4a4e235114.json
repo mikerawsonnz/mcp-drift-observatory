@@ -1,12 +1,12 @@
 {
   "canon_version": "1",
-  "full_hash": "cd2e44e4765428c4a374d90c880ef1c668b7c4cde33ecbdb1e8c8a3b33049c7e",
+  "full_hash": "9698b2c235aebfff9bf5c85d526015aafd733029421665b182c17e64a30f3047",
   "name": "ac.compare/air-conditioners",
-  "observed_at": "2026-12-26T02:02:24.742720Z",
+  "observed_at": "2026-12-27T02:02:15.784204Z",
   "sources": [
     "official"
   ],
-  "tool_count": 40,
+  "tool_count": 43,
   "tools": [
     {
       "annotations": {
@@ -683,12 +683,12 @@
         "readOnlyHint": true,
         "title": "Find live winter clearance deals, gift-card picks, and verified store promo codes"
       },
-      "description": "Finds live US clearance markdowns and verified checkout promo codes across space heaters, propane and garage heaters, air purifiers, humidifiers, dehumidifiers, and OEM replacement filters, sorted by deepest verified discount. Use it for after-Christmas clearance, year-end appliance deals, gift-card budget shopping (e.g. under $50, $100, or $200), and active store promo codes.",
+      "description": "Finds live US clearance markdowns and verified checkout promo codes across space heaters, propane and garage heaters, air purifiers, humidifiers, dehumidifiers, smart thermostats and AC controllers, and OEM replacement filters, sorted by deepest verified discount. Use it for after-Christmas clearance, year-end appliance deals, gift-card budget shopping (e.g. under $50, $100, or $200), and active store promo codes.",
       "inputSchema": {
         "additionalProperties": false,
         "properties": {
           "category": {
-            "description": "Optional category filter. Defaults to any.",
+            "description": "Optional category filter. Defaults to any. smart_climate is smart thermostats, controllers that run an air conditioner by its remote, humidity monitors and leak detectors.",
             "enum": [
               "any",
               "space_heater",
@@ -696,6 +696,7 @@
               "air_purifier",
               "humidifier",
               "dehumidifier",
+              "smart_climate",
               "replacement_filter"
             ],
             "type": "string"
@@ -1216,7 +1217,7 @@
         "readOnlyHint": true,
         "title": "What a heating or cooling error code means"
       },
-      "description": "Explains the blinking light or error code of a gas furnace, mini split, dehumidifier, portable or window air conditioner, PTAC, RV air conditioner, pellet stove, diesel or kerosene heater, electric fireplace, space heater, humidifier or thermostat from the makers' own manuals: what the unit reports, what is safe to check first, how to reset it, and (for furnaces and mini splits) what the repair usually costs. The same code means different things on different models, so pass the make and model number when known.",
+      "description": "Explains the blinking light or error code of a gas furnace, boiler, central heat pump or central air conditioner, mini split, dehumidifier, portable or window air conditioner, PTAC, RV air conditioner, pellet stove, diesel or kerosene heater, electric fireplace, space heater, humidifier or thermostat from the makers' own manuals: what the unit reports, what is safe to check first, how to reset it, and (for furnaces, heat pumps and mini splits) what the repair usually costs. The same code means different things on different models, so pass the make and model number when known.",
       "inputSchema": {
         "additionalProperties": false,
         "properties": {
@@ -1226,10 +1227,11 @@
             "type": "string"
           },
           "equipment": {
-            "description": "The kind of machine showing the code.",
+            "description": "The kind of machine showing the code. heat_pump is a central system with ducts, its air conditioner twins included.",
             "enum": [
               "furnace",
               "mini_split",
+              "heat_pump",
               "rv_ac",
               "dehumidifier",
               "portable_air_conditioner",
@@ -1241,7 +1243,8 @@
               "electric_fireplace",
               "space_heater",
               "humidifier",
-              "thermostat"
+              "thermostat",
+              "boiler"
             ],
             "type": "string"
           },
@@ -2304,6 +2307,185 @@
       },
       "name": "calculate_hvac_duct_cfm_size",
       "title": "Calculate HVAC duct size, CFM airflow, and return grille area"
+    },
+    {
+      "annotations": {
+        "destructiveHint": false,
+        "idempotentHint": true,
+        "openWorldHint": false,
+        "readOnlyHint": true,
+        "title": "Match top 3 ACs, heat pumps, or air-quality units"
+      },
+      "description": "Matches a US shopper's room size, climate, priority (quietest, lowest energy bill, lowest price, or DIY), budget, and optional state to the top 3 verified in-stock air conditioners, heat pumps, air purifiers, dehumidifiers, or humidifiers with live prices and 2027 state rebates.",
+      "inputSchema": {
+        "additionalProperties": false,
+        "properties": {
+          "budget": {
+            "description": "Target USD budget ceiling.",
+            "enum": [
+              "under_300",
+              "under_600",
+              "under_1500",
+              "any"
+            ],
+            "type": "string"
+          },
+          "category": {
+            "description": "Equipment category: 'ac' (default), 'heat_pump' (mini split or central heat pump), or 'air_quality' (HEPA purifier, dehumidifier, or humidifier).",
+            "enum": [
+              "ac",
+              "heat_pump",
+              "air_quality"
+            ],
+            "type": "string"
+          },
+          "climate": {
+            "description": "Local climate profile ('cold_winter' prioritizes cold-climate heat pumps).",
+            "enum": [
+              "hot_humid",
+              "hot_dry",
+              "four_season",
+              "cold_winter"
+            ],
+            "type": "string"
+          },
+          "focus": {
+            "description": "Optional air-quality focus when category is 'air_quality' ('auto' chooses by climate).",
+            "enum": [
+              "auto",
+              "air_purifier",
+              "dehumidifier",
+              "humidifier"
+            ],
+            "type": "string"
+          },
+          "priority": {
+            "description": "Top shopper priority: 'quiet', 'energy', 'value', or 'easy_install' (plug-in/DIY).",
+            "enum": [
+              "quiet",
+              "energy",
+              "value",
+              "easy_install"
+            ],
+            "type": "string"
+          },
+          "room": {
+            "description": "Space size: 'small' (<250 sq ft), 'medium' (250-500 sq ft), 'large' (500-1,000 sq ft), or 'whole_home' (1,000+ sq ft).",
+            "enum": [
+              "small",
+              "medium",
+              "large",
+              "whole_home"
+            ],
+            "type": "string"
+          },
+          "state": {
+            "description": "Optional 2-letter US state code (e.g. 'MA', 'CA', 'CO') to attach live 2027 state and utility rebates.",
+            "type": "string"
+          }
+        },
+        "type": "object"
+      },
+      "name": "match_hvac_quiz",
+      "title": "Match top 3 in-stock ACs, heat pumps, or air-quality units with live prices and 2027 rebates"
+    },
+    {
+      "annotations": {
+        "destructiveHint": false,
+        "idempotentHint": true,
+        "openWorldHint": false,
+        "readOnlyHint": true,
+        "title": "Compare VEVOR diesel air heaters by real heat output, safety, and price"
+      },
+      "description": "Compares all 38 VEVOR US diesel air heaters by DOE-calculated real heat output (debunking 8 kW listing titles: actual output is 3.1 to 4.3 kW from listed fuel burn), 8-hour night diesel burn, tank runtime, 120 V household outlet adapter, built-in carbon monoxide alarm, live VEVOR US prices, and UK OPSS safety-notice status (XMZ-D1, XMZ-D2).",
+      "inputSchema": {
+        "additionalProperties": false,
+        "properties": {
+          "body": {
+            "description": "Filter by form factor: 'box' (all-in-one portable case) or 'kit' (separate tank to build in).",
+            "enum": [
+              "box",
+              "kit"
+            ],
+            "type": "string"
+          },
+          "limit": {
+            "description": "Maximum number of heaters to return (default 5).",
+            "maximum": 10,
+            "minimum": 1,
+            "type": "integer"
+          },
+          "model_query": {
+            "description": "Optional VEVOR model number or item SKU to look up (e.g. 'ZM8006', 'XMZ-TB20', 'XMZ-D1', 'XMZ-D2').",
+            "type": "string"
+          },
+          "require_co_alarm": {
+            "description": "True to require a built-in carbon monoxide alarm.",
+            "type": "boolean"
+          },
+          "require_outlet": {
+            "description": "True to require a 120 V household wall-outlet adapter in the box.",
+            "type": "boolean"
+          },
+          "use_case": {
+            "description": "Where the diesel heater will be used: garage/workshop, van/camper kit, portable tent/ice shelter, off-grid built-in power, or all models.",
+            "enum": [
+              "garage",
+              "van",
+              "tent",
+              "off_grid",
+              "all"
+            ],
+            "type": "string"
+          }
+        },
+        "type": "object"
+      },
+      "name": "find_vevor_diesel_heaters",
+      "title": "Compare VEVOR diesel air heaters by real heat output, safety, and price"
+    },
+    {
+      "annotations": {
+        "destructiveHint": false,
+        "idempotentHint": true,
+        "openWorldHint": false,
+        "readOnlyHint": true,
+        "title": "Compare portable air conditioners sold in Australia"
+      },
+      "description": "Compares 12 refrigerated portable air conditioners sold in Australia (De'Longhi, Dimplex and Midea, 230 V) on their makers' own figures: cooling in kW, the room each suits, rated power and cost an hour at A$0.33 per kWh, noise, width and weight, with a pick for each need. Use it for 'best portable air conditioner in Australia', 'portable aircon for a 20 square metre bedroom in Sydney', 'portable that cools and heats', or 'cheapest portable AC to run per hour in Australia'. Prices are not included: the page the answer links has each model's store.",
+      "inputSchema": {
+        "additionalProperties": false,
+        "properties": {
+          "brand": {
+            "description": "One maker only.",
+            "enum": [
+              "De'Longhi",
+              "Dimplex",
+              "Midea"
+            ],
+            "type": "string"
+          },
+          "max_width_mm": {
+            "description": "The widest unit that fits, in millimetres.",
+            "maximum": 600,
+            "minimum": 200,
+            "type": "integer"
+          },
+          "must_heat": {
+            "description": "Keep only models that also heat.",
+            "type": "boolean"
+          },
+          "room_m2": {
+            "description": "The room to cool, in square metres: keeps the models that suit a room that size.",
+            "maximum": 60,
+            "minimum": 5,
+            "type": "number"
+          }
+        },
+        "type": "object"
+      },
+      "name": "find_australian_portable_air_conditioners",
+      "title": "Compare portable air conditioners sold in Australia"
     }
   ],
   "url": "https://compare.ac/api/mcp"

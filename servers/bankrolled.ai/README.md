@@ -6,10 +6,11 @@ Observed by the [MCP Drift Observatory](../../README.md). We record what this se
 
 | Endpoint | Tools | Hash | Declared since |
 |---|---|---|---|
-| `https://bankrolled.ai/mcp` | 6 | [`8a1e16d07113`](5cc2518d652f586b7ba6.json) | 2026-12-02 |
+| `https://bankrolled.ai/mcp` | 7 | [`724c73704ea9`](5cc2518d652f586b7ba6.json) | 2026-12-27 |
 
 ## Tools at `https://bankrolled.ai/mcp`
 
+- `changes_list`: `List published, dated, sourced changes to the money limits Bankrolled publishes (e.g. the UK FSCS deposit limit rising from £85,000 to £120…`
 - `cross_border_check`: `Answer cross-border money questions: deposit protection for non-residents, which schemes cover accounts held across borders. Returns source…`
 - `health_check`: `Liveness check. Returns ok and version. Free, no key.`
 - `money_fact`: `Get an official, dated personal-finance limit: deposit insurance (FDIC, FSCS, CDIC, AU FCS, NZ DCS) or contribution limits and allowances (…`
@@ -19,6 +20,7 @@ Observed by the [MCP Drift Observatory](../../README.md). We record what this se
 
 ## Changes
 
+- 2026-12-27: [count changed, tool added](../../deltas/2026-12-27/5cc2518d652f586b7ba6.json): `1 tool(s) added; signals: url_introduced`
 - 2026-12-02: [count changed, tool added](../../deltas/2026-12-02/5cc2518d652f586b7ba6.json): `1 tool(s) added`
 - 2026-10-29: [annotation changed, field changed](../../deltas/2026-10-29/5cc2518d652f586b7ba6.json): `10 field(s) changed`
 - 2026-10-24: [count changed, tool added](../../deltas/2026-10-24/5cc2518d652f586b7ba6.json): `1 tool(s) added`

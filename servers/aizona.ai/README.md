@@ -6,24 +6,26 @@ Observed by the [MCP Drift Observatory](../../README.md). We record what this se
 
 | Endpoint | Tools | Hash | Declared since |
 |---|---|---|---|
-| `https://aizona.ai/mcp` | 10 | [`af296a5d4115`](b03a888ff3229aff3e64.json) | 2026-12-26 |
+| `https://aizona.ai/mcp` | 12 | [`2dfbf964348c`](b03a888ff3229aff3e64.json) | 2026-12-27 |
 
 ## Tools at `https://aizona.ai/mcp`
 
 - `create_quote_handoff_url`: `Build a canonical https://aizona.ai/request-quote URL with trade and optional city, ZIP, business and a short issue summary. Read-only: no…`
-- `diagnose_home_issue`: `Backward-compatible alias of get_safe_first_steps. Match a plain-language HVAC or plumbing problem to AIZona's guides: urgency, safety step…`
+- `diagnose_home_issue`: `Backward-compatible alias of get_safe_first_steps. Match a plain-language home problem to AIZona's guides: urgency, safety steps, trade and…`
 - `get_business_profile`: `One AIZona business record by owner-site domain or id (entity:owner-site:{domain}).`
-- `get_icm_context`: `Markdown for an AIZona page by path: directory, directory/hvac, directory/hvac/mesa (or us/az/mesa/hvac), directory/business/{domain}, fix/…`
+- `get_home_problem_guide`: `Return one reviewed /fix guide by id, including safe steps, stop signs, and the canonical URL. Emergency guides include life_safety_stop an…`
+- `get_icm_context`: `Markdown for an AIZona page by path. Valid paths: directory, directory/methodology, fix, directory/hvac, directory/plumbing, directory/roof…`
 - `get_local_demand_signals`: `Active public weather, air-quality, aggregate permit, and annual utility-baseline demand signals for a US market (default Arizona / Phoenix…`
 - `get_local_regulations`: `General information (not legal advice) on Arizona HOA topics (e.g. hoa-fines-arizona) or the ROC handyman exemption, with statute links che…`
 - `get_safe_first_steps`: `Match a plain-language home problem to AIZona's reviewed guides. Every response includes a life-safety stop: gas smell, fire, carbon monoxi…`
 - `list_coverage`: `Trades and cities AIZona covers, with license-record counts and as-of dates.`
+- `list_home_problem_guides`: `List AIZona's reviewed /fix home-problem guides with trade, urgency, and canonical URL. No prices.`
 - `search_verified_pros`: `Find licensed contractors (Arizona ROC records) for a trade in a Phoenix-area city or ZIP. Returns license class, status and as-of date. AI…`
 - `verify_contractor_license`: `Look up an Arizona ROC license number (or a business id) in AIZona's ROC snapshot. Returns status, class, as-of date and the ROC lookup URL…`
 
 ## Changes
 
-- None observed since we started watching.
+- 2026-12-27: [count changed, description changed, instructions changed, schema changed, tool added](../../deltas/2026-12-27/b03a888ff3229aff3e64.json): `2 tool(s) added; server instructions changed; 363 field(s) changed; signals: length_more_than_doubled, url_introduced`
 
 ## Check it from your agent
 

@@ -6,15 +6,16 @@ Observed by the [MCP Drift Observatory](../../README.md). We record what this se
 
 | Endpoint | Tools | Hash | Declared since |
 |---|---|---|---|
-| `https://agents.alphaquantlabs.ai/v1/mcp` | 2 | [`1962c5f7cf2f`](c307148b3e77d7c2db4d.json) | 2026-12-22 |
+| `https://agents.alphaquantlabs.ai/v1/mcp` | 2 | [`30211f483fe5`](c307148b3e77d7c2db4d.json) | 2026-12-27 |
 
 ## Tools at `https://agents.alphaquantlabs.ai/v1/mcp`
 
-- `check_property`: `Checks the coverage and identity of one Gold Coast or Brisbane street address. Returns one primary source-backed finding when verified and…`
-- `get_full_report`: `Full structured PropertyCheck JSON for one covered address, or a report already paid for. Price: A$1.39 incl. GST by x402, or A$4.95 incl.…`
+- `check_property`: `Checks the coverage and identity of one Queensland street address or named island before buying, renting or visiting. Returns one primary s…`
+- `get_full_report`: `Full structured PropertyCheck JSON for one covered Queensland address or named island before buying, renting or visiting, or a report alrea…`
 
 ## Changes
 
+- 2026-12-27: [annotation changed, description changed, field changed, instructions changed, schema changed](../../deltas/2026-12-27/c307148b3e77d7c2db4d.json): `server instructions changed; 6 field(s) changed`
 - 2026-12-22: [description changed, instructions changed, schema changed, tool added, tool removed](../../deltas/2026-12-22/c307148b3e77d7c2db4d.json): `1 tool(s) added; 1 tool(s) removed; server instructions changed; 7 field(s) changed`
 - 2026-12-21: [description changed](../../deltas/2026-12-21/c307148b3e77d7c2db4d.json): `2 field(s) changed, wording only`
 - 2026-10-25: [description changed, schema changed](../../deltas/2026-10-25/c307148b3e77d7c2db4d.json): `4 field(s) changed`

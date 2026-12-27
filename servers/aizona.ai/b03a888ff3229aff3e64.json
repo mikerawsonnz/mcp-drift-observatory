@@ -1,12 +1,12 @@
 {
   "canon_version": "1",
-  "full_hash": "af296a5d41152bbaa6e8a2b2da4fed7c57d5de6e5461e2e4dcee8cb5c490d274",
+  "full_hash": "2dfbf964348ce7e33fa2879a7a37f4be157299df6ac0bb3948b8592d154bc9e6",
   "name": "ai.aizona/directory",
-  "observed_at": "2026-12-26T02:02:38.135401Z",
+  "observed_at": "2026-12-27T02:02:29.884994Z",
   "sources": [
     "official"
   ],
-  "tool_count": 10,
+  "tool_count": 12,
   "tools": [
     {
       "annotations": {
@@ -18,9 +18,41 @@
       "description": "Find licensed contractors (Arizona ROC records) for a trade in a Phoenix-area city or ZIP. Returns license class, status and as-of date. AIZona orders listings by a published, pay-free method (ordered by verified record). No prices.",
       "inputSchema": {
         "additionalProperties": false,
+        "anyOf": [
+          {
+            "required": [
+              "city"
+            ]
+          },
+          {
+            "required": [
+              "zip"
+            ]
+          }
+        ],
         "properties": {
           "city": {
-            "description": "City slug, e.g. mesa, gilbert, tempe",
+            "description": "Phoenix-area city slug. Aliases such as Mesa, AZ or PHX are accepted.",
+            "enum": [
+              "phoenix",
+              "mesa",
+              "chandler",
+              "scottsdale",
+              "gilbert",
+              "glendale",
+              "tempe",
+              "peoria",
+              "surprise",
+              "goodyear",
+              "queen-creek",
+              "apache-junction",
+              "buckeye"
+            ],
+            "examples": [
+              "mesa",
+              "gilbert",
+              "tempe"
+            ],
             "type": "string"
           },
           "cursor": {
@@ -38,7 +70,7 @@
             "type": "integer"
           },
           "niche": {
-            "description": "Trade slug",
+            "description": "Trade slug. Aliases such as ac, plumber, or water heater are accepted.",
             "enum": [
               "hvac",
               "plumbing",
@@ -56,14 +88,46 @@
               "fencing",
               "remodeling"
             ],
+            "examples": [
+              "hvac",
+              "plumbing"
+            ],
             "type": "string"
           },
           "q": {
             "description": "Optional keyword, e.g. a service or company name",
             "type": "string"
           },
+          "trade": {
+            "description": "Trade slug. Aliases such as ac, plumber, or water heater are accepted.",
+            "enum": [
+              "hvac",
+              "plumbing",
+              "roofing",
+              "electrical",
+              "pool-service",
+              "pool-builders",
+              "water-treatment",
+              "landscaping",
+              "general-contractors",
+              "concrete",
+              "painting",
+              "masonry",
+              "patio-covers",
+              "fencing",
+              "remodeling"
+            ],
+            "examples": [
+              "hvac",
+              "plumbing"
+            ],
+            "type": "string"
+          },
           "zip": {
             "description": "5-digit ZIP",
+            "examples": [
+              "85201"
+            ],
             "pattern": "^\\d{5}$",
             "type": "string"
           }
@@ -74,6 +138,37 @@
         "type": "object"
       },
       "name": "search_verified_pros",
+      "outputSchema": {
+        "properties": {
+          "attribution": {
+            "type": "string"
+          },
+          "canonical_url": {
+            "type": "string"
+          },
+          "content_license": {
+            "type": "string"
+          },
+          "data": {},
+          "data_as_of": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "note": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "data",
+          "attribution",
+          "canonical_url",
+          "data_as_of",
+          "content_license"
+        ],
+        "type": "object"
+      },
       "title": "Search licensed contractors"
     },
     {
@@ -86,13 +181,33 @@
       "description": "One AIZona business record by owner-site domain or id (entity:owner-site:{domain}).",
       "inputSchema": {
         "additionalProperties": false,
+        "anyOf": [
+          {
+            "required": [
+              "id"
+            ]
+          },
+          {
+            "required": [
+              "domain"
+            ]
+          }
+        ],
         "properties": {
           "domain": {
-            "description": "Owner website domain, e.g. stigerplumbing.com",
+            "description": "Owner website domain or full URL, e.g. clarkswateraz.com",
+            "examples": [
+              "clarkswateraz.com",
+              "https://www.clarkswateraz.com/"
+            ],
             "type": "string"
           },
           "id": {
-            "description": "entity:owner-site:{domain}",
+            "description": "entity:owner-site:{domain} or owner-site domain",
+            "type": "string"
+          },
+          "url": {
+            "description": "Alias for domain when a full owner-site URL is passed",
             "type": "string"
           }
         },
@@ -100,6 +215,37 @@
         "type": "object"
       },
       "name": "get_business_profile",
+      "outputSchema": {
+        "properties": {
+          "attribution": {
+            "type": "string"
+          },
+          "canonical_url": {
+            "type": "string"
+          },
+          "content_license": {
+            "type": "string"
+          },
+          "data": {},
+          "data_as_of": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "note": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "data",
+          "attribution",
+          "canonical_url",
+          "data_as_of",
+          "content_license"
+        ],
+        "type": "object"
+      },
       "title": "Get a business profile"
     },
     {
@@ -112,6 +258,18 @@
       "description": "Look up an Arizona ROC license number (or a business id) in AIZona's ROC snapshot. Returns status, class, as-of date and the ROC lookup URL. Never claims anything beyond the snapshot date.",
       "inputSchema": {
         "additionalProperties": false,
+        "anyOf": [
+          {
+            "required": [
+              "license_number"
+            ]
+          },
+          {
+            "required": [
+              "business_id"
+            ]
+          }
+        ],
         "properties": {
           "business_id": {
             "description": "Owner-site domain or entity id",
@@ -127,6 +285,9 @@
           },
           "license_number": {
             "description": "ROC license number, e.g. 318420",
+            "examples": [
+              "318420"
+            ],
             "type": "string"
           }
         },
@@ -134,6 +295,37 @@
         "type": "object"
       },
       "name": "verify_contractor_license",
+      "outputSchema": {
+        "properties": {
+          "attribution": {
+            "type": "string"
+          },
+          "canonical_url": {
+            "type": "string"
+          },
+          "content_license": {
+            "type": "string"
+          },
+          "data": {},
+          "data_as_of": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "note": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "data",
+          "attribution",
+          "canonical_url",
+          "data_as_of",
+          "content_license"
+        ],
+        "type": "object"
+      },
       "title": "Check a contractor license"
     },
     {
@@ -146,22 +338,182 @@
       "description": "Match a plain-language home problem to AIZona's reviewed guides. Every response includes a life-safety stop: gas smell, fire, carbon monoxide, sparks or electrical hazard, or active flooding require evacuation and 911 or the utility. AIZona is not emergency dispatch.",
       "inputSchema": {
         "additionalProperties": false,
+        "anyOf": [
+          {
+            "required": [
+              "description"
+            ]
+          },
+          {
+            "required": [
+              "topic"
+            ]
+          }
+        ],
         "properties": {
           "city": {
-            "description": "Optional city slug",
+            "description": "Phoenix-area city slug. Aliases such as Mesa, AZ or PHX are accepted.",
+            "enum": [
+              "phoenix",
+              "mesa",
+              "chandler",
+              "scottsdale",
+              "gilbert",
+              "glendale",
+              "tempe",
+              "peoria",
+              "surprise",
+              "goodyear",
+              "queen-creek",
+              "apache-junction",
+              "buckeye"
+            ],
+            "examples": [
+              "mesa",
+              "gilbert",
+              "tempe"
+            ],
             "type": "string"
           },
           "description": {
             "description": "What is happening, in plain words",
+            "examples": [
+              "AC blowing warm air in Mesa",
+              "water heater leaking"
+            ],
+            "type": "string"
+          },
+          "issue": {
+            "description": "Alias for description when description is omitted",
+            "type": "string"
+          },
+          "niche": {
+            "description": "Trade slug. Aliases such as ac, plumber, or water heater are accepted.",
+            "enum": [
+              "hvac",
+              "plumbing",
+              "roofing",
+              "electrical",
+              "pool-service",
+              "pool-builders",
+              "water-treatment",
+              "landscaping",
+              "general-contractors",
+              "concrete",
+              "painting",
+              "masonry",
+              "patio-covers",
+              "fencing",
+              "remodeling"
+            ],
+            "examples": [
+              "hvac",
+              "plumbing"
+            ],
+            "type": "string"
+          },
+          "symptom": {
+            "description": "Alias for description when description is omitted",
+            "type": "string"
+          },
+          "topic": {
+            "description": "Problem topic slug. Aliases such as ac, plumber, or water heater are accepted.",
+            "enum": [
+              "gas-smell",
+              "carbon-monoxide-alarm",
+              "burning-smell-or-sparks",
+              "sewer-backup",
+              "refrigerant-leak",
+              "water-heater-leaking",
+              "pipe-or-slab-leak",
+              "ac-noisy",
+              "ac-not-cooling",
+              "ac-wont-turn-on",
+              "ac-leaking-water",
+              "ac-frozen-coil",
+              "no-hot-water",
+              "tankless-error",
+              "clogged-drain",
+              "running-toilet",
+              "pool-pump-not-running",
+              "pool-losing-water-leak-check",
+              "hard-water-scale-phoenix",
+              "water-softener-not-softening",
+              "orphaned-solar-system-repair-phoenix",
+              "solar-inverter-fault-phoenix",
+              "ev-charger-panel-check-phoenix",
+              "electrical-panel-upgrade-phoenix",
+              "evaporative-cooler-not-cooling-phoenix",
+              "evaporative-cooler-spring-startup-phoenix"
+            ],
+            "examples": [
+              "ac-not-cooling",
+              "no-hot-water",
+              "gas-smell"
+            ],
+            "type": "string"
+          },
+          "trade": {
+            "description": "Trade slug. Aliases such as ac, plumber, or water heater are accepted.",
+            "enum": [
+              "hvac",
+              "plumbing",
+              "roofing",
+              "electrical",
+              "pool-service",
+              "pool-builders",
+              "water-treatment",
+              "landscaping",
+              "general-contractors",
+              "concrete",
+              "painting",
+              "masonry",
+              "patio-covers",
+              "fencing",
+              "remodeling"
+            ],
+            "examples": [
+              "hvac",
+              "plumbing"
+            ],
+            "type": "string"
+          }
+        },
+        "required": [],
+        "type": "object"
+      },
+      "name": "get_safe_first_steps",
+      "outputSchema": {
+        "properties": {
+          "attribution": {
+            "type": "string"
+          },
+          "canonical_url": {
+            "type": "string"
+          },
+          "content_license": {
+            "type": "string"
+          },
+          "data": {},
+          "data_as_of": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "note": {
             "type": "string"
           }
         },
         "required": [
-          "description"
+          "data",
+          "attribution",
+          "canonical_url",
+          "data_as_of",
+          "content_license"
         ],
         "type": "object"
       },
-      "name": "get_safe_first_steps",
       "title": "Get safe first steps"
     },
     {
@@ -171,16 +523,48 @@
         "openWorldHint": false,
         "readOnlyHint": true
       },
-      "description": "Backward-compatible alias of get_safe_first_steps. Match a plain-language HVAC or plumbing problem to AIZona's guides: urgency, safety steps, trade and a suggested search. Every response includes life_safety_stop.",
+      "description": "Backward-compatible alias of get_safe_first_steps. Match a plain-language home problem to AIZona's guides: urgency, safety steps, trade and a suggested search. Every response includes life_safety_stop.",
       "inputSchema": {
         "additionalProperties": false,
         "properties": {
           "city": {
-            "description": "Optional city slug",
+            "description": "Phoenix-area city slug. Aliases such as Mesa, AZ or PHX are accepted.",
+            "enum": [
+              "phoenix",
+              "mesa",
+              "chandler",
+              "scottsdale",
+              "gilbert",
+              "glendale",
+              "tempe",
+              "peoria",
+              "surprise",
+              "goodyear",
+              "queen-creek",
+              "apache-junction",
+              "buckeye"
+            ],
+            "examples": [
+              "mesa",
+              "gilbert",
+              "tempe"
+            ],
             "type": "string"
           },
           "description": {
             "description": "What is happening, in plain words",
+            "examples": [
+              "AC blowing warm air",
+              "kitchen sink is clogged"
+            ],
+            "type": "string"
+          },
+          "issue": {
+            "description": "Alias for description when description is omitted",
+            "type": "string"
+          },
+          "symptom": {
+            "description": "Alias for description when description is omitted",
             "type": "string"
           }
         },
@@ -190,7 +574,178 @@
         "type": "object"
       },
       "name": "diagnose_home_issue",
+      "outputSchema": {
+        "properties": {
+          "attribution": {
+            "type": "string"
+          },
+          "canonical_url": {
+            "type": "string"
+          },
+          "content_license": {
+            "type": "string"
+          },
+          "data": {},
+          "data_as_of": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "note": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "data",
+          "attribution",
+          "canonical_url",
+          "data_as_of",
+          "content_license"
+        ],
+        "type": "object"
+      },
       "title": "Diagnose a home problem"
+    },
+    {
+      "annotations": {
+        "destructiveHint": false,
+        "idempotentHint": true,
+        "openWorldHint": false,
+        "readOnlyHint": true
+      },
+      "description": "List AIZona's reviewed /fix home-problem guides with trade, urgency, and canonical URL. No prices.",
+      "inputSchema": {
+        "additionalProperties": false,
+        "properties": {},
+        "required": [],
+        "type": "object"
+      },
+      "name": "list_home_problem_guides",
+      "outputSchema": {
+        "properties": {
+          "attribution": {
+            "type": "string"
+          },
+          "canonical_url": {
+            "type": "string"
+          },
+          "content_license": {
+            "type": "string"
+          },
+          "data": {},
+          "data_as_of": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "note": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "data",
+          "attribution",
+          "canonical_url",
+          "data_as_of",
+          "content_license"
+        ],
+        "type": "object"
+      },
+      "title": "List home problem guides"
+    },
+    {
+      "annotations": {
+        "destructiveHint": false,
+        "idempotentHint": true,
+        "openWorldHint": false,
+        "readOnlyHint": true
+      },
+      "description": "Return one reviewed /fix guide by id, including safe steps, stop signs, and the canonical URL. Emergency guides include life_safety_stop and do not offer a quote.",
+      "inputSchema": {
+        "additionalProperties": false,
+        "anyOf": [
+          {
+            "required": [
+              "id"
+            ]
+          },
+          {
+            "required": [
+              "slug"
+            ]
+          },
+          {
+            "required": [
+              "topic"
+            ]
+          },
+          {
+            "required": [
+              "problem"
+            ]
+          }
+        ],
+        "properties": {
+          "id": {
+            "description": "Guide slug, e.g. pool-pump-not-running or gas-smell",
+            "examples": [
+              "ac-not-cooling",
+              "pool-pump-not-running",
+              "gas-smell"
+            ],
+            "type": "string"
+          },
+          "problem": {
+            "description": "Alias for id",
+            "type": "string"
+          },
+          "slug": {
+            "description": "Alias for id",
+            "type": "string"
+          },
+          "topic": {
+            "description": "Alias for id",
+            "type": "string"
+          }
+        },
+        "required": [],
+        "type": "object"
+      },
+      "name": "get_home_problem_guide",
+      "outputSchema": {
+        "properties": {
+          "attribution": {
+            "type": "string"
+          },
+          "canonical_url": {
+            "type": "string"
+          },
+          "content_license": {
+            "type": "string"
+          },
+          "data": {},
+          "data_as_of": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "note": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "data",
+          "attribution",
+          "canonical_url",
+          "data_as_of",
+          "content_license"
+        ],
+        "type": "object"
+      },
+      "title": "Get a home problem guide"
     },
     {
       "annotations": {
@@ -213,6 +768,25 @@
           },
           "topic": {
             "description": "Topic id or plain words",
+            "enum": [
+              "roc-handyman-exemption",
+              "handyman",
+              "roc",
+              "contractor-license",
+              "condo-or-planned-community",
+              "hoa-fines-arizona",
+              "hoa-records-request-arizona",
+              "hoa-dispute-adre",
+              "hoa-late-fees-assessments-arizona",
+              "hoa-liens-foreclosure-arizona",
+              "hoa-architectural-approval-arizona",
+              "hoa-open-meetings-arizona",
+              "hoa-resale-disclosure-fees-arizona"
+            ],
+            "examples": [
+              "roc-handyman-exemption",
+              "hoa-fines-arizona"
+            ],
             "type": "string"
           }
         },
@@ -222,6 +796,37 @@
         "type": "object"
       },
       "name": "get_local_regulations",
+      "outputSchema": {
+        "properties": {
+          "attribution": {
+            "type": "string"
+          },
+          "canonical_url": {
+            "type": "string"
+          },
+          "content_license": {
+            "type": "string"
+          },
+          "data": {},
+          "data_as_of": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "note": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "data",
+          "attribution",
+          "canonical_url",
+          "data_as_of",
+          "content_license"
+        ],
+        "type": "object"
+      },
       "title": "Arizona HOA and contractor rules"
     },
     {
@@ -231,12 +836,17 @@
         "openWorldHint": false,
         "readOnlyHint": true
       },
-      "description": "Markdown for an AIZona page by path: directory, directory/hvac, directory/hvac/mesa (or us/az/mesa/hvac), directory/business/{domain}, fix/{id}, hoa/{id}, directory/methodology.",
+      "description": "Markdown for an AIZona page by path. Valid paths: directory, directory/methodology, fix, directory/hvac, directory/plumbing, directory/roofing, directory/electrical, directory/pool-service, directory/{niche}/{city} (or us/az/{city}/{niche}), directory/business/{domain}, fix/{id}, hoa/{id}, directory/methodology.",
       "inputSchema": {
         "additionalProperties": false,
         "properties": {
           "path": {
             "description": "Page path",
+            "examples": [
+              "directory/hvac/mesa",
+              "fix/ac-not-cooling",
+              "directory/methodology"
+            ],
             "type": "string"
           }
         },
@@ -246,6 +856,37 @@
         "type": "object"
       },
       "name": "get_icm_context",
+      "outputSchema": {
+        "properties": {
+          "attribution": {
+            "type": "string"
+          },
+          "canonical_url": {
+            "type": "string"
+          },
+          "content_license": {
+            "type": "string"
+          },
+          "data": {},
+          "data_as_of": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "note": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "data",
+          "attribution",
+          "canonical_url",
+          "data_as_of",
+          "content_license"
+        ],
+        "type": "object"
+      },
       "title": "Read an AIZona context page"
     },
     {
@@ -263,6 +904,37 @@
         "type": "object"
       },
       "name": "list_coverage",
+      "outputSchema": {
+        "properties": {
+          "attribution": {
+            "type": "string"
+          },
+          "canonical_url": {
+            "type": "string"
+          },
+          "content_license": {
+            "type": "string"
+          },
+          "data": {},
+          "data_as_of": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "note": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "data",
+          "attribution",
+          "canonical_url",
+          "data_as_of",
+          "content_license"
+        ],
+        "type": "object"
+      },
       "title": "List coverage"
     },
     {
@@ -281,7 +953,27 @@
             "type": "string"
           },
           "city": {
-            "description": "Optional city slug, e.g. mesa",
+            "description": "Phoenix-area city slug. Aliases such as Mesa, AZ or PHX are accepted.",
+            "enum": [
+              "phoenix",
+              "mesa",
+              "chandler",
+              "scottsdale",
+              "gilbert",
+              "glendale",
+              "tempe",
+              "peoria",
+              "surprise",
+              "goodyear",
+              "queen-creek",
+              "apache-junction",
+              "buckeye"
+            ],
+            "examples": [
+              "mesa",
+              "gilbert",
+              "tempe"
+            ],
             "type": "string"
           },
           "issue_summary": {
@@ -289,7 +981,7 @@
             "type": "string"
           },
           "trade": {
-            "description": "Trade slug",
+            "description": "Trade slug. Aliases such as ac, plumber, or water heater are accepted.",
             "enum": [
               "hvac",
               "plumbing",
@@ -306,6 +998,10 @@
               "patio-covers",
               "fencing",
               "remodeling"
+            ],
+            "examples": [
+              "hvac",
+              "plumbing"
             ],
             "type": "string"
           },
@@ -321,6 +1017,37 @@
         "type": "object"
       },
       "name": "create_quote_handoff_url",
+      "outputSchema": {
+        "properties": {
+          "attribution": {
+            "type": "string"
+          },
+          "canonical_url": {
+            "type": "string"
+          },
+          "content_license": {
+            "type": "string"
+          },
+          "data": {},
+          "data_as_of": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "note": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "data",
+          "attribution",
+          "canonical_url",
+          "data_as_of",
+          "content_license"
+        ],
+        "type": "object"
+      },
       "title": "Create a quote handoff URL"
     },
     {
@@ -334,13 +1061,29 @@
       "inputSchema": {
         "additionalProperties": false,
         "properties": {
+          "city": {
+            "description": "Optional city slug. Tucson selects tucson-metro; Phoenix-area cities stay on phoenix-metro.",
+            "examples": [
+              "mesa",
+              "tucson"
+            ],
+            "type": "string"
+          },
           "metro": {
             "default": "phoenix-metro",
             "description": "Metro slug",
+            "enum": [
+              "phoenix-metro",
+              "tucson-metro"
+            ],
+            "examples": [
+              "phoenix-metro",
+              "tucson-metro"
+            ],
             "type": "string"
           },
           "niche": {
-            "description": "Optional trade slug",
+            "description": "Trade slug. Aliases such as ac, plumber, or water heater are accepted.",
             "enum": [
               "hvac",
               "plumbing",
@@ -358,11 +1101,46 @@
               "fencing",
               "remodeling"
             ],
+            "examples": [
+              "hvac",
+              "plumbing"
+            ],
             "type": "string"
           },
           "state": {
             "default": "AZ",
             "description": "US state code",
+            "enum": [
+              "AZ"
+            ],
+            "examples": [
+              "AZ"
+            ],
+            "type": "string"
+          },
+          "trade": {
+            "description": "Trade slug. Aliases such as ac, plumber, or water heater are accepted.",
+            "enum": [
+              "hvac",
+              "plumbing",
+              "roofing",
+              "electrical",
+              "pool-service",
+              "pool-builders",
+              "water-treatment",
+              "landscaping",
+              "general-contractors",
+              "concrete",
+              "painting",
+              "masonry",
+              "patio-covers",
+              "fencing",
+              "remodeling"
+            ],
+            "examples": [
+              "hvac",
+              "plumbing"
+            ],
             "type": "string"
           }
         },
@@ -370,6 +1148,37 @@
         "type": "object"
       },
       "name": "get_local_demand_signals",
+      "outputSchema": {
+        "properties": {
+          "attribution": {
+            "type": "string"
+          },
+          "canonical_url": {
+            "type": "string"
+          },
+          "content_license": {
+            "type": "string"
+          },
+          "data": {},
+          "data_as_of": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "note": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "data",
+          "attribution",
+          "canonical_url",
+          "data_as_of",
+          "content_license"
+        ],
+        "type": "object"
+      },
       "title": "Get local demand signals"
     }
   ],

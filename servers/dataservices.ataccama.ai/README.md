@@ -6,23 +6,23 @@ Observed by the [MCP Drift Observatory](../../README.md). We record what this se
 
 | Endpoint | Tools | Hash | Declared since |
 |---|---|---|---|
-| `https://dataservices.ataccama.ai/mcp` | 9 | [`40afeca9675d`](7e1364b7d4f5926e09a8.json) | 2026-12-23 |
+| `https://dataservices.ataccama.ai/mcp` | 9 | [`b999f00e75e8`](7e1364b7d4f5926e09a8.json) | 2026-12-27 |
 
 ## Tools at `https://dataservices.ataccama.ai/mcp`
 
 - `decide_review`: `Records the user's verdicts on review records (refs from get_job). Free.`
 - `describe_service`: `Input fields, outputs, countries, price, charged statuses, records per call, limitations and sources of a service.`
 - `estimate`: `Free. What a run gives and its max cost, from a sample. Before run when over run_directly_below_usd.`
-- `find_service`: `Search 168 services (125 live) to standardise, validate, enrich, dedupe, look up, assess, protect or generate data.`
+- `find_service`: `Search 168 services (125 live): standardise, validate, enrich, dedupe, assess, protect, generate.`
 - `get_job`: `Job totals and cost; include_review: records in review (100 a page, review_offset) with a ref for decide_review. Finishes due pending recor…`
 - `get_reference`: `Free. A list: reference.* (find_service area reference), own (list_, map_), ref.<table> or community.*; with version and sources.`
-- `manage_list`: `Free. User's own code lists and mappings (draft, then publish). Start with action guide. create returns a secret list_key once: tell the us…`
+- `manage_list`: `Free. User's code lists and mappings (draft, publish). Start with action guide. create returns a secret list_key once: tell the user to sto…`
 - `marketplace`: `The user's own check or code book as a community service, from a JSON spec (no code). Only for a check the catalogue lacks: find_service fi…`
 - `run`: `Over run_directly_below_usd: estimate, OK, max_spend_usd. Up to 500 records a call (rule services 5000); more: same job_id. review = a sugg…`
 
 ## Changes
 
-- None observed since we started watching.
+- 2026-12-27: [description changed, field changed, schema changed](../../deltas/2026-12-27/7e1364b7d4f5926e09a8.json): `9 field(s) changed`
 
 ## Check it from your agent
 

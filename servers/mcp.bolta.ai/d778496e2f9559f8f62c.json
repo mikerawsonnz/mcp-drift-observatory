@@ -1,8 +1,8 @@
 {
   "canon_version": "1",
-  "full_hash": "23b648529846c03f92a38c553c7e08636d1d90401c9a62ae27c3adaab8486c17",
+  "full_hash": "5d5e7bf731364dfc37c965bcac1e6526833582f1fd8dff6e4d829caedff4faa7",
   "name": "ai.bolta/bolta",
-  "observed_at": "2026-12-26T02:02:49.886386Z",
+  "observed_at": "2026-12-27T02:02:43.918348Z",
   "sources": [
     "official"
   ],
@@ -1422,7 +1422,7 @@
       "annotations": {
         "destructiveHint": true,
         "idempotentHint": true,
-        "openWorldHint": false,
+        "openWorldHint": true,
         "readOnlyHint": false,
         "title": "Set Brand Approval"
       },
@@ -2709,7 +2709,7 @@
             "type": "string"
           },
           "posts": {
-            "description": "Required unless task_id is sent. Array of posts to create. Each item takes the SAME flat keys as a single post: {\"content\": \"post text\", \"account_ids\": [\"account-uuid\"], \"social_buckets\": [\"bucket-uuid\"], \"status\": \"Draft\"|\"Scheduled\", \"requested_action\": \"draft\"|\"schedule\", \"scheduled_time\": \"ISO8601 (required when Scheduled)\", scheduled_time is Local wall-clock time in the workspace's timezone (no trailing Z and no UTC offset). Only include an offset when the user explicitly names a zone; never infer one from your own locale. \"media\": [{\"url\": \"https://...\"}]}. The nested shape ({\"contents\": [{\"content\": ...}]}) is also accepted. Either account_ids or social_buckets is required per item. requested_action='schedule' with a future scheduled_time creates the post as Scheduled (routed to Pending Approval when Safe Mode or the assistant gate requires review), exactly as for one post does; a scheduled_time with no status and no requested_action means schedule it. requested_action='publish' is NOT supported here — create the posts, then publish each with publish-post. An item with a missing, unparseable or past scheduled_time is REJECTED by itself: the rest of the batch is still queued and the response's `rejected` array names each dropped item and why. Those posts do NOT exist — report them to the user.",
+            "description": "Required unless task_id is sent. Array of posts to create. Each item takes the SAME flat keys as a single post: {\"content\": \"post text\", \"account_ids\": [\"account-uuid\"], \"social_buckets\": [\"bucket-uuid\"], \"status\": \"Draft\"|\"Scheduled\", \"requested_action\": \"draft\"|\"schedule\", \"scheduled_time\": \"ISO8601 (required when Scheduled)\", scheduled_time is Local wall-clock time in the workspace's timezone (no trailing Z and no UTC offset). Only include an offset when the user explicitly names a zone; never infer one from your own locale. \"media\": [{\"url\": \"https://...\"}]}. The nested shape ({\"contents\": [{\"content\": ...}]}) is also accepted. Either account_ids or social_buckets is required per item. requested_action='schedule' with a future scheduled_time creates the post as Scheduled (routed to Pending Approval when Safe Mode or the assistant gate requires review), exactly as for one post does. For a calendar awaiting review, set status='Draft' and each item's exact scheduled_time: nothing is scheduled until approval, and approval must honor that typed time. Never put the calendar only in review notes. A scheduled_time with no status and no requested_action means schedule it. requested_action='publish' is NOT supported here — create the posts, then publish each with publish-post. An item with a missing, unparseable or past scheduled_time is REJECTED by itself: the rest of the batch is still queued and the response's `rejected` array names each dropped item and why. Those posts do NOT exist — report them to the user.",
             "items": {
               "type": "object"
             },
@@ -3633,7 +3633,7 @@
             "type": "string"
           },
           "note": {
-            "description": "Note for reviewers (e.g. 'AI drafts ready for review'). With reviewer_ids, the people it goes to read it.",
+            "description": "Note for reviewers (e.g. 'AI drafts ready for review'). With reviewer_ids, the people it goes to read it. A prose date is not a schedule; for an exact calendar use schedule_plan.",
             "type": "string"
           },
           "notify_email": {
@@ -3654,6 +3654,17 @@
               "type": "string"
             },
             "type": "array"
+          },
+          "schedule_plan": {
+            "description": "Exact calendar for assistant bulk drafts sent to the team list (no reviewer_ids): one {post_id, scheduled_time} per post_id, local workspace wall-clock ISO time; the post stays Pending Approval until approved. Missing, past, duplicate destination/slot or changed times are refused, not replaced by default slots. Do not use when a calendar was not requested.",
+            "items": {
+              "type": "object"
+            },
+            "type": "array"
+          },
+          "timezone": {
+            "description": "Only if the user explicitly names a timezone for the calendar.",
+            "type": "string"
           },
           "title": {
             "description": "With reviewer_ids: a short title the people see (e.g. 'May launch posts').",

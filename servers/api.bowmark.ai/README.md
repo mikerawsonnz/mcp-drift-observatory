@@ -6,8 +6,8 @@ Observed by the [MCP Drift Observatory](../../README.md). We record what this se
 
 | Endpoint | Tools | Hash | Declared since |
 |---|---|---|---|
-| `https://api.bowmark.ai/mcp` | 19 | [`9ef7c7c17dc7`](5f2d24be930573ed8878.json) | 2026-12-26 |
-| `https://api.bowmark.ai/mcp/registry` | 19 | [`9ef7c7c17dc7`](e742a173e323c903336e.json) | 2026-12-26 |
+| `https://api.bowmark.ai/mcp` | 19 | [`aab1df053138`](5f2d24be930573ed8878.json) | 2026-12-27 |
+| `https://api.bowmark.ai/mcp/registry` | 19 | [`aab1df053138`](e742a173e323c903336e.json) | 2026-12-27 |
 
 ## Tools at `https://api.bowmark.ai/mcp`
 
@@ -55,6 +55,8 @@ Observed by the [MCP Drift Observatory](../../README.md). We record what this se
 
 ## Changes
 
+- 2026-12-27: [schema changed](../../deltas/2026-12-27/5f2d24be930573ed8878.json): `1 field(s) changed, wording only`
+- 2026-12-27: [schema changed](../../deltas/2026-12-27/e742a173e323c903336e.json): `1 field(s) changed, wording only`
 - 2026-12-26: [description changed, schema changed](../../deltas/2026-12-26/e742a173e323c903336e.json): `4 field(s) changed, wording only`
 - 2026-12-26: [description changed, schema changed](../../deltas/2026-12-26/5f2d24be930573ed8878.json): `4 field(s) changed, wording only`
 - 2026-12-25: [description changed, schema changed](../../deltas/2026-12-25/e742a173e323c903336e.json): `16 field(s) changed`
@@ -73,8 +75,6 @@ Observed by the [MCP Drift Observatory](../../README.md). We record what this se
 - 2026-12-19: [field changed](../../deltas/2026-12-19/5f2d24be930573ed8878.json): `2 field(s) changed`
 - 2026-12-18: [description changed, instructions changed, schema changed](../../deltas/2026-12-18/e742a173e323c903336e.json): `server instructions changed; 2 field(s) changed`
 - 2026-12-18: [description changed, instructions changed, schema changed](../../deltas/2026-12-18/5f2d24be930573ed8878.json): `server instructions changed; 2 field(s) changed`
-- 2026-12-17: [count changed, tool added](../../deltas/2026-12-17/5f2d24be930573ed8878.json): `1 tool(s) added`
-- 2026-12-17: [count changed, tool added](../../deltas/2026-12-17/e742a173e323c903336e.json): `1 tool(s) added`
 
 ## Check it from your agent
 

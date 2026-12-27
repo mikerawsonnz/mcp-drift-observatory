@@ -6,13 +6,13 @@ Observed by the [MCP Drift Observatory](../../README.md). We record what this se
 
 | Endpoint | Tools | Hash | Declared since |
 |---|---|---|---|
-| `https://mcp.augmap.ai/mcp` | 11 | [`f52214fa24dc`](84a4400d881dca99e201.json) | 2026-12-22 |
+| `https://mcp.augmap.ai/mcp` | 11 | [`83c440ccb044`](84a4400d881dca99e201.json) | 2026-12-27 |
 
 ## Tools at `https://mcp.augmap.ai/mcp`
 
 - `map_create`: `Create a map of places in the continental US. Returns map_id and map_url.`
 - `map_edit_lists`: `Create, update (rename, change kind, pin a saved list to a plan list) or delete lists. A plan list's date goes in its name ("Sat, Oct 3 · A…`
-- `map_edit_places`: `Add, update, move, remove (park in rejected) or restore places. Each op result has the list_id and kind of the list it used.`
+- `map_edit_places`: `Add, update, move, remove (park in rejected), restore, or delete rejected places. Each op result has the list_id and kind of the list it us…`
 - `map_favorites`: `Read the traveler's favorite places: the lists they keep in their Augmap account, and their organizations' lists, each place with place_id,…`
 - `map_get_state`: `Read a map: lists, places, save_state, version, pending_changes.`
 - `map_list`: `List the traveler's saved maps, and maps shared with them, with their map_id and map_url.`
@@ -24,6 +24,7 @@ Observed by the [MCP Drift Observatory](../../README.md). We record what this se
 
 ## Changes
 
+- 2026-12-27: [description changed, instructions changed, schema changed](../../deltas/2026-12-27/84a4400d881dca99e201.json): `server instructions changed; 12 field(s) changed`
 - 2026-12-22: [description changed, instructions changed, schema changed](../../deltas/2026-12-22/84a4400d881dca99e201.json): `server instructions changed; 6 field(s) changed; signals: length_more_than_doubled`
 - 2026-12-21: [description changed, instructions changed](../../deltas/2026-12-21/84a4400d881dca99e201.json): `server instructions changed; 1 field(s) changed`
 - 2026-12-17: [schema changed](../../deltas/2026-12-17/84a4400d881dca99e201.json): `7 field(s) changed`
