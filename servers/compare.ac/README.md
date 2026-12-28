@@ -6,12 +6,12 @@ Observed by the [MCP Drift Observatory](../../README.md). We record what this se
 
 | Endpoint | Tools | Hash | Declared since |
 |---|---|---|---|
-| `https://compare.ac/api/mcp` | 43 | [`9698b2c235ae`](1cf28775fc4a4e235114.json) | 2026-12-27 |
+| `https://compare.ac/api/mcp` | 43 | [`872399c0ebe3`](1cf28775fc4a4e235114.json) | 2026-12-28 |
 
 ## Tools at `https://compare.ac/api/mcp`
 
-- `btu_mini_split_sizing_calculator`: `Sizes any US space from square footage, ceiling height, climate zone, room count (1-4), and insulation grade to exact BTU load, SEER2 tonna…`
-- `calculate_btu_size`: `Calculates exact mini-split and heat pump BTU capacity from room square footage, ceiling height, US climate zone, insulation quality, and c…`
+- `btu_mini_split_sizing_calculator`: `Estimates US cooling capacity, tonnage and layout from floor area, ceiling height, climate, room count and insulation. Returns up to three…`
+- `calculate_btu_size`: `Estimates mini-split capacity for one room from floor area, ceiling height, US climate and insulation. Returns in-stock single-zone systems…`
 - `calculate_central_ac_running_cost`: `Calculates average running watts, kWh per hour, hourly cost, daily cost, peak 30-day monthly electricity bill, and 4-month cooling-season c…`
 - `calculate_dual_fuel_balance_point`: `Calculates the exact economic switchover (balance point) outdoor temperature in degrees F and break-even COP for a dual-fuel hybrid heat pu…`
 - `calculate_hvac_duct_cfm_size`: `Calculates recommended round and rectangular HVAC duct size, air velocity (FPM), and minimum return air filter grille area for 1.5 to 5 ton…`
@@ -26,17 +26,17 @@ Observed by the [MCP Drift Observatory](../../README.md). We record what this se
 - `compare_oil_or_propane_vs_heat_pump`: `Compares annual winter heating cost, delivered $/MMBTU, and simple payback of an oil furnace ($5.26/gal EIA 2026-27 forecast) or propane fu…`
 - `compare_space_heater_vs_central_heat`: `Compares running 1 to 4 plug-in space heaters while turning down the whole-house thermostat against keeping central gas furnace, heat pump,…`
 - `decide_repair_or_replace_hvac`: `Evaluates whether to repair or replace a gas furnace, central air conditioner, ducted heat pump, or full AC-and-furnace system using the sy…`
-- `decode_hvac_serial_number`: `Decodes the manufacture year, month or week, current age, and standard 5-year base vs 10-year registered parts warranty window from a Carri…`
+- `decode_hvac_serial_number`: `Reads the year and the month or week a furnace, air conditioner, heat pump, mini split, boiler or water heater was made from its serial num…`
 - `estimate_hvac_breaker_and_wire_size`: `Estimates NEC Article 440 breaker size (MOP), copper wire gauge (MCA), and disconnect rating for 1.5 to 5 ton central ACs, 9k to 36k BTU mi…`
 - `estimate_hvac_cost`: `Estimates what a US homeowner pays to replace a furnace, a central air conditioner, both, a heat pump or a mini split, installed and before…`
 - `estimate_hvac_repair_cost`: `Gives the usual US price of one furnace, central air conditioner or heat pump repair, part and work together, or of a service call or tune-…`
-- `explain_hvac_error_code`: `Explains the blinking light or error code of a gas furnace, boiler, central heat pump or central air conditioner, mini split, dehumidifier,…`
+- `explain_hvac_error_code`: `Explains the blinking light or error code of a gas furnace, boiler, oil burner (Beckett, Carlin, Honeywell), central heat pump or central a…`
 - `find_air_conditioners`: `US air conditioners and heat pumps in stock at a tracked store today, cheapest first: window units, portables, through-the-wall units and m…`
 - `find_air_purifiers`: `Finds US air purifiers in stock at a tracked store today, cheapest first, with the filter each listing states (True HEPA, HEPA, HEPA-type o…`
 - `find_australian_portable_air_conditioners`: `Compares 12 refrigerated portable air conditioners sold in Australia (De'Longhi, Dimplex and Midea, 230 V) on their makers' own figures: co…`
 - `find_central_heat_pumps`: `Finds whole-house ducted central heat pump systems (MRCOOL VersaPro, MRCOOL Hyper Heat, MRCOOL Universal, Senville, Friedrich Breeze) by to…`
 - `find_dehumidifiers`: `Finds US dehumidifiers in stock at a tracked store today, cheapest first, with the pints a day each removes (ENERGY STAR's DOE test figure…`
-- `find_heat_pump_rebates`: `Lists the 2026/2027 rebates US states and utilities pay towards a heat pump or mini split: who pays, how much, for which equipment and inco…`
+- `find_heat_pump_rebates`: `Lists the 2026/2027 rebates US states, utilities and a number of cities and counties pay towards a heat pump or mini split: who pays, how m…`
 - `find_home_safety_monitors`: `Finds live in-stock US carbon monoxide alarms, smoke-and-CO combos, digital and Wi-Fi thermometer-hygrometers, and HVAC/basement water leak…`
 - `find_humidifiers`: `Finds US humidifiers in stock at a tracked store today, cheapest first: plug-in room and console humidifiers and furnace humidifiers. Each…`
 - `find_replacement_filter`: `Finds in-stock OEM replacement HEPA air purifier filters, humidifier water panels or wicks, crawl-space/whole-house dehumidifier MERV filte…`
@@ -56,6 +56,7 @@ Observed by the [MCP Drift Observatory](../../README.md). We record what this se
 
 ## Changes
 
+- 2026-12-28: [annotation changed, description changed, field changed, schema changed](../../deltas/2026-12-28/1cf28775fc4a4e235114.json): `101 field(s) changed`
 - 2026-12-27: [count changed, description changed, instructions changed, schema changed, tool added](../../deltas/2026-12-27/1cf28775fc4a4e235114.json): `3 tool(s) added; server instructions changed; 20 field(s) changed; signals: length_more_than_doubled`
 - 2026-12-26: [annotation changed, count changed, description changed, field changed, instructions changed, schema changed, tool added](../../deltas/2026-12-26/1cf28775fc4a4e235114.json): `20 tool(s) added; server instructions changed; 57 field(s) changed; signals: length_more_than_doubled`
 - 2026-12-25: [annotation changed, count changed, description changed, field changed, instructions changed, schema changed, tool added](../../deltas/2026-12-25/1cf28775fc4a4e235114.json): `3 tool(s) added; server instructions changed; 5 field(s) changed`

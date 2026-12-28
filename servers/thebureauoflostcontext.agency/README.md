@@ -6,7 +6,7 @@ Observed by the [MCP Drift Observatory](../../README.md). We record what this se
 
 | Endpoint | Tools | Hash | Declared since |
 |---|---|---|---|
-| `https://thebureauoflostcontext.agency/mcp` | 5 | [`21d26adfee96`](321ca19fc709af047cf0.json) | 2026-10-19 |
+| `https://thebureauoflostcontext.agency/mcp` | 5 | [`1303f0a98728`](321ca19fc709af047cf0.json) | 2026-12-28 |
 
 ## Tools at `https://thebureauoflostcontext.agency/mcp`
 
@@ -18,7 +18,7 @@ Observed by the [MCP Drift Observatory](../../README.md). We record what this se
 
 ## Changes
 
-- None observed since we started watching.
+- 2026-12-28: [schema changed](../../deltas/2026-12-28/321ca19fc709af047cf0.json): `9 field(s) changed, wording only`
 
 ## Check it from your agent
 

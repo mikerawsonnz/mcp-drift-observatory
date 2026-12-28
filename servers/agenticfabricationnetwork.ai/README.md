@@ -6,19 +6,19 @@ Observed by the [MCP Drift Observatory](../../README.md). We record what this se
 
 | Endpoint | Tools | Hash | Declared since |
 |---|---|---|---|
-| `https://agenticfabricationnetwork.ai/mcp` | 23 | [`5d25847dbba0`](db3010688319f7ebe01c.json) | 2026-12-25 |
+| `https://agenticfabricationnetwork.ai/mcp` | 23 | [`f24f9465495e`](db3010688319f7ebe01c.json) | 2026-12-28 |
 
 ## Tools at `https://agenticfabricationnetwork.ai/mcp`
 
 - `add_to_cart`: `Put one more part in a cart. Name it ONE way: quote_id (a quote you already have — its shops are not asked again, and the part arrives conf…`
 - `check_offer`: `Ask the shop to confirm one unchecked or checking offer. Use this when the user wants the check result before deciding. create_checkout and…`
-- `checkout_cart`: `Create one checkout for every selected cart part. Hosted payment uses one link; pay saved uses the card on the AFN key. Each part needs a p…`
+- `checkout_cart`: `Create one checkout for every selected cart part. Hosted payment uses one link; pay saved uses the card on the FabNet.ai key. Each part nee…`
 - `create_cart`: `Start a cart, for a user who wants several parts and one payment. Pass items to put parts in at once; each is named by quote_id (a quote yo…`
 - `create_checkout`: `Create checkout for one chosen offer and shipping speed. Hosted payment is the default. Call this after the user chooses the offer and ship…`
 - `finalize_quote`: `ONLY for the case where a quote response came back with an EMPTY board and told you to call this: waits for the vendors to answer (up to ~4…`
 - `fork_cart`: `Copy a cart: the same parts in the same order, each configured and picked as it was (a copy made for a link keeps a part's pick only when i…`
 - `get_cart`: `Read a cart: every part with its quote, the rules on it (constraints_asked), its pick (selection) and what the pick comes to — the shop, th…`
-- `get_fabrication_quote`: `Get fabrication price and delivery offers for a design file or an existing AFN part number. Supports 3D printing, CNC machining, sheet meta…`
+- `get_fabrication_quote`: `Get fabrication price and delivery offers for a design file or an existing FabNet.ai part number. Supports 3D printing, CNC machining, shee…`
 - `get_material_guide`: `Honest, cited material intelligence for material-choice / strength / durability / heat / outdoor questions ("my PLA part broke, what's stro…`
 - `get_network_capabilities`: `The LIVE catalog of what the fabrication network can do RIGHT NOW — no quote needed. Returns the services ledger (tapping, inserts, welding…`
 - `get_order_status`: `Check status, ETA and tracking for a UFP order. Pass a checkout id (co_…, from checkout_cart) in order_id to get every order of that cart c…`
@@ -36,6 +36,7 @@ Observed by the [MCP Drift Observatory](../../README.md). We record what this se
 
 ## Changes
 
+- 2026-12-28: [description changed, field changed, instructions changed, schema changed](../../deltas/2026-12-28/db3010688319f7ebe01c.json): `server instructions changed; 11 field(s) changed`
 - 2026-12-25: [field changed](../../deltas/2026-12-25/db3010688319f7ebe01c.json): `6 field(s) changed`
 - 2026-12-18: [description changed](../../deltas/2026-12-18/db3010688319f7ebe01c.json): `1 field(s) changed, wording only`
 - 2026-12-17: [description changed](../../deltas/2026-12-17/db3010688319f7ebe01c.json): `1 field(s) changed, wording only`
@@ -55,7 +56,6 @@ Observed by the [MCP Drift Observatory](../../README.md). We record what this se
 - 2026-09-07: [schema changed](../../deltas/2026-09-07/db3010688319f7ebe01c.json): `17 field(s) changed; signals: length_more_than_doubled`
 - 2026-09-04: [count changed, schema changed, tool added](../../deltas/2026-09-04/db3010688319f7ebe01c.json): `1 tool(s) added; 8 field(s) changed`
 - 2026-09-01: [count changed, schema changed, tool added](../../deltas/2026-09-01/db3010688319f7ebe01c.json): `1 tool(s) added; 269 field(s) changed; signals: length_more_than_doubled`
-- 2026-08-26: [schema changed](../../deltas/2026-08-26/db3010688319f7ebe01c.json): `2 field(s) changed`
 
 ## Check it from your agent
 

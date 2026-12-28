@@ -6,7 +6,7 @@ Observed by the [MCP Drift Observatory](../../README.md). We record what this se
 
 | Endpoint | Tools | Hash | Declared since |
 |---|---|---|---|
-| `https://mcp.beatra.ai/mcp` | 52 | [`ce71f0031a3a`](4f93d616eb97e76f800a.json) | 2026-12-25 |
+| `https://mcp.beatra.ai/mcp` | 52 | [`62432e4bd4b7`](4f93d616eb97e76f800a.json) | 2026-12-28 |
 
 ## Tools at `https://mcp.beatra.ai/mcp`
 
@@ -65,6 +65,7 @@ Observed by the [MCP Drift Observatory](../../README.md). We record what this se
 
 ## Changes
 
+- 2026-12-28: [schema changed](../../deltas/2026-12-28/4f93d616eb97e76f800a.json): `14 field(s) changed`
 - 2026-12-25: [description changed, schema changed](../../deltas/2026-12-25/4f93d616eb97e76f800a.json): `2 field(s) changed, wording only`
 - 2026-12-22: [description changed](../../deltas/2026-12-22/4f93d616eb97e76f800a.json): `4 field(s) changed, wording only; signals: imperative_language_introduced` **(notable)**
 - 2026-12-19: [count changed, schema changed, tool added](../../deltas/2026-12-19/4f93d616eb97e76f800a.json): `1 tool(s) added; 204 field(s) changed`
@@ -84,7 +85,6 @@ Observed by the [MCP Drift Observatory](../../README.md). We record what this se
 - 2026-11-13: [count changed, description changed, schema changed, tool added](../../deltas/2026-11-13/4f93d616eb97e76f800a.json): `1 tool(s) added; 252 field(s) changed`
 - 2026-11-12: [count changed, description changed, schema changed, tool added](../../deltas/2026-11-12/4f93d616eb97e76f800a.json): `2 tool(s) added; 107 field(s) changed`
 - 2026-11-09: [count changed, schema changed, tool added](../../deltas/2026-11-09/4f93d616eb97e76f800a.json): `1 tool(s) added; 3 field(s) changed`
-- 2026-11-07: [description changed, schema changed](../../deltas/2026-11-07/4f93d616eb97e76f800a.json): `72 field(s) changed; signals: imperative_language_introduced, length_more_than_doubled` **(notable)**
 
 ## Check it from your agent
 

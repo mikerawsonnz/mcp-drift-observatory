@@ -6,8 +6,8 @@ Observed by the [MCP Drift Observatory](../../README.md). We record what this se
 
 | Endpoint | Tools | Hash | Declared since |
 |---|---|---|---|
-| `https://agentsrank.ai/api/agents/mcp` | 10 | [`a7fe7c359438`](99484514b2aa4e8e4de7.json) | 2026-12-24 |
-| `https://agentsrank.ai/api/mcp` | 10 | [`a7fe7c359438`](e901088f2b853a367dca.json) | 2026-12-24 |
+| `https://agentsrank.ai/api/agents/mcp` | 10 | [`8b060ef38914`](99484514b2aa4e8e4de7.json) | 2026-12-28 |
+| `https://agentsrank.ai/api/mcp` | 10 | [`8b060ef38914`](e901088f2b853a367dca.json) | 2026-12-28 |
 
 ## Tools at `https://agentsrank.ai/api/agents/mcp`
 
@@ -37,6 +37,8 @@ Observed by the [MCP Drift Observatory](../../README.md). We record what this se
 
 ## Changes
 
+- 2026-12-28: [schema changed](../../deltas/2026-12-28/e901088f2b853a367dca.json): `12 field(s) changed`
+- 2026-12-28: [schema changed](../../deltas/2026-12-28/99484514b2aa4e8e4de7.json): `12 field(s) changed`
 - 2026-12-24: [description changed, schema changed](../../deltas/2026-12-24/99484514b2aa4e8e4de7.json): `2 field(s) changed`
 - 2026-12-24: [description changed, schema changed](../../deltas/2026-12-24/e901088f2b853a367dca.json): `2 field(s) changed`
 - 2026-12-22: [description changed, instructions changed](../../deltas/2026-12-22/99484514b2aa4e8e4de7.json): `server instructions changed; 1 field(s) changed`

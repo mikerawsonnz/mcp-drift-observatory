@@ -6,11 +6,11 @@ Observed by the [MCP Drift Observatory](../../README.md). We record what this se
 
 | Endpoint | Tools | Hash | Declared since |
 |---|---|---|---|
-| `https://bizmoon.ai/api/mcp` | 6 | [`e7b694b310eb`](60513f782b423d70a731.json) | 2026-12-25 |
+| `https://bizmoon.ai/api/mcp` | 6 | [`2cc6f63f0ca8`](60513f782b423d70a731.json) | 2026-12-28 |
 
 ## Tools at `https://bizmoon.ai/api/mcp`
 
-- `changes_since`: `Everything published since a given date, optionally for one jurisdiction, newest first. Designed for scheduled or recurring agents: store t…`
+- `changes_since`: `Everything published since a given date, optionally for one jurisdiction, newest first. Suits recurring checks: the newest publishedDate fr…`
 - `get_regulatory_change`: `Fetch one regulatory document by id: title, jurisdiction, agencies, category, published and effective dates, AI summary, and full descripti…`
 - `get_tariff_exposure`: `Check which current US tariff actions likely touch the goods a business buys from overseas. Give a plain description of the products and wh…`
 - `list_jurisdictions`: `List every jurisdiction and official register Bizmoon monitors, with the most recent publication date, and when the source was last checked…`
@@ -19,6 +19,7 @@ Observed by the [MCP Drift Observatory](../../README.md). We record what this se
 
 ## Changes
 
+- 2026-12-28: [description changed](../../deltas/2026-12-28/60513f782b423d70a731.json): `6 field(s) changed, wording only`
 - 2026-12-25: [description changed](../../deltas/2026-12-25/60513f782b423d70a731.json): `1 field(s) changed, wording only`
 - 2026-12-12: [description changed](../../deltas/2026-12-12/60513f782b423d70a731.json): `1 field(s) changed, wording only`
 - 2026-12-05: [count changed, tool added](../../deltas/2026-12-05/60513f782b423d70a731.json): `1 tool(s) added`

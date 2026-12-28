@@ -6,7 +6,7 @@ Observed by the [MCP Drift Observatory](../../README.md). We record what this se
 
 | Endpoint | Tools | Hash | Declared since |
 |---|---|---|---|
-| `https://mcp.bolta.ai/mcp` | 82 | [`5d5e7bf73136`](d778496e2f9559f8f62c.json) | 2026-12-27 |
+| `https://mcp.bolta.ai/mcp` | 82 | [`dd9853a7f162`](d778496e2f9559f8f62c.json) | 2026-12-28 |
 
 ## Tools at `https://mcp.bolta.ai/mcp`
 
@@ -34,7 +34,7 @@ Observed by the [MCP Drift Observatory](../../README.md). We record what this se
 - `get-post`: `Get details of a specific post. For an AI app, publishing_authority reports the initial authorization gates for this exact post. If eligibl…`
 - `get-posting-rules`: `Read the rules a post must meet BEFORE you write or save it, for this workspace's connected accounts or one platform: character limit and w…`
 - `get-routine`: `Get one routine's full configuration: outcome, trigger and schedule, instructions, capabilities, approval policy, source bindings, last run…`
-- `get-social-content`: `Read one post or comment on Reddit, Threads, Bluesky, Mastodon, X or LinkedIn, from its URL, using a connected account on the same network…`
+- `get-social-content`: `Read a public post from its link using a connected account on the same network (account_id). Starter allows five successful post reads per…`
 - `get-team-post-plan`: `Read a team version: its rows, and for each one whether its draft is not started, queued or being written, saved, held back (its account is…`
 - `get-voice-context`: `Use this before generating any content. Returns the compact, resolved voice context for a workspace (schema voice-context.v1): the selected…`
 - `get-voice-profile`: `Get details of a specific brand voice profile`
@@ -74,6 +74,7 @@ Observed by the [MCP Drift Observatory](../../README.md). We record what this se
 
 ## Changes
 
+- 2026-12-28: [annotation changed, description changed](../../deltas/2026-12-28/d778496e2f9559f8f62c.json): `2 field(s) changed`
 - 2026-12-27: [annotation changed, schema changed](../../deltas/2026-12-27/d778496e2f9559f8f62c.json): `8 field(s) changed`
 - 2026-12-26: [annotation changed, description changed, field changed, schema changed](../../deltas/2026-12-26/d778496e2f9559f8f62c.json): `110 field(s) changed; signals: length_more_than_doubled, url_introduced`
 - 2026-12-25: [count changed, schema changed, tool added](../../deltas/2026-12-25/d778496e2f9559f8f62c.json): `1 tool(s) added; 162 field(s) changed`
