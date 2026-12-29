@@ -6,7 +6,7 @@ Observed by the [MCP Drift Observatory](../../README.md). We record what this se
 
 | Endpoint | Tools | Hash | Declared since |
 |---|---|---|---|
-| `https://api.adadvisor.ai/mcp` | 60 | [`b3c7d4c504c8`](c151597f0d7058b04027.json) | 2026-12-24 |
+| `https://api.adadvisor.ai/mcp` | 60 | [`b76c23fecde5`](c151597f0d7058b04027.json) | 2026-12-29 |
 
 ## Tools at `https://api.adadvisor.ai/mcp`
 
@@ -73,6 +73,7 @@ Observed by the [MCP Drift Observatory](../../README.md). We record what this se
 
 ## Changes
 
+- 2026-12-29: [schema changed](../../deltas/2026-12-29/c151597f0d7058b04027.json): `10 field(s) changed`
 - 2026-12-24: [description changed, schema changed](../../deltas/2026-12-24/c151597f0d7058b04027.json): `11 field(s) changed; signals: length_more_than_doubled`
 - 2026-12-23: [description changed, schema changed](../../deltas/2026-12-23/c151597f0d7058b04027.json): `2 field(s) changed, wording only`
 - 2026-11-26: [count changed, description changed, schema changed, tool added](../../deltas/2026-11-26/c151597f0d7058b04027.json): `17 tool(s) added; 5 field(s) changed`

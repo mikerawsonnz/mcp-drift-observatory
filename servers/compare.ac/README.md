@@ -6,7 +6,7 @@ Observed by the [MCP Drift Observatory](../../README.md). We record what this se
 
 | Endpoint | Tools | Hash | Declared since |
 |---|---|---|---|
-| `https://compare.ac/api/mcp` | 43 | [`872399c0ebe3`](1cf28775fc4a4e235114.json) | 2026-12-28 |
+| `https://compare.ac/api/mcp` | 43 | [`32be894a9152`](1cf28775fc4a4e235114.json) | 2026-12-29 |
 
 ## Tools at `https://compare.ac/api/mcp`
 
@@ -56,6 +56,7 @@ Observed by the [MCP Drift Observatory](../../README.md). We record what this se
 
 ## Changes
 
+- 2026-12-29: [description changed](../../deltas/2026-12-29/1cf28775fc4a4e235114.json): `1 field(s) changed, wording only`
 - 2026-12-28: [annotation changed, description changed, field changed, schema changed](../../deltas/2026-12-28/1cf28775fc4a4e235114.json): `101 field(s) changed`
 - 2026-12-27: [count changed, description changed, instructions changed, schema changed, tool added](../../deltas/2026-12-27/1cf28775fc4a4e235114.json): `3 tool(s) added; server instructions changed; 20 field(s) changed; signals: length_more_than_doubled`
 - 2026-12-26: [annotation changed, count changed, description changed, field changed, instructions changed, schema changed, tool added](../../deltas/2026-12-26/1cf28775fc4a4e235114.json): `20 tool(s) added; server instructions changed; 57 field(s) changed; signals: length_more_than_doubled`

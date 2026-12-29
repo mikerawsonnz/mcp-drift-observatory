@@ -6,7 +6,7 @@ Observed by the [MCP Drift Observatory](../../README.md). We record what this se
 
 | Endpoint | Tools | Hash | Declared since |
 |---|---|---|---|
-| `https://actwise.ai/ideation/mcp/v1` | 2 | [`b935800c2a12`](6a15fb38bf3a34c7860b.json) | 2026-08-20 |
+| `https://actwise.ai/ideation/mcp/v1` | 2 | [`169ce14185a1`](6a15fb38bf3a34c7860b.json) | 2026-12-29 |
 
 ## Tools at `https://actwise.ai/ideation/mcp/v1`
 
@@ -15,7 +15,7 @@ Observed by the [MCP Drift Observatory](../../README.md). We record what this se
 
 ## Changes
 
-- None observed since we started watching.
+- 2026-12-29: [schema changed](../../deltas/2026-12-29/6a15fb38bf3a34c7860b.json): `27 field(s) changed; signals: length_more_than_doubled`
 
 ## Check it from your agent
 

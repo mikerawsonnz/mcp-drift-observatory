@@ -6,7 +6,7 @@ Observed by the [MCP Drift Observatory](../../README.md). We record what this se
 
 | Endpoint | Tools | Hash | Declared since |
 |---|---|---|---|
-| `https://benchgecko.ai/api/mcp` | 9 | [`1d710c8ed451`](56f5b171802c0f6cbf4c.json) | 2026-10-06 |
+| `https://benchgecko.ai/api/mcp` | 9 | [`88bf03fbaeec`](56f5b171802c0f6cbf4c.json) | 2026-12-29 |
 
 ## Tools at `https://benchgecko.ai/api/mcp`
 
@@ -22,7 +22,7 @@ Observed by the [MCP Drift Observatory](../../README.md). We record what this se
 
 ## Changes
 
-- None observed since we started watching.
+- 2026-12-29: [description changed, instructions changed, schema changed](../../deltas/2026-12-29/56f5b171802c0f6cbf4c.json): `server instructions changed; 5 field(s) changed`
 
 ## Check it from your agent
 

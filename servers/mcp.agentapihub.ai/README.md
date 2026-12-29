@@ -6,15 +6,15 @@ Observed by the [MCP Drift Observatory](../../README.md). We record what this se
 
 | Endpoint | Tools | Hash | Declared since |
 |---|---|---|---|
-| `https://mcp.agentapihub.ai/mcp` | 10 | [`1dc80594eb06`](0a0fcb872f873cce2783.json) | 2026-12-22 |
+| `https://mcp.agentapihub.ai/mcp` | 10 | [`3fe5e7422bf6`](0a0fcb872f873cce2783.json) | 2026-12-29 |
 
 ## Tools at `https://mcp.agentapihub.ai/mcp`
 
 - `extract_webpage_markdown`: `Fetch a public HTTP/HTTPS webpage or PDF document and extract its main readable content as clean structured Markdown with title, word count…`
 - `get_earnings_transcript`: `Retrieve quarterly GAAP revenue and diluted EPS XBRL series, recent SEC 8-K Item 2.02 earnings releases and 10-Q/10-K financial reports, an…`
-- `lookup_company_profile`: `Retrieve structured public company firmographics, headquarters, employee scale, funding summary, verified GLEIF Legal Entity Identifiers (L…`
+- `lookup_company_profile`: `Retrieve structured public company firmographics, headquarters, employee scale, funding summary, verified Global Legal Entity Identifiers (…`
 - `lookup_local_businesses`: `Search local businesses, offices, venues, and points of interest with ratings, review counts, street addresses, categories, and public webs…`
-- `search_academic_papers`: `Search peer-reviewed scientific publications and preprints across OpenAlex and arXiv with titles, authors, publication years, citation coun…`
+- `search_academic_papers`: `Search peer-reviewed scientific publications and preprints across Global Scholarly Corpus and arXiv with titles, authors, publication years…`
 - `search_job_postings`: `Search live open job postings by role keyword and optional company across major ATS boards (Greenhouse, Ashby, Lever, SmartRecruiters) and…`
 - `search_news`: `Search recent news articles and publisher headlines with direct publisher URLs, publication timestamps, and outlet names.`
 - `search_sec_filings`: `Retrieve official US SEC EDGAR regulatory filings (10-K, 10-Q, 8-K, Form 4, S-1) by public stock ticker or 10-digit CIK with filing dates a…`
@@ -23,7 +23,7 @@ Observed by the [MCP Drift Observatory](../../README.md). We record what this se
 
 ## Changes
 
-- None observed since we started watching.
+- 2026-12-29: [annotation changed, description changed, field changed, schema changed](../../deltas/2026-12-29/0a0fcb872f873cce2783.json): `7 field(s) changed`
 
 ## Check it from your agent
 

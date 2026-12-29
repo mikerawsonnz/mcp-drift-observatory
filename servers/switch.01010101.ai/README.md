@@ -6,7 +6,7 @@ Observed by the [MCP Drift Observatory](../../README.md). We record what this se
 
 | Endpoint | Tools | Hash | Declared since |
 |---|---|---|---|
-| `https://switch.01010101.ai/mcp` | 3 | [`9552047bd528`](88015bc772d1bff5692f.json) | 2026-12-20 |
+| `https://switch.01010101.ai/mcp` | 3 | [`f0cce734ebf7`](88015bc772d1bff5692f.json) | 2026-12-29 |
 
 ## Tools at `https://switch.01010101.ai/mcp`
 
@@ -16,6 +16,7 @@ Observed by the [MCP Drift Observatory](../../README.md). We record what this se
 
 ## Changes
 
+- 2026-12-29: [description changed](../../deltas/2026-12-29/88015bc772d1bff5692f.json): `1 field(s) changed, wording only`
 - 2026-12-20: [description changed](../../deltas/2026-12-20/88015bc772d1bff5692f.json): `1 field(s) changed, wording only`
 
 ## Check it from your agent

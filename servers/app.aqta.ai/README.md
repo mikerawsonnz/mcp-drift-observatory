@@ -6,25 +6,26 @@ Observed by the [MCP Drift Observatory](../../README.md). We record what this se
 
 | Endpoint | Tools | Hash | Declared since |
 |---|---|---|---|
-| `https://app.aqta.ai/api/mcp` | 12 | [`7690661c87ff`](93d7e519637ecfb275e1.json) | 2026-12-24 |
+| `https://app.aqta.ai/api/mcp` | 12 | [`bf3c649ec453`](93d7e519637ecfb275e1.json) | 2026-12-29 |
 
 ## Tools at `https://app.aqta.ai/api/mcp`
 
-- `authorize_action`: `Ask Seal Sandbox whether an agent may take an action, before it runs. Sends tool, args and an optional signed approval (GRANT-v1) to POST /…`
+- `authorize_action`: `Seal never moves money. This tool asks Seal Sandbox for a live decision and returns a signed ALLOWED or BLOCKED record. BLOCKED means the a…`
 - `decode_receipt`: `Read a receipt field by field, with stated limits. Does not check the signature.`
-- `explain_attestation_format`: `The receipt format: fields, outcomes, verification commands, and what a signature does not establish. Use before describing the format.`
+- `explain_attestation_format`: `The receipt format: fields, outcomes, verification commands, and what a signature does not establish.`
 - `get_public_key`: `Fetch the published Seal signing key.`
 - `get_review_pack`: `The published sample evidence pack: fixed review question, bound receipts, disclosure.`
-- `get_sample_receipt`: `A genuine signed receipt from the sample workspace (demo key), for trying verification.`
-- `get_transparency_proof`: `Inclusion proof plus signed tree head for one of your receipts. Requires your aqta_ key.`
+- `get_sample_receipt`: `Returns an ALLOWED or BLOCKED receipt from the published review pack. SUPPRESSED uses a demo key.`
+- `get_transparency_proof`: `Fetches a public inclusion proof and signed tree head by record ID. With an aqta_ Bearer key it reads the workspace log first, then the pub…`
 - `list_my_receipts`: `List your workspace receipts filtered by outcome, policy, model, or date range. Requires your aqta_ key as Bearer.`
-- `try_payment_check`: `No key needed. Walks one sample supplier payment through three cases: approved; the same payment to a changed bank account, refused; the ap…`
+- `try_payment_check`: `Checks three pre-signed sample records for an approved payment, a changed account and a reused approval. This is not a live check. No key i…`
 - `verify_evidence_pack`: `Verify a review pack receipt by receipt. Each verdict comes from the signed envelope itself, never from stored state, and results are per-r…`
 - `verify_receipt`: `Check that a record still says what was signed: the permitted or refused decision, unchanged, under Seal's published issuer keys or a key y…`
 - `workspace_summary`: `Outcome, model and policy counts across your recent receipts. Requires your aqta_ key.`
 
 ## Changes
 
+- 2026-12-29: [description changed, instructions changed, schema changed](../../deltas/2026-12-29/93d7e519637ecfb275e1.json): `server instructions changed; 122 field(s) changed`
 - 2026-12-24: [schema changed](../../deltas/2026-12-24/93d7e519637ecfb275e1.json): `12 field(s) changed`
 - 2026-12-06: [count changed, schema changed, tool added](../../deltas/2026-12-06/93d7e519637ecfb275e1.json): `2 tool(s) added; 1 field(s) changed`
 - 2026-10-23: [schema changed](../../deltas/2026-10-23/93d7e519637ecfb275e1.json): `2 field(s) changed`

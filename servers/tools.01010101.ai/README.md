@@ -6,7 +6,7 @@ Observed by the [MCP Drift Observatory](../../README.md). We record what this se
 
 | Endpoint | Tools | Hash | Declared since |
 |---|---|---|---|
-| `https://tools.01010101.ai/mcp` | 59 | [`dbbc8f13ada9`](837ce5958946f5273b55.json) | 2026-12-26 |
+| `https://tools.01010101.ai/mcp` | 59 | [`365b0cf6ebd7`](837ce5958946f5273b55.json) | 2026-12-29 |
 
 ## Tools at `https://tools.01010101.ai/mcp`
 
@@ -72,6 +72,7 @@ Observed by the [MCP Drift Observatory](../../README.md). We record what this se
 
 ## Changes
 
+- 2026-12-29: [description changed, schema changed](../../deltas/2026-12-29/837ce5958946f5273b55.json): `10 field(s) changed, wording only; signals: length_more_than_doubled`
 - 2026-12-26: [count changed, description changed, instructions changed, schema changed, tool added](../../deltas/2026-12-26/837ce5958946f5273b55.json): `1 tool(s) added; server instructions changed; 131 field(s) changed; signals: imperative_language_introduced, length_more_than_doubled, url_…` **(notable)**
 - 2026-12-24: [annotation changed, count changed, description changed, instructions changed, schema changed, tool added](../../deltas/2026-12-24/837ce5958946f5273b55.json): `14 tool(s) added; server instructions changed; 241 field(s) changed; signals: imperative_language_introduced` **(notable)**
 - 2026-12-22: [schema changed](../../deltas/2026-12-22/837ce5958946f5273b55.json): `176 field(s) changed`

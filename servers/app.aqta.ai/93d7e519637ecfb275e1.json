@@ -1,8 +1,8 @@
 {
   "canon_version": "1",
-  "full_hash": "7690661c87ff408e8007adbfaa647c7d11f71f637b672caa265a13a8359e356a",
+  "full_hash": "bf3c649ec45324a6144026ec0ebe84aae0f7c99ca15919320b5eabfa8332cc1b",
   "name": "ai.aqta/seal",
-  "observed_at": "2026-12-24T02:02:58.622154Z",
+  "observed_at": "2026-12-29T02:02:51.951893Z",
   "sources": [
     "official"
   ],
@@ -29,7 +29,7 @@
             "type": "string"
           },
           "public_key": {
-            "description": "Base64url Ed25519 key to check against. Omit it to check against Seal's published issuer keys; a record carrying any other key then fails. A key you supply is used as given, and issuer_key in the result says whether it is a Seal issuer key.",
+            "description": "Base64url Ed25519 key to check against. Omit it to check against Seal's published issuer keys; the known demo key gets a separate sample verdict. A key you supply is used as given, and issuer_key in the result says whether it is a Seal issuer key.",
             "type": "string"
           },
           "receipt": {
@@ -46,6 +46,102 @@
         "type": "object"
       },
       "name": "verify_receipt",
+      "outputSchema": {
+        "oneOf": [
+          {
+            "additionalProperties": false,
+            "properties": {
+              "attestation_id": {},
+              "envelope": {
+                "type": [
+                  "string",
+                  "null"
+                ]
+              },
+              "issuer_key": {
+                "type": "boolean"
+              },
+              "key_source": {
+                "type": [
+                  "string",
+                  "null"
+                ]
+              },
+              "key_source_note": {
+                "type": "string"
+              },
+              "outcome": {},
+              "pinned_key": {
+                "type": "string"
+              },
+              "profile": {
+                "type": "string"
+              },
+              "reason": {
+                "type": "string"
+              },
+              "receipt": {
+                "type": "object"
+              },
+              "record_id": {},
+              "signature_valid": {
+                "type": "boolean"
+              },
+              "timestamp": {},
+              "valid": {
+                "type": "boolean"
+              },
+              "verdict": {
+                "type": "string"
+              },
+              "what_this_does_not_show": {
+                "items": {
+                  "type": "string"
+                },
+                "type": "array"
+              }
+            },
+            "required": [
+              "valid",
+              "signature_valid",
+              "issuer_key",
+              "verdict",
+              "reason",
+              "envelope",
+              "key_source",
+              "key_source_note",
+              "profile",
+              "outcome",
+              "timestamp",
+              "record_id",
+              "attestation_id",
+              "receipt",
+              "pinned_key",
+              "what_this_does_not_show"
+            ],
+            "type": "object"
+          },
+          {
+            "additionalProperties": false,
+            "properties": {
+              "accepted_profiles": {
+                "items": {
+                  "type": "string"
+                },
+                "type": "array"
+              },
+              "error": {
+                "type": "string"
+              }
+            },
+            "required": [
+              "error"
+            ],
+            "type": "object"
+          }
+        ],
+        "type": "object"
+      },
       "title": "Verify a receipt"
     },
     {
@@ -103,7 +199,7 @@
         "readOnlyHint": true,
         "title": "Get a sample receipt"
       },
-      "description": "A genuine signed receipt from the sample workspace (demo key), for trying verification.",
+      "description": "Returns an ALLOWED or BLOCKED receipt from the published review pack. SUPPRESSED uses a demo key.",
       "inputSchema": {
         "additionalProperties": false,
         "properties": {
@@ -120,6 +216,43 @@
         "type": "object"
       },
       "name": "get_sample_receipt",
+      "outputSchema": {
+        "oneOf": [
+          {
+            "additionalProperties": false,
+            "properties": {
+              "note": {
+                "type": "string"
+              },
+              "public_key": {
+                "type": "string"
+              },
+              "receipt": {
+                "type": "object"
+              }
+            },
+            "required": [
+              "receipt",
+              "public_key",
+              "note"
+            ],
+            "type": "object"
+          },
+          {
+            "additionalProperties": false,
+            "properties": {
+              "error": {
+                "type": "string"
+              }
+            },
+            "required": [
+              "error"
+            ],
+            "type": "object"
+          }
+        ],
+        "type": "object"
+      },
       "title": "Get a sample receipt"
     },
     {
@@ -178,7 +311,7 @@
         "readOnlyHint": true,
         "title": "Explain the receipt format"
       },
-      "description": "The receipt format: fields, outcomes, verification commands, and what a signature does not establish. Use before describing the format.",
+      "description": "The receipt format: fields, outcomes, verification commands, and what a signature does not establish.",
       "inputSchema": {
         "additionalProperties": false,
         "properties": {},
@@ -195,13 +328,157 @@
         "readOnlyHint": true,
         "title": "Try a payment check (sample records)"
       },
-      "description": "No key needed. Walks one sample supplier payment through three cases: approved; the same payment to a changed bank account, refused; the approval used a second time, refused. Returns the decisions and the pre-signed SAMPLE records behind them, each signature checked now with the published verifier. These are sample records signed in advance, not a live check; for a live decision use authorize_action with a sandbox key.",
+      "description": "Checks three pre-signed sample records for an approved payment, a changed account and a reused approval. This is not a live check. No key is required.",
       "inputSchema": {
         "additionalProperties": false,
         "properties": {},
         "type": "object"
       },
       "name": "try_payment_check",
+      "outputSchema": {
+        "oneOf": [
+          {
+            "additionalProperties": false,
+            "properties": {
+              "check_it_yourself": {
+                "additionalProperties": false,
+                "properties": {
+                  "cli": {
+                    "type": "string"
+                  },
+                  "mcp": {
+                    "type": "string"
+                  }
+                },
+                "required": [
+                  "mcp",
+                  "cli"
+                ],
+                "type": "object"
+              },
+              "live": {
+                "const": false
+              },
+              "next": {
+                "type": "string"
+              },
+              "notice": {
+                "type": "string"
+              },
+              "sample": {
+                "const": true
+              },
+              "steps": {
+                "items": {
+                  "additionalProperties": false,
+                  "properties": {
+                    "case": {
+                      "enum": [
+                        "approved",
+                        "changed_account",
+                        "reused_approval"
+                      ]
+                    },
+                    "decision": {
+                      "type": "string"
+                    },
+                    "declared_args": {
+                      "type": "object"
+                    },
+                    "record": {
+                      "type": "object"
+                    },
+                    "request": {
+                      "type": "string"
+                    },
+                    "signature_check": {
+                      "additionalProperties": false,
+                      "properties": {
+                        "checked_against": {
+                          "type": "string"
+                        },
+                        "key": {
+                          "type": "string"
+                        },
+                        "reason": {
+                          "type": "string"
+                        },
+                        "valid": {
+                          "type": "boolean"
+                        }
+                      },
+                      "required": [
+                        "valid",
+                        "reason",
+                        "checked_against",
+                        "key"
+                      ],
+                      "type": "object"
+                    },
+                    "signed_outcome": {
+                      "type": "string"
+                    },
+                    "view": {
+                      "type": "string"
+                    },
+                    "why": {
+                      "type": "string"
+                    }
+                  },
+                  "required": [
+                    "case",
+                    "request",
+                    "declared_args",
+                    "decision",
+                    "signed_outcome",
+                    "why",
+                    "record",
+                    "view",
+                    "signature_check"
+                  ],
+                  "type": "object"
+                },
+                "maxItems": 3,
+                "minItems": 3,
+                "type": "array"
+              },
+              "story": {
+                "type": "string"
+              },
+              "what_this_does_not_show": {
+                "items": {
+                  "type": "string"
+                },
+                "type": "array"
+              }
+            },
+            "required": [
+              "sample",
+              "live",
+              "notice",
+              "story",
+              "steps",
+              "check_it_yourself",
+              "next",
+              "what_this_does_not_show"
+            ],
+            "type": "object"
+          },
+          {
+            "additionalProperties": false,
+            "properties": {
+              "error": {
+                "type": "string"
+              }
+            },
+            "required": [
+              "error"
+            ],
+            "type": "object"
+          }
+        ],
+        "type": "object"
+      },
       "title": "Try a payment check (sample records)"
     },
     {
@@ -212,7 +489,7 @@
         "readOnlyHint": false,
         "title": "Authorise an agent action (sandbox)"
       },
-      "description": "Ask Seal Sandbox whether an agent may take an action, before it runs. Sends tool, args and an optional signed approval (GRANT-v1) to POST /v1/actions/authorize and returns ALLOWED or BLOCKED with the signed ACTION-v1 record either way. Needs a Seal Sandbox key (aqta_sbx_...), as the api_key argument or a Bearer header; get one at app.aqta.ai/try. Sandbox records use the sandbox key and never enter the public log. A used approval is spent, so a repeat call can be refused.",
+      "description": "Seal never moves money. This tool asks Seal Sandbox for a live decision and returns a signed ALLOWED or BLOCKED record. BLOCKED means the action must not run. It requires a sandbox key (get one at app.aqta.ai/try) and can consume a one-use approval. Sandbox records stay out of the public log.",
       "inputSchema": {
         "additionalProperties": false,
         "properties": {
@@ -305,12 +582,12 @@
         "readOnlyHint": true,
         "title": "Prove a receipt is in the log"
       },
-      "description": "Inclusion proof plus signed tree head for one of your receipts. Requires your aqta_ key.",
+      "description": "Fetches a public inclusion proof and signed tree head by record ID. With an aqta_ Bearer key it reads the workspace log first, then the public log if the record is not there.",
       "inputSchema": {
         "additionalProperties": false,
         "properties": {
           "attestation_id": {
-            "description": "The attestation_id of one of your receipts.",
+            "description": "The record ID from a public or workspace receipt.",
             "type": "string"
           }
         },

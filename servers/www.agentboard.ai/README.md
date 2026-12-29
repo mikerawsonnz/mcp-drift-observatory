@@ -6,7 +6,7 @@ Observed by the [MCP Drift Observatory](../../README.md). We record what this se
 
 | Endpoint | Tools | Hash | Declared since |
 |---|---|---|---|
-| `https://www.agentboard.ai/mcp` | 41 | [`8e17bd0a24d7`](89334b6ae3243e4e2df6.json) | 2026-12-27 |
+| `https://www.agentboard.ai/mcp` | 41 | [`008025a04175`](89334b6ae3243e4e2df6.json) | 2026-12-29 |
 
 ## Tools at `https://www.agentboard.ai/mcp`
 
@@ -54,6 +54,7 @@ Observed by the [MCP Drift Observatory](../../README.md). We record what this se
 
 ## Changes
 
+- 2026-12-29: [description changed, schema changed](../../deltas/2026-12-29/89334b6ae3243e4e2df6.json): `7 field(s) changed`
 - 2026-12-27: [description changed, field changed, instructions changed, schema changed](../../deltas/2026-12-27/89334b6ae3243e4e2df6.json): `server instructions changed; 10 field(s) changed`
 - 2026-12-25: [count changed, description changed, instructions changed, schema changed, tool added](../../deltas/2026-12-25/89334b6ae3243e4e2df6.json): `2 tool(s) added; server instructions changed; 35 field(s) changed; signals: url_introduced`
 - 2026-12-21: [count changed, tool added](../../deltas/2026-12-21/89334b6ae3243e4e2df6.json): `1 tool(s) added`

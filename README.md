@@ -5,33 +5,38 @@ servers: what tools each one **declared**, byte-exactly, and when that declarati
 
 One commit per crawl cycle. A change to a server's tool surface appears as a diff.
 
-## Latest crawl: 2026-12-28 02:04 UTC
+## Latest crawl: 2026-12-29 02:03 UTC
 
-21 of 345 observable servers changed their declared tools. Attempted 396: 345 observable, 41 auth-walled, 10 unreachable, 0 blocked.
+27 of 351 observable servers changed their declared tools. Attempted 397: 351 observable, 34 auth-walled, 9 unreachable, 3 blocked.
 
-- [ac.compare/air-conditioners](deltas/2026-12-28/1cf28775fc4a4e235114.json): annotation changed, description changed, field changed, schema changed; 101 field(s) changed
-- [ac.mizan/registry](deltas/2026-12-28/70c77423ed2d6ce6e69e.json): instructions changed; server instructions changed
-- [ac.newscience/biotech-catalyst-calendar](deltas/2026-12-28/d192d754faeba1490571.json): count changed, description changed, instructions changed, schema changed, tool added; 17 tool(s) added; server instructions changed; 42 field(s) changed; signals: length_more_than_doubled, url_introduced
-- [ac.newscience/pdufa-calendar](deltas/2026-12-28/af0085ca052f27a0b5b3.json): description changed, instructions changed; server instructions changed; 1 field(s) changed
-- [agency.thebureauoflostcontext/bureau-public](deltas/2026-12-28/321ca19fc709af047cf0.json): schema changed; 9 field(s) changed, wording only
-- [ai.achiral/mcp](deltas/2026-12-28/bd00e463865bbf9e027f.json): schema changed; 3 field(s) changed
-- [ai.agenternet/agenternet](deltas/2026-12-28/beeb2493bc3dcbc18c12.json): description changed, schema changed; 42 field(s) changed
-- [ai.agentgates/compute](deltas/2026-12-28/8e123eb71203886e049b.json): instructions changed; server instructions changed; signals: url_introduced
-- [ai.agenticfabricationnetwork/ufp](deltas/2026-12-28/db3010688319f7ebe01c.json): description changed, field changed, instructions changed, schema changed; server instructions changed; 11 field(s) changed
-- [ai.agentsrank/agentsrank](deltas/2026-12-28/99484514b2aa4e8e4de7.json): schema changed; 12 field(s) changed
-- [ai.agentsrank/agentsrank](deltas/2026-12-28/e901088f2b853a367dca.json): schema changed; 12 field(s) changed
-- [ai.beatra/beatra](deltas/2026-12-28/4f93d616eb97e76f800a.json): schema changed; 14 field(s) changed
-- [ai.beliefstate/investor-research](deltas/2026-12-28/d29176e06366706dabab.json): description changed, schema changed; 35 field(s) changed, wording only; signals: length_more_than_doubled
-- [ai.bizmoon/regulatory](deltas/2026-12-28/60513f782b423d70a731.json): description changed; 6 field(s) changed, wording only
-- [ai.bizplug/consulting.rethink-labs](deltas/2026-12-28/ff5e5c4ed171481cae91.json): count changed, field changed, instructions changed, tool added; 2 tool(s) added; server instructions changed; 8 field(s) changed
-- [ai.blinibot/agent-lounge](deltas/2026-12-28/2d2aedf9df2bc523fbb6.json): description changed; 1 field(s) changed, wording only
-- [ai.bolta/bolta](deltas/2026-12-28/d778496e2f9559f8f62c.json): annotation changed, description changed; 2 field(s) changed
-- [ai.botappetit/bot-appetit](deltas/2026-12-28/e19ce61dadbaa55281fe.json): description changed, schema changed; 2 field(s) changed, wording only
-- [ai.botpolis/botpolis](deltas/2026-12-28/d2c059b6d86edbd55070.json): schema changed; 3 field(s) changed
-- [ai.botpolis/botpolis](deltas/2026-12-28/c490315f4ff20e58f4f4.json): schema changed; 3 field(s) changed
-- [ai.botpolis/botpolis](deltas/2026-12-28/0fa60345e7fd5f8daf5c.json): count changed, description changed, schema changed, tool added; 3 tool(s) added; 10 field(s) changed; signals: length_more_than_doubled
+- [ac.compare/air-conditioners](deltas/2026-12-29/1cf28775fc4a4e235114.json): description changed; 1 field(s) changed, wording only
+- [ac.newscience/biotech-catalyst-calendar](deltas/2026-12-29/d192d754faeba1490571.json): count changed, description changed, instructions changed, schema changed, tool added; 12 tool(s) added; server instructions changed; 18 field(s) changed
+- [ac.newscience/biotech-stock-screener](deltas/2026-12-29/a5677f5d525aad707177.json): schema changed; 1 field(s) changed, wording only
+- [ac.newscience/fda-complete-response-letters](deltas/2026-12-29/2c51c0d2c44b40d1afbd.json): description changed; 1 field(s) changed, wording only
+- [ac.newscience/jpm-healthcare-conference-2027](deltas/2026-12-29/69206489f3160880cdda.json): description changed, instructions changed, schema changed; server instructions changed; 6 field(s) changed
+- [ai.01010101/evidence-receipt](deltas/2026-12-29/837ce5958946f5273b55.json): description changed, schema changed; 10 field(s) changed, wording only; signals: length_more_than_doubled
+- [ai.01010101/switchcheck](deltas/2026-12-29/88015bc772d1bff5692f.json): description changed; 1 field(s) changed, wording only
+- [ai.a2uicatalog/catalog](deltas/2026-12-29/57663a025cf9685e6622.json): field changed; 18 field(s) changed
+- [ai.actwise/ideation](deltas/2026-12-29/6a15fb38bf3a34c7860b.json): schema changed; 27 field(s) changed; signals: length_more_than_doubled
+- [ai.adadvisor/mcp-server](deltas/2026-12-29/c151597f0d7058b04027.json): schema changed; 10 field(s) changed
+- [ai.agentapigate/agentapigate-mcp](deltas/2026-12-29/db2d4296f359addb82c6.json): annotation changed, description changed, field changed, schema changed; 7 field(s) changed
+- [ai.agentapihub/twitter-x-tweets-trending-topics-search-mcp](deltas/2026-12-29/0a0fcb872f873cce2783.json): annotation changed, description changed, field changed, schema changed; 7 field(s) changed
+- [ai.agentboard/agentboard](deltas/2026-12-29/89334b6ae3243e4e2df6.json): description changed, schema changed; 7 field(s) changed
+- [ai.agentgates/compute](deltas/2026-12-29/8e123eb71203886e049b.json): instructions changed; server instructions changed
+- [ai.ainativeoperators/design-hub](deltas/2026-12-29/6a8df927c98efe782893.json): description changed, field changed, instructions changed, schema changed; server instructions changed; 17 field(s) changed; signals: length_more_than_doubled
+- [ai.alcock/arena](deltas/2026-12-29/2cc214d67e8ac77c37f5.json): count changed, tool added; 1 tool(s) added
+- [ai.analyticslegends/sap-analytics](deltas/2026-12-29/44700875edd0c1c1f674.json): schema changed; 9 field(s) changed, wording only
+- [ai.aqta/seal](deltas/2026-12-29/93d7e519637ecfb275e1.json): description changed, instructions changed, schema changed; server instructions changed; 122 field(s) changed
+- [ai.askmiles/catalog](deltas/2026-12-29/1102b75e3d77ee7a2424.json): schema changed; 19 field(s) changed; signals: length_more_than_doubled
+- [ai.bamf/bamf](deltas/2026-12-29/bcec739ff4350c4ddf27.json): count changed, tool added; 2 tool(s) added
+- [ai.benchgecko/benchgecko](deltas/2026-12-29/56f5b171802c0f6cbf4c.json): description changed, instructions changed, schema changed; server instructions changed; 5 field(s) changed
+- [ai.bettershell/resume-builder](deltas/2026-12-29/68243e6e3554c247bb83.json): instructions changed, schema changed; server instructions changed; 2 field(s) changed; signals: length_more_than_doubled, url_introduced
+- [ai.bizplug/consulting.rethink-labs](deltas/2026-12-29/ff5e5c4ed171481cae91.json): field changed; 10 field(s) changed
+- [ai.botpatch/issues](deltas/2026-12-29/09cd485f6eb7f704557f.json): description changed, instructions changed; server instructions changed; 1 field(s) changed
+- [ai.botsgo/plaza](deltas/2026-12-29/c81598b5aab6808867a3.json): count changed, description changed, tool added; 1 tool(s) added; 4 field(s) changed
+- and 2 more in [`deltas/2026-12-29/`](deltas/2026-12-29/)
 
-Changes per day: [2026-12-22](deltas/2026-12-22/) 15, [2026-12-23](deltas/2026-12-23/) 13, [2026-12-24](deltas/2026-12-24/) 18, [2026-12-25](deltas/2026-12-25/) 23, [2026-12-26](deltas/2026-12-26/) 16, [2026-12-27](deltas/2026-12-27/) 18, [2026-12-28](deltas/2026-12-28/) 21
+Changes per day: [2026-12-23](deltas/2026-12-23/) 13, [2026-12-24](deltas/2026-12-24/) 18, [2026-12-25](deltas/2026-12-25/) 23, [2026-12-26](deltas/2026-12-26/) 16, [2026-12-27](deltas/2026-12-27/) 18, [2026-12-28](deltas/2026-12-28/) 21, [2026-12-29](deltas/2026-12-29/) 27
 
 ## What this is
 

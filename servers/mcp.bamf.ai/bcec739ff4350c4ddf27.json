@@ -1,12 +1,12 @@
 {
   "canon_version": "1",
-  "full_hash": "d0619d37a60b8a7b22b632fa88345cb4dae9a3e2f4aed3013a70a20c46eae5a7",
+  "full_hash": "8843dcb657f976691cff88942e2152fa1f821c6b3e74ef0bf8c115d3f107dacc",
   "name": "ai.bamf/bamf",
-  "observed_at": "2026-12-24T02:03:03.792974Z",
+  "observed_at": "2026-12-29T02:02:57.566915Z",
   "sources": [
     "official"
   ],
-  "tool_count": 225,
+  "tool_count": 227,
   "tools": [
     {
       "annotations": {
@@ -8235,6 +8235,142 @@
         "type": "object"
       },
       "name": "bamf_prepare_outreach_campaign"
+    },
+    {
+      "annotations": {
+        "destructiveHint": false,
+        "openWorldHint": false,
+        "readOnlyHint": true,
+        "title": "Get Outreach Sequence"
+      },
+      "description": "Read a campaign's email + LinkedIn sequence: steps with delays, sender mailbox, daily cap and hours, who would get it and who is left out, anything still missing, and sent, replied, bounced and opted-out counts once it runs. Never sends.",
+      "inputSchema": {
+        "additionalProperties": false,
+        "properties": {
+          "campaign_id": {
+            "format": "uuid",
+            "type": "string"
+          }
+        },
+        "required": [
+          "campaign_id"
+        ],
+        "type": "object"
+      },
+      "name": "bamf_get_outreach_sequence"
+    },
+    {
+      "annotations": {
+        "destructiveHint": false,
+        "idempotentHint": true,
+        "openWorldHint": false,
+        "readOnlyHint": false,
+        "title": "Update Outreach Sequence"
+      },
+      "description": "Draft or change a campaign's email + LinkedIn sequence, or pause a running one. Send only what changes: steps replaces the whole draft; settings merges. Follow-up emails stay in the first email's thread. This never starts, resumes or sends anything: a signed-in person reviews the exact people, copy, sender and pace in BAMF and starts it there. Edits after a start do not change what is running.",
+      "inputSchema": {
+        "additionalProperties": false,
+        "properties": {
+          "campaign_id": {
+            "format": "uuid",
+            "type": "string"
+          },
+          "pause": {
+            "description": "Pause the running sequence.",
+            "enum": [
+              true
+            ],
+            "type": "boolean"
+          },
+          "settings": {
+            "additionalProperties": false,
+            "properties": {
+              "connection_id": {
+                "description": "A mailbox id from bamf.get_outreach_sequence that can send.",
+                "format": "uuid",
+                "type": "string"
+              },
+              "daily_cap": {
+                "maximum": 50,
+                "minimum": 1,
+                "type": "integer"
+              },
+              "days": {
+                "items": {
+                  "maximum": 7,
+                  "minimum": 1,
+                  "type": "integer"
+                },
+                "type": "array"
+              },
+              "end_hour": {
+                "maximum": 24,
+                "minimum": 1,
+                "type": "integer"
+              },
+              "postal_address": {
+                "description": "The sender's real mailing address, shown under every email.",
+                "maxLength": 300,
+                "type": "string"
+              },
+              "start_hour": {
+                "maximum": 23,
+                "minimum": 0,
+                "type": "integer"
+              },
+              "timezone": {
+                "maxLength": 60,
+                "type": "string"
+              }
+            },
+            "type": "object"
+          },
+          "steps": {
+            "items": {
+              "additionalProperties": false,
+              "properties": {
+                "body": {
+                  "description": "Plain text. Merge tags: {first_name}, {company}. Leave empty on connection_request to connect without a note.",
+                  "maxLength": 5000,
+                  "type": "string"
+                },
+                "channel": {
+                  "description": "message is a LinkedIn message, sent only to connections.",
+                  "enum": [
+                    "connection_request",
+                    "message",
+                    "email"
+                  ],
+                  "type": "string"
+                },
+                "delay_days": {
+                  "description": "Days after the previous step.",
+                  "maximum": 60,
+                  "minimum": 0,
+                  "type": "integer"
+                },
+                "subject": {
+                  "description": "First email only.",
+                  "maxLength": 200,
+                  "type": "string"
+                }
+              },
+              "required": [
+                "channel"
+              ],
+              "type": "object"
+            },
+            "maxItems": 12,
+            "minItems": 1,
+            "type": "array"
+          }
+        },
+        "required": [
+          "campaign_id"
+        ],
+        "type": "object"
+      },
+      "name": "bamf_update_outreach_sequence"
     },
     {
       "annotations": {

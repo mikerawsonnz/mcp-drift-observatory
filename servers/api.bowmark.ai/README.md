@@ -6,17 +6,16 @@ Observed by the [MCP Drift Observatory](../../README.md). We record what this se
 
 | Endpoint | Tools | Hash | Declared since |
 |---|---|---|---|
-| `https://api.bowmark.ai/mcp` | 19 | [`aab1df053138`](5f2d24be930573ed8878.json) | 2026-12-27 |
-| `https://api.bowmark.ai/mcp/registry` | 19 | [`aab1df053138`](e742a173e323c903336e.json) | 2026-12-27 |
+| `https://api.bowmark.ai/mcp` | 18 | [`9c9d74e4e533`](5f2d24be930573ed8878.json) | 2026-12-29 |
+| `https://api.bowmark.ai/mcp/registry` | 18 | [`9c9d74e4e533`](e742a173e323c903336e.json) | 2026-12-29 |
 
 ## Tools at `https://api.bowmark.ai/mcp`
 
 - `add_connection`: `Returns a sign-in link for one site, so the user can sign Bowmark in to it before any run needs it. Takes the site as a domain ('youtube.co…`
-- `builds`: `Custom site builds (invite-only): Bowmark builds typed functions for a site the library does not cover, then rechecks it so they keep worki…`
 - `delete_connection`: `Starts deleting a saved login, by the 'id' 'list_connections' returned. It deletes nothing by itself: a delete cannot be undone, so the USE…`
 - `get_library`: `Answers whether Bowmark can already DO a task that touches a live website: current prices, real availability or stock, a site search, a quo…`
 - `get_secret_link`: `Returns the dashboard link for one stored secret this account holds, the answer to "where is my Acme password?". It returns a URL and no va…`
-- `get_usage`: `See the real cost of calls on this account, itemized by resource (provider calls, browser sessions, bandwidth) and aggregated in dollars. P…`
+- `get_usage`: `See what this account has spent, line by line in dollars, and its runs used, runs left and reset date. Pass no arguments to see this month;…`
 - `list_connections`: `Lists the saved logins this account holds, one entry per login: its 'id' (passed in a signed-in call as '{ connection: id }'), the site, wh…`
 - `list_secrets`: `Lists the stored secrets this account holds, by NAME. Returns name, type, which hosts each may be used against, when it expires and when it…`
 - `llm_answer`: `Answers one job from llm_poll. 'answer' must be an object matching that job's inputSchema. A wrong shape is refused with the reason and the…`
@@ -34,11 +33,10 @@ Observed by the [MCP Drift Observatory](../../README.md). We record what this se
 ## Tools at `https://api.bowmark.ai/mcp/registry`
 
 - `add_connection`: `Returns a sign-in link for one site, so the user can sign Bowmark in to it before any run needs it. Takes the site as a domain ('youtube.co…`
-- `builds`: `Custom site builds (invite-only): Bowmark builds typed functions for a site the library does not cover, then rechecks it so they keep worki…`
 - `delete_connection`: `Starts deleting a saved login, by the 'id' 'list_connections' returned. It deletes nothing by itself: a delete cannot be undone, so the USE…`
 - `get_library`: `Answers whether Bowmark can already DO a task that touches a live website: current prices, real availability or stock, a site search, a quo…`
 - `get_secret_link`: `Returns the dashboard link for one stored secret this account holds, the answer to "where is my Acme password?". It returns a URL and no va…`
-- `get_usage`: `See the real cost of calls on this account, itemized by resource (provider calls, browser sessions, bandwidth) and aggregated in dollars. P…`
+- `get_usage`: `See what this account has spent, line by line in dollars, and its runs used, runs left and reset date. Pass no arguments to see this month;…`
 - `list_connections`: `Lists the saved logins this account holds, one entry per login: its 'id' (passed in a signed-in call as '{ connection: id }'), the site, wh…`
 - `list_secrets`: `Lists the stored secrets this account holds, by NAME. Returns name, type, which hosts each may be used against, when it expires and when it…`
 - `llm_answer`: `Answers one job from llm_poll. 'answer' must be an object matching that job's inputSchema. A wrong shape is refused with the reason and the…`
@@ -55,6 +53,8 @@ Observed by the [MCP Drift Observatory](../../README.md). We record what this se
 
 ## Changes
 
+- 2026-12-29: [annotation changed, count changed, description changed, tool removed](../../deltas/2026-12-29/e742a173e323c903336e.json): `1 tool(s) removed; 2 field(s) changed`
+- 2026-12-29: [annotation changed, count changed, description changed, tool removed](../../deltas/2026-12-29/5f2d24be930573ed8878.json): `1 tool(s) removed; 2 field(s) changed`
 - 2026-12-27: [schema changed](../../deltas/2026-12-27/5f2d24be930573ed8878.json): `1 field(s) changed, wording only`
 - 2026-12-27: [schema changed](../../deltas/2026-12-27/e742a173e323c903336e.json): `1 field(s) changed, wording only`
 - 2026-12-26: [description changed, schema changed](../../deltas/2026-12-26/e742a173e323c903336e.json): `4 field(s) changed, wording only`
@@ -73,8 +73,6 @@ Observed by the [MCP Drift Observatory](../../README.md). We record what this se
 - 2026-12-20: [schema changed](../../deltas/2026-12-20/5f2d24be930573ed8878.json): `19 field(s) changed`
 - 2026-12-19: [field changed](../../deltas/2026-12-19/e742a173e323c903336e.json): `2 field(s) changed`
 - 2026-12-19: [field changed](../../deltas/2026-12-19/5f2d24be930573ed8878.json): `2 field(s) changed`
-- 2026-12-18: [description changed, instructions changed, schema changed](../../deltas/2026-12-18/e742a173e323c903336e.json): `server instructions changed; 2 field(s) changed`
-- 2026-12-18: [description changed, instructions changed, schema changed](../../deltas/2026-12-18/5f2d24be930573ed8878.json): `server instructions changed; 2 field(s) changed`
 
 ## Check it from your agent
 

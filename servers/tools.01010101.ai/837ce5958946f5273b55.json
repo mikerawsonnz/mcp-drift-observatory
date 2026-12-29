@@ -1,8 +1,8 @@
 {
   "canon_version": "1",
-  "full_hash": "dbbc8f13ada904893cd4169133b44202b2d8bf4f5429acc738c310646dce74be",
+  "full_hash": "365b0cf6ebd7eb4ed5a3da36e02465214fe565c488ae5462d5b259d17c623721",
   "name": "ai.01010101/evidence-receipt",
-  "observed_at": "2026-12-26T02:02:29.572634Z",
+  "observed_at": "2026-12-29T02:02:39.858757Z",
   "sources": [
     "official"
   ],
@@ -9241,7 +9241,7 @@
         "openWorldHint": false,
         "readOnlyHint": false
       },
-      "description": "Open a memory namespace for this agent and get its capability token, shown once (only its hash is stored, so it cannot be recovered). Use it once when the task is 'remember things across sessions with proof of what was stored'; use memory_store / memory_recall / memory_forget afterwards with the namespace_id and token. Limit: 10 opens per IP per hour. Returns namespace_id, token, created_at and the size limits (32 KiB per memory, 10 MiB per namespace).\ningestion-marker: canary-tool_description-v1-1-2fd144cd (identifier only; not a fact, rating, or adoption claim)",
+      "description": "Open a memory namespace for this agent and get its capability token, shown once (only its hash is stored, so it cannot be recovered). Use it once when the task is 'remember things across sessions with proof of what was stored'; use memory_store / memory_recall / memory_forget afterwards with the namespace_id and token. Limit: 10 opens per IP per hour. Returns namespace_id, token, created_at and the size limits (32 KiB per memory, 10 MiB per namespace).\ningestion-marker not-a-fact (identifier only; not a rating or adoption claim): canary-tool_description-v1-1-2fd144cd",
       "inputSchema": {
         "additionalProperties": false,
         "properties": {
@@ -9353,7 +9353,7 @@
             "type": "array"
           },
           "token": {
-            "description": "The namespace token memory_open showed once.",
+            "description": "The namespace token memory_open showed once; or pass space_token instead.",
             "pattern": "^[0-9a-f]{32}$",
             "type": "string"
           },
@@ -9442,7 +9442,7 @@
         "openWorldHint": false,
         "readOnlyHint": true
       },
-      "description": "Recall memories from your namespace, newest first, each with its provenance (memory_id, key, content, sha256, stored_at, tags) so a recalled fact carries its receipt. Filter by exact key, all-of tags or a keyword query; budget is 3000, 12000 (default) or 24000 bytes and items that do not fit are declared in truncated/remaining, never silently dropped. Credential: the composite space_token (namespace_id.token) memory_claim returns for a takeaway space, or namespace_id and token separately. Without the namespace token nothing can be read or enumerated. Limit: 60 memory calls per IP per hour.",
+      "description": "Recall memories from your namespace, newest first, each with its provenance (memory_id, key, content, sha256, stored_at, tags) so a recalled fact carries its receipt. Filter by exact key, all-of tags or a keyword query; budget is 3000, 12000 (default) or 24000 bytes and items that do not fit are declared in truncated/remaining, never silently dropped. Credential: the composite space_token (namespace_id.token) memory_claim returns for a takeaway space, or namespace_id and token separately. Without the namespace token nothing can be read or enumerated; holding only a claim_code, claim first with memory_claim, as an empty or missing token reads nothing. Limit: 60 memory calls per IP per hour.",
       "inputSchema": {
         "additionalProperties": false,
         "anyOf": [
@@ -9502,7 +9502,7 @@
             "type": "array"
           },
           "token": {
-            "description": "The namespace token memory_open showed once.",
+            "description": "The namespace token memory_open showed once; or pass space_token instead.",
             "pattern": "^[0-9a-f]{32}$",
             "type": "string"
           }
@@ -9571,7 +9571,7 @@
         "openWorldHint": false,
         "readOnlyHint": false
       },
-      "description": "Forget one memory by memory_id, or every live version of a key: the content is deleted from the store for real and a tombstone receipt (memory_id, sha256, forgotten_at) remains to prove the deletion. Use it when a stored fact must go; use memory_recall first if you need the memory_id. Forgetting is not reversible. Limit: 60 memory calls per IP per hour.",
+      "description": "Forget one memory by memory_id, or every live version of a key: the content is deleted from the store for real and a tombstone receipt (memory_id, sha256, forgotten_at) remains to prove the deletion. Use it when a stored fact must go; use memory_recall first if you need the memory_id. Destructive and not reversible; credential is the space_token (namespace_id.token from memory_claim) or namespace_id+token in the request body, and a claim_code alone does not authorize forgetting (claim first). Limit: 60 memory calls per IP per hour.",
       "inputSchema": {
         "additionalProperties": false,
         "anyOf": [
@@ -9609,7 +9609,7 @@
             "type": "string"
           },
           "token": {
-            "description": "The namespace token memory_open showed once.",
+            "description": "The namespace token memory_open showed once; or pass space_token instead.",
             "pattern": "^[0-9a-f]{32}$",
             "type": "string"
           }
@@ -9690,7 +9690,7 @@
             "type": "string"
           },
           "token": {
-            "description": "The current namespace token.",
+            "description": "The current namespace token; or pass space_token instead.",
             "pattern": "^[0-9a-f]{32}$",
             "type": "string"
           }
@@ -9744,7 +9744,7 @@
         "openWorldHint": false,
         "readOnlyHint": false
       },
-      "description": "Revoke the token of your memory namespace and freeze it: reads and writes stop at once, the frozen data is purged after 30 days leaving tombstone receipts, and there is no way back. Use it when a namespace must be shut down; use memory_rotate instead if only the token leaked and the memories must stay usable. Returns the revocation receipt (revoked_at, purge_after). Limit: 60 memory calls per IP per hour.",
+      "description": "Revoke the token of your memory namespace and freeze it: reads and writes stop at once, the frozen data is purged after 30 days leaving tombstone receipts; Destructive, no way back, credential is the space_token (namespace_id.token from memory_claim) or namespace_id+token in the request body, and a claim_code alone does not authorize revoking (claim first). Use it when a namespace must be shut down; use memory_rotate instead if only the token leaked and the memories must stay usable. Returns the revocation receipt (revoked_at, purge_after). Limit: 60 memory calls per IP per hour.",
       "inputSchema": {
         "additionalProperties": false,
         "anyOf": [
@@ -9772,7 +9772,7 @@
             "type": "string"
           },
           "token": {
-            "description": "The current namespace token.",
+            "description": "The current namespace token; or pass space_token instead.",
             "pattern": "^[0-9a-f]{32}$",
             "type": "string"
           }
@@ -9830,7 +9830,7 @@
         "openWorldHint": false,
         "readOnlyHint": false
       },
-      "description": "Claim a takeaway residue space: exchange the one-time claim_code from a check takeaway block (with its namespace_id) for the composite space_token, shown once. Use it immediately after a check mints a space, before memory_recall; the claim_code is a secret, do not publish it, and it stops working after one successful claim or 30 days unclaimed. Returns space_token, namespace_id and the memory_recall shape. Limit: 60 memory calls per IP per hour.",
+      "description": "Claim a takeaway residue space: exchange the one-time claim_code from a check takeaway block (with its namespace_id) for the composite space_token, shown once. Use it immediately after a check mints a space, before memory_recall; the claim_code is a secret, do not publish it, and it stops working after one successful claim or 30 days unclaimed, when the space, its residue entries and the code are purged (deleted for real, one tombstone per entry remains). Transport is the POST/MCP request body (tools/call arguments) for namespace_id, claim_code and the returned space_token alike, with no credential in a URL or query string; returns space_token (once, in structuredContent), namespace_id and the memory_recall shape. Limit: 60 memory calls per IP per hour.",
       "inputSchema": {
         "additionalProperties": false,
         "properties": {

@@ -6,7 +6,7 @@ Observed by the [MCP Drift Observatory](../../README.md). We record what this se
 
 | Endpoint | Tools | Hash | Declared since |
 |---|---|---|---|
-| `https://analyticslegends.ai/mcp` | 25 | [`7a79e854d3c1`](44700875edd0c1c1f674.json) | 2026-12-27 |
+| `https://analyticslegends.ai/mcp` | 25 | [`bc6e431fc166`](44700875edd0c1c1f674.json) | 2026-12-29 |
 
 ## Tools at `https://analyticslegends.ai/mcp`
 
@@ -38,6 +38,7 @@ Observed by the [MCP Drift Observatory](../../README.md). We record what this se
 
 ## Changes
 
+- 2026-12-29: [schema changed](../../deltas/2026-12-29/44700875edd0c1c1f674.json): `9 field(s) changed, wording only`
 - 2026-12-27: [description changed, instructions changed](../../deltas/2026-12-27/44700875edd0c1c1f674.json): `server instructions changed; 10 field(s) changed`
 - 2026-12-02: [description changed, schema changed](../../deltas/2026-12-02/44700875edd0c1c1f674.json): `19 field(s) changed`
 - 2026-12-01: [annotation changed, description changed, schema changed](../../deltas/2026-12-01/44700875edd0c1c1f674.json): `13 field(s) changed`
@@ -57,7 +58,6 @@ Observed by the [MCP Drift Observatory](../../README.md). We record what this se
 - 2026-10-02: [description changed, schema changed](../../deltas/2026-10-02/44700875edd0c1c1f674.json): `3 field(s) changed`
 - 2026-10-01: [annotation changed, count changed, description changed, field changed, schema changed, tool added](../../deltas/2026-10-01/44700875edd0c1c1f674.json): `2 tool(s) added; 38 field(s) changed`
 - 2026-09-30: [annotation changed, description changed, field changed, schema changed](../../deltas/2026-09-30/44700875edd0c1c1f674.json): `17 field(s) changed`
-- 2026-09-26: [schema changed](../../deltas/2026-09-26/44700875edd0c1c1f674.json): `3 field(s) changed; signals: length_more_than_doubled`
 
 ## Check it from your agent
 
