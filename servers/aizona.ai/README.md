@@ -6,7 +6,7 @@ Observed by the [MCP Drift Observatory](../../README.md). We record what this se
 
 | Endpoint | Tools | Hash | Declared since |
 |---|---|---|---|
-| `https://aizona.ai/mcp` | 12 | [`2dfbf964348c`](b03a888ff3229aff3e64.json) | 2026-12-27 |
+| `https://aizona.ai/mcp` | 12 | [`3ce7163e711b`](b03a888ff3229aff3e64.json) | 2026-12-30 |
 
 ## Tools at `https://aizona.ai/mcp`
 
@@ -25,6 +25,7 @@ Observed by the [MCP Drift Observatory](../../README.md). We record what this se
 
 ## Changes
 
+- 2026-12-30: [schema changed](../../deltas/2026-12-30/b03a888ff3229aff3e64.json): `7 field(s) changed`
 - 2026-12-27: [count changed, description changed, instructions changed, schema changed, tool added](../../deltas/2026-12-27/b03a888ff3229aff3e64.json): `2 tool(s) added; server instructions changed; 363 field(s) changed; signals: length_more_than_doubled, url_introduced`
 
 ## Check it from your agent

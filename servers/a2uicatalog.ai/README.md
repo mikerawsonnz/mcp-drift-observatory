@@ -7,7 +7,7 @@ Observed by the [MCP Drift Observatory](../../README.md). We record what this se
 | Endpoint | Tools | Hash | Declared since |
 |---|---|---|---|
 | `https://a2uicatalog.ai/mcp-docs` | 2 | [`40a8c2d85a07`](3c6cdbffd223af3533e0.json) | 2026-11-11 |
-| `https://a2uicatalog.ai/mcp` | 42 | [`cffd9add8261`](57663a025cf9685e6622.json) | 2026-12-29 |
+| `https://a2uicatalog.ai/mcp` | 42 | [`bea7920afc2e`](57663a025cf9685e6622.json) | 2026-12-30 |
 
 ## Tools at `https://a2uicatalog.ai/mcp-docs`
 
@@ -42,7 +42,7 @@ Observed by the [MCP Drift Observatory](../../README.md). We record what this se
 - `make_film`: `Make a short motion film (a social clip, launch teaser, quote card...) built by the A2UI Design Studio: you choose a template and supply th…`
 - `make_surface_url`: `Render an A2UI payload in the CALLER'S OWN environment. Pass renderer_url (your deployed renderer /exec) and get a live URL + the catalogs…`
 - `open_workspace`: `Open the A2UI Workspace — a rendered surface that IS the demo: each tool is introduced by the scenario it answers, then wired to run, then…`
-- `preview_url`: `Quick DEMO render on the public renderer (ephemeral, nothing stored). Limited to 2 runs per client, then deploy your own renderer and use m…`
+- `preview_url`: `Quick DEMO render in the a2uicatalog.ai playground (ephemeral, nothing stored). Limited to 2 runs per client, then deploy your own renderer…`
 - `publish_url`: `STORES the payload server-side and returns a SHORT shareable link. Opt-in only: requires acknowledge_storage=true — confirm with the user f…`
 - `read_article`: `Have the catalog's own model (Gemini) read an article through the article_playbook runbook and KEEP the reading in the signed-in reader's h…`
 - `render_ping`: `Diagnostic: render a tiny test view in-chat (MCP Apps hosts only). Proves view mounting works independent of the full catalog renderer. Ech…`
@@ -61,6 +61,7 @@ Observed by the [MCP Drift Observatory](../../README.md). We record what this se
 
 ## Changes
 
+- 2026-12-30: [description changed, field changed, instructions changed, schema changed](../../deltas/2026-12-30/57663a025cf9685e6622.json): `server instructions changed; 30 field(s) changed`
 - 2026-12-29: [field changed](../../deltas/2026-12-29/57663a025cf9685e6622.json): `18 field(s) changed`
 - 2026-12-03: [description changed, schema changed](../../deltas/2026-12-03/57663a025cf9685e6622.json): `19 field(s) changed; signals: length_more_than_doubled`
 - 2026-11-27: [field changed, schema changed](../../deltas/2026-11-27/57663a025cf9685e6622.json): `291 field(s) changed`

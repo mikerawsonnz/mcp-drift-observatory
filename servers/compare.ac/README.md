@@ -6,7 +6,7 @@ Observed by the [MCP Drift Observatory](../../README.md). We record what this se
 
 | Endpoint | Tools | Hash | Declared since |
 |---|---|---|---|
-| `https://compare.ac/api/mcp` | 43 | [`32be894a9152`](1cf28775fc4a4e235114.json) | 2026-12-29 |
+| `https://compare.ac/api/mcp` | 43 | [`b312d66d3f4d`](1cf28775fc4a4e235114.json) | 2026-12-30 |
 
 ## Tools at `https://compare.ac/api/mcp`
 
@@ -25,7 +25,7 @@ Observed by the [MCP Drift Observatory](../../README.md). We record what this se
 - `compare_mini_split_vs_central_ac`: `Compares pro-installed ductless mini-split costs (1 to 4 zones) against real US permit medians for central AC with existing ductwork vs add…`
 - `compare_oil_or_propane_vs_heat_pump`: `Compares annual winter heating cost, delivered $/MMBTU, and simple payback of an oil furnace ($5.26/gal EIA 2026-27 forecast) or propane fu…`
 - `compare_space_heater_vs_central_heat`: `Compares running 1 to 4 plug-in space heaters while turning down the whole-house thermostat against keeping central gas furnace, heat pump,…`
-- `decide_repair_or_replace_hvac`: `Evaluates whether to repair or replace a gas furnace, central air conditioner, ducted heat pump, or full AC-and-furnace system using the sy…`
+- `decide_repair_or_replace_hvac`: `Compares a repair with a complete replacement in the US. For mini splits use the owner’s repair cost after warranty, the system age and eit…`
 - `decode_hvac_serial_number`: `Reads the year and the month or week a furnace, air conditioner, heat pump, mini split, boiler or water heater was made from its serial num…`
 - `estimate_hvac_breaker_and_wire_size`: `Estimates NEC Article 440 breaker size (MOP), copper wire gauge (MCA), and disconnect rating for 1.5 to 5 ton central ACs, 9k to 36k BTU mi…`
 - `estimate_hvac_cost`: `Estimates what a US homeowner pays to replace a furnace, a central air conditioner, both, a heat pump or a mini split, installed and before…`
@@ -56,6 +56,7 @@ Observed by the [MCP Drift Observatory](../../README.md). We record what this se
 
 ## Changes
 
+- 2026-12-30: [description changed, instructions changed, schema changed](../../deltas/2026-12-30/1cf28775fc4a4e235114.json): `server instructions changed; 41 field(s) changed; signals: length_more_than_doubled`
 - 2026-12-29: [description changed](../../deltas/2026-12-29/1cf28775fc4a4e235114.json): `1 field(s) changed, wording only`
 - 2026-12-28: [annotation changed, description changed, field changed, schema changed](../../deltas/2026-12-28/1cf28775fc4a4e235114.json): `101 field(s) changed`
 - 2026-12-27: [count changed, description changed, instructions changed, schema changed, tool added](../../deltas/2026-12-27/1cf28775fc4a4e235114.json): `3 tool(s) added; server instructions changed; 20 field(s) changed; signals: length_more_than_doubled`

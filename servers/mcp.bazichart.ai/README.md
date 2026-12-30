@@ -6,16 +6,16 @@ Observed by the [MCP Drift Observatory](../../README.md). We record what this se
 
 | Endpoint | Tools | Hash | Declared since |
 |---|---|---|---|
-| `https://mcp.bazichart.ai/mcp` | 2 | [`17a41c0ea07c`](8c0310faf30ab6446407.json) | 2026-11-18 |
+| `https://mcp.bazichart.ai/mcp` | 2 | [`b55dd567d245`](8c0310faf30ab6446407.json) | 2026-12-30 |
 
 ## Tools at `https://mcp.bazichart.ai/mcp`
 
 - `cast_bazi`: `Calculate BaZi from a known local Gregorian birth time and birthplace. Returns four pillars, luck cycles, ten gods, hidden stems and time c…`
-- `cast_ziwei`: `Calculate a Ziwei natal chart. Overseas birthplaces (including HK/Macao/Taiwan) use local true solar time; longitude required. Returns pala…`
+- `cast_ziwei`: `Calculate a Ziwei natal chart. All birthplaces use local true solar time with longitude, the equation of time and historical daylight savin…`
 
 ## Changes
 
-- None observed since we started watching.
+- 2026-12-30: [description changed, schema changed](../../deltas/2026-12-30/8c0310faf30ab6446407.json): `4 field(s) changed`
 
 ## Check it from your agent
 

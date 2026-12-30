@@ -6,7 +6,7 @@ Observed by the [MCP Drift Observatory](../../README.md). We record what this se
 
 | Endpoint | Tools | Hash | Declared since |
 |---|---|---|---|
-| `https://bankrolled.ai/mcp` | 7 | [`724c73704ea9`](5cc2518d652f586b7ba6.json) | 2026-12-27 |
+| `https://bankrolled.ai/mcp` | 7 | [`d4eacd8e7f53`](5cc2518d652f586b7ba6.json) | 2026-12-30 |
 
 ## Tools at `https://bankrolled.ai/mcp`
 
@@ -20,6 +20,7 @@ Observed by the [MCP Drift Observatory](../../README.md). We record what this se
 
 ## Changes
 
+- 2026-12-30: [description changed, instructions changed](../../deltas/2026-12-30/5cc2518d652f586b7ba6.json): `server instructions changed; 1 field(s) changed; signals: url_introduced`
 - 2026-12-27: [count changed, tool added](../../deltas/2026-12-27/5cc2518d652f586b7ba6.json): `1 tool(s) added; signals: url_introduced`
 - 2026-12-02: [count changed, tool added](../../deltas/2026-12-02/5cc2518d652f586b7ba6.json): `1 tool(s) added`
 - 2026-10-29: [annotation changed, field changed](../../deltas/2026-10-29/5cc2518d652f586b7ba6.json): `10 field(s) changed`

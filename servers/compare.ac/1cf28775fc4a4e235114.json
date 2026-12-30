@@ -1,8 +1,8 @@
 {
   "canon_version": "1",
-  "full_hash": "32be894a915283ad814076d87fff7894c23575b6e7d6d9a5557264a936e781ae",
+  "full_hash": "b312d66d3f4d505b650be41ab7b7f88f08f0024705abe08412c81b00ee6491a3",
   "name": "ac.compare/air-conditioners",
-  "observed_at": "2026-12-29T02:02:34.249813Z",
+  "observed_at": "2026-12-30T02:02:46.844432Z",
   "sources": [
     "official"
   ],
@@ -170,12 +170,12 @@
         "readOnlyHint": true,
         "title": "Find space heaters you can buy now"
       },
-      "description": "Finds US electric space heaters in stock at a tracked store today, cheapest first, with each one's wattage, voltage, type (ceramic, fan, oil-filled radiator, infrared, convection), stated safety features (tip-over and overheat shutoff, thermostat, UL or ETL listing), its current price with the store and date, its lowest tracked price, and its own compare.ac page, which lists every store. Filter by type, by budget, by 120 or 240 volts, by garage or workshop heaters and by a required safety shutoff. Use it when someone asks which space heater to buy, for example 'best space heater for a bedroom', 'safest space heater', 'best space heater under $50', 'oil-filled radiator heater', '240V garage heater'.",
+      "description": "Finds US electric space heaters in stock at a tracked store today, cheapest first, with each one's wattage, voltage, type (ceramic, fan, oil-filled radiator, infrared, convection), stated safety features (tip-over and overheat shutoff, thermostat, UL or ETL listing), its current price with the store and date, its lowest tracked price, and its own compare.ac page, which lists every store. Filter by type, by budget, by 120, 208 or 240 volts, by garage or workshop heaters and by a required safety shutoff. Use it when someone asks which space heater to buy, for example 'best space heater for a bedroom', 'safest space heater', 'best space heater under $50', 'oil-filled radiator heater', '240V garage heater'.",
       "inputSchema": {
         "additionalProperties": false,
         "properties": {
           "garage": {
-            "description": "Only heaters made for a garage or workshop.",
+            "description": "Only workshop heaters with manufacturer-verified voltage and wattage.",
             "type": "boolean"
           },
           "kind": {
@@ -206,9 +206,10 @@
             "type": "boolean"
           },
           "volts": {
-            "description": "Only heaters for this supply.",
+            "description": "Only heaters for this supply. A dual-rated heater uses its lower wattage at 208 V.",
             "enum": [
               120,
+              208,
               240
             ],
             "type": "integer"
@@ -337,7 +338,7 @@
         "readOnlyHint": true,
         "title": "Find dehumidifiers you can buy now"
       },
-      "description": "Finds US dehumidifiers in stock at a tracked store today, cheapest first, with the pints a day each removes (ENERGY STAR's DOE test figure where the model is certified, else the listing's, and which one it is), its efficiency in liters per kWh, ENERGY STAR and Most Efficient status, a built-in pump or hose drain, low-temperature operation, its current price with the store and date, its lowest tracked price, and its own compare.ac page, which lists every store. Filter by pints a day, by room and basement or crawl space and whole-home units, by ENERGY STAR, by a pump and by budget. Use it when someone asks which dehumidifier to buy, for example 'best dehumidifier for a basement', '50 pint dehumidifier with a pump', 'dehumidifier for a crawl space', 'energy efficient dehumidifier'.",
+      "description": "Finds US dehumidifiers in stock at a tracked store today, cheapest first, with the pints a day each removes (ENERGY STAR's DOE test figure where the model is certified, else the listing's, and which one it is), its efficiency in liters per kWh, ENERGY STAR and Most Efficient status, a built-in pump or hose drain, low-temperature operation, its current price with the store and date, its lowest tracked price, and its own compare.ac page, which lists every store. Use central for a verified central HVAC duct connection or local for a separate crawl space or basement. These scopes sort and filter by checkout.total_usd with verified discounts and quoted delivery. Show the code and store with a discounted price. Filter by pints a day, by room and basement or crawl space and whole-home units, by ENERGY STAR, by a pump and by budget. Use it when someone asks which dehumidifier to buy, for example 'best dehumidifier for a basement', '50 pint dehumidifier with a pump', 'dehumidifier for a crawl space', 'energy efficient dehumidifier'.",
       "inputSchema": {
         "additionalProperties": false,
         "properties": {
@@ -349,6 +350,14 @@
             "description": "How many dehumidifiers to return. Defaults to 8.",
             "maximum": 25,
             "minimum": 1,
+            "type": "integer"
+          },
+          "main_duct_inches": {
+            "description": "Main air duct diameter, implies central HVAC. Excludes fresh air ports.",
+            "enum": [
+              8,
+              10
+            ],
             "type": "integer"
           },
           "max_pints": {
@@ -371,13 +380,24 @@
             "type": "boolean"
           },
           "scope": {
-            "description": "home (room and basement units), whole_home (crawl space and whole-home units), or any. Defaults to any.",
+            "description": "home for room and basement units, whole_home for the broad crawl space and whole-home category, central for confirmed HVAC connections, local for separate units, or any. Central and local use pint ratings at 80°F and 60% humidity. Defaults to any.",
             "enum": [
               "home",
               "whole_home",
+              "central",
+              "local",
               "any"
             ],
             "type": "string"
+          },
+          "supply_duct_inches": {
+            "description": "Supply duct for a separate space, implies local. Do not combine with main_duct_inches.",
+            "enum": [
+              6,
+              8,
+              10
+            ],
+            "type": "integer"
           }
         },
         "type": "object"
@@ -843,12 +863,18 @@
         "readOnlyHint": true,
         "title": "Size a generator or portable power station for an AC, furnace, or space heater"
       },
-      "description": "Sizes a portable generator or indoor-safe battery power station for any combination of air conditioners (window, portable, through-the-wall, mini split, central AC), gas furnace blower, space heater, refrigerator, freezer, sump pump, and lights, using verified model wattage draws instead of inflated charts, and returns live in-stock models on compare.ac.",
+      "description": "Sizes a portable generator or indoor-safe battery power station for any combination of air conditioners (window, portable, through-the-wall, mini split, central AC), gas furnace blower, space heater, refrigerator, freezer, sump pump, and lights, using estimated appliance loads. For a requested battery runtime provide hours and exact load IDs. This uses simultaneous starting watts and returns only stations that cover the full duration.",
       "inputSchema": {
         "additionalProperties": false,
         "properties": {
+          "hours": {
+            "description": "Minimum hours on one full battery. Implies indoor_only. Use exact load IDs, one per appliance, including repeated appliances.",
+            "maximum": 72,
+            "minimum": 0.25,
+            "type": "number"
+          },
           "indoor_only": {
-            "description": "True to return only indoor-safe battery power stations with no carbon monoxide fumes, plus estimated runtime hours.",
+            "description": "True for battery power stations only.",
             "type": "boolean"
           },
           "loads": {
@@ -914,7 +940,7 @@
             "type": "integer"
           },
           "job": {
-            "description": "What is installed, or repair: ac is a central air conditioner alone, ac_furnace both, heat_pump_ducted a whole-house heat pump on ducts, dual_fuel a heat pump with a furnace, mini_split one indoor unit, mini_split_multi several, heat_pump_package a one-piece outdoor or rooftop unit.",
+            "description": "What is installed, or repair: ac is a central air conditioner alone, ac_furnace both, heat_pump_ducted a whole-house heat pump on ducts, dual_fuel a heat pump with a furnace, mini_split one ductless indoor unit, mini_split_multi several, mini_split_ducted a mini split with ducts, heat_pump_package a one-piece outdoor or rooftop unit.",
             "enum": [
               "furnace",
               "ac",
@@ -923,6 +949,7 @@
               "dual_fuel",
               "mini_split",
               "mini_split_multi",
+              "mini_split_ducted",
               "heat_pump_package",
               "repair"
             ],
@@ -1190,7 +1217,7 @@
             "type": "number"
           },
           "job": {
-            "description": "What is replaced: ac is a central air conditioner alone, ac_furnace both, heat_pump_ducted a whole-house heat pump on ducts, dual_fuel a heat pump with a furnace, mini_split one indoor unit, mini_split_multi several, heat_pump_package a one-piece outdoor or rooftop unit.",
+            "description": "What is replaced: ac is a central air conditioner alone, ac_furnace both, heat_pump_ducted a whole-house heat pump on ducts, dual_fuel a heat pump with a furnace, mini_split one ductless indoor unit, mini_split_multi several, mini_split_ducted a mini split with ducts, heat_pump_package a one-piece outdoor or rooftop unit.",
             "enum": [
               "furnace",
               "ac",
@@ -1199,6 +1226,7 @@
               "dual_fuel",
               "mini_split",
               "mini_split_multi",
+              "mini_split_ducted",
               "heat_pump_package"
             ],
             "type": "string"
@@ -1463,7 +1491,7 @@
         "readOnlyHint": true,
         "title": "Decide whether to repair or replace an HVAC system"
       },
-      "description": "Evaluates whether to repair or replace a gas furnace, central air conditioner, ducted heat pump, or full AC-and-furnace system using the system's age, quoted repair cost, refrigerant type (R-22, R-410A, R-454B/R-32), warranty status, and real US installed replacement medians from finished building permits. Returns a verdict (repair, close_call, replace), repair share of replacement cost, the 5,000 rule score, and specific reasons. Use it for 'should I fix my 14-year-old furnace for $1,400 or replace it?', 'is a $2,500 AC repair worth it on an R-22 unit?'.",
+      "description": "Compares a repair with a complete replacement in the US. For mini splits use the owner’s repair cost after warranty, the system age and either a full installed quote or recorded installed prices. If the range changes the answer, request a local quote. A fault code alone cannot diagnose the part. Central AC, furnace and ducted central heat pump results use replacement benchmarks, refrigerant, parts warranty and the 5,000 rule.",
       "inputSchema": {
         "additionalProperties": false,
         "properties": {
@@ -1471,6 +1499,11 @@
             "description": "Age of the current unit in years.",
             "maximum": 40,
             "minimum": 0,
+            "type": "number"
+          },
+          "installed_replacement_usd": {
+            "description": "Mini splits only. Full installed replacement total for the same rooms, including labor and removal. Omit for a benchmark. Never pass an equipment price.",
+            "exclusiveMinimum": 0,
             "type": "number"
           },
           "refrigerant": {
@@ -1484,7 +1517,7 @@
             "type": "string"
           },
           "repair_cost_usd": {
-            "description": "Quoted or expected repair cost in US dollars.",
+            "description": "Repair cost in US dollars. For mini splits include the visit, parts and labor after warranty.",
             "minimum": 0,
             "type": "number"
           },
@@ -1493,12 +1526,15 @@
             "type": "string"
           },
           "system": {
-            "description": "The HVAC system being repaired: furnace, ac, heat_pump, or ac_furnace.",
+            "description": "Use mini_split for one ductless indoor unit, mini_split_multi for multiple indoor units on one outdoor unit and mini_split_ducted for a ducted mini split. Use heat_pump for a central ducted heat pump.",
             "enum": [
               "furnace",
               "ac",
               "heat_pump",
-              "ac_furnace"
+              "ac_furnace",
+              "mini_split",
+              "mini_split_multi",
+              "mini_split_ducted"
             ],
             "type": "string"
           },

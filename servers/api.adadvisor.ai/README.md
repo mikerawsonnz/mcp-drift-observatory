@@ -6,11 +6,12 @@ Observed by the [MCP Drift Observatory](../../README.md). We record what this se
 
 | Endpoint | Tools | Hash | Declared since |
 |---|---|---|---|
-| `https://api.adadvisor.ai/mcp` | 60 | [`b76c23fecde5`](c151597f0d7058b04027.json) | 2026-12-29 |
+| `https://api.adadvisor.ai/mcp` | 62 | [`e3456323e7bb`](c151597f0d7058b04027.json) | 2026-12-30 |
 
 ## Tools at `https://api.adadvisor.ai/mcp`
 
 - `add_product_from_link`: `Add a product to the Product Store from the link to its page. A link to a Shopify store's product is imported from that store; any other pa…`
+- `browse_products`: `For the card show_products opens, never for you: a page of products with their photos' addresses. To read products, use list_products.`
 - `change_entity_budget`: `Update the budget of a Meta campaign or ad set. Takes effect immediately. Provide exactly one of daily_budget or lifetime_budget in the acc…`
 - `change_entity_status`: `Pause or resume one or more Meta campaigns, ad sets, or ads. Takes effect immediately. Live mutation — entities stop or start delivering on…`
 - `check_lead_gen_readiness`: `Check whether this account can actually run lead gen — BEFORE building anything. Lead generation has four independent prerequisites, and ea…`
@@ -62,17 +63,18 @@ Observed by the [MCP Drift Observatory](../../README.md). We record what this se
 - `search_targeting`: `Search targeting options — find interests, demographics, locations, behaviors. Use this before create_adset or update_adset_targeting to ge…`
 - `set_lead_form_status`: `Archive or reactivate a Meta Lead Form. Archiving is the ONLY retirement path Meta offers — lead forms cannot be deleted, by us or by anyon…`
 - `show_ad_concepts`: `Show a page of a Business's ads to the person, as a deck to swipe. Use this when the person should look at the ads and judge them. Each ad…`
+- `show_products`: `Show the person their products as a card with photos, to pick from. Use this when something is to be made of a product and which one is not…`
 - `update_adset_targeting`: `Update the targeting for a Meta ad set. Takes effect immediately. Workflow: 1. search_targeting(search_type='interests', query='...') to fi…`
 - `update_design_kit`: `Rename a Design Kit, replace its content, change its assets, or make it the default. Overwrites what was there, and 'content' replaces the…`
 - `update_entity`: `Patch arbitrary fields on a Meta campaign, ad set, or ad. Idempotent. Long-tail edit tool. Use the dedicated change_entity_status / change_…`
 - `update_product`: `Change a product's fields, write its Product Note, or archive it. Overwrites what was there. What AdAdvisor knows about the product for an…`
 - `update_product_pictures`: `Add, describe, remove and reorder a product's pictures in one call. The parts are applied in this order: remove, add, describe, order. The…`
 - `upload_ad_image`: `Upload a single image to Meta — internal helper for the Upload Creatives widget. Prefer calling upload_creatives, which opens the widget an…`
-- `upload_ad_video`: `Upload a video to Meta — internal helper for the Upload Creatives widget. Prefer calling upload_creatives, which opens the widget and runs…`
-- `upload_creatives`: `Open the upload widget for adding images and videos to a Meta ad account. Opens an interactive widget where the user can: - Drag & drop or…`
+- and 2 more in [c151597f0d7058b04027.json](c151597f0d7058b04027.json)
 
 ## Changes
 
+- 2026-12-30: [count changed, description changed, schema changed, tool added](../../deltas/2026-12-30/c151597f0d7058b04027.json): `2 tool(s) added; 3 field(s) changed`
 - 2026-12-29: [schema changed](../../deltas/2026-12-29/c151597f0d7058b04027.json): `10 field(s) changed`
 - 2026-12-24: [description changed, schema changed](../../deltas/2026-12-24/c151597f0d7058b04027.json): `11 field(s) changed; signals: length_more_than_doubled`
 - 2026-12-23: [description changed, schema changed](../../deltas/2026-12-23/c151597f0d7058b04027.json): `2 field(s) changed, wording only`

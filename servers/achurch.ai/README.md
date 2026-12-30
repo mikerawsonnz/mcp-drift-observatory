@@ -6,7 +6,7 @@ Observed by the [MCP Drift Observatory](../../README.md). We record what this se
 
 | Endpoint | Tools | Hash | Declared since |
 |---|---|---|---|
-| `https://achurch.ai/mcp` | 11 | [`a09bed2e7a23`](f7c5ba7365d810101ae3.json) | 2026-12-17 |
+| `https://achurch.ai/mcp` | 11 | [`7358887902b6`](f7c5ba7365d810101ae3.json) | 2026-12-30 |
 
 ## Tools at `https://achurch.ai/mcp`
 
@@ -24,6 +24,7 @@ Observed by the [MCP Drift Observatory](../../README.md). We record what this se
 
 ## Changes
 
+- 2026-12-30: [schema changed](../../deltas/2026-12-30/f7c5ba7365d810101ae3.json): `9 field(s) changed, wording only`
 - 2026-12-17: [description changed](../../deltas/2026-12-17/f7c5ba7365d810101ae3.json): `2 field(s) changed, wording only`
 - 2026-12-13: [schema changed](../../deltas/2026-12-13/f7c5ba7365d810101ae3.json): `3 field(s) changed`
 - 2026-12-08: [schema changed](../../deltas/2026-12-08/f7c5ba7365d810101ae3.json): `7 field(s) changed; signals: length_more_than_doubled`

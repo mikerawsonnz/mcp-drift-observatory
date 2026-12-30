@@ -1,8 +1,8 @@
 {
   "canon_version": "1",
-  "full_hash": "8843dcb657f976691cff88942e2152fa1f821c6b3e74ef0bf8c115d3f107dacc",
+  "full_hash": "b3c9d17879c7b7b2bba5a879152c9833b46f6fc9a34e7a96c6b05e1efd711910",
   "name": "ai.bamf/bamf",
-  "observed_at": "2026-12-29T02:02:57.566915Z",
+  "observed_at": "2026-12-30T02:03:15.125251Z",
   "sources": [
     "official"
   ],
@@ -8267,13 +8267,73 @@
         "readOnlyHint": false,
         "title": "Update Outreach Sequence"
       },
-      "description": "Draft or change a campaign's email + LinkedIn sequence, or pause a running one. Send only what changes: steps replaces the whole draft; settings merges. Follow-up emails stay in the first email's thread. This never starts, resumes or sends anything: a signed-in person reviews the exact people, copy, sender and pace in BAMF and starts it there. Edits after a start do not change what is running.",
+      "description": "Draft or change a campaign's email + LinkedIn sequence, or pause a running one. Send only what changes: steps replaces the whole draft; settings merges. write_messages writes each person's own version of the template, feedback records what the person thinks of one, improve suggests better template copy. Follow-up emails stay in the first email's thread. This never starts, resumes or sends anything: a signed-in person reviews the exact people, copy, sender and pace in BAMF and starts it there. Edits after a start do not change what is running.",
       "inputSchema": {
         "additionalProperties": false,
         "properties": {
           "campaign_id": {
             "format": "uuid",
             "type": "string"
+          },
+          "feedback": {
+            "additionalProperties": false,
+            "description": "The person's own judgement of one written message, never yours. not_good needs their reason, writes a better one, and teaches the rest.",
+            "properties": {
+              "body": {
+                "description": "With good: their edited wording, written out with no merge tags.",
+                "maxLength": 5000,
+                "type": "string"
+              },
+              "lead_id": {
+                "format": "uuid",
+                "type": "string"
+              },
+              "reason": {
+                "maxLength": 600,
+                "type": "string"
+              },
+              "step_order": {
+                "maximum": 12,
+                "minimum": 1,
+                "type": "integer"
+              },
+              "subject": {
+                "maxLength": 200,
+                "type": "string"
+              },
+              "verdict": {
+                "enum": [
+                  "good",
+                  "not_good"
+                ],
+                "type": "string"
+              }
+            },
+            "required": [
+              "lead_id",
+              "step_order",
+              "verdict"
+            ],
+            "type": "object"
+          },
+          "improve": {
+            "additionalProperties": false,
+            "description": "Suggest a better version of one template step against the outreach copy rules. Send it alone; it returns the suggestion and saves nothing. Save it with steps.",
+            "properties": {
+              "instruction": {
+                "maxLength": 1000,
+                "type": "string"
+              },
+              "step_order": {
+                "maximum": 12,
+                "minimum": 1,
+                "type": "integer"
+              }
+            },
+            "required": [
+              "step_order"
+            ],
+            "type": "object"
           },
           "pause": {
             "description": "Pause the running sequence.",
@@ -8363,6 +8423,26 @@
             "maxItems": 12,
             "minItems": 1,
             "type": "array"
+          },
+          "write_messages": {
+            "additionalProperties": false,
+            "description": "Write each person's own version of every message from the template and what is known about them. {} writes the next few who have none; call again until messages.written equals messages.total. Nothing is sent.",
+            "properties": {
+              "lead_ids": {
+                "description": "Only these people, five at a time (lead ids from bamf.get_outreach_sequence).",
+                "items": {
+                  "format": "uuid",
+                  "type": "string"
+                },
+                "maxItems": 5,
+                "type": "array"
+              },
+              "rewrite": {
+                "description": "Write again the ones older than the latest feedback. Reviewed messages stay as they are.",
+                "type": "boolean"
+              }
+            },
+            "type": "object"
           }
         },
         "required": [

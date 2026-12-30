@@ -6,7 +6,7 @@ Observed by the [MCP Drift Observatory](../../README.md). We record what this se
 
 | Endpoint | Tools | Hash | Declared since |
 |---|---|---|---|
-| `https://88bookings.ai/mcp` | 4 | [`e4c3e718c640`](5e165ad08d0495c48d29.json) | 2026-12-28 |
+| `https://88bookings.ai/mcp` | 4 | [`71fd7cd94ece`](5e165ad08d0495c48d29.json) | 2026-12-30 |
 
 ## Tools at `https://88bookings.ai/mcp`
 
@@ -17,7 +17,7 @@ Observed by the [MCP Drift Observatory](../../README.md). We record what this se
 
 ## Changes
 
-- None observed since we started watching.
+- 2026-12-30: [annotation changed](../../deltas/2026-12-30/5e165ad08d0495c48d29.json): `4 field(s) changed`
 
 ## Check it from your agent
 

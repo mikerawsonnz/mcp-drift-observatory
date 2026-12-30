@@ -1,12 +1,12 @@
 {
   "canon_version": "1",
-  "full_hash": "b76c23fecde57a7a64dd10dbed7555f43dfeafa5880f823bdd7c1b7299b6c1e2",
+  "full_hash": "e3456323e7bb27c8a01728bfea21dc3b56baf565a3889022bfd75933d452367a",
   "name": "ai.adadvisor/mcp-server",
-  "observed_at": "2026-12-29T02:02:42.683779Z",
+  "observed_at": "2026-12-30T02:02:56.706376Z",
   "sources": [
     "official"
   ],
-  "tool_count": 60,
+  "tool_count": 62,
   "tools": [
     {
       "_meta": {
@@ -14628,7 +14628,7 @@
               }
             ],
             "default": null,
-            "description": "Public URL to download the image from. Used if image_data is not provided."
+            "description": "Public http(s) link to the image, up to 30 MB. Used over image_data when both are given."
           }
         },
         "required": [
@@ -14706,7 +14706,7 @@
         "readOnlyHint": false,
         "title": "Upload Ad Video"
       },
-      "description": "Upload a video to Meta — internal helper for the Upload Creatives widget.\n\nPrefer calling upload_creatives, which opens the widget and runs the\nfull upload flow. This tool accepts either video_url (Meta fetches\ndirectly — must be publicly accessible) or video_data (base64 data URL\nfrom a file picker — decoded and uploaded as multipart). Returns\nvideo_id and processing status.",
+      "description": "Upload a video to Meta — internal helper for the Upload Creatives widget.\n\nPrefer calling upload_creatives, which opens the widget and runs the\nfull upload flow. This tool accepts either video_url (a public link, which\nwe download) or video_data (base64 data URL from a file picker). Returns\nvideo_id on success.",
       "inputSchema": {
         "additionalProperties": false,
         "properties": {
@@ -14749,7 +14749,7 @@
               }
             ],
             "default": null,
-            "description": "Public URL to the video file. Provide this or video_data."
+            "description": "Public http(s) link to the video file, up to 200 MB. Provide this or video_data."
           }
         },
         "required": [
@@ -17448,6 +17448,373 @@
         "type": "object"
       },
       "title": "List Products"
+    },
+    {
+      "_meta": {
+        "fastmcp": {
+          "tags": [
+            "products",
+            "read"
+          ]
+        },
+        "ui": {
+          "resourceUri": "ui://adadvisor/product-picker"
+        }
+      },
+      "annotations": {
+        "destructiveHint": false,
+        "idempotentHint": true,
+        "openWorldHint": false,
+        "readOnlyHint": true,
+        "title": "Show Products to Pick From"
+      },
+      "description": "Show the person their products as a card with photos, to pick from.\n\nUse this when something is to be made of a product and which one is\nnot settled: the person named none, their words fit more than one, or\nthey ask to see or choose their products. When their words fit one\nproduct, go on with that one and do not show the card.\n\nThe person searches and picks one or more in the card, and their pick\ncomes back as their next message, with each product's handle. The\nanswer to you is only the names the card opened with: to read products\nyourself, use list_products.",
+      "inputSchema": {
+        "additionalProperties": false,
+        "properties": {
+          "business_id": {
+            "description": "The Business to work on: the business_id (a UUID) that list_ad_accounts answers beside each ad account. Not an ad account id.",
+            "minLength": 1,
+            "type": "string"
+          },
+          "search": {
+            "anyOf": [
+              {
+                "maxLength": 200,
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "default": null,
+            "description": "The words the person used for it, when they used any. The card opens on what they fit, and the person can change them there. Omit for all."
+          }
+        },
+        "required": [
+          "business_id"
+        ],
+        "type": "object"
+      },
+      "name": "show_products",
+      "outputSchema": {
+        "additionalProperties": true,
+        "description": "The products a card opens with, or one page the card asks for.",
+        "properties": {
+          "business_id": {
+            "type": "string"
+          },
+          "business_name": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "default": null
+          },
+          "count": {
+            "type": "integer"
+          },
+          "matched": {
+            "description": "How many the search fits.",
+            "type": "integer"
+          },
+          "message": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "default": null
+          },
+          "next_offset": {
+            "anyOf": [
+              {
+                "type": "integer"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "default": null
+          },
+          "next_steps": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "default": null
+          },
+          "products": {
+            "items": {
+              "additionalProperties": true,
+              "description": "A product as the card the person picks from shows it.",
+              "properties": {
+                "handle": {
+                  "type": "string"
+                },
+                "pictures": {
+                  "description": "How many pictures it has.",
+                  "type": "integer"
+                },
+                "price": {
+                  "anyOf": [
+                    {
+                      "additionalProperties": true,
+                      "type": "object"
+                    },
+                    {
+                      "type": "null"
+                    }
+                  ],
+                  "default": null
+                },
+                "product_id": {
+                  "type": "string"
+                },
+                "title": {
+                  "type": "string"
+                }
+              },
+              "required": [
+                "product_id",
+                "handle",
+                "title",
+                "pictures"
+              ],
+              "type": "object"
+            },
+            "type": "array"
+          },
+          "search": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "default": null
+          },
+          "status": {
+            "const": "success",
+            "default": "success",
+            "type": "string"
+          },
+          "total": {
+            "description": "How many there are to pick from.",
+            "type": "integer"
+          }
+        },
+        "required": [
+          "business_id",
+          "total",
+          "count",
+          "matched",
+          "products"
+        ],
+        "type": "object"
+      },
+      "title": "Show Products to Pick From"
+    },
+    {
+      "_meta": {
+        "fastmcp": {
+          "tags": [
+            "internal",
+            "products",
+            "read"
+          ]
+        },
+        "ui": {
+          "visibility": [
+            "app"
+          ]
+        }
+      },
+      "annotations": {
+        "destructiveHint": false,
+        "idempotentHint": true,
+        "openWorldHint": false,
+        "readOnlyHint": true,
+        "title": "Browse Products in the Card"
+      },
+      "description": "For the card show_products opens, never for you: a page of products\nwith their photos' addresses. To read products, use list_products.",
+      "inputSchema": {
+        "additionalProperties": false,
+        "properties": {
+          "business_id": {
+            "description": "The Business to work on: the business_id (a UUID) that list_ad_accounts answers beside each ad account. Not an ad account id.",
+            "minLength": 1,
+            "type": "string"
+          },
+          "offset": {
+            "default": 0,
+            "description": "How many to skip, for the next page.",
+            "minimum": 0,
+            "type": "integer"
+          },
+          "search": {
+            "anyOf": [
+              {
+                "maxLength": 200,
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "default": null,
+            "description": "What the person typed."
+          }
+        },
+        "required": [
+          "business_id"
+        ],
+        "type": "object"
+      },
+      "name": "browse_products",
+      "outputSchema": {
+        "additionalProperties": true,
+        "description": "The products a card opens with, or one page the card asks for.",
+        "properties": {
+          "business_id": {
+            "type": "string"
+          },
+          "business_name": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "default": null
+          },
+          "count": {
+            "type": "integer"
+          },
+          "matched": {
+            "description": "How many the search fits.",
+            "type": "integer"
+          },
+          "message": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "default": null
+          },
+          "next_offset": {
+            "anyOf": [
+              {
+                "type": "integer"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "default": null
+          },
+          "next_steps": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "default": null
+          },
+          "products": {
+            "items": {
+              "additionalProperties": true,
+              "description": "A product as the card the person picks from shows it.",
+              "properties": {
+                "handle": {
+                  "type": "string"
+                },
+                "pictures": {
+                  "description": "How many pictures it has.",
+                  "type": "integer"
+                },
+                "price": {
+                  "anyOf": [
+                    {
+                      "additionalProperties": true,
+                      "type": "object"
+                    },
+                    {
+                      "type": "null"
+                    }
+                  ],
+                  "default": null
+                },
+                "product_id": {
+                  "type": "string"
+                },
+                "title": {
+                  "type": "string"
+                }
+              },
+              "required": [
+                "product_id",
+                "handle",
+                "title",
+                "pictures"
+              ],
+              "type": "object"
+            },
+            "type": "array"
+          },
+          "search": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "default": null
+          },
+          "status": {
+            "const": "success",
+            "default": "success",
+            "type": "string"
+          },
+          "total": {
+            "description": "How many there are to pick from.",
+            "type": "integer"
+          }
+        },
+        "required": [
+          "business_id",
+          "total",
+          "count",
+          "matched",
+          "products"
+        ],
+        "type": "object"
+      },
+      "title": "Browse Products in the Card"
     },
     {
       "_meta": {

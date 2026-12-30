@@ -1,12 +1,12 @@
 {
   "canon_version": "1",
-  "full_hash": "5c283011da21d650416c8b6d95383ac7d8a98b1285cd131ac70820745b725e84",
+  "full_hash": "735a0d8241e64da5846d142f296dc69e8c7a7e155f79f1af6589189fdd8d3dc5",
   "name": "ac.newscience/biotech-catalyst-calendar",
-  "observed_at": "2026-12-29T02:02:34.124235Z",
+  "observed_at": "2026-12-30T02:02:46.775999Z",
   "sources": [
     "official"
   ],
-  "tool_count": 43,
+  "tool_count": 44,
   "tools": [
     {
       "annotations": {
@@ -16,7 +16,7 @@
         "readOnlyHint": true,
         "title": "Look Up a Drug, Biotech Company or Trial"
       },
-      "description": "Start here when someone asks about one drug, biotech company, stock ticker or clinical trial. Returns the drug's stage, trial results and what AI did for it with the source's sentence; the company's coming FDA dates, expected trial results and conference talk, how long it says its cash lasts, a stock exchange warning and its failed trials; how often it finished its trials on time and which Phase 3 trials end next; FDA refusals; and the trial's live record on ClinicalTrials.gov. For a disease or a biological target it says how many drugs companies test and where the whole list stands. Also answers for drugs outside our own list, from the register. Gives a page address and, for an exact trial number, an email alert link for that study.",
+      "description": "Start here when someone asks about one drug, biotech company, stock ticker or clinical trial. Returns the drug's stage, its first FDA approval and what it is approved for, trial results and what AI did for it with the source's sentence; the company's coming FDA dates, expected trial results and conference talk, how long it says its cash lasts, a stock exchange warning and its failed trials; how often it finished its trials on time and which Phase 3 trials end next; FDA refusals; and the trial's live record on ClinicalTrials.gov. For a disease or a biological target it says how many drugs companies test and where the whole list stands. Also answers for drugs outside our own list, from the register. Gives a page address and, for an exact trial number, an email alert link for that study.",
       "inputSchema": {
         "properties": {
           "name": {
@@ -230,7 +230,7 @@
         "readOnlyHint": true,
         "title": "Get Clinical Trial Readout Calendar"
       },
-      "description": "Return which clinical trials are due to finish and when, from 2026 on, by the date the company gave ClinicalTrials.gov (primary completion date). Can be narrowed to a phase or a disease area. For results a company has announced it expects in 2027, use get_expected_trial_results.",
+      "description": "Return upcoming primary completion estimates for active trials on ClinicalTrials.gov, by phase or disease area. Preserve month-only dates. This is when data collection for the main outcome is expected to end. For results a company has announced it expects in 2027, use get_expected_trial_results.",
       "inputSchema": {
         "properties": {
           "area": {
@@ -249,8 +249,13 @@
             "description": "Maximum scheduled readouts to return (default 25, max 60).",
             "type": "integer"
           },
+          "quarter": {
+            "description": "Optional calendar quarter for primary completion, for example 2027-Q1.",
+            "pattern": "^[0-9]{4}-Q[1-4]$",
+            "type": "string"
+          },
           "stage": {
-            "description": "Optional clinical trial phase filter.",
+            "description": "Optional filter by the highest registered phase of each trial.",
             "enum": [
               "phase_1",
               "phase_2",
@@ -394,7 +399,7 @@
         "readOnlyHint": true,
         "title": "Get FDA Decision Dates (PDUFA)"
       },
-      "description": "Return when the FDA is due to decide on drug applications (PDUFA target action dates), each with the company's own sentence word for word, its source URL, and the trial number where known. Also returns recent approvals and refusals. Filter by drug, company, ticker or disease, and by date: for one month, set from and to. Drugs the FDA decided on before their date are named apart, since other lists often still show them as due.",
+      "description": "Return when the FDA is due to decide on drug applications (PDUFA target action dates), each with the company's own sentence word for word, its source URL, and the trial number where known. Also returns recent approvals and refusals. Filter by drug, company, ticker or disease, and by date: for one month, set from and to. Drugs the FDA decided on before their date are named apart, since other lists often still show them as due. Also answers about past PDUFA dates since 2024: ask with a past `from` and `to`, or a company, for each day the FDA was due to decide, what it did, and how many days early or late.",
       "inputSchema": {
         "properties": {
           "from": {
@@ -571,7 +576,7 @@
             "type": "string"
           },
           "kind": {
-            "description": "A kind of drug (e.g. 'conjugates' or 'ADC', 'bispecifics', 'rna', 'radiopharmaceuticals', 'gene-therapies', 'cell-therapies'): every drug of that kind in trials, with the diseases.",
+            "description": "A kind of drug (e.g. 'conjugates' or 'ADC', 'bispecifics', 'rna', 'radiopharmaceuticals', 'gene-therapies', 'cell-therapies', 'protein-degraders', 'cancer-vaccines', 'vaccines', 'peptides'): every drug of that kind in trials, with the diseases.",
             "type": "string"
           },
           "limit": {
@@ -588,7 +593,7 @@
             "type": "string"
           },
           "target": {
-            "description": "What the drugs act on (e.g. 'GLP-1', 'KRAS', 'TSLP', 'claudin 18.2'): every drug in trials against it, with the diseases. If it is not found, the answer lists every target there is.",
+            "description": "What the drugs act on (e.g. 'GLP-1', 'KRAS', 'TSLP', 'claudin 18.2'): every drug in trials against it, with the diseases. Also one with only a few drugs ('FcRn', 'factor XI', 'IL-11').",
             "type": "string"
           }
         },
@@ -596,6 +601,115 @@
       },
       "name": "get_drugs_in_development",
       "title": "Get Drugs in Development for a Disease, Target, Kind or Company"
+    },
+    {
+      "annotations": {
+        "destructiveHint": false,
+        "idempotentHint": true,
+        "openWorldHint": false,
+        "readOnlyHint": true,
+        "title": "Search the Drug Pipeline by Several Conditions at Once"
+      },
+      "description": "Search every drug that companies test in people by any mix of conditions: diseases, what it acts on, what kind of drug it is, phase, company, an FDA decision or trial result ahead, a company that looks for a partner or buyer, speaks at J.P. Morgan 2027 or trades on a US stock exchange. Every condition set must hold; of several values for one condition any may. Returns how many drugs fit, the first 25, and `page`, the address where a person reads all of them and takes them as a file. For one disease, target, kind or company alone use get_drugs_in_development, which returns the whole list. Read-only.",
+      "inputSchema": {
+        "properties": {
+          "companies": {
+            "description": "Companies by name, e.g. ['Akeso', 'Summit'].",
+            "items": {
+              "type": "string"
+            },
+            "type": "array"
+          },
+          "diseases": {
+            "description": "Diseases by their usual names, e.g. ['lupus', 'asthma'], or a whole group as 'area-blood-cancer'. A name that is not found comes back in `not_found` with what there is.",
+            "items": {
+              "type": "string"
+            },
+            "type": "array"
+          },
+          "kinds": {
+            "description": "What the drugs are.",
+            "items": {
+              "enum": [
+                "small-molecule",
+                "antibody",
+                "bispecific-antibody",
+                "antibody-drug-conjugate",
+                "cell-therapy",
+                "gene-therapy",
+                "rna-medicine",
+                "peptide",
+                "protein",
+                "vaccine",
+                "radioactive-drug",
+                "virus",
+                "bacteria",
+                "plant-extract"
+              ],
+              "type": "string"
+            },
+            "type": "array"
+          },
+          "limit": {
+            "description": "Maximum drugs to return (default and most 25).",
+            "type": "integer"
+          },
+          "only": {
+            "description": "Conditions that must all hold: \"fda\": FDA decision ahead; \"result\": Announced a trial result to come; \"ends\": A trial ends within six months; \"recruits\": Takes patients now; \"new\": First trial in 2026; \"partner\": Looks for a partner or buyer; \"jpm\": Speaks at J.P. Morgan in January; \"listed\": Trades on a US stock exchange; \"ai\": AI had a part in the drug.",
+            "items": {
+              "enum": [
+                "fda",
+                "result",
+                "ends",
+                "recruits",
+                "new",
+                "partner",
+                "jpm",
+                "listed",
+                "ai"
+              ],
+              "type": "string"
+            },
+            "type": "array"
+          },
+          "phases": {
+            "description": "How far they are for the diseases asked, else for any.",
+            "items": {
+              "enum": [
+                "1",
+                "2",
+                "3"
+              ],
+              "type": "string"
+            },
+            "type": "array"
+          },
+          "query": {
+            "description": "Words that must stand in the drug's name, company, disease or trial number.",
+            "type": "string"
+          },
+          "sort": {
+            "description": "\"phase\" (default): furthest first. \"next\": what comes soonest first. \"new\": newest in trials first. \"name\".",
+            "enum": [
+              "phase",
+              "next",
+              "new",
+              "name"
+            ],
+            "type": "string"
+          },
+          "targets": {
+            "description": "What the drugs act on, e.g. ['GLP-1', 'KRAS', 'FcRn'].",
+            "items": {
+              "type": "string"
+            },
+            "type": "array"
+          }
+        },
+        "type": "object"
+      },
+      "name": "search_drug_pipeline",
+      "title": "Search the Drug Pipeline by Several Conditions at Once"
     },
     {
       "annotations": {
@@ -640,7 +754,7 @@
         "readOnlyHint": true,
         "title": "J.P. Morgan Healthcare Conference 2027 Schedule"
       },
-      "description": "Return which company speaks when at the 45th J.P. Morgan Healthcare Conference in San Francisco (Monday, January 11 to Thursday, January 14, 2027), from each company's own announcement: day, time in San Francisco and New York, speaker, webcast, what the company does, its own sentence and the source. Filter by company, ticker, field or day. For a list of tickers, return a personal agenda with calendar and CSV links for the matching talks. Read-only.",
+      "description": "Return which company speaks when at the 45th J.P. Morgan Healthcare Conference in San Francisco (Monday, January 11 to Thursday, January 14, 2027), from each company's own announcement: day, time in San Francisco and New York, speaker, webcast, what the company does, its own sentence and the source. Filter by company, ticker, field or day. For a list of tickers, return a personal agenda with calendar and CSV links for the matching talks. Combine talks and side events by passing agenda_code values to get_jpm_week_events. Read-only.",
       "inputSchema": {
         "properties": {
           "day": {
@@ -668,7 +782,7 @@
             "type": "integer"
           },
           "query": {
-            "description": "A company, ticker, speaker or a word from what the company does (e.g. 'VRTX', 'obesity', 'gene therapies'). Leave out for all.",
+            "description": "A company, ticker, speaker, a disease the company has drugs in trials for, or a word from what it does (e.g. 'VRTX', 'obesity', 'gene therapies'). Leave out for all.",
             "type": "string"
           },
           "tickers": {
@@ -694,9 +808,18 @@
         "readOnlyHint": true,
         "title": "J.P. Morgan Week 2027 Events"
       },
-      "description": "List the events around the J.P. Morgan Healthcare Conference in San Francisco, January 9 to 15, 2027: receptions, breakfasts, panels, pitch days and partnering conferences, each with its host, day, Pacific time, place, price and whether one can still sign up, read on the host's own page. Filter by subject or host, day, or only those open for sign-up. For which company presents when at the conference itself, use get_jpm_2027_schedule. Read-only.",
+      "description": "List the events around the J.P. Morgan Healthcare Conference in San Francisco, January 9 to 15, 2027: receptions, breakfasts, panels, pitch days and partnering conferences, each with its host, day, Pacific time, place, price and whether one can still sign up, read on the host's own page. Filter by subject or host, day, or only those open for sign-up. For a personal agenda with conflict checks, calendar and CSV, pass agenda_codes from this list and get_jpm_2027_schedule. Read-only.",
       "inputSchema": {
         "properties": {
+          "agenda_codes": {
+            "description": "Use alone. Exact agenda_code values for the talks and events the reader chose. Returns an editable plan. Never books a place.",
+            "items": {
+              "type": "string"
+            },
+            "maxItems": 50,
+            "minItems": 1,
+            "type": "array"
+          },
           "can_sign_up": {
             "description": "Only events where the host takes sign-ups, sells tickets or decides on requests, and that are not full.",
             "type": "boolean"

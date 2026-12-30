@@ -6,7 +6,7 @@ Observed by the [MCP Drift Observatory](../../README.md). We record what this se
 
 | Endpoint | Tools | Hash | Declared since |
 |---|---|---|---|
-| `https://docs.bondren.ai/mcp` | 2 | [`a7d6c8117d9f`](12e31449e4419f5ba847.json) | 2026-11-26 |
+| `https://docs.bondren.ai/mcp` | 2 | [`1aeb89c94e95`](12e31449e4419f5ba847.json) | 2026-12-30 |
 
 ## Tools at `https://docs.bondren.ai/mcp`
 
@@ -15,6 +15,7 @@ Observed by the [MCP Drift Observatory](../../README.md). We record what this se
 
 ## Changes
 
+- 2026-12-30: [schema changed](../../deltas/2026-12-30/12e31449e4419f5ba847.json): `1 field(s) changed, wording only`
 - 2026-11-26: [schema changed](../../deltas/2026-11-26/12e31449e4419f5ba847.json): `1 field(s) changed`
 
 ## Check it from your agent

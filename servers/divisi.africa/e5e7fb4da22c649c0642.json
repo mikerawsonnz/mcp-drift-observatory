@@ -1,12 +1,12 @@
 {
   "canon_version": "1",
-  "full_hash": "989f11f437de98837858aa3c85cbbb5099098f5d2436484c456650fc0a3a2404",
+  "full_hash": "9c827f3d619332195a10455c158581725cc80ee27a4e79a88b00d81458f48d1e",
   "name": "africa.divisi/divisi",
-  "observed_at": "2026-12-26T02:02:28.696754Z",
+  "observed_at": "2026-12-30T02:02:52.164442Z",
   "sources": [
     "official"
   ],
-  "tool_count": 47,
+  "tool_count": 41,
   "tools": [
     {
       "_meta": {
@@ -2231,7 +2231,7 @@
         "readOnlyHint": true,
         "title": "Find an expert"
       },
-      "description": "Verified agronomists, vets and advisers on Divisi, best first: who\nthey are, what they know, where they are, whether they visit farms near\nthe place, and what a call or a farm visit costs. `crop` keeps those who\nknow it; give a town or district (a signed-in person's own\nfarm by default). `name` matches their name. Pages of 10.",
+      "description": "Verified agronomists, vets and advisers on Divisi, best first: who\nthey are, what they know and where they are. `crop` keeps those who\nknow it; give a town or district (a signed-in person's own\nfarm by default). `name` matches their name. Pages of 10.",
       "inputSchema": {
         "properties": {
           "crop": {
@@ -2302,17 +2302,6 @@
         "$defs": {
           "ExpertCard": {
             "properties": {
-              "call": {
-                "anyOf": [
-                  {
-                    "$ref": "#/$defs/Price"
-                  },
-                  {
-                    "type": "null"
-                  }
-                ],
-                "default": null
-              },
               "distance_km": {
                 "anyOf": [
                   {
@@ -2358,31 +2347,10 @@
                 "title": "Place",
                 "type": "string"
               },
-              "programmes": {
-                "default": 0,
-                "title": "Programmes",
-                "type": "integer"
-              },
               "role": {
                 "default": "",
                 "title": "Role",
                 "type": "string"
-              },
-              "visit": {
-                "anyOf": [
-                  {
-                    "$ref": "#/$defs/Price"
-                  },
-                  {
-                    "type": "null"
-                  }
-                ],
-                "default": null
-              },
-              "visits_you": {
-                "default": false,
-                "title": "Visits You",
-                "type": "boolean"
               }
             },
             "required": [
@@ -2391,31 +2359,6 @@
               "link"
             ],
             "title": "ExpertCard",
-            "type": "object"
-          },
-          "Price": {
-            "properties": {
-              "label": {
-                "title": "Label",
-                "type": "string"
-              },
-              "minutes": {
-                "anyOf": [
-                  {
-                    "type": "integer"
-                  },
-                  {
-                    "type": "null"
-                  }
-                ],
-                "default": null,
-                "title": "Minutes"
-              }
-            },
-            "required": [
-              "label"
-            ],
-            "title": "Price",
             "type": "object"
           }
         },
@@ -3939,7 +3882,7 @@
         "readOnlyHint": false,
         "title": "Add a crop or batch"
       },
-      "description": "Add something the person grows or keeps, the way the app does, and\nDivisi schedules its tasks. `what` is in their words: a crop (\"maize\"),\nor livestock (\"broilers\", \"layers\", \"road runners\", \"goats\", \"tilapia\",\n\"bees\"); `kind` is worked out from it unless given.\n\nA crop goes on a field: `target_planting_date` is the day they mean to\nplant, `planting_date` only if it is already in the ground.\nLivestock: `count` (needed for poultry), `start_date` (the day they\narrived; today if left out) and optionally `ready_date`, the day they\nexpect to sell, which is added as a task.\n\n`place` is the field, coop, pen, pond or apiary, by name or id; a new\nname makes one. Left out, the farm's only place of that kind is used.\nOnly farm owners and managers can add one. Pass the same `client_id` (a\nUUID) to retry safely.",
+      "description": "Add something the person grows or keeps, the way the app does, and\nDivisi schedules its tasks. `what` is in their words: a crop (\"maize\"),\nor livestock (\"broilers\", \"layers\", \"road runners\", \"goats\", \"tilapia\",\n\"bees\"); `kind` is worked out from it unless given.\n\nA crop goes on a field: `target_planting_date` is the day they mean to\nplant, `planting_date` only if it is already in the ground. `started_as`\nsays how it starts: for \"own_seedlings\" both days are the nursery's\nsowing, and `transplant_date` is the day they were planted out.\nLivestock: `count` (needed for poultry), `start_date` (the day they\narrived; today if left out) and optionally `ready_date`, the day they\nexpect to sell, which is added as a task.\n\n`place` is the field, coop, pen, pond or apiary, by name or id; a new\nname makes one. Left out, the farm's only place of that kind is used.\nOnly farm owners and managers can add one. Pass the same `client_id` (a\nUUID) to retry safely.",
       "inputSchema": {
         "properties": {
           "area_hectares": {
@@ -4053,7 +3996,7 @@
               }
             ],
             "default": null,
-            "description": "Crops only: the day it went in the ground, YYYY-MM-DD. Only if already planted.",
+            "description": "Crops only: the day it went in the ground, YYYY-MM-DD. Only if already planted. For seedlings they raise themselves, the day the nursery was sown.",
             "title": "Planting Date"
           },
           "ready_date": {
@@ -4084,6 +4027,26 @@
             "description": "Livestock only: the day they arrived, YYYY-MM-DD. Today if left out.",
             "title": "Start Date"
           },
+          "started_as": {
+            "anyOf": [
+              {
+                "enum": [
+                  "seed",
+                  "own_seedlings",
+                  "bought_seedlings",
+                  "cuttings",
+                  "already_growing"
+                ],
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "default": null,
+            "description": "Crops only: how it starts. Ask when a crop can start more than one way, such as tomato or onion. Left out, the crop's usual way is used.",
+            "title": "Started As"
+          },
           "target_planting_date": {
             "anyOf": [
               {
@@ -4095,8 +4058,22 @@
               }
             ],
             "default": null,
-            "description": "Crops only: the day they mean to plant, YYYY-MM-DD.",
+            "description": "Crops only: the day they mean to plant, YYYY-MM-DD. For seedlings they raise themselves, the day they mean to sow the nursery.",
             "title": "Target Planting Date"
+          },
+          "transplant_date": {
+            "anyOf": [
+              {
+                "format": "date",
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "default": null,
+            "description": "Own seedlings only: the day they were planted out in the field, YYYY-MM-DD. Only if that is done.",
+            "title": "Transplant Date"
           },
           "what": {
             "description": "What is grown or kept, in the person's words: a crop (\"maize\") or livestock (\"broilers\", \"goats\", \"tilapia\", \"bees\").",
@@ -6486,10 +6463,17 @@
             "title": "Media"
           },
           "negotiable": {
-            "default": true,
-            "description": "Whether the person will take other prices.",
-            "title": "Negotiable",
-            "type": "boolean"
+            "anyOf": [
+              {
+                "type": "boolean"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "default": null,
+            "description": "Whether the person will take other prices. Leave it out unless they said: own produce takes them, goods and services do not.",
+            "title": "Negotiable"
           },
           "place": {
             "anyOf": [
@@ -8085,6 +8069,7 @@
                   "held",
                   "released",
                   "refund_coming",
+                  "part_refund_coming",
                   "refunded",
                   "in_dispute",
                   "none"
@@ -8477,6 +8462,7 @@
                   "held",
                   "released",
                   "refund_coming",
+                  "part_refund_coming",
                   "refunded",
                   "in_dispute",
                   "none"
@@ -8626,7 +8612,7 @@
         "readOnlyHint": true,
         "title": "Payment page for a deal"
       },
-      "description": "What paying for one of the person's deals through Divisi takes, and\nthe page in Divisi where they pay it themselves: how much comes from\ntheir Credit, how much by card (and in which currency the card is\ncharged), whether their balance covers it, and every fee, line by line.\nThe assistant\nnever pays; give the person the link. Divisi holds the money until they\nhave the goods and gives it all back if the deal falls through.",
+      "description": "What paying for one of the person's deals through Divisi takes, and\nthe page in Divisi where they pay it themselves: how much by card\n(and in which currency the card is charged), whether their balance covers it, and every fee, line by line.\nThe assistant\nnever pays; give the person the link. Divisi holds the money until they\nhave the goods and gives it all back if the deal falls through.",
       "inputSchema": {
         "properties": {
           "deal_id": {
@@ -8694,17 +8680,6 @@
                 "type": "boolean"
               },
               "by_card": {
-                "anyOf": [
-                  {
-                    "$ref": "#/$defs/Money"
-                  },
-                  {
-                    "type": "null"
-                  }
-                ],
-                "default": null
-              },
-              "from_credit": {
                 "anyOf": [
                   {
                     "$ref": "#/$defs/Money"
@@ -9041,7 +9016,7 @@
         "readOnlyHint": true,
         "title": "My money"
       },
-      "description": "The person's money in Divisi: what is theirs to spend or withdraw,\nwhat is coming from sales (held until each buyer has the goods, with the\nday it is paid out), money on its way to their bank or phone, anything\nthey owe, their Credit and when it runs out, refunds coming back to\nthem, and the fee. `currency` (e.g. USD) keeps only that one. Read\nonly.",
+      "description": "The person's money in Divisi: what is theirs to spend or withdraw,\nwhat is coming from sales (held until each buyer has the goods, with the\nday it is paid out), money on its way to their bank or phone, anything\nthey owe, refunds coming back to\nthem, and the fee. `currency` (e.g. USD) keeps only that one. Read\nonly.",
       "inputSchema": {
         "properties": {
           "currency": {
@@ -9065,43 +9040,6 @@
       "name": "my_money",
       "outputSchema": {
         "$defs": {
-          "Credit": {
-            "properties": {
-              "available": {
-                "$ref": "#/$defs/Money"
-              },
-              "currency": {
-                "title": "Currency",
-                "type": "string"
-              },
-              "expiring": {
-                "$ref": "#/$defs/Money"
-              },
-              "held": {
-                "$ref": "#/$defs/Money"
-              },
-              "next_expires_on": {
-                "anyOf": [
-                  {
-                    "type": "string"
-                  },
-                  {
-                    "type": "null"
-                  }
-                ],
-                "default": null,
-                "title": "Next Expires On"
-              }
-            },
-            "required": [
-              "currency",
-              "available",
-              "held",
-              "expiring"
-            ],
-            "title": "Credit",
-            "type": "object"
-          },
           "DealMoney": {
             "properties": {
               "amount": {
@@ -9226,13 +9164,6 @@
             "title": "Coming From Sales",
             "type": "array"
           },
-          "credit": {
-            "items": {
-              "$ref": "#/$defs/Credit"
-            },
-            "title": "Credit",
-            "type": "array"
-          },
           "enabled": {
             "title": "Enabled",
             "type": "boolean"
@@ -9275,7 +9206,6 @@
           "summary",
           "enabled",
           "pockets",
-          "credit",
           "withdrawals",
           "coming_from_sales",
           "refunds_coming",
@@ -10408,1262 +10338,6 @@
         }
       ],
       "title": "Drop a service request"
-    },
-    {
-      "_meta": {
-        "securitySchemes": [
-          {
-            "scopes": [
-              "mcp"
-            ],
-            "type": "oauth2"
-          }
-        ]
-      },
-      "annotations": {
-        "destructiveHint": false,
-        "idempotentHint": false,
-        "openWorldHint": false,
-        "readOnlyHint": false,
-        "title": "Book an expert"
-      },
-      "description": "Ask a verified expert for a call (`virtual`) or a farm visit\n(`in_person`, to one of the person's farms) at the time proposed, at the\nexpert's own price. `topic` is what it is about, in the person's words.\nNothing is paid now: once the expert agrees a time, the person pays in\nDivisi at the link in the reply. Pass the same `client_id` to\nretry. Nothing is sent on the first call: it returns what would be sent, for the person to approve. Clients that can ask them do so; otherwise the reply carries a `confirmation` code. Pass it back, with the same arguments, only after the person has said yes to those exact words.",
-      "inputSchema": {
-        "properties": {
-          "client_id": {
-            "anyOf": [
-              {
-                "type": "string"
-              },
-              {
-                "type": "null"
-              }
-            ],
-            "default": null,
-            "description": "A UUID you make for this one write. Send the same one again when retrying a call that may have gone through, and nothing is filed twice.",
-            "title": "Client Id"
-          },
-          "confirmation": {
-            "anyOf": [
-              {
-                "type": "string"
-              },
-              {
-                "type": "null"
-              }
-            ],
-            "default": null,
-            "description": "Leave out on the first call. The code that call returned, passed back with the same arguments only after the person said yes to what it showed them.",
-            "title": "Confirmation"
-          },
-          "expert_id": {
-            "description": "The expert's id (a UUID).",
-            "title": "Expert Id",
-            "type": "string"
-          },
-          "farm_id": {
-            "anyOf": [
-              {
-                "type": "string"
-              },
-              {
-                "type": "null"
-              }
-            ],
-            "default": null,
-            "description": "The farm to visit (its id). Used only for in_person; left out, their only farm.",
-            "title": "Farm Id"
-          },
-          "mode": {
-            "default": "virtual",
-            "description": "virtual for a call, in_person for a visit to one of the person's farms.",
-            "enum": [
-              "virtual",
-              "in_person"
-            ],
-            "title": "Mode",
-            "type": "string"
-          },
-          "starts_at": {
-            "description": "The time proposed, as an ISO 8601 date and time (\"2026-12-05T09:00:00+02:00\"). It must be in the future.",
-            "format": "date-time",
-            "title": "Starts At",
-            "type": "string"
-          },
-          "topic": {
-            "description": "What the consultation is about, in the person's words.",
-            "title": "Topic",
-            "type": "string"
-          }
-        },
-        "required": [
-          "expert_id",
-          "topic",
-          "starts_at"
-        ],
-        "title": "book_consultationArguments",
-        "type": "object"
-      },
-      "name": "book_consultation",
-      "outputSchema": {
-        "$defs": {
-          "ConsultationCard": {
-            "properties": {
-              "breakdown": {
-                "default": [],
-                "items": {
-                  "$ref": "#/$defs/MoneyRow"
-                },
-                "title": "Breakdown",
-                "type": "array"
-              },
-              "consultation_id": {
-                "title": "Consultation Id",
-                "type": "string"
-              },
-              "link": {
-                "title": "Link",
-                "type": "string"
-              },
-              "minutes": {
-                "anyOf": [
-                  {
-                    "type": "integer"
-                  },
-                  {
-                    "type": "null"
-                  }
-                ],
-                "default": null,
-                "title": "Minutes"
-              },
-              "mode": {
-                "default": "",
-                "title": "Mode",
-                "type": "string"
-              },
-              "next_step": {
-                "default": "",
-                "title": "Next Step",
-                "type": "string"
-              },
-              "paid": {
-                "default": false,
-                "title": "Paid",
-                "type": "boolean"
-              },
-              "pay_link": {
-                "default": "",
-                "title": "Pay Link",
-                "type": "string"
-              },
-              "price": {
-                "default": "",
-                "title": "Price",
-                "type": "string"
-              },
-              "proposed_at": {
-                "anyOf": [
-                  {
-                    "type": "string"
-                  },
-                  {
-                    "type": "null"
-                  }
-                ],
-                "default": null,
-                "title": "Proposed At"
-              },
-              "proposed_by": {
-                "anyOf": [
-                  {
-                    "type": "string"
-                  },
-                  {
-                    "type": "null"
-                  }
-                ],
-                "default": null,
-                "title": "Proposed By"
-              },
-              "side": {
-                "anyOf": [
-                  {
-                    "type": "string"
-                  },
-                  {
-                    "type": "null"
-                  }
-                ],
-                "default": null,
-                "title": "Side"
-              },
-              "starts_at": {
-                "anyOf": [
-                  {
-                    "type": "string"
-                  },
-                  {
-                    "type": "null"
-                  }
-                ],
-                "default": null,
-                "title": "Starts At"
-              },
-              "status": {
-                "title": "Status",
-                "type": "string"
-              },
-              "status_label": {
-                "default": "",
-                "title": "Status Label",
-                "type": "string"
-              },
-              "topic": {
-                "default": "",
-                "title": "Topic",
-                "type": "string"
-              },
-              "with_name": {
-                "default": "",
-                "title": "With Name",
-                "type": "string"
-              }
-            },
-            "required": [
-              "consultation_id",
-              "status",
-              "link"
-            ],
-            "title": "ConsultationCard",
-            "type": "object"
-          },
-          "MoneyRow": {
-            "description": "One line of an itemised price, as Divisi shows it: a part of the price, a\nfee, or the total (the last line).",
-            "properties": {
-              "label": {
-                "title": "Label",
-                "type": "string"
-              },
-              "value": {
-                "title": "Value",
-                "type": "string"
-              }
-            },
-            "required": [
-              "label",
-              "value"
-            ],
-            "title": "MoneyRow",
-            "type": "object"
-          }
-        },
-        "properties": {
-          "consultation": {
-            "$ref": "#/$defs/ConsultationCard"
-          },
-          "money_moved": {
-            "default": false,
-            "title": "Money Moved",
-            "type": "boolean"
-          },
-          "summary": {
-            "title": "Summary",
-            "type": "string"
-          }
-        },
-        "required": [
-          "summary",
-          "consultation"
-        ],
-        "title": "Booked",
-        "type": "object"
-      },
-      "securitySchemes": [
-        {
-          "scopes": [
-            "mcp"
-          ],
-          "type": "oauth2"
-        }
-      ],
-      "title": "Book an expert"
-    },
-    {
-      "_meta": {
-        "securitySchemes": [
-          {
-            "scopes": [
-              "mcp"
-            ],
-            "type": "oauth2"
-          }
-        ]
-      },
-      "annotations": {
-        "destructiveHint": true,
-        "idempotentHint": false,
-        "openWorldHint": false,
-        "readOnlyHint": false,
-        "title": "Answer a consultation"
-      },
-      "description": "Take the next step on a consultation, as the person: `propose` another\ntime (with `starts_at`), `accept` or `decline` the time the other side\nproposed, report a `problem` or that the expert was `late` (the farmer,\nafter the time), `contest` a lateness report or say the farmer did not\ncome (`no_show`) (the expert), or `reschedule` once after missing it\n(the farmer, with `starts_at`). Paying, and saying it went well, are done\nin the app. Only agreeing or moving a time needs `confirmation`. Nothing is sent on the first call: it returns what would be sent, for the person to approve. Clients that can ask them do so; otherwise the reply carries a `confirmation` code. Pass it back, with the same arguments, only after the person has said yes to those exact words.",
-      "inputSchema": {
-        "properties": {
-          "action": {
-            "description": "The step to take.",
-            "enum": [
-              "propose",
-              "accept",
-              "decline",
-              "problem",
-              "late",
-              "contest",
-              "no_show",
-              "reschedule"
-            ],
-            "title": "Action",
-            "type": "string"
-          },
-          "confirmation": {
-            "anyOf": [
-              {
-                "type": "string"
-              },
-              {
-                "type": "null"
-              }
-            ],
-            "default": null,
-            "description": "Leave out on the first call. The code that call returned, passed back with the same arguments only after the person said yes to what it showed them.",
-            "title": "Confirmation"
-          },
-          "consultation_id": {
-            "description": "The consultation's id (a UUID).",
-            "title": "Consultation Id",
-            "type": "string"
-          },
-          "starts_at": {
-            "anyOf": [
-              {
-                "format": "date-time",
-                "type": "string"
-              },
-              {
-                "type": "null"
-              }
-            ],
-            "default": null,
-            "description": "The new time, as an ISO 8601 date and time. Needed for propose and reschedule; it must be in the future.",
-            "title": "Starts At"
-          }
-        },
-        "required": [
-          "consultation_id",
-          "action"
-        ],
-        "title": "consultation_stepArguments",
-        "type": "object"
-      },
-      "name": "consultation_step",
-      "outputSchema": {
-        "$defs": {
-          "ConsultationCard": {
-            "properties": {
-              "breakdown": {
-                "default": [],
-                "items": {
-                  "$ref": "#/$defs/MoneyRow"
-                },
-                "title": "Breakdown",
-                "type": "array"
-              },
-              "consultation_id": {
-                "title": "Consultation Id",
-                "type": "string"
-              },
-              "link": {
-                "title": "Link",
-                "type": "string"
-              },
-              "minutes": {
-                "anyOf": [
-                  {
-                    "type": "integer"
-                  },
-                  {
-                    "type": "null"
-                  }
-                ],
-                "default": null,
-                "title": "Minutes"
-              },
-              "mode": {
-                "default": "",
-                "title": "Mode",
-                "type": "string"
-              },
-              "next_step": {
-                "default": "",
-                "title": "Next Step",
-                "type": "string"
-              },
-              "paid": {
-                "default": false,
-                "title": "Paid",
-                "type": "boolean"
-              },
-              "pay_link": {
-                "default": "",
-                "title": "Pay Link",
-                "type": "string"
-              },
-              "price": {
-                "default": "",
-                "title": "Price",
-                "type": "string"
-              },
-              "proposed_at": {
-                "anyOf": [
-                  {
-                    "type": "string"
-                  },
-                  {
-                    "type": "null"
-                  }
-                ],
-                "default": null,
-                "title": "Proposed At"
-              },
-              "proposed_by": {
-                "anyOf": [
-                  {
-                    "type": "string"
-                  },
-                  {
-                    "type": "null"
-                  }
-                ],
-                "default": null,
-                "title": "Proposed By"
-              },
-              "side": {
-                "anyOf": [
-                  {
-                    "type": "string"
-                  },
-                  {
-                    "type": "null"
-                  }
-                ],
-                "default": null,
-                "title": "Side"
-              },
-              "starts_at": {
-                "anyOf": [
-                  {
-                    "type": "string"
-                  },
-                  {
-                    "type": "null"
-                  }
-                ],
-                "default": null,
-                "title": "Starts At"
-              },
-              "status": {
-                "title": "Status",
-                "type": "string"
-              },
-              "status_label": {
-                "default": "",
-                "title": "Status Label",
-                "type": "string"
-              },
-              "topic": {
-                "default": "",
-                "title": "Topic",
-                "type": "string"
-              },
-              "with_name": {
-                "default": "",
-                "title": "With Name",
-                "type": "string"
-              }
-            },
-            "required": [
-              "consultation_id",
-              "status",
-              "link"
-            ],
-            "title": "ConsultationCard",
-            "type": "object"
-          },
-          "MoneyRow": {
-            "description": "One line of an itemised price, as Divisi shows it: a part of the price, a\nfee, or the total (the last line).",
-            "properties": {
-              "label": {
-                "title": "Label",
-                "type": "string"
-              },
-              "value": {
-                "title": "Value",
-                "type": "string"
-              }
-            },
-            "required": [
-              "label",
-              "value"
-            ],
-            "title": "MoneyRow",
-            "type": "object"
-          }
-        },
-        "properties": {
-          "consultation": {
-            "$ref": "#/$defs/ConsultationCard"
-          },
-          "money_moved": {
-            "default": false,
-            "title": "Money Moved",
-            "type": "boolean"
-          },
-          "summary": {
-            "title": "Summary",
-            "type": "string"
-          }
-        },
-        "required": [
-          "summary",
-          "consultation"
-        ],
-        "title": "Booked",
-        "type": "object"
-      },
-      "securitySchemes": [
-        {
-          "scopes": [
-            "mcp"
-          ],
-          "type": "oauth2"
-        }
-      ],
-      "title": "Answer a consultation"
-    },
-    {
-      "_meta": {
-        "securitySchemes": [
-          {
-            "scopes": [
-              "mcp"
-            ],
-            "type": "oauth2"
-          }
-        ]
-      },
-      "annotations": {
-        "destructiveHint": true,
-        "idempotentHint": true,
-        "openWorldHint": false,
-        "readOnlyHint": false,
-        "title": "Cancel a consultation"
-      },
-      "description": "Call off a consultation before it starts, either side. A paid booking\nis refunded to the farmer in full. For when the person no longer wants\nthe call or visit at all, not to change its time.",
-      "inputSchema": {
-        "properties": {
-          "consultation_id": {
-            "description": "The consultation's id (a UUID).",
-            "title": "Consultation Id",
-            "type": "string"
-          }
-        },
-        "required": [
-          "consultation_id"
-        ],
-        "title": "cancel_consultationArguments",
-        "type": "object"
-      },
-      "name": "cancel_consultation",
-      "outputSchema": {
-        "$defs": {
-          "ConsultationCard": {
-            "properties": {
-              "breakdown": {
-                "default": [],
-                "items": {
-                  "$ref": "#/$defs/MoneyRow"
-                },
-                "title": "Breakdown",
-                "type": "array"
-              },
-              "consultation_id": {
-                "title": "Consultation Id",
-                "type": "string"
-              },
-              "link": {
-                "title": "Link",
-                "type": "string"
-              },
-              "minutes": {
-                "anyOf": [
-                  {
-                    "type": "integer"
-                  },
-                  {
-                    "type": "null"
-                  }
-                ],
-                "default": null,
-                "title": "Minutes"
-              },
-              "mode": {
-                "default": "",
-                "title": "Mode",
-                "type": "string"
-              },
-              "next_step": {
-                "default": "",
-                "title": "Next Step",
-                "type": "string"
-              },
-              "paid": {
-                "default": false,
-                "title": "Paid",
-                "type": "boolean"
-              },
-              "pay_link": {
-                "default": "",
-                "title": "Pay Link",
-                "type": "string"
-              },
-              "price": {
-                "default": "",
-                "title": "Price",
-                "type": "string"
-              },
-              "proposed_at": {
-                "anyOf": [
-                  {
-                    "type": "string"
-                  },
-                  {
-                    "type": "null"
-                  }
-                ],
-                "default": null,
-                "title": "Proposed At"
-              },
-              "proposed_by": {
-                "anyOf": [
-                  {
-                    "type": "string"
-                  },
-                  {
-                    "type": "null"
-                  }
-                ],
-                "default": null,
-                "title": "Proposed By"
-              },
-              "side": {
-                "anyOf": [
-                  {
-                    "type": "string"
-                  },
-                  {
-                    "type": "null"
-                  }
-                ],
-                "default": null,
-                "title": "Side"
-              },
-              "starts_at": {
-                "anyOf": [
-                  {
-                    "type": "string"
-                  },
-                  {
-                    "type": "null"
-                  }
-                ],
-                "default": null,
-                "title": "Starts At"
-              },
-              "status": {
-                "title": "Status",
-                "type": "string"
-              },
-              "status_label": {
-                "default": "",
-                "title": "Status Label",
-                "type": "string"
-              },
-              "topic": {
-                "default": "",
-                "title": "Topic",
-                "type": "string"
-              },
-              "with_name": {
-                "default": "",
-                "title": "With Name",
-                "type": "string"
-              }
-            },
-            "required": [
-              "consultation_id",
-              "status",
-              "link"
-            ],
-            "title": "ConsultationCard",
-            "type": "object"
-          },
-          "MoneyRow": {
-            "description": "One line of an itemised price, as Divisi shows it: a part of the price, a\nfee, or the total (the last line).",
-            "properties": {
-              "label": {
-                "title": "Label",
-                "type": "string"
-              },
-              "value": {
-                "title": "Value",
-                "type": "string"
-              }
-            },
-            "required": [
-              "label",
-              "value"
-            ],
-            "title": "MoneyRow",
-            "type": "object"
-          }
-        },
-        "properties": {
-          "consultation": {
-            "$ref": "#/$defs/ConsultationCard"
-          },
-          "money_moved": {
-            "default": false,
-            "title": "Money Moved",
-            "type": "boolean"
-          },
-          "summary": {
-            "title": "Summary",
-            "type": "string"
-          }
-        },
-        "required": [
-          "summary",
-          "consultation"
-        ],
-        "title": "Booked",
-        "type": "object"
-      },
-      "securitySchemes": [
-        {
-          "scopes": [
-            "mcp"
-          ],
-          "type": "oauth2"
-        }
-      ],
-      "title": "Cancel a consultation"
-    },
-    {
-      "_meta": {
-        "securitySchemes": [
-          {
-            "scopes": [
-              "mcp"
-            ],
-            "type": "oauth2"
-          }
-        ]
-      },
-      "annotations": {
-        "destructiveHint": false,
-        "idempotentHint": true,
-        "openWorldHint": false,
-        "readOnlyHint": true,
-        "title": "My consultations"
-      },
-      "description": "The person's consultations, booked or booked with them, newest first,\neach with its next step. `open_only` false includes finished ones.",
-      "inputSchema": {
-        "properties": {
-          "open_only": {
-            "default": true,
-            "description": "False to include finished consultations too.",
-            "title": "Open Only",
-            "type": "boolean"
-          }
-        },
-        "required": [],
-        "title": "my_consultationsArguments",
-        "type": "object"
-      },
-      "name": "my_consultations",
-      "outputSchema": {
-        "$defs": {
-          "ConsultationCard": {
-            "properties": {
-              "breakdown": {
-                "default": [],
-                "items": {
-                  "$ref": "#/$defs/MoneyRow"
-                },
-                "title": "Breakdown",
-                "type": "array"
-              },
-              "consultation_id": {
-                "title": "Consultation Id",
-                "type": "string"
-              },
-              "link": {
-                "title": "Link",
-                "type": "string"
-              },
-              "minutes": {
-                "anyOf": [
-                  {
-                    "type": "integer"
-                  },
-                  {
-                    "type": "null"
-                  }
-                ],
-                "default": null,
-                "title": "Minutes"
-              },
-              "mode": {
-                "default": "",
-                "title": "Mode",
-                "type": "string"
-              },
-              "next_step": {
-                "default": "",
-                "title": "Next Step",
-                "type": "string"
-              },
-              "paid": {
-                "default": false,
-                "title": "Paid",
-                "type": "boolean"
-              },
-              "pay_link": {
-                "default": "",
-                "title": "Pay Link",
-                "type": "string"
-              },
-              "price": {
-                "default": "",
-                "title": "Price",
-                "type": "string"
-              },
-              "proposed_at": {
-                "anyOf": [
-                  {
-                    "type": "string"
-                  },
-                  {
-                    "type": "null"
-                  }
-                ],
-                "default": null,
-                "title": "Proposed At"
-              },
-              "proposed_by": {
-                "anyOf": [
-                  {
-                    "type": "string"
-                  },
-                  {
-                    "type": "null"
-                  }
-                ],
-                "default": null,
-                "title": "Proposed By"
-              },
-              "side": {
-                "anyOf": [
-                  {
-                    "type": "string"
-                  },
-                  {
-                    "type": "null"
-                  }
-                ],
-                "default": null,
-                "title": "Side"
-              },
-              "starts_at": {
-                "anyOf": [
-                  {
-                    "type": "string"
-                  },
-                  {
-                    "type": "null"
-                  }
-                ],
-                "default": null,
-                "title": "Starts At"
-              },
-              "status": {
-                "title": "Status",
-                "type": "string"
-              },
-              "status_label": {
-                "default": "",
-                "title": "Status Label",
-                "type": "string"
-              },
-              "topic": {
-                "default": "",
-                "title": "Topic",
-                "type": "string"
-              },
-              "with_name": {
-                "default": "",
-                "title": "With Name",
-                "type": "string"
-              }
-            },
-            "required": [
-              "consultation_id",
-              "status",
-              "link"
-            ],
-            "title": "ConsultationCard",
-            "type": "object"
-          },
-          "MoneyRow": {
-            "description": "One line of an itemised price, as Divisi shows it: a part of the price, a\nfee, or the total (the last line).",
-            "properties": {
-              "label": {
-                "title": "Label",
-                "type": "string"
-              },
-              "value": {
-                "title": "Value",
-                "type": "string"
-              }
-            },
-            "required": [
-              "label",
-              "value"
-            ],
-            "title": "MoneyRow",
-            "type": "object"
-          }
-        },
-        "properties": {
-          "consultations": {
-            "items": {
-              "$ref": "#/$defs/ConsultationCard"
-            },
-            "title": "Consultations",
-            "type": "array"
-          },
-          "summary": {
-            "title": "Summary",
-            "type": "string"
-          }
-        },
-        "required": [
-          "summary",
-          "consultations"
-        ],
-        "title": "Consultations",
-        "type": "object"
-      },
-      "securitySchemes": [
-        {
-          "scopes": [
-            "mcp"
-          ],
-          "type": "oauth2"
-        }
-      ],
-      "title": "My consultations"
-    },
-    {
-      "_meta": {
-        "securitySchemes": [
-          {
-            "scopes": [
-              "mcp"
-            ],
-            "type": "oauth2"
-          }
-        ]
-      },
-      "annotations": {
-        "destructiveHint": false,
-        "idempotentHint": true,
-        "openWorldHint": false,
-        "readOnlyHint": true,
-        "title": "Find a farmer programme"
-      },
-      "description": "Outgrower schemes and other farmer programmes taking farmers this\nseason where the person farms (their farm by default, or a town or\ndistrict): who runs each, what it offers, the season, what\njoining asks them to share, and what it costs them. `crop` keeps those\nfor that crop.",
-      "inputSchema": {
-        "properties": {
-          "crop": {
-            "anyOf": [
-              {
-                "type": "string"
-              },
-              {
-                "type": "null"
-              }
-            ],
-            "default": null,
-            "description": "A crop in plain words (\"maize\", \"tomatoes\").",
-            "title": "Crop"
-          },
-          "farm_id": {
-            "anyOf": [
-              {
-                "type": "string"
-              },
-              {
-                "type": "null"
-              }
-            ],
-            "default": null,
-            "description": "One of the person's farms, by its id.",
-            "title": "Farm Id"
-          },
-          "place": {
-            "anyOf": [
-              {
-                "type": "string"
-              },
-              {
-                "type": "null"
-              }
-            ],
-            "default": null,
-            "description": "A town, district or area by name, as the person says it (\"Mutare\", \"Kiambu\").",
-            "title": "Place"
-          }
-        },
-        "required": [],
-        "title": "find_programmesArguments",
-        "type": "object"
-      },
-      "name": "find_programmes",
-      "outputSchema": {
-        "$defs": {
-          "ProgrammeCard": {
-            "properties": {
-              "area": {
-                "default": "",
-                "title": "Area",
-                "type": "string"
-              },
-              "code": {
-                "title": "Code",
-                "type": "string"
-              },
-              "cost": {
-                "title": "Cost",
-                "type": "string"
-              },
-              "crop": {
-                "default": "",
-                "title": "Crop",
-                "type": "string"
-              },
-              "name": {
-                "title": "Name",
-                "type": "string"
-              },
-              "offers": {
-                "default": "",
-                "title": "Offers",
-                "type": "string"
-              },
-              "programme_id": {
-                "title": "Programme Id",
-                "type": "string"
-              },
-              "run_by": {
-                "title": "Run By",
-                "type": "string"
-              },
-              "run_by_kind": {
-                "title": "Run By Kind",
-                "type": "string"
-              },
-              "season": {
-                "default": "",
-                "title": "Season",
-                "type": "string"
-              },
-              "season_ends": {
-                "anyOf": [
-                  {
-                    "type": "string"
-                  },
-                  {
-                    "type": "null"
-                  }
-                ],
-                "default": null,
-                "title": "Season Ends"
-              },
-              "season_starts": {
-                "anyOf": [
-                  {
-                    "type": "string"
-                  },
-                  {
-                    "type": "null"
-                  }
-                ],
-                "default": null,
-                "title": "Season Starts"
-              },
-              "you_share": {
-                "title": "You Share",
-                "type": "string"
-              }
-            },
-            "required": [
-              "programme_id",
-              "name",
-              "run_by",
-              "run_by_kind",
-              "you_share",
-              "cost",
-              "code"
-            ],
-            "title": "ProgrammeCard",
-            "type": "object"
-          }
-        },
-        "properties": {
-          "place": {
-            "title": "Place",
-            "type": "string"
-          },
-          "programmes": {
-            "items": {
-              "$ref": "#/$defs/ProgrammeCard"
-            },
-            "title": "Programmes",
-            "type": "array"
-          },
-          "summary": {
-            "title": "Summary",
-            "type": "string"
-          }
-        },
-        "required": [
-          "summary",
-          "place",
-          "programmes"
-        ],
-        "title": "Programmes",
-        "type": "object"
-      },
-      "securitySchemes": [
-        {
-          "scopes": [
-            "mcp"
-          ],
-          "type": "oauth2"
-        }
-      ],
-      "title": "Find a farmer programme"
-    },
-    {
-      "_meta": {
-        "securitySchemes": [
-          {
-            "scopes": [
-              "mcp"
-            ],
-            "type": "oauth2"
-          }
-        ]
-      },
-      "annotations": {
-        "destructiveHint": false,
-        "idempotentHint": false,
-        "openWorldHint": false,
-        "readOnlyHint": false,
-        "title": "Ask to join a programme"
-      },
-      "description": "Ask to join a programme as the person. This puts the organisation's\nrequest on their list; nothing is shared until they read it and say yes\nin Divisi, at the link in the reply. It never says yes for them. Pass\nthe same `client_id` to retry.",
-      "inputSchema": {
-        "properties": {
-          "client_id": {
-            "anyOf": [
-              {
-                "type": "string"
-              },
-              {
-                "type": "null"
-              }
-            ],
-            "default": null,
-            "description": "A UUID you make for this one write. Send the same one again when retrying a call that may have gone through, and nothing is filed twice.",
-            "title": "Client Id"
-          },
-          "programme_id": {
-            "description": "The programme's id (a UUID).",
-            "title": "Programme Id",
-            "type": "string"
-          }
-        },
-        "required": [
-          "programme_id"
-        ],
-        "title": "apply_to_programmeArguments",
-        "type": "object"
-      },
-      "name": "apply_to_programme",
-      "outputSchema": {
-        "properties": {
-          "decide_link": {
-            "title": "Decide Link",
-            "type": "string"
-          },
-          "programme_id": {
-            "title": "Programme Id",
-            "type": "string"
-          },
-          "shared_now": {
-            "default": false,
-            "title": "Shared Now",
-            "type": "boolean"
-          },
-          "status": {
-            "title": "Status",
-            "type": "string"
-          },
-          "summary": {
-            "title": "Summary",
-            "type": "string"
-          }
-        },
-        "required": [
-          "summary",
-          "programme_id",
-          "status",
-          "decide_link"
-        ],
-        "title": "Joining",
-        "type": "object"
-      },
-      "securitySchemes": [
-        {
-          "scopes": [
-            "mcp"
-          ],
-          "type": "oauth2"
-        }
-      ],
-      "title": "Ask to join a programme"
     }
   ],
   "url": "https://divisi.africa/mcp"

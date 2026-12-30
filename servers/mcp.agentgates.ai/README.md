@@ -6,7 +6,7 @@ Observed by the [MCP Drift Observatory](../../README.md). We record what this se
 
 | Endpoint | Tools | Hash | Declared since |
 |---|---|---|---|
-| `https://mcp.agentgates.ai/compute` | 3 | [`2ea49d105c28`](8e123eb71203886e049b.json) | 2026-12-29 |
+| `https://mcp.agentgates.ai/compute` | 3 | [`2ea49d105c28`](8e123eb71203886e049b.json) | 2026-12-30 |
 
 ## Tools at `https://mcp.agentgates.ai/compute`
 
@@ -16,6 +16,7 @@ Observed by the [MCP Drift Observatory](../../README.md). We record what this se
 
 ## Changes
 
+- 2026-12-30: [instructions changed](../../deltas/2026-12-30/8e123eb71203886e049b.json): `server instructions changed`
 - 2026-12-29: [instructions changed](../../deltas/2026-12-29/8e123eb71203886e049b.json): `server instructions changed`
 - 2026-12-28: [instructions changed](../../deltas/2026-12-28/8e123eb71203886e049b.json): `server instructions changed; signals: url_introduced`
 - 2026-12-27: [instructions changed](../../deltas/2026-12-27/8e123eb71203886e049b.json): `server instructions changed; signals: url_introduced`

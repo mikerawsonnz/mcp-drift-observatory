@@ -6,7 +6,7 @@ Observed by the [MCP Drift Observatory](../../README.md). We record what this se
 
 | Endpoint | Tools | Hash | Declared since |
 |---|---|---|---|
-| `https://48.brainy.ae/mcp` | 6 | [`ddaa716721dd`](469089a5676175c4aa62.json) | 2026-12-15 |
+| `https://48.brainy.ae/mcp` | 6 | [`3e66943787fb`](469089a5676175c4aa62.json) | 2026-12-30 |
 
 ## Tools at `https://48.brainy.ae/mcp`
 
@@ -19,6 +19,7 @@ Observed by the [MCP Drift Observatory](../../README.md). We record what this se
 
 ## Changes
 
+- 2026-12-30: [schema changed](../../deltas/2026-12-30/469089a5676175c4aa62.json): `18 field(s) changed, wording only`
 - 2026-12-15: [count changed, tool added](../../deltas/2026-12-15/469089a5676175c4aa62.json): `1 tool(s) added`
 - 2026-12-03: [description changed](../../deltas/2026-12-03/469089a5676175c4aa62.json): `1 field(s) changed`
 - 2026-11-28: [count changed, tool added](../../deltas/2026-11-28/469089a5676175c4aa62.json): `1 tool(s) added`
