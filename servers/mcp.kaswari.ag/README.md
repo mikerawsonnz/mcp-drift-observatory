@@ -6,7 +6,7 @@ Observed by the [MCP Drift Observatory](../../README.md). We record what this se
 
 | Endpoint | Tools | Hash | Declared since |
 |---|---|---|---|
-| `https://mcp.kaswari.ag/ag` | 167 | [`a7b830514e24`](b78fc44936bbc1606569.json) | 2026-12-18 |
+| `https://mcp.kaswari.ag/ag` | 169 | [`8740ac12ef9e`](b78fc44936bbc1606569.json) | 2026-12-31 |
 
 ## Tools at `https://mcp.kaswari.ag/ag`
 
@@ -62,18 +62,19 @@ Observed by the [MCP Drift Observatory](../../README.md). We record what this se
 - `kaswari_developer_territory_heatmap`: `Tenant territory heatmap. GET /api/v10/kaswari/developers/territory/{region}/heatmap. metric and resolution are omitted unless the caller s…`
 - `kaswari_developer_usage`: `Today's outcome-unit usage. GET /api/v10/kaswari/developers/usage. 0 additional units. Requires a Bearer key.`
 - `kaswari_developers_protocol`: `Developer platform wire protocol. GET /api/v10/kaswari/public/developers/protocol. The catalog is REST and MCP. 0 outcome units.`
-- `kaswari_enterprise_desk`: `GET /api/v10/kaswari/public/enterprise/desk. Query listing_slug and decision_key. Optional country is TH, SG, or IN. Purchase stays false.…`
+- `kaswari_enterprise_desk`: `GET /api/v10/kaswari/public/enterprise/desk. Query listing_slug and decision_key. Optional country is TH, SG, IN, or US. Purchase stays fal…`
+- `kaswari_enterprise_global_agroforestry`: `Global agroforestry meeting file. GET /api/v10/kaswari/listing-underwriting/global-agroforestry. Purchase stays false. Recording is not a p…`
 - `kaswari_enterprise_india_agroforestry`: `India agroforestry meeting file. GET /api/v10/kaswari/listing-underwriting/india-agroforestry. 0 outcome units.`
 - `kaswari_enterprise_meeting`: `Enterprise meeting file. GET /api/v10/kaswari/marketplace/enterprise-meeting. An empty surface reads the index. 0 outcome units.`
 - `kaswari_enterprise_meeting_page`: `One enterprise meeting page. GET /api/v10/kaswari/marketplace/enterprise-meeting/{id}. id is the page id. 0 outcome units.`
 - `kaswari_enterprise_meeting_room`: `Enterprise meeting room. GET /api/v10/kaswari/marketplace/meeting-room. An empty surface reads the index. 0 outcome units.`
+- `kaswari_enterprise_us_agroforestry`: `US agroforestry meeting file. GET /api/v10/kaswari/listing-underwriting/us-agroforestry. Purchase stays false. Recording is not adoption. 0…`
 - `kaswari_farm_twin_catalog`: `Farm twin structure catalog. GET /api/v10/kaswari/developers/farm-twin/catalog. Requires a Bearer key.`
-- `kaswari_fr_continuity_evaluate`: `France continuity decision. POST /api/v10/kaswari/fr-continuity/programs/{id}/evaluate. id is the program id and is copied to program_id. o…`
-- `kaswari_fr_continuity_feeds_protocol`: `France continuity feed protocol. GET /api/v10/kaswari/fr-continuity/feeds/protocol. The handler takes no developer key. 0 outcome units.`
-- and 107 more in [b78fc44936bbc1606569.json](b78fc44936bbc1606569.json)
+- and 109 more in [b78fc44936bbc1606569.json](b78fc44936bbc1606569.json)
 
 ## Changes
 
+- 2026-12-31: [count changed, description changed, schema changed, tool added](../../deltas/2026-12-31/b78fc44936bbc1606569.json): `2 tool(s) added; 5 field(s) changed`
 - 2026-12-18: [description changed](../../deltas/2026-12-18/b78fc44936bbc1606569.json): `2 field(s) changed, wording only`
 - 2026-12-15: [annotation changed, count changed, description changed, instructions changed, schema changed, tool added, tool removed](../../deltas/2026-12-15/b78fc44936bbc1606569.json): `1 tool(s) added; 10 tool(s) removed; server instructions changed; 54 field(s) changed; signals: length_more_than_doubled, url_introduced`
 - 2026-12-07: [count changed, description changed, schema changed, tool added](../../deltas/2026-12-07/b78fc44936bbc1606569.json): `49 tool(s) added; 46 field(s) changed; signals: length_more_than_doubled, url_introduced`

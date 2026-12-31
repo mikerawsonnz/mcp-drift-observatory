@@ -6,7 +6,7 @@ Observed by the [MCP Drift Observatory](../../README.md). We record what this se
 
 | Endpoint | Tools | Hash | Declared since |
 |---|---|---|---|
-| `https://beliefstate.ai/v1/research/mcp` | 27 | [`bc415532339e`](d29176e06366706dabab.json) | 2026-12-28 |
+| `https://beliefstate.ai/v1/research/mcp` | 27 | [`39630676da22`](d29176e06366706dabab.json) | 2026-12-31 |
 
 ## Tools at `https://beliefstate.ai/v1/research/mcp`
 
@@ -40,6 +40,7 @@ Observed by the [MCP Drift Observatory](../../README.md). We record what this se
 
 ## Changes
 
+- 2026-12-31: [description changed, schema changed](../../deltas/2026-12-31/d29176e06366706dabab.json): `13415 field(s) changed; signals: length_more_than_doubled, url_introduced`
 - 2026-12-28: [description changed, schema changed](../../deltas/2026-12-28/d29176e06366706dabab.json): `35 field(s) changed, wording only; signals: length_more_than_doubled`
 - 2026-12-27: [schema changed](../../deltas/2026-12-27/d29176e06366706dabab.json): `5068 field(s) changed; signals: length_more_than_doubled, url_introduced`
 - 2026-12-24: [description changed, schema changed](../../deltas/2026-12-24/d29176e06366706dabab.json): `6937 field(s) changed; signals: length_more_than_doubled, url_introduced`
@@ -59,7 +60,6 @@ Observed by the [MCP Drift Observatory](../../README.md). We record what this se
 - 2026-11-12: [schema changed](../../deltas/2026-11-12/d29176e06366706dabab.json): `3 field(s) changed`
 - 2026-11-11: [description changed, schema changed](../../deltas/2026-11-11/d29176e06366706dabab.json): `6011 field(s) changed; signals: length_more_than_doubled`
 - 2026-11-10: [schema changed](../../deltas/2026-11-10/d29176e06366706dabab.json): `4959 field(s) changed; signals: length_more_than_doubled`
-- 2026-11-09: [annotation changed, count changed, description changed, field changed, schema changed, tool added, tool removed](../../deltas/2026-11-09/d29176e06366706dabab.json): `20 tool(s) added; 15 tool(s) removed; 9574 field(s) changed; signals: length_more_than_doubled, url_introduced`
 
 ## Check it from your agent
 

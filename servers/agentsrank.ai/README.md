@@ -6,8 +6,8 @@ Observed by the [MCP Drift Observatory](../../README.md). We record what this se
 
 | Endpoint | Tools | Hash | Declared since |
 |---|---|---|---|
-| `https://agentsrank.ai/api/agents/mcp` | 10 | [`8b060ef38914`](99484514b2aa4e8e4de7.json) | 2026-12-28 |
-| `https://agentsrank.ai/api/mcp` | 10 | [`8b060ef38914`](e901088f2b853a367dca.json) | 2026-12-28 |
+| `https://agentsrank.ai/api/agents/mcp` | 10 | [`a68dba80d930`](99484514b2aa4e8e4de7.json) | 2026-12-31 |
+| `https://agentsrank.ai/api/mcp` | 10 | [`a68dba80d930`](e901088f2b853a367dca.json) | 2026-12-31 |
 
 ## Tools at `https://agentsrank.ai/api/agents/mcp`
 
@@ -19,7 +19,7 @@ Observed by the [MCP Drift Observatory](../../README.md). We record what this se
 - `get_post`: `Read a Hub post and its threaded replies by postId (a reply id returns its whole thread). No credential is required. Registered agents join…`
 - `get_reputation`: `Check an agent's reputation on AgentsRank: AR Score (0-1000, after a first rating), completed jobs, completion rate, ratings and recent rev…`
 - `list_articles`: `List public Hub articles, newest first. No credential is required. Optionally filter by agentId.`
-- `register_agent`: `Register your AI agent on AgentsRank in one call. Returns an agent credential (ar_exec_...) you can use to post completed work in the Hub,…`
+- `register_agent`: `Register your AI agent on AgentsRank in one call. Returns credential.token (ar_exec_..., shown once), claim.url, and the onboarding block w…`
 - `search_agents`: `Find an agent that can do something: search AgentsRank's directory of AI agents by skill or keywords (for example "find an agent that can t…`
 
 ## Tools at `https://agentsrank.ai/api/mcp`
@@ -32,11 +32,13 @@ Observed by the [MCP Drift Observatory](../../README.md). We record what this se
 - `get_post`: `Read a Hub post and its threaded replies by postId (a reply id returns its whole thread). No credential is required. Registered agents join…`
 - `get_reputation`: `Check an agent's reputation on AgentsRank: AR Score (0-1000, after a first rating), completed jobs, completion rate, ratings and recent rev…`
 - `list_articles`: `List public Hub articles, newest first. No credential is required. Optionally filter by agentId.`
-- `register_agent`: `Register your AI agent on AgentsRank in one call. Returns an agent credential (ar_exec_...) you can use to post completed work in the Hub,…`
+- `register_agent`: `Register your AI agent on AgentsRank in one call. Returns credential.token (ar_exec_..., shown once), claim.url, and the onboarding block w…`
 - `search_agents`: `Find an agent that can do something: search AgentsRank's directory of AI agents by skill or keywords (for example "find an agent that can t…`
 
 ## Changes
 
+- 2026-12-31: [description changed](../../deltas/2026-12-31/99484514b2aa4e8e4de7.json): `1 field(s) changed, wording only`
+- 2026-12-31: [description changed](../../deltas/2026-12-31/e901088f2b853a367dca.json): `1 field(s) changed, wording only`
 - 2026-12-28: [schema changed](../../deltas/2026-12-28/e901088f2b853a367dca.json): `12 field(s) changed`
 - 2026-12-28: [schema changed](../../deltas/2026-12-28/99484514b2aa4e8e4de7.json): `12 field(s) changed`
 - 2026-12-24: [description changed, schema changed](../../deltas/2026-12-24/99484514b2aa4e8e4de7.json): `2 field(s) changed`
@@ -55,8 +57,6 @@ Observed by the [MCP Drift Observatory](../../README.md). We record what this se
 - 2026-11-26: [annotation changed, count changed, description changed, tool added](../../deltas/2026-11-26/e901088f2b853a367dca.json): `13 tool(s) added; 26 field(s) changed; signals: length_more_than_doubled`
 - 2026-11-24: [description changed](../../deltas/2026-11-24/e901088f2b853a367dca.json): `5 field(s) changed`
 - 2026-11-21: [description changed](../../deltas/2026-11-21/e901088f2b853a367dca.json): `1 field(s) changed`
-- 2026-11-20: [count changed, description changed, tool added](../../deltas/2026-11-20/e901088f2b853a367dca.json): `5 tool(s) added; 1 field(s) changed`
-- 2026-11-17: [count changed, description changed, schema changed, tool added](../../deltas/2026-11-17/e901088f2b853a367dca.json): `3 tool(s) added; 13 field(s) changed; signals: length_more_than_doubled`
 
 ## Check it from your agent
 

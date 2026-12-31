@@ -6,7 +6,7 @@ Observed by the [MCP Drift Observatory](../../README.md). We record what this se
 
 | Endpoint | Tools | Hash | Declared since |
 |---|---|---|---|
-| `https://api.artistik.ai/mcp` | 9 | [`326b33dfc6b2`](c5becf1e868eb716d06e.json) | 2026-12-30 |
+| `https://api.artistik.ai/mcp` | 9 | [`95e335cf00ae`](c5becf1e868eb716d06e.json) | 2026-12-31 |
 
 ## Tools at `https://api.artistik.ai/mcp`
 
@@ -22,7 +22,7 @@ Observed by the [MCP Drift Observatory](../../README.md). We record what this se
 
 ## Changes
 
-- None observed since we started watching.
+- 2026-12-31: [annotation changed](../../deltas/2026-12-31/c5becf1e868eb716d06e.json): `2 field(s) changed`
 
 ## Check it from your agent
 

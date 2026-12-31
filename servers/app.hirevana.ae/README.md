@@ -6,16 +6,17 @@ Observed by the [MCP Drift Observatory](../../README.md). We record what this se
 
 | Endpoint | Tools | Hash | Declared since |
 |---|---|---|---|
-| `https://app.hirevana.ae/mcp` | 3 | [`f58648326296`](01b3942735c6361b52ff.json) | 2026-12-17 |
+| `https://app.hirevana.ae/mcp` | 3 | [`f4a5a19d5b26`](01b3942735c6361b52ff.json) | 2026-12-31 |
 
 ## Tools at `https://app.hirevana.ae/mcp`
 
 - `draft_job_post`: `Prepares a job post for an employer to finish on HireVAna. Saves nothing and publishes nothing: returns a link to HireVAna's post-a-job for…`
-- `fetch`: `Full public details for one specialist profile, open job or article: an id from search, a profile slug, or a hirevana.ae profile, job or bl…`
-- `search`: `Search HireVAna's publicly listed, identity-verified real estate specialists, its open job postings, or its published articles. kind defaul…`
+- `fetch`: `Full public details for one specialist profile, open job, article or HireVAna Academy course: an id from search, a profile slug, or a hirev…`
+- `search`: `Search HireVAna's publicly listed, identity-verified real estate specialists, its open job postings, its published articles, or its free Hi…`
 
 ## Changes
 
+- 2026-12-31: [description changed, instructions changed, schema changed](../../deltas/2026-12-31/01b3942735c6361b52ff.json): `server instructions changed; 3 field(s) changed; signals: length_more_than_doubled`
 - 2026-12-17: [instructions changed, schema changed](../../deltas/2026-12-17/01b3942735c6361b52ff.json): `server instructions changed; 3 field(s) changed`
 
 ## Check it from your agent

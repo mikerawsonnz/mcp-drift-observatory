@@ -6,7 +6,7 @@ Observed by the [MCP Drift Observatory](../../README.md). We record what this se
 
 | Endpoint | Tools | Hash | Declared since |
 |---|---|---|---|
-| `https://analyticslegends.ai/mcp` | 25 | [`bc6e431fc166`](44700875edd0c1c1f674.json) | 2026-12-29 |
+| `https://analyticslegends.ai/mcp` | 25 | [`284b36c6a9f5`](44700875edd0c1c1f674.json) | 2026-12-31 |
 
 ## Tools at `https://analyticslegends.ai/mcp`
 
@@ -15,7 +15,7 @@ Observed by the [MCP Drift Observatory](../../README.md). We record what this se
 - `find_answers`: `Start here for an SAP AI & analytics PROBLEM, asked in EN, FR or DE (agents in production, Joule value, BW 7.5 cliff, BDC vs Datasphere vs…`
 - `find_opportunities`: `Search public SAP AI & analytics postings. Mostly PERMANENT roles: set employment_type for freelance questions. A posting in several cities…`
 - `find_partner_candidates`: `Rank local service providers of a country or region as partner or acquisition candidates; default local_only drops foreign groups' subsidia…`
-- `find_sap_clients`: `Search the SAP END-CUSTOMER corpus (companies that run SAP); each row says its verification status. Paid: Legend or Business Pass key.`
+- `find_sap_clients`: `Search tracked organisations. SAP client only if status is 'verified' (public source: use, choice or contract); else SAP use is unproven. P…`
 - `get_academy_module`: `Read one Academy module in full (body, objectives, summary) by id or slug from find_academy_modules; 'lang' picks a language. Paid: Legend…`
 - `get_concept`: `One concept's metadata and editor's summary by slug from search_concepts (e.g. 'sap-business-data-cloud-bdc'). The card body, cheat sheet a…`
 - `get_concept_card`: `The full concept card: body, cheat sheet, glossary, pro tip and four analysis tables, EN/FR/DE. Paid: Legend or Business Pass key.`
@@ -23,13 +23,13 @@ Observed by the [MCP Drift Observatory](../../README.md). We record what this se
 - `get_expansion_brief`: `Brief for entering a region: providers there (local vs group), end-customer counts by country and industry, live opportunities, brand famil…`
 - `get_firm`: `One firm's public profile by its slug from search_firms (verbatim; some slugs are numeric). A brand name such as 'accenture' returns the li…`
 - `get_firm_intel`: `Intelligence profile of a services firm: SAP practice size, partner level, products delivered, typical day rate, notable clients. Search by…`
-- `get_sap_client_profile`: `One SAP end-customer's profile (products in use, modules, analytics solutions, evidence) by id from find_sap_clients. Paid: Legend or Busin…`
+- `get_sap_client_profile`: `One tracked organisation's profile (status, products, modules, analytics solutions, evidence) by id from find_sap_clients. Paid: Legend or…`
 - `get_study`: `Read a study's text: without 'section', the section list and introduction; then pass a heading as 'section'. Slugs from list_studies. Paid:…`
 - `list_firm_kinds`: `The organisation kinds of the firm directory with a live count each — the vocabulary of search_firms' 'kind'. Public, complete without a ke…`
 - `list_freelance_platforms`: `Platforms where an SAP consultant can create a profile (freelance marketplaces, job boards, expert networks), with signup URL, confidence g…`
 - `list_sap_modules`: `The SAP module/product taxonomy (codes such as DATASPHERE, BDC, SAC, BW4HANA with labels) that other tools filter on; use it to map loose w…`
 - `list_studies`: `List the deep-research studies: title, edition, as-of date, audience, word count, citation_url, one row per study in the language asked. Me…`
-- `query_knowledge_graph`: `Relations between concepts, Academy modules, studies and vendors: list nodes (node_type, query) or one node's edges (node_id). The only too…`
+- `query_knowledge_graph`: `Relations of concepts, modules, studies, vendors, challenges: list nodes (node_type, query) or one node's edges (node_id). The only tool th…`
 - `request_introduction`: `ACTION: a brief's anonymised selection, or with candidate_ref an introduction request the consultant answers in the app. Paid: Legend or Bu…`
 - `search_concepts`: `Search the SAP AI & analytics concept encyclopaedia (the stack's vocabulary): slug, title, category, level, editor's summary. Full card: ge…`
 - `search_firms`: `Search SAP AI & analytics service providers (consultancies, Big-4, agencies, SAP partners, platforms). Returns slug, name, HQ, website, cla…`
@@ -38,6 +38,7 @@ Observed by the [MCP Drift Observatory](../../README.md). We record what this se
 
 ## Changes
 
+- 2026-12-31: [description changed, schema changed](../../deltas/2026-12-31/44700875edd0c1c1f674.json): `4 field(s) changed, wording only`
 - 2026-12-29: [schema changed](../../deltas/2026-12-29/44700875edd0c1c1f674.json): `9 field(s) changed, wording only`
 - 2026-12-27: [description changed, instructions changed](../../deltas/2026-12-27/44700875edd0c1c1f674.json): `server instructions changed; 10 field(s) changed`
 - 2026-12-02: [description changed, schema changed](../../deltas/2026-12-02/44700875edd0c1c1f674.json): `19 field(s) changed`
@@ -57,7 +58,6 @@ Observed by the [MCP Drift Observatory](../../README.md). We record what this se
 - 2026-10-03: [schema changed](../../deltas/2026-10-03/44700875edd0c1c1f674.json): `5 field(s) changed`
 - 2026-10-02: [description changed, schema changed](../../deltas/2026-10-02/44700875edd0c1c1f674.json): `3 field(s) changed`
 - 2026-10-01: [annotation changed, count changed, description changed, field changed, schema changed, tool added](../../deltas/2026-10-01/44700875edd0c1c1f674.json): `2 tool(s) added; 38 field(s) changed`
-- 2026-09-30: [annotation changed, description changed, field changed, schema changed](../../deltas/2026-09-30/44700875edd0c1c1f674.json): `17 field(s) changed`
 
 ## Check it from your agent
 

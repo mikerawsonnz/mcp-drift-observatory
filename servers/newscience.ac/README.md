@@ -9,17 +9,18 @@ Observed by the [MCP Drift Observatory](../../README.md). We record what this se
 | `https://newscience.ac/api/mcp/fda-letters` | 1 | [`c96aab75b1da`](2c51c0d2c44b40d1afbd.json) | 2026-12-29 |
 | `https://newscience.ac/api/mcp/trial-leads` | 1 | [`745899319eef`](2f4f56fcc4ba920582e9.json) | 2026-12-30 |
 | `https://newscience.ac/api/mcp/trial-publications` | 3 | [`5c38eb371c97`](4f38456212b5d1ad11d3.json) | 2026-12-29 |
-| `https://newscience.ac/api/mcp/jpm-2027` | 2 | [`43d9698d597a`](69206489f3160880cdda.json) | 2026-12-30 |
-| `https://newscience.ac/api/mcp/failed-trials` | 1 | [`c195d5dc93ab`](86c9597ebc2ab1475e1b.json) | 2026-12-28 |
+| `https://newscience.ac/api/mcp/scientific-discovery` | 4 | [`e7fd05dce87f`](665b18b9c68e0c982c26.json) | 2026-12-31 |
+| `https://newscience.ac/api/mcp/jpm-2027` | 2 | [`c8353caad6f4`](69206489f3160880cdda.json) | 2026-12-31 |
+| `https://newscience.ac/api/mcp/failed-trials` | 1 | [`f8468e3acfda`](86c9597ebc2ab1475e1b.json) | 2026-12-31 |
 | `https://newscience.ac/api/mcp/fund-holdings` | 1 | [`b2ed67046f32`](949487734080b519608d.json) | 2026-12-30 |
 | `https://newscience.ac/api/mcp/biotech-stock-screener` | 1 | [`3f7156ea2e7b`](a5677f5d525aad707177.json) | 2026-12-29 |
 | `https://newscience.ac/api/mcp/drugs-in-development` | 2 | [`f71368f17b1d`](a9e1c8646e67e9ab6d1e.json) | 2026-12-30 |
 | `https://newscience.ac/api/mcp/biotech-acquisitions` | 1 | [`5e7af9d44968`](ad16e2e629aca2bcb6c7.json) | 2026-12-28 |
-| `https://newscience.ac/api/mcp/fda-dates` | 1 | [`02d2786635fc`](af0085ca052f27a0b5b3.json) | 2026-12-30 |
+| `https://newscience.ac/api/mcp/fda-dates` | 1 | [`0b43fcd697ae`](af0085ca052f27a0b5b3.json) | 2026-12-31 |
 | `https://newscience.ac/api/mcp/biotech-watchlist` | 1 | [`05842d585187`](ba7edc5506671eb80fa1.json) | 2026-12-28 |
-| `https://newscience.ac/api/mcp` | 44 | [`735a0d8241e6`](d192d754faeba1490571.json) | 2026-12-30 |
+| `https://newscience.ac/api/mcp` | 48 | [`6acf0ace5dad`](d192d754faeba1490571.json) | 2026-12-31 |
 | `https://newscience.ac/api/mcp/partner-seekers` | 1 | [`95dc11e0110e`](da93e182b708a516bb8e.json) | 2026-12-30 |
-| `https://newscience.ac/api/mcp/expected-results` | 1 | [`d2cd34e0c836`](ecfe577f39f0f0b4a46e.json) | 2026-12-29 |
+| `https://newscience.ac/api/mcp/expected-results` | 1 | [`d2cd34e0c836`](ecfe577f39f0f0b4a46e.json) | 2026-12-31 |
 | `https://newscience.ac/api/mcp/trial-delays` | 1 | [`ed049d2fe5db`](f5832c0bb409b90c6e7a.json) | 2026-12-28 |
 | `https://newscience.ac/api/mcp/licensing-deals` | 1 | [`ee1aba0c9c17`](fdf2a55e46c97682ed83.json) | 2026-12-29 |
 
@@ -36,6 +37,13 @@ Observed by the [MCP Drift Observatory](../../README.md). We record what this se
 - `find_trial_publications`: `Find journal references and registry results dates by NCT number. Distinguishes sponsor-listed result papers from automatic PubMed links an…`
 - `find_trials_for_publications`: `Group medical papers by exact NCT numbers in PubMed. Shows where each trial is mentioned, how its record cites the PMID and when results we…`
 - `inspect_paper_evidence`: `Look up a PubMed ID or DOI. Check up to 5 trials named in the PubMed record, how each cites the paper and the first primary outcome by grou…`
+
+## Tools at `https://newscience.ac/api/mcp/scientific-discovery`
+
+- `evaluate_paper`: `Evaluate any scientific paper live by DOI or arXiv ID (including brand-new bioRxiv/medRxiv/ChemRxiv/arXiv preprints) using NewScience's ser…`
+- `evaluate_portfolio`: `Run a live multi-paper scientific due-diligence audit on a portfolio of DOIs, arXiv IDs, or BibTeX entries (up to 10 papers per MCP call).…`
+- `get_discovery_lineage`: `Return the complete 5-layer verifiable proof graph for one indexed scientific discovery slug: NDI pillar breakdown, horizon maturity band,…`
+- `search_discoveries`: `Search and filter NewScience's cross-disciplinary registry of 350+ verified scientific discoveries (AI-accelerated breakthroughs and matche…`
 
 ## Tools at `https://newscience.ac/api/mcp/jpm-2027`
 
@@ -77,6 +85,8 @@ Observed by the [MCP Drift Observatory](../../README.md). We record what this se
 - `check_companies`: `Return what comes next for each company of a list, such as a portfolio, a watchlist or a client list: its FDA decision dates, the trial res…`
 - `compare_jpm_peer_slate`: `Compare a curated JPM Healthcare Conference 2027 peer group (or custom list of 3 to 15 tickers/companies/drugs) side by side on live Clinic…`
 - `compare_target_competitors`: `Compare all drugs that act on the same thing in the body, or treat the same disease, side by side: who makes them, how far each got, the ma…`
+- `evaluate_paper`: `Evaluate any scientific paper live by DOI or arXiv ID (including brand-new bioRxiv/medRxiv/ChemRxiv/arXiv preprints) using NewScience's ser…`
+- `evaluate_portfolio`: `Run a live multi-paper scientific due-diligence audit on a portfolio of DOIs, arXiv IDs, or BibTeX entries (up to 10 papers per MCP call).…`
 - `find_biotechs_seeking_partner`: `Return biotech companies that said in a press release that they want a partner for a drug (licensing, co-development), want someone to sell…`
 - `find_trial_publications`: `Find journal references and registry results dates by NCT number. Distinguishes sponsor-listed result papers from automatic PubMed links an…`
 - `find_trials_for_publications`: `Group medical papers by exact NCT numbers in PubMed. Shows where each trial is mentioned, how its record cites the PMID and when results we…`
@@ -87,9 +97,10 @@ Observed by the [MCP Drift Observatory](../../README.md). We record what this se
 - `get_biotech_catalysts_this_week`: `Return what can move a biotech share this week and next week, day by day, for all companies at once: FDA decisions that are due, trial resu…`
 - `get_biotech_delisting_notices`: `Return biotech and drug companies told by Nasdaq (or the NYSE) that their shares trade below the $1 minimum bid price, from their own SEC f…`
 - `get_biotech_fund_holdings`: `Return what specialist biotech investment firms (such as RA Capital, Baker Bros., Perceptive, OrbiMed, Deep Track) held in US-listed drug c…`
-- `get_biotech_ipos`: `Return drug companies that sold shares to the public for the first time on a US stock exchange since January 2026, from their own final pro…`
+- `get_biotech_ipos`: `Return drug companies that sold shares to the public for the first time on a US stock exchange since January 2026, with IPO performance fro…`
 - `get_biotech_licensing_deals`: `Return the drug licensing deals of 2026 with at least 50 million dollars paid up front (in-licensing, out-licensing, options, co-developmen…`
 - `get_biotech_year_in_numbers`: `Return how many new drugs the FDA approved and refused in 2026, how many drug trials missed their goal or were stopped, how many drug compa…`
+- `get_discovery_lineage`: `Return the complete 5-layer verifiable proof graph for one indexed scientific discovery slug: NDI pillar breakdown, horizon maturity band,…`
 - `get_drug_patent_expirations`: `Return the year a medicine loses its patent or regulatory protection in the United States, as its maker states it in its own annual report,…`
 - `get_drugs_in_development`: `Return every drug that companies test in people for one disease (the competitive landscape), every drug that acts on one target whatever th…`
 - `get_empirical_scoreboard`: `Return the overall count: how many drugs in which AI played a part are in trials, approved by the FDA or stopped, next to other drugs, and…`
@@ -114,6 +125,7 @@ Observed by the [MCP Drift Observatory](../../README.md). We record what this se
 - `list_target_clusters`: `List the ready-made comparisons of drugs that act on the same target, such as TYK2, GLP-1 or BTK, with how many were approved or stopped an…`
 - `look_up`: `Start here when someone asks about one drug, biotech company, stock ticker or clinical trial. Returns the drug's stage, its first FDA appro…`
 - `screen_biotech_stocks`: `Screen listed biotech and drug companies by what decides about their shares: an FDA decision or a Phase 3 result ahead, news before a given…`
+- `search_discoveries`: `Search and filter NewScience's cross-disciplinary registry of 350+ verified scientific discoveries (AI-accelerated breakthroughs and matche…`
 - `search_drug_pipeline`: `Search every drug that companies test in people by any mix of conditions: diseases, what it acts on, what kind of drug it is, phase, compan…`
 - `search_methods`: `Find AI models and methods for biology, such as models that predict a protein's shape or design new proteins, with their citations, test re…`
 - `search_programs`: `Find drugs and medical AI tools by name, disease, company, stage or kind, and see how far each got: in trials, approved by the FDA or stopp…`
@@ -136,6 +148,11 @@ Observed by the [MCP Drift Observatory](../../README.md). We record what this se
 
 ## Changes
 
+- 2026-12-31: [description changed](../../deltas/2026-12-31/86c9597ebc2ab1475e1b.json): `1 field(s) changed, wording only`
+- 2026-12-31: [description changed](../../deltas/2026-12-31/af0085ca052f27a0b5b3.json): `1 field(s) changed, wording only`
+- 2026-12-31: [instructions changed](../../deltas/2026-12-31/ecfe577f39f0f0b4a46e.json): `server instructions changed`
+- 2026-12-31: [schema changed](../../deltas/2026-12-31/69206489f3160880cdda.json): `5 field(s) changed`
+- 2026-12-31: [count changed, description changed, schema changed, tool added](../../deltas/2026-12-31/d192d754faeba1490571.json): `4 tool(s) added; 9 field(s) changed`
 - 2026-12-30: [description changed](../../deltas/2026-12-30/af0085ca052f27a0b5b3.json): `1 field(s) changed, wording only`
 - 2026-12-30: [count changed, description changed, instructions changed, schema changed, tool added](../../deltas/2026-12-30/69206489f3160880cdda.json): `1 tool(s) added; server instructions changed; 2 field(s) changed`
 - 2026-12-30: [count changed, instructions changed, schema changed, tool added](../../deltas/2026-12-30/a9e1c8646e67e9ab6d1e.json): `1 tool(s) added; server instructions changed; 2 field(s) changed`
