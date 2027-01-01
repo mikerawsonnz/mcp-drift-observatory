@@ -6,7 +6,7 @@ Observed by the [MCP Drift Observatory](../../README.md). We record what this se
 
 | Endpoint | Tools | Hash | Declared since |
 |---|---|---|---|
-| `https://mcp.bolta.ai/mcp` | 82 | [`50c44a2611bb`](d778496e2f9559f8f62c.json) | 2026-12-31 |
+| `https://mcp.bolta.ai/mcp` | 82 | [`e3f46bfb641f`](d778496e2f9559f8f62c.json) | 2027-01-01 |
 
 ## Tools at `https://mcp.bolta.ai/mcp`
 
@@ -74,6 +74,7 @@ Observed by the [MCP Drift Observatory](../../README.md). We record what this se
 
 ## Changes
 
+- 2027-01-01: [description changed](../../deltas/2027-01-01/d778496e2f9559f8f62c.json): `1 field(s) changed, wording only`
 - 2026-12-31: [description changed](../../deltas/2026-12-31/d778496e2f9559f8f62c.json): `1 field(s) changed, wording only`
 - 2026-12-28: [annotation changed, description changed](../../deltas/2026-12-28/d778496e2f9559f8f62c.json): `2 field(s) changed`
 - 2026-12-27: [annotation changed, schema changed](../../deltas/2026-12-27/d778496e2f9559f8f62c.json): `8 field(s) changed`

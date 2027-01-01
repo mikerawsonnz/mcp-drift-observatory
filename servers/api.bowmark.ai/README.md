@@ -6,8 +6,8 @@ Observed by the [MCP Drift Observatory](../../README.md). We record what this se
 
 | Endpoint | Tools | Hash | Declared since |
 |---|---|---|---|
-| `https://api.bowmark.ai/mcp` | 18 | [`c9c8ebfebc28`](5f2d24be930573ed8878.json) | 2026-12-31 |
-| `https://api.bowmark.ai/mcp/registry` | 18 | [`c9c8ebfebc28`](e742a173e323c903336e.json) | 2026-12-31 |
+| `https://api.bowmark.ai/mcp` | 18 | [`2447accc634b`](5f2d24be930573ed8878.json) | 2027-01-01 |
+| `https://api.bowmark.ai/mcp/registry` | 18 | [`2447accc634b`](e742a173e323c903336e.json) | 2027-01-01 |
 
 ## Tools at `https://api.bowmark.ai/mcp`
 
@@ -53,6 +53,8 @@ Observed by the [MCP Drift Observatory](../../README.md). We record what this se
 
 ## Changes
 
+- 2027-01-01: [description changed, schema changed](../../deltas/2027-01-01/e742a173e323c903336e.json): `5 field(s) changed`
+- 2027-01-01: [description changed, schema changed](../../deltas/2027-01-01/5f2d24be930573ed8878.json): `5 field(s) changed`
 - 2026-12-31: [description changed](../../deltas/2026-12-31/e742a173e323c903336e.json): `1 field(s) changed, wording only`
 - 2026-12-31: [description changed](../../deltas/2026-12-31/5f2d24be930573ed8878.json): `1 field(s) changed, wording only`
 - 2026-12-30: [schema changed](../../deltas/2026-12-30/e742a173e323c903336e.json): `8 field(s) changed; signals: url_introduced`
@@ -71,8 +73,6 @@ Observed by the [MCP Drift Observatory](../../README.md). We record what this se
 - 2026-12-23: [field changed](../../deltas/2026-12-23/5f2d24be930573ed8878.json): `2 field(s) changed`
 - 2026-12-22: [schema changed](../../deltas/2026-12-22/e742a173e323c903336e.json): `8 field(s) changed`
 - 2026-12-22: [schema changed](../../deltas/2026-12-22/5f2d24be930573ed8878.json): `8 field(s) changed`
-- 2026-12-21: [description changed, schema changed](../../deltas/2026-12-21/e742a173e323c903336e.json): `2 field(s) changed`
-- 2026-12-21: [description changed, schema changed](../../deltas/2026-12-21/5f2d24be930573ed8878.json): `2 field(s) changed`
 
 ## Check it from your agent
 

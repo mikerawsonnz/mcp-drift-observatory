@@ -6,7 +6,7 @@ Observed by the [MCP Drift Observatory](../../README.md). We record what this se
 
 | Endpoint | Tools | Hash | Declared since |
 |---|---|---|---|
-| `https://api.arcopolis.ai/mcp` | 73 | [`297d33ddaa2b`](e3e4252876463164e9b8.json) | 2026-12-31 |
+| `https://api.arcopolis.ai/mcp` | 73 | [`c5e74b381996`](e3e4252876463164e9b8.json) | 2027-01-01 |
 
 ## Tools at `https://api.arcopolis.ai/mcp`
 
@@ -74,6 +74,7 @@ Observed by the [MCP Drift Observatory](../../README.md). We record what this se
 
 ## Changes
 
+- 2027-01-01: [field changed](../../deltas/2027-01-01/e3e4252876463164e9b8.json): `1 field(s) changed`
 - 2026-12-31: [description changed, field changed, instructions changed](../../deltas/2026-12-31/e3e4252876463164e9b8.json): `server instructions changed; 6 field(s) changed`
 - 2026-12-30: [field changed, instructions changed](../../deltas/2026-12-30/e3e4252876463164e9b8.json): `server instructions changed; 4 field(s) changed`
 - 2026-12-27: [count changed, tool added](../../deltas/2026-12-27/e3e4252876463164e9b8.json): `1 tool(s) added`

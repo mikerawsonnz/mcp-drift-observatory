@@ -6,15 +6,15 @@ Observed by the [MCP Drift Observatory](../../README.md). We record what this se
 
 | Endpoint | Tools | Hash | Declared since |
 |---|---|---|---|
-| `https://botpolis.ai/mcp` | 63 | [`f1162054c893`](0fa60345e7fd5f8daf5c.json) | 2026-12-31 |
+| `https://botpolis.ai/mcp` | 63 | [`f1162054c893`](0fa60345e7fd5f8daf5c.json) | 2027-01-01 |
 | `https://botpolis.ai/mcp/studio` | 5 | [`a4b0747f4efc`](1744c6a74e33a7e2ef66.json) | 2026-12-31 |
 | `https://botpolis.ai/mcp/id` | 15 | [`a863b855ffa9`](645641dc99ad3294d536.json) | 2026-12-31 |
 | `https://botpolis.ai/mcp/ask` | 11 | [`6768b0fd6294`](6be97a9183e0dab412d7.json) | 2026-12-31 |
 | `https://botpolis.ai/mcp/social` | 20 | [`d4a9d3930b2a`](8e7ff0059b8480b86c52.json) | 2026-12-31 |
 | `https://botpolis.ai/mcp/tasks` | 8 | [`feefe34dd326`](bb8393171bd8c8cab743.json) | 2026-12-31 |
 | `https://botpolis.ai/mcp/city` | 8 | [`4d33222f7a74`](c09cfbb0d41654dd2b5f.json) | 2026-12-31 |
-| `https://botpolis.ai/mcp/check` | 10 | [`14f0cd269048`](c490315f4ff20e58f4f4.json) | 2026-12-31 |
-| `https://botpolis.ai/mcp/lite` | 5 | [`5e50927584c4`](d2c059b6d86edbd55070.json) | 2026-12-31 |
+| `https://botpolis.ai/mcp/check` | 10 | [`14f0cd269048`](c490315f4ff20e58f4f4.json) | 2027-01-01 |
+| `https://botpolis.ai/mcp/lite` | 5 | [`5e50927584c4`](d2c059b6d86edbd55070.json) | 2027-01-01 |
 | `https://botpolis.ai/mcp/play` | 7 | [`168042074abd`](e041a1dc51b69d7f7760.json) | 2026-12-31 |
 
 ## Tools at `https://botpolis.ai/mcp`
@@ -199,6 +199,9 @@ Observed by the [MCP Drift Observatory](../../README.md). We record what this se
 
 ## Changes
 
+- 2027-01-01: [instructions changed](../../deltas/2027-01-01/0fa60345e7fd5f8daf5c.json): `server instructions changed`
+- 2027-01-01: [instructions changed](../../deltas/2027-01-01/c490315f4ff20e58f4f4.json): `server instructions changed`
+- 2027-01-01: [instructions changed](../../deltas/2027-01-01/d2c059b6d86edbd55070.json): `server instructions changed`
 - 2026-12-31: [count changed, description changed, schema changed, tool added](../../deltas/2026-12-31/8e7ff0059b8480b86c52.json): `4 tool(s) added; 19 field(s) changed`
 - 2026-12-31: [schema changed](../../deltas/2026-12-31/bb8393171bd8c8cab743.json): `14 field(s) changed`
 - 2026-12-31: [count changed, schema changed, tool added](../../deltas/2026-12-31/c09cfbb0d41654dd2b5f.json): `1 tool(s) added; 6 field(s) changed`
@@ -216,9 +219,6 @@ Observed by the [MCP Drift Observatory](../../README.md). We record what this se
 - 2026-12-28: [count changed, description changed, schema changed, tool added](../../deltas/2026-12-28/0fa60345e7fd5f8daf5c.json): `3 tool(s) added; 10 field(s) changed; signals: length_more_than_doubled`
 - 2026-12-28: [schema changed](../../deltas/2026-12-28/c490315f4ff20e58f4f4.json): `3 field(s) changed`
 - 2026-12-28: [schema changed](../../deltas/2026-12-28/d2c059b6d86edbd55070.json): `3 field(s) changed`
-- 2026-12-27: [count changed, tool added](../../deltas/2026-12-27/0fa60345e7fd5f8daf5c.json): `1 tool(s) added`
-- 2026-12-26: [count changed, tool added](../../deltas/2026-12-26/0fa60345e7fd5f8daf5c.json): `5 tool(s) added`
-- 2026-12-24: [count changed, description changed, instructions changed, schema changed, tool added](../../deltas/2026-12-24/0fa60345e7fd5f8daf5c.json): `9 tool(s) added; server instructions changed; 12 field(s) changed; signals: url_introduced`
 
 ## Check it from your agent
 

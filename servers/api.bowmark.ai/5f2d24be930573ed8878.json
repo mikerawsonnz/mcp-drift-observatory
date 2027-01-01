@@ -1,8 +1,8 @@
 {
   "canon_version": "1",
-  "full_hash": "c9c8ebfebc28483abeffd8656715ab4f910541576a6512dc5293b5dff550c6db",
+  "full_hash": "2447accc634becd69939d0d16a34b9942a3a562e469f0d9a588450c2ddefe426",
   "name": "ai.bowmark/bowmark",
-  "observed_at": "2026-12-31T02:03:17.394518Z",
+  "observed_at": "2027-01-01T02:03:17.055450Z",
   "sources": [
     "official"
   ],
@@ -1301,7 +1301,7 @@
         "readOnlyHint": false,
         "title": "Get the user a link to sign Bowmark in to a site"
       },
-      "description": "Returns a sign-in link for one site, so the user can sign Bowmark in to it before any run needs it. Takes the site as a domain (`youtube.com`), a URL, or a provider id. For a site outside the automatic sign-in catalog, the login comes from Bowmark Buddy in desktop Chrome, where the user is already signed in.\n\nReturns `url`, a single-use link that expires at `expiresAt`. On that page the user signs in with Bowmark's own browser, or, in desktop Chrome with Bowmark Buddy installed, presses \"Use Chrome extension\" to send the login Chrome already holds. `wait_for_sign_in` with the returned `ref` answers when they finish, and every later run uses the new login.\n\nFor a valid site outside the automatic sign-in catalog it still returns `url` and `savedLogin`; the user then saves the login already in their Chrome through Bowmark Buddy (bowmark.ai/link). A visit does not save an arbitrary site's login. Signed-in pages are then read with `read.page(url, { connection })`. No path takes a password from the conversation. An invalid site name returns `sites`, the sites Bowmark can sign in to automatically. A public page works without a login: `get_library` shows what can read it.\n\nTo sign back in to a saved login that stopped working, pass its `id` from `list_connections` as `connection`. The fresh session goes into the SAME id.",
+      "description": "Returns a sign-in link for one site, so the user can sign Bowmark in to it before any run needs it. Takes the site as a domain (`youtube.com`), a URL, or a provider id. A site with no Bowmark functions gets a link too.\n\nReturns `url`, a single-use link that expires at `expiresAt`. On that page the user signs in with Bowmark's own browser, or, in desktop Chrome with Bowmark Buddy installed, presses \"Use Chrome extension\" to send the login Chrome already holds. `wait_for_sign_in` with the returned `ref` answers when they finish, and every later run uses the new login.\n\nFor a site with no functions the reply adds `savedLogin`: its signed-in pages are read with `read.page(url, { connection })`. If such a site does not let the user sign in on the link's page, Bowmark Buddy (bowmark.ai/link) sends the login their Chrome already has. Visiting a site does not save its login. No path takes a password from the conversation. A name that is not a site address, or a site Bowmark keeps no login for, returns `signInSupported: false` with the `reason`. A public page works without a login: `get_library` shows what can read it.\n\nTo sign back in to a saved login that stopped working, pass its `id` from `list_connections` as `connection`. The fresh session goes into the SAME id.",
       "execution": {
         "taskSupport": "forbidden"
       },
@@ -1339,15 +1339,19 @@
           "expiresAt": {
             "description": "When the link expires."
           },
+          "reason": {
+            "description": "Why no link was made for this site.",
+            "type": "string"
+          },
           "ref": {
             "description": "Pass it to `wait_for_sign_in` to hear the sign-in finish.",
             "type": "string"
           },
           "savedLogin": {
-            "description": "When signInSupported is false: this handoff lets the user explicitly save their existing Chrome login through Bowmark Buddy; a script then reads signed-in pages with `read.page(url, { connection })`."
+            "description": "Present for a site with no functions of its own: how the user saves the login, and the call that reads its signed-in pages."
           },
           "signInSupported": {
-            "description": "False when Bowmark cannot sign in automatically; a saved-login handoff may still be present.",
+            "description": "True when `url` is a link the user can sign in on. False when no link was made; `reason` or `ambiguous` says why.",
             "type": "boolean"
           },
           "site": {

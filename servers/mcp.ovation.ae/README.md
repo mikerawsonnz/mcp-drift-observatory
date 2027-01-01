@@ -6,7 +6,7 @@ Observed by the [MCP Drift Observatory](../../README.md). We record what this se
 
 | Endpoint | Tools | Hash | Declared since |
 |---|---|---|---|
-| `https://mcp.ovation.ae/mcp` | 18 | [`11488ce5f611`](15da461563e2f0eb1275.json) | 2026-12-31 |
+| `https://mcp.ovation.ae/mcp` | 18 | [`a3a2b68ef90b`](15da461563e2f0eb1275.json) | 2027-01-01 |
 
 ## Tools at `https://mcp.ovation.ae/mcp`
 
@@ -18,7 +18,7 @@ Observed by the [MCP Drift Observatory](../../README.md). We record what this se
 - `get_dubai_training`: `Ovation's Dubai in 20 Swipes guide: 20 topics covering the city's highways, business districts, industry, tourism, ready vs off-plan, villa…`
 - `get_latest_launches`: `List Dubai's newest off-plan launches tracked by Ovation, newest verified launch date first: project, developer, area, launch date, startin…`
 - `get_project`: `Get one UAE off-plan project's details (Dubai, Abu Dhabi or Ras Al Khaimah): developer, area, emirate, sale status, handover, payment plan,…`
-- `get_project_brochure`: `Get the brochure and floor plans for one UAE off-plan project (Dubai, Abu Dhabi or Ras Al Khaimah). Give the project name or id. Returns wh…`
+- `get_project_brochure`: `Get the brochure and floor plans for one UAE off-plan project (Dubai, Abu Dhabi or Ras Al Khaimah). Give the project name or id. First, ask…`
 - `get_request_status`: `Check the status of a call or interest request made with book_call or register_interest: awaiting the buyer's confirmation, confirmed and s…`
 - `list_call_slots`: `List free times for a 15-minute consultation call with Ovation (Dubai time). Pick one and pass its start to book_call. Read-only. When you…`
 - `list_freehold_areas`: `List the 152 Dubai freehold areas where non-UAE nationals can own property, grouped by part of Dubai (Central Dubai, Creek and East, Marina…`
@@ -31,6 +31,7 @@ Observed by the [MCP Drift Observatory](../../README.md). We record what this se
 
 ## Changes
 
+- 2027-01-01: [annotation changed, description changed, instructions changed, schema changed](../../deltas/2027-01-01/15da461563e2f0eb1275.json): `server instructions changed; 15 field(s) changed; signals: url_introduced`
 - 2026-12-31: [count changed, description changed, instructions changed, schema changed, tool added](../../deltas/2026-12-31/15da461563e2f0eb1275.json): `1 tool(s) added; server instructions changed; 9 field(s) changed; signals: length_more_than_doubled`
 - 2026-12-30: [count changed, description changed, instructions changed, tool added](../../deltas/2026-12-30/15da461563e2f0eb1275.json): `6 tool(s) added; server instructions changed; 11 field(s) changed; signals: url_introduced`
 - 2026-12-21: [description changed, field changed, instructions changed, schema changed](../../deltas/2026-12-21/15da461563e2f0eb1275.json): `server instructions changed; 7 field(s) changed; signals: length_more_than_doubled, url_introduced`

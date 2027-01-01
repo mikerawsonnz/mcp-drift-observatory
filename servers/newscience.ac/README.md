@@ -9,8 +9,8 @@ Observed by the [MCP Drift Observatory](../../README.md). We record what this se
 | `https://newscience.ac/api/mcp/fda-letters` | 1 | [`c96aab75b1da`](2c51c0d2c44b40d1afbd.json) | 2026-12-29 |
 | `https://newscience.ac/api/mcp/trial-leads` | 1 | [`745899319eef`](2f4f56fcc4ba920582e9.json) | 2026-12-30 |
 | `https://newscience.ac/api/mcp/trial-publications` | 3 | [`5c38eb371c97`](4f38456212b5d1ad11d3.json) | 2026-12-29 |
-| `https://newscience.ac/api/mcp/scientific-discovery` | 4 | [`e7fd05dce87f`](665b18b9c68e0c982c26.json) | 2026-12-31 |
-| `https://newscience.ac/api/mcp/jpm-2027` | 2 | [`c8353caad6f4`](69206489f3160880cdda.json) | 2026-12-31 |
+| `https://newscience.ac/api/mcp/scientific-discovery` | 6 | [`30b2c0dc39da`](665b18b9c68e0c982c26.json) | 2027-01-01 |
+| `https://newscience.ac/api/mcp/jpm-2027` | 3 | [`4ae8a0579700`](69206489f3160880cdda.json) | 2027-01-01 |
 | `https://newscience.ac/api/mcp/failed-trials` | 1 | [`f8468e3acfda`](86c9597ebc2ab1475e1b.json) | 2026-12-31 |
 | `https://newscience.ac/api/mcp/fund-holdings` | 1 | [`b2ed67046f32`](949487734080b519608d.json) | 2026-12-30 |
 | `https://newscience.ac/api/mcp/biotech-stock-screener` | 1 | [`3f7156ea2e7b`](a5677f5d525aad707177.json) | 2026-12-29 |
@@ -18,7 +18,7 @@ Observed by the [MCP Drift Observatory](../../README.md). We record what this se
 | `https://newscience.ac/api/mcp/biotech-acquisitions` | 1 | [`5e7af9d44968`](ad16e2e629aca2bcb6c7.json) | 2026-12-28 |
 | `https://newscience.ac/api/mcp/fda-dates` | 1 | [`0b43fcd697ae`](af0085ca052f27a0b5b3.json) | 2026-12-31 |
 | `https://newscience.ac/api/mcp/biotech-watchlist` | 1 | [`05842d585187`](ba7edc5506671eb80fa1.json) | 2026-12-28 |
-| `https://newscience.ac/api/mcp` | 48 | [`6acf0ace5dad`](d192d754faeba1490571.json) | 2026-12-31 |
+| `https://newscience.ac/api/mcp` | 50 | [`f92cf1ad6f93`](d192d754faeba1490571.json) | 2027-01-01 |
 | `https://newscience.ac/api/mcp/partner-seekers` | 1 | [`95dc11e0110e`](da93e182b708a516bb8e.json) | 2026-12-30 |
 | `https://newscience.ac/api/mcp/expected-results` | 1 | [`d2cd34e0c836`](ecfe577f39f0f0b4a46e.json) | 2026-12-31 |
 | `https://newscience.ac/api/mcp/trial-delays` | 1 | [`ed049d2fe5db`](f5832c0bb409b90c6e7a.json) | 2026-12-28 |
@@ -41,14 +41,17 @@ Observed by the [MCP Drift Observatory](../../README.md). We record what this se
 ## Tools at `https://newscience.ac/api/mcp/scientific-discovery`
 
 - `evaluate_paper`: `Evaluate any scientific paper live by DOI or arXiv ID (including brand-new bioRxiv/medRxiv/ChemRxiv/arXiv preprints) using NewScience's ser…`
-- `evaluate_portfolio`: `Run a live multi-paper scientific due-diligence audit on a portfolio of DOIs, arXiv IDs, or BibTeX entries (up to 10 papers per MCP call).…`
+- `evaluate_portfolio`: `Run a live multi-paper scientific due-diligence audit on a portfolio of DOIs, arXiv IDs, or BibTeX entries (up to 10 papers per MCP call) u…`
 - `get_discovery_lineage`: `Return the complete 5-layer verifiable proof graph for one indexed scientific discovery slug: NDI pillar breakdown, horizon maturity band,…`
-- `search_discoveries`: `Search and filter NewScience's cross-disciplinary registry of 350+ verified scientific discoveries (AI-accelerated breakthroughs and matche…`
+- `resolve_jpm_presenter_claims`: `Start from a confirmed JPM Healthcare Conference 2027 presenter (slug, company name, or stock ticker, no paper IDs required) to resolve con…`
+- `score_clinical_trials`: `Score 1 to 3 industry Phase 2 or Phase 3 ClinicalTrials.gov NCT IDs using NewScience's server-only zero-hindsight T0 clinical execution and…`
+- `search_discoveries`: `Search and filter NewScience's cross-disciplinary registry of 360+ verified scientific discoveries (AI-accelerated breakthroughs and matche…`
 
 ## Tools at `https://newscience.ac/api/mcp/jpm-2027`
 
 - `get_jpm_2027_schedule`: `Return which company speaks when at the 45th J.P. Morgan Healthcare Conference in San Francisco (Monday, January 11 to Thursday, January 14…`
 - `get_jpm_week_events`: `List the events around the J.P. Morgan Healthcare Conference in San Francisco, January 9 to 15, 2027: receptions, breakfasts, panels, pitch…`
+- `resolve_jpm_presenter_claims`: `Start from a confirmed JPM Healthcare Conference 2027 presenter (slug, company name, or stock ticker, no paper IDs required) to resolve con…`
 
 ## Tools at `https://newscience.ac/api/mcp/failed-trials`
 
@@ -86,7 +89,7 @@ Observed by the [MCP Drift Observatory](../../README.md). We record what this se
 - `compare_jpm_peer_slate`: `Compare a curated JPM Healthcare Conference 2027 peer group (or custom list of 3 to 15 tickers/companies/drugs) side by side on live Clinic…`
 - `compare_target_competitors`: `Compare all drugs that act on the same thing in the body, or treat the same disease, side by side: who makes them, how far each got, the ma…`
 - `evaluate_paper`: `Evaluate any scientific paper live by DOI or arXiv ID (including brand-new bioRxiv/medRxiv/ChemRxiv/arXiv preprints) using NewScience's ser…`
-- `evaluate_portfolio`: `Run a live multi-paper scientific due-diligence audit on a portfolio of DOIs, arXiv IDs, or BibTeX entries (up to 10 papers per MCP call).…`
+- `evaluate_portfolio`: `Run a live multi-paper scientific due-diligence audit on a portfolio of DOIs, arXiv IDs, or BibTeX entries (up to 10 papers per MCP call) u…`
 - `find_biotechs_seeking_partner`: `Return biotech companies that said in a press release that they want a partner for a drug (licensing, co-development), want someone to sell…`
 - `find_trial_publications`: `Find journal references and registry results dates by NCT number. Distinguishes sponsor-listed result papers from automatic PubMed links an…`
 - `find_trials_for_publications`: `Group medical papers by exact NCT numbers in PubMed. Shows where each trial is mentioned, how its record cites the PMID and when results we…`
@@ -124,8 +127,10 @@ Observed by the [MCP Drift Observatory](../../README.md). We record what this se
 - `list_independent_audits`: `Return tests of AI models for biology and medicine that were done by others than their makers, from peer-reviewed papers (2018 to 2026), wi…`
 - `list_target_clusters`: `List the ready-made comparisons of drugs that act on the same target, such as TYK2, GLP-1 or BTK, with how many were approved or stopped an…`
 - `look_up`: `Start here when someone asks about one drug, biotech company, stock ticker or clinical trial. Returns the drug's stage, its first FDA appro…`
+- `resolve_jpm_presenter_claims`: `Start from a confirmed JPM Healthcare Conference 2027 presenter (slug, company name, or stock ticker, no paper IDs required) to resolve con…`
+- `score_clinical_trials`: `Score 1 to 3 industry Phase 2 or Phase 3 ClinicalTrials.gov NCT IDs using NewScience's server-only zero-hindsight T0 clinical execution and…`
 - `screen_biotech_stocks`: `Screen listed biotech and drug companies by what decides about their shares: an FDA decision or a Phase 3 result ahead, news before a given…`
-- `search_discoveries`: `Search and filter NewScience's cross-disciplinary registry of 350+ verified scientific discoveries (AI-accelerated breakthroughs and matche…`
+- `search_discoveries`: `Search and filter NewScience's cross-disciplinary registry of 360+ verified scientific discoveries (AI-accelerated breakthroughs and matche…`
 - `search_drug_pipeline`: `Search every drug that companies test in people by any mix of conditions: diseases, what it acts on, what kind of drug it is, phase, compan…`
 - `search_methods`: `Find AI models and methods for biology, such as models that predict a protein's shape or design new proteins, with their citations, test re…`
 - `search_programs`: `Find drugs and medical AI tools by name, disease, company, stage or kind, and see how far each got: in trials, approved by the FDA or stopp…`
@@ -148,6 +153,9 @@ Observed by the [MCP Drift Observatory](../../README.md). We record what this se
 
 ## Changes
 
+- 2027-01-01: [count changed, description changed, instructions changed, tool added](../../deltas/2027-01-01/665b18b9c68e0c982c26.json): `2 tool(s) added; server instructions changed; 3 field(s) changed`
+- 2027-01-01: [count changed, instructions changed, tool added](../../deltas/2027-01-01/69206489f3160880cdda.json): `1 tool(s) added; server instructions changed`
+- 2027-01-01: [count changed, description changed, tool added](../../deltas/2027-01-01/d192d754faeba1490571.json): `2 tool(s) added; 3 field(s) changed`
 - 2026-12-31: [description changed](../../deltas/2026-12-31/86c9597ebc2ab1475e1b.json): `1 field(s) changed, wording only`
 - 2026-12-31: [description changed](../../deltas/2026-12-31/af0085ca052f27a0b5b3.json): `1 field(s) changed, wording only`
 - 2026-12-31: [instructions changed](../../deltas/2026-12-31/ecfe577f39f0f0b4a46e.json): `server instructions changed`

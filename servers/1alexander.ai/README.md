@@ -6,9 +6,9 @@ Observed by the [MCP Drift Observatory](../../README.md). We record what this se
 
 | Endpoint | Tools | Hash | Declared since |
 |---|---|---|---|
-| `https://1alexander.ai/watchfire/api/mcp` | 59 | [`9070bf4bb210`](40420f710163e847f061.json) | 2026-12-20 |
-| `https://1alexander.ai/ai-visibility-tracker/api/mcp` | 59 | [`9070bf4bb210`](493ec4556eb754bc2406.json) | 2026-12-20 |
-| `https://1alexander.ai/watchfire/mcp` | 59 | [`9070bf4bb210`](c4caa8da979b3a49058f.json) | 2026-12-20 |
+| `https://1alexander.ai/watchfire/api/mcp` | 64 | [`e1b860e29c05`](40420f710163e847f061.json) | 2027-01-01 |
+| `https://1alexander.ai/ai-visibility-tracker/api/mcp` | 64 | [`e1b860e29c05`](493ec4556eb754bc2406.json) | 2027-01-01 |
+| `https://1alexander.ai/watchfire/mcp` | 64 | [`e1b860e29c05`](c4caa8da979b3a49058f.json) | 2027-01-01 |
 
 ## Tools at `https://1alexander.ai/watchfire/api/mcp`
 
@@ -18,6 +18,7 @@ Observed by the [MCP Drift Observatory](../../README.md). We record what this se
 - `check_prompt`: `Queue a ChatGPT re-run of an active tracked prompt by exact brand name. Queues only when live checks are available and returns the request…`
 - `compare_geo_audit_runs`: `Compare scores and changed check statuses between two saved GEO audits.`
 - `competitor_gap`: `Find persisted answers where a recognized competitor is mentioned and your brand is absent. Optionally filter by competitor name.`
+- `create_action`: `Add an action to a brand’s Actions page as to do. Nobody is assigned and no email is sent.`
 - `create_annotation`: `Add a dated note to a Pro workspace brand’s charts.`
 - `create_brand`: `Create a brand in the connected workspace, subject to workspace limits.`
 - `delete_annotation`: `Delete a manual Pro chart annotation.`
@@ -38,6 +39,7 @@ Observed by the [MCP Drift Observatory](../../README.md). We record what this se
 - `get_recommendation`: `Read a stored recommendation and its evidence for a Pro brand.`
 - `get_top_sources`: `Rank cited domains by the share of eligible saved answers citing them, with distinct URL counts, top engines and the answer window. Require…`
 - `get_visibility`: `Summarize non-branded visibility and brand knowledge from saved answers. Return weekly mention rates, ranking, changes where prompt coverag…`
+- `list_actions`: `List the actions on the Actions page that a teammate accepted or added, nearest due date first. Suggestions nobody has accepted are left ou…`
 - `list_annotations`: `Read saved chart annotations for a Pro workspace brand.`
 - `list_answers`: `List eligible saved answers. Include a short excerpt on request.`
 - `list_archived_prompts`: `List archived prompts and their archive dates in the workspace or a selected brand.`
@@ -48,9 +50,11 @@ Observed by the [MCP Drift Observatory](../../README.md). We record what this se
 - `list_fan_outs`: `List observed query fan-outs across eligible saved answers. Includes pagination and optional brand selection.`
 - `list_geo_audit_findings`: `List saved page and site-wide findings from one GEO audit run.`
 - `list_geo_audits`: `List previously completed workspace GEO audits.`
+- `list_goals`: `List each active brand's mention rate goal, used as source goal (how often answers cite its own site) and drop warning with its rates over…`
 - `list_local_businesses`: `List grouped local businesses from eligible saved answers for a Pro brand.`
 - `list_locales`: `List supported countries and languages from the tracked-prompt market catalog.`
 - `list_mentions`: `List saved mentions in eligible brand answers. Optionally filter to one competitor.`
+- `list_page_changes`: `List a brand's own pages that AI answers started citing (won), stopped citing (lost), cite more or cite fewer times than in the equally lon…`
 - `list_prompts`: `Use list_brands to find brand_id. List tracked prompts in your connected workspace, optionally restricted to a brand. Includes inactive pro…`
 - `list_recommendations`: `List stored recommendation artifacts for a Pro brand.`
 - `list_runs`: `List saved workspace check runs in the plan history window.`
@@ -66,11 +70,9 @@ Observed by the [MCP Drift Observatory](../../README.md). We record what this se
 - `remove_competitor`: `Remove a tracked competitor while retaining stored answer evidence.`
 - `restore_prompts`: `Restore archived prompts as paused. Each restored prompt uses a slot. If a workspace or brand cap would be exceeded, none are restored.`
 - `suggest_prompts`: `Generate template prompt suggestions without model calls or tracked prompt slots. Optionally save them to a brand’s Suggested prompts queue…`
+- `update_action`: `Change the status, due date, priority, title or description of an action from list_actions. Fields you omit stay as they are. Only actions…`
 - `update_annotation`: `Replace the date, label and optional category on a manual Pro chart annotation.`
-- `update_brand`: `Update a workspace brand by ID, name or domain.`
-- `update_prompt_tags`: `Replace all saved tags on a prompt. Pass an empty array to clear them.`
-- `update_prompts`: `Pause, resume or archive prompts. Archiving requires confirm:true, stops checks, frees slots and keeps history. Use restore_prompts to rest…`
-- `update_recommendation`: `Change a saved Pro recommendation’s status.`
+- and 4 more in [40420f710163e847f061.json](40420f710163e847f061.json)
 
 ## Tools at `https://1alexander.ai/ai-visibility-tracker/api/mcp`
 
@@ -80,6 +82,7 @@ Observed by the [MCP Drift Observatory](../../README.md). We record what this se
 - `check_prompt`: `Queue a ChatGPT re-run of an active tracked prompt by exact brand name. Queues only when live checks are available and returns the request…`
 - `compare_geo_audit_runs`: `Compare scores and changed check statuses between two saved GEO audits.`
 - `competitor_gap`: `Find persisted answers where a recognized competitor is mentioned and your brand is absent. Optionally filter by competitor name.`
+- `create_action`: `Add an action to a brand’s Actions page as to do. Nobody is assigned and no email is sent.`
 - `create_annotation`: `Add a dated note to a Pro workspace brand’s charts.`
 - `create_brand`: `Create a brand in the connected workspace, subject to workspace limits.`
 - `delete_annotation`: `Delete a manual Pro chart annotation.`
@@ -100,6 +103,7 @@ Observed by the [MCP Drift Observatory](../../README.md). We record what this se
 - `get_recommendation`: `Read a stored recommendation and its evidence for a Pro brand.`
 - `get_top_sources`: `Rank cited domains by the share of eligible saved answers citing them, with distinct URL counts, top engines and the answer window. Require…`
 - `get_visibility`: `Summarize non-branded visibility and brand knowledge from saved answers. Return weekly mention rates, ranking, changes where prompt coverag…`
+- `list_actions`: `List the actions on the Actions page that a teammate accepted or added, nearest due date first. Suggestions nobody has accepted are left ou…`
 - `list_annotations`: `Read saved chart annotations for a Pro workspace brand.`
 - `list_answers`: `List eligible saved answers. Include a short excerpt on request.`
 - `list_archived_prompts`: `List archived prompts and their archive dates in the workspace or a selected brand.`
@@ -110,9 +114,11 @@ Observed by the [MCP Drift Observatory](../../README.md). We record what this se
 - `list_fan_outs`: `List observed query fan-outs across eligible saved answers. Includes pagination and optional brand selection.`
 - `list_geo_audit_findings`: `List saved page and site-wide findings from one GEO audit run.`
 - `list_geo_audits`: `List previously completed workspace GEO audits.`
+- `list_goals`: `List each active brand's mention rate goal, used as source goal (how often answers cite its own site) and drop warning with its rates over…`
 - `list_local_businesses`: `List grouped local businesses from eligible saved answers for a Pro brand.`
 - `list_locales`: `List supported countries and languages from the tracked-prompt market catalog.`
 - `list_mentions`: `List saved mentions in eligible brand answers. Optionally filter to one competitor.`
+- `list_page_changes`: `List a brand's own pages that AI answers started citing (won), stopped citing (lost), cite more or cite fewer times than in the equally lon…`
 - `list_prompts`: `Use list_brands to find brand_id. List tracked prompts in your connected workspace, optionally restricted to a brand. Includes inactive pro…`
 - `list_recommendations`: `List stored recommendation artifacts for a Pro brand.`
 - `list_runs`: `List saved workspace check runs in the plan history window.`
@@ -128,11 +134,9 @@ Observed by the [MCP Drift Observatory](../../README.md). We record what this se
 - `remove_competitor`: `Remove a tracked competitor while retaining stored answer evidence.`
 - `restore_prompts`: `Restore archived prompts as paused. Each restored prompt uses a slot. If a workspace or brand cap would be exceeded, none are restored.`
 - `suggest_prompts`: `Generate template prompt suggestions without model calls or tracked prompt slots. Optionally save them to a brand’s Suggested prompts queue…`
+- `update_action`: `Change the status, due date, priority, title or description of an action from list_actions. Fields you omit stay as they are. Only actions…`
 - `update_annotation`: `Replace the date, label and optional category on a manual Pro chart annotation.`
-- `update_brand`: `Update a workspace brand by ID, name or domain.`
-- `update_prompt_tags`: `Replace all saved tags on a prompt. Pass an empty array to clear them.`
-- `update_prompts`: `Pause, resume or archive prompts. Archiving requires confirm:true, stops checks, frees slots and keeps history. Use restore_prompts to rest…`
-- `update_recommendation`: `Change a saved Pro recommendation’s status.`
+- and 4 more in [493ec4556eb754bc2406.json](493ec4556eb754bc2406.json)
 
 ## Tools at `https://1alexander.ai/watchfire/mcp`
 
@@ -142,6 +146,7 @@ Observed by the [MCP Drift Observatory](../../README.md). We record what this se
 - `check_prompt`: `Queue a ChatGPT re-run of an active tracked prompt by exact brand name. Queues only when live checks are available and returns the request…`
 - `compare_geo_audit_runs`: `Compare scores and changed check statuses between two saved GEO audits.`
 - `competitor_gap`: `Find persisted answers where a recognized competitor is mentioned and your brand is absent. Optionally filter by competitor name.`
+- `create_action`: `Add an action to a brand’s Actions page as to do. Nobody is assigned and no email is sent.`
 - `create_annotation`: `Add a dated note to a Pro workspace brand’s charts.`
 - `create_brand`: `Create a brand in the connected workspace, subject to workspace limits.`
 - `delete_annotation`: `Delete a manual Pro chart annotation.`
@@ -162,6 +167,7 @@ Observed by the [MCP Drift Observatory](../../README.md). We record what this se
 - `get_recommendation`: `Read a stored recommendation and its evidence for a Pro brand.`
 - `get_top_sources`: `Rank cited domains by the share of eligible saved answers citing them, with distinct URL counts, top engines and the answer window. Require…`
 - `get_visibility`: `Summarize non-branded visibility and brand knowledge from saved answers. Return weekly mention rates, ranking, changes where prompt coverag…`
+- `list_actions`: `List the actions on the Actions page that a teammate accepted or added, nearest due date first. Suggestions nobody has accepted are left ou…`
 - `list_annotations`: `Read saved chart annotations for a Pro workspace brand.`
 - `list_answers`: `List eligible saved answers. Include a short excerpt on request.`
 - `list_archived_prompts`: `List archived prompts and their archive dates in the workspace or a selected brand.`
@@ -172,9 +178,11 @@ Observed by the [MCP Drift Observatory](../../README.md). We record what this se
 - `list_fan_outs`: `List observed query fan-outs across eligible saved answers. Includes pagination and optional brand selection.`
 - `list_geo_audit_findings`: `List saved page and site-wide findings from one GEO audit run.`
 - `list_geo_audits`: `List previously completed workspace GEO audits.`
+- `list_goals`: `List each active brand's mention rate goal, used as source goal (how often answers cite its own site) and drop warning with its rates over…`
 - `list_local_businesses`: `List grouped local businesses from eligible saved answers for a Pro brand.`
 - `list_locales`: `List supported countries and languages from the tracked-prompt market catalog.`
 - `list_mentions`: `List saved mentions in eligible brand answers. Optionally filter to one competitor.`
+- `list_page_changes`: `List a brand's own pages that AI answers started citing (won), stopped citing (lost), cite more or cite fewer times than in the equally lon…`
 - `list_prompts`: `Use list_brands to find brand_id. List tracked prompts in your connected workspace, optionally restricted to a brand. Includes inactive pro…`
 - `list_recommendations`: `List stored recommendation artifacts for a Pro brand.`
 - `list_runs`: `List saved workspace check runs in the plan history window.`
@@ -190,14 +198,15 @@ Observed by the [MCP Drift Observatory](../../README.md). We record what this se
 - `remove_competitor`: `Remove a tracked competitor while retaining stored answer evidence.`
 - `restore_prompts`: `Restore archived prompts as paused. Each restored prompt uses a slot. If a workspace or brand cap would be exceeded, none are restored.`
 - `suggest_prompts`: `Generate template prompt suggestions without model calls or tracked prompt slots. Optionally save them to a brand’s Suggested prompts queue…`
+- `update_action`: `Change the status, due date, priority, title or description of an action from list_actions. Fields you omit stay as they are. Only actions…`
 - `update_annotation`: `Replace the date, label and optional category on a manual Pro chart annotation.`
-- `update_brand`: `Update a workspace brand by ID, name or domain.`
-- `update_prompt_tags`: `Replace all saved tags on a prompt. Pass an empty array to clear them.`
-- `update_prompts`: `Pause, resume or archive prompts. Archiving requires confirm:true, stops checks, frees slots and keeps history. Use restore_prompts to rest…`
-- `update_recommendation`: `Change a saved Pro recommendation’s status.`
+- and 4 more in [c4caa8da979b3a49058f.json](c4caa8da979b3a49058f.json)
 
 ## Changes
 
+- 2027-01-01: [count changed, description changed, schema changed, tool added](../../deltas/2027-01-01/c4caa8da979b3a49058f.json): `5 tool(s) added; 22 field(s) changed`
+- 2027-01-01: [count changed, description changed, schema changed, tool added](../../deltas/2027-01-01/40420f710163e847f061.json): `5 tool(s) added; 22 field(s) changed`
+- 2027-01-01: [count changed, description changed, schema changed, tool added](../../deltas/2027-01-01/493ec4556eb754bc2406.json): `5 tool(s) added; 22 field(s) changed`
 - 2026-12-20: [description changed, schema changed](../../deltas/2026-12-20/c4caa8da979b3a49058f.json): `4 field(s) changed; signals: length_more_than_doubled`
 - 2026-12-20: [description changed, schema changed](../../deltas/2026-12-20/493ec4556eb754bc2406.json): `4 field(s) changed; signals: length_more_than_doubled`
 - 2026-12-20: [description changed, schema changed](../../deltas/2026-12-20/40420f710163e847f061.json): `4 field(s) changed; signals: length_more_than_doubled`

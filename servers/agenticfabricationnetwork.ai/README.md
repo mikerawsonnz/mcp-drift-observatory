@@ -6,7 +6,7 @@ Observed by the [MCP Drift Observatory](../../README.md). We record what this se
 
 | Endpoint | Tools | Hash | Declared since |
 |---|---|---|---|
-| `https://agenticfabricationnetwork.ai/mcp` | 23 | [`f24f9465495e`](db3010688319f7ebe01c.json) | 2026-12-28 |
+| `https://agenticfabricationnetwork.ai/mcp` | 23 | [`98f399d9e759`](db3010688319f7ebe01c.json) | 2027-01-01 |
 
 ## Tools at `https://agenticfabricationnetwork.ai/mcp`
 
@@ -36,6 +36,7 @@ Observed by the [MCP Drift Observatory](../../README.md). We record what this se
 
 ## Changes
 
+- 2027-01-01: [description changed, field changed, schema changed](../../deltas/2027-01-01/db3010688319f7ebe01c.json): `37 field(s) changed; signals: length_more_than_doubled`
 - 2026-12-28: [description changed, field changed, instructions changed, schema changed](../../deltas/2026-12-28/db3010688319f7ebe01c.json): `server instructions changed; 11 field(s) changed`
 - 2026-12-25: [field changed](../../deltas/2026-12-25/db3010688319f7ebe01c.json): `6 field(s) changed`
 - 2026-12-18: [description changed](../../deltas/2026-12-18/db3010688319f7ebe01c.json): `1 field(s) changed, wording only`
@@ -55,7 +56,6 @@ Observed by the [MCP Drift Observatory](../../README.md). We record what this se
 - 2026-09-10: [count changed, tool added](../../deltas/2026-09-10/db3010688319f7ebe01c.json): `1 tool(s) added`
 - 2026-09-07: [schema changed](../../deltas/2026-09-07/db3010688319f7ebe01c.json): `17 field(s) changed; signals: length_more_than_doubled`
 - 2026-09-04: [count changed, schema changed, tool added](../../deltas/2026-09-04/db3010688319f7ebe01c.json): `1 tool(s) added; 8 field(s) changed`
-- 2026-09-01: [count changed, schema changed, tool added](../../deltas/2026-09-01/db3010688319f7ebe01c.json): `1 tool(s) added; 269 field(s) changed; signals: length_more_than_doubled`
 
 ## Check it from your agent
 

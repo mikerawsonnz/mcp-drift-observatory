@@ -6,7 +6,7 @@ Observed by the [MCP Drift Observatory](../../README.md). We record what this se
 
 | Endpoint | Tools | Hash | Declared since |
 |---|---|---|---|
-| `https://mcp.bamf.ai` | 227 | [`b3c9d17879c7`](bcec739ff4350c4ddf27.json) | 2026-12-30 |
+| `https://mcp.bamf.ai` | 227 | [`6da8436be71a`](bcec739ff4350c4ddf27.json) | 2027-01-01 |
 
 ## Tools at `https://mcp.bamf.ai`
 
@@ -74,6 +74,7 @@ Observed by the [MCP Drift Observatory](../../README.md). We record what this se
 
 ## Changes
 
+- 2027-01-01: [description changed, schema changed](../../deltas/2027-01-01/bcec739ff4350c4ddf27.json): `4 field(s) changed`
 - 2026-12-30: [description changed, schema changed](../../deltas/2026-12-30/bcec739ff4350c4ddf27.json): `41 field(s) changed`
 - 2026-12-29: [count changed, tool added](../../deltas/2026-12-29/bcec739ff4350c4ddf27.json): `2 tool(s) added`
 - 2026-12-24: [count changed, description changed, tool added](../../deltas/2026-12-24/bcec739ff4350c4ddf27.json): `1 tool(s) added; 1 field(s) changed; signals: length_more_than_doubled`
@@ -93,7 +94,6 @@ Observed by the [MCP Drift Observatory](../../README.md). We record what this se
 - 2026-11-13: [count changed, description changed, schema changed, tool added](../../deltas/2026-11-13/bcec739ff4350c4ddf27.json): `7 tool(s) added; 19 field(s) changed; signals: imperative_language_introduced` **(notable)**
 - 2026-11-12: [count changed, schema changed, tool added](../../deltas/2026-11-12/bcec739ff4350c4ddf27.json): `10 tool(s) added; 13 field(s) changed`
 - 2026-11-07: [count changed, tool added](../../deltas/2026-11-07/bcec739ff4350c4ddf27.json): `3 tool(s) added`
-- 2026-11-06: [count changed, description changed, tool added](../../deltas/2026-11-06/bcec739ff4350c4ddf27.json): `3 tool(s) added; 2 field(s) changed; signals: length_more_than_doubled`
 
 ## Check it from your agent
 

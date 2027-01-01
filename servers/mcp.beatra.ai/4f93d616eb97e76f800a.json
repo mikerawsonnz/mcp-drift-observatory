@@ -1,8 +1,8 @@
 {
   "canon_version": "1",
-  "full_hash": "17d0cf49e836d0efe9a8dfb7cf87b0e6b4d47b882f366f381bfc5a3fe1e36dd8",
+  "full_hash": "4a3dd6f9c7b1ca8b3e2fb748453f9e820ef98861be9bfa5a7857afec63c219a3",
   "name": "ai.beatra/beatra",
-  "observed_at": "2026-12-30T02:03:16.689634Z",
+  "observed_at": "2027-01-01T02:03:08.216046Z",
   "sources": [
     "official"
   ],
@@ -512,6 +512,37 @@
       "description": "Generate one to four images from text without source images. Omit model unless the user explicitly requests one; call beatra.models.list before model or cost comparisons. This billable call consumes Beatra credits and creates an asynchronous task. Submit exactly once, then poll with beatra.tasks.get. Reuse the same client_request_id only for an identical retry.",
       "inputSchema": {
         "$defs": {
+          "ImageModelOptions": {
+            "description": "Model-family scoped public options for image generation and transformation.",
+            "properties": {
+              "qwen_image": {
+                "anyOf": [
+                  {
+                    "$ref": "#/$defs/QwenImageOptions"
+                  },
+                  {
+                    "type": "null"
+                  }
+                ],
+                "default": null,
+                "description": "Qwen Image 3.5 model-family options; apply only when supported on the model card."
+              },
+              "seedream": {
+                "anyOf": [
+                  {
+                    "$ref": "#/$defs/SeedreamImageOptions"
+                  },
+                  {
+                    "type": "null"
+                  }
+                ],
+                "default": null,
+                "description": "Seedream 5.x model-family options; apply only when supported on the model card."
+              }
+            },
+            "title": "ImageModelOptions",
+            "type": "object"
+          },
           "ImageOutputRelationship": {
             "enum": [
               "independent",
@@ -637,6 +668,115 @@
             ],
             "title": "ImageTargetCanvas",
             "type": "object"
+          },
+          "QwenImageOptions": {
+            "description": "Model-family extension options supported by Qwen Image 3.5.",
+            "properties": {
+              "enable_thinking": {
+                "anyOf": [
+                  {
+                    "type": "boolean"
+                  },
+                  {
+                    "type": "null"
+                  }
+                ],
+                "default": null,
+                "description": "Enable or disable deep reasoning during prompt rewrite when `enhance_prompt` is true. Requires `enhance_prompt=true`.",
+                "title": "Enable Thinking"
+              },
+              "force_rgba": {
+                "anyOf": [
+                  {
+                    "type": "boolean"
+                  },
+                  {
+                    "type": "null"
+                  }
+                ],
+                "default": null,
+                "description": "Generate a four-channel RGBA PNG image with an alpha transparency channel. Omit or use null to follow the default RGB output.",
+                "title": "Force Rgba"
+              },
+              "prompt_extend_mode": {
+                "anyOf": [
+                  {
+                    "enum": [
+                      "agent",
+                      "direct"
+                    ],
+                    "type": "string"
+                  },
+                  {
+                    "type": "null"
+                  }
+                ],
+                "default": null,
+                "description": "Prompt rewrite strategy (`agent` or `direct`) when `enhance_prompt` is true. Requires `enhance_prompt=true`.",
+                "title": "Prompt Extend Mode"
+              }
+            },
+            "title": "QwenImageOptions",
+            "type": "object"
+          },
+          "SeedreamImageOptions": {
+            "description": "Model-family extension options supported by Seedream 5.x image models.",
+            "properties": {
+              "background": {
+                "anyOf": [
+                  {
+                    "enum": [
+                      "auto",
+                      "transparent",
+                      "opaque"
+                    ],
+                    "type": "string"
+                  },
+                  {
+                    "type": "null"
+                  }
+                ],
+                "default": null,
+                "description": "Alpha transparency background mode (`auto`, `transparent`, or `opaque`). Supported values depend on the selected model and interface card.",
+                "title": "Background"
+              },
+              "optimize_prompt_mode": {
+                "anyOf": [
+                  {
+                    "enum": [
+                      "standard",
+                      "fast"
+                    ],
+                    "type": "string"
+                  },
+                  {
+                    "type": "null"
+                  }
+                ],
+                "default": null,
+                "description": "Prompt optimization mode (`standard` or `fast`). `fast` is supported only where declared on the model card.",
+                "title": "Optimize Prompt Mode"
+              },
+              "output_format": {
+                "anyOf": [
+                  {
+                    "enum": [
+                      "png",
+                      "jpeg"
+                    ],
+                    "type": "string"
+                  },
+                  {
+                    "type": "null"
+                  }
+                ],
+                "default": null,
+                "description": "Output image file format (`png` or `jpeg`). Omit or use null to follow the model default. Cannot be `jpeg` when `background` is `transparent`.",
+                "title": "Output Format"
+              }
+            },
+            "title": "SeedreamImageOptions",
+            "type": "object"
           }
         },
         "description": "Image generation with MCP retry identity and an agent-friendly model default.",
@@ -722,13 +862,28 @@
               "minimax-h3-image",
               "wan2.7-image-pro",
               "wan2.7-image",
+              "qwen-image-3.5",
               "qwen-image-3.0-pro",
               "qwen-image-3.0",
               "qwen-image-2.0-pro",
-              "qwen-image-2.0"
+              "qwen-image-2.0",
+              "seedream-5.5",
+              "seedream-5.0-pro"
             ],
             "title": "Model",
             "type": "string"
+          },
+          "model_options": {
+            "anyOf": [
+              {
+                "$ref": "#/$defs/ImageModelOptions"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "default": null,
+            "description": "Options grouped by model family; only keys listed in the selected model's card controls (beatra.models.list) apply."
           },
           "negative_prompt": {
             "anyOf": [
@@ -1204,6 +1359,37 @@
             "title": "ImageMediaInputUrl",
             "type": "object"
           },
+          "ImageModelOptions": {
+            "description": "Model-family scoped public options for image generation and transformation.",
+            "properties": {
+              "qwen_image": {
+                "anyOf": [
+                  {
+                    "$ref": "#/$defs/QwenImageOptions"
+                  },
+                  {
+                    "type": "null"
+                  }
+                ],
+                "default": null,
+                "description": "Qwen Image 3.5 model-family options; apply only when supported on the model card."
+              },
+              "seedream": {
+                "anyOf": [
+                  {
+                    "$ref": "#/$defs/SeedreamImageOptions"
+                  },
+                  {
+                    "type": "null"
+                  }
+                ],
+                "default": null,
+                "description": "Seedream 5.x model-family options; apply only when supported on the model card."
+              }
+            },
+            "title": "ImageModelOptions",
+            "type": "object"
+          },
           "ImageOutputRelationship": {
             "enum": [
               "independent",
@@ -1330,6 +1516,115 @@
             ],
             "title": "ImageTransformPresetCanvas",
             "type": "object"
+          },
+          "QwenImageOptions": {
+            "description": "Model-family extension options supported by Qwen Image 3.5.",
+            "properties": {
+              "enable_thinking": {
+                "anyOf": [
+                  {
+                    "type": "boolean"
+                  },
+                  {
+                    "type": "null"
+                  }
+                ],
+                "default": null,
+                "description": "Enable or disable deep reasoning during prompt rewrite when `enhance_prompt` is true. Requires `enhance_prompt=true`.",
+                "title": "Enable Thinking"
+              },
+              "force_rgba": {
+                "anyOf": [
+                  {
+                    "type": "boolean"
+                  },
+                  {
+                    "type": "null"
+                  }
+                ],
+                "default": null,
+                "description": "Generate a four-channel RGBA PNG image with an alpha transparency channel. Omit or use null to follow the default RGB output.",
+                "title": "Force Rgba"
+              },
+              "prompt_extend_mode": {
+                "anyOf": [
+                  {
+                    "enum": [
+                      "agent",
+                      "direct"
+                    ],
+                    "type": "string"
+                  },
+                  {
+                    "type": "null"
+                  }
+                ],
+                "default": null,
+                "description": "Prompt rewrite strategy (`agent` or `direct`) when `enhance_prompt` is true. Requires `enhance_prompt=true`.",
+                "title": "Prompt Extend Mode"
+              }
+            },
+            "title": "QwenImageOptions",
+            "type": "object"
+          },
+          "SeedreamImageOptions": {
+            "description": "Model-family extension options supported by Seedream 5.x image models.",
+            "properties": {
+              "background": {
+                "anyOf": [
+                  {
+                    "enum": [
+                      "auto",
+                      "transparent",
+                      "opaque"
+                    ],
+                    "type": "string"
+                  },
+                  {
+                    "type": "null"
+                  }
+                ],
+                "default": null,
+                "description": "Alpha transparency background mode (`auto`, `transparent`, or `opaque`). Supported values depend on the selected model and interface card.",
+                "title": "Background"
+              },
+              "optimize_prompt_mode": {
+                "anyOf": [
+                  {
+                    "enum": [
+                      "standard",
+                      "fast"
+                    ],
+                    "type": "string"
+                  },
+                  {
+                    "type": "null"
+                  }
+                ],
+                "default": null,
+                "description": "Prompt optimization mode (`standard` or `fast`). `fast` is supported only where declared on the model card.",
+                "title": "Optimize Prompt Mode"
+              },
+              "output_format": {
+                "anyOf": [
+                  {
+                    "enum": [
+                      "png",
+                      "jpeg"
+                    ],
+                    "type": "string"
+                  },
+                  {
+                    "type": "null"
+                  }
+                ],
+                "default": null,
+                "description": "Output image file format (`png` or `jpeg`). Omit or use null to follow the model default. Cannot be `jpeg` when `background` is `transparent`.",
+                "title": "Output Format"
+              }
+            },
+            "title": "SeedreamImageOptions",
+            "type": "object"
           }
         },
         "properties": {
@@ -1442,13 +1737,28 @@
               "minimax-h3-image",
               "wan2.7-image-pro",
               "wan2.7-image",
+              "qwen-image-3.5",
               "qwen-image-3.0-pro",
               "qwen-image-3.0",
               "qwen-image-2.0-pro",
-              "qwen-image-2.0"
+              "qwen-image-2.0",
+              "seedream-5.5",
+              "seedream-5.0-pro"
             ],
             "title": "Model",
             "type": "string"
+          },
+          "model_options": {
+            "anyOf": [
+              {
+                "$ref": "#/$defs/ImageModelOptions"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "default": null,
+            "description": "Options grouped by model family; only keys listed in the selected model's card controls (beatra.models.list) apply."
           },
           "negative_prompt": {
             "anyOf": [
@@ -1848,6 +2158,37 @@
       "description": "Edit images[0] as the base image; later images are ordered references and optional regions use normalized coordinates. Omit model unless the user explicitly requests one; call beatra.models.list before model or cost comparisons. This billable call consumes Beatra credits and creates an asynchronous task. Submit exactly once, then poll with beatra.tasks.get. Reuse the same client_request_id only for an identical retry.",
       "inputSchema": {
         "$defs": {
+          "ImageEditModelOptions": {
+            "description": "Model-family scoped public options for image editing.",
+            "properties": {
+              "qwen_image": {
+                "anyOf": [
+                  {
+                    "$ref": "#/$defs/QwenImageEditOptions"
+                  },
+                  {
+                    "type": "null"
+                  }
+                ],
+                "default": null,
+                "description": "Qwen Image 3.5 model-family editing options; apply only when supported on the model card."
+              },
+              "seedream": {
+                "anyOf": [
+                  {
+                    "$ref": "#/$defs/SeedreamImageOptions"
+                  },
+                  {
+                    "type": "null"
+                  }
+                ],
+                "default": null,
+                "description": "Seedream 5.x model-family editing options; apply only when supported on the model card."
+              }
+            },
+            "title": "ImageEditModelOptions",
+            "type": "object"
+          },
           "ImageEditPresetCanvas": {
             "description": "Edit canvas whose ratio may be inherited from the first input image.",
             "properties": {
@@ -2097,6 +2438,128 @@
             ],
             "title": "ImageTargetCanvas",
             "type": "object"
+          },
+          "QwenImageEditOptions": {
+            "description": "Model-family extension options for Qwen Image 3.5 image editing.",
+            "properties": {
+              "consistent_edit": {
+                "anyOf": [
+                  {
+                    "type": "boolean"
+                  },
+                  {
+                    "type": "null"
+                  }
+                ],
+                "default": null,
+                "description": "Preserve subject, lighting, and texture consistency across multi-turn edits. Valid only for image editing with RGB reference images; cannot be combined with `force_rgba=true`.",
+                "title": "Consistent Edit"
+              },
+              "enable_thinking": {
+                "anyOf": [
+                  {
+                    "type": "boolean"
+                  },
+                  {
+                    "type": "null"
+                  }
+                ],
+                "default": null,
+                "description": "Enable or disable deep reasoning during prompt rewrite when `enhance_prompt` is true. Requires `enhance_prompt=true`.",
+                "title": "Enable Thinking"
+              },
+              "force_rgba": {
+                "anyOf": [
+                  {
+                    "type": "boolean"
+                  },
+                  {
+                    "type": "null"
+                  }
+                ],
+                "default": null,
+                "description": "Generate a four-channel RGBA PNG image with an alpha transparency channel. Omit or use null to follow the default RGB output.",
+                "title": "Force Rgba"
+              },
+              "prompt_extend_mode": {
+                "anyOf": [
+                  {
+                    "enum": [
+                      "agent",
+                      "direct"
+                    ],
+                    "type": "string"
+                  },
+                  {
+                    "type": "null"
+                  }
+                ],
+                "default": null,
+                "description": "Prompt rewrite strategy (`agent` or `direct`) when `enhance_prompt` is true. Requires `enhance_prompt=true`.",
+                "title": "Prompt Extend Mode"
+              }
+            },
+            "title": "QwenImageEditOptions",
+            "type": "object"
+          },
+          "SeedreamImageOptions": {
+            "description": "Model-family extension options supported by Seedream 5.x image models.",
+            "properties": {
+              "background": {
+                "anyOf": [
+                  {
+                    "enum": [
+                      "auto",
+                      "transparent",
+                      "opaque"
+                    ],
+                    "type": "string"
+                  },
+                  {
+                    "type": "null"
+                  }
+                ],
+                "default": null,
+                "description": "Alpha transparency background mode (`auto`, `transparent`, or `opaque`). Supported values depend on the selected model and interface card.",
+                "title": "Background"
+              },
+              "optimize_prompt_mode": {
+                "anyOf": [
+                  {
+                    "enum": [
+                      "standard",
+                      "fast"
+                    ],
+                    "type": "string"
+                  },
+                  {
+                    "type": "null"
+                  }
+                ],
+                "default": null,
+                "description": "Prompt optimization mode (`standard` or `fast`). `fast` is supported only where declared on the model card.",
+                "title": "Optimize Prompt Mode"
+              },
+              "output_format": {
+                "anyOf": [
+                  {
+                    "enum": [
+                      "png",
+                      "jpeg"
+                    ],
+                    "type": "string"
+                  },
+                  {
+                    "type": "null"
+                  }
+                ],
+                "default": null,
+                "description": "Output image file format (`png` or `jpeg`). Omit or use null to follow the model default. Cannot be `jpeg` when `background` is `transparent`.",
+                "title": "Output Format"
+              }
+            },
+            "title": "SeedreamImageOptions",
+            "type": "object"
           }
         },
         "properties": {
@@ -2245,13 +2708,28 @@
               "minimax-h3-image",
               "wan2.7-image-pro",
               "wan2.7-image",
+              "qwen-image-3.5",
               "qwen-image-3.0-pro",
               "qwen-image-3.0",
               "qwen-image-2.0-pro",
-              "qwen-image-2.0"
+              "qwen-image-2.0",
+              "seedream-5.5",
+              "seedream-5.0-pro"
             ],
             "title": "Model",
             "type": "string"
+          },
+          "model_options": {
+            "anyOf": [
+              {
+                "$ref": "#/$defs/ImageEditModelOptions"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "default": null,
+            "description": "Options grouped by model family; only keys listed in the selected model's card controls (beatra.models.list) apply."
           },
           "negative_prompt": {
             "anyOf": [
@@ -3927,7 +4405,9 @@
               "seedance-2",
               "seedance-2-fast",
               "seedance-2-mini",
-              "seedance-2.5"
+              "seedance-2.5",
+              "seedance-2.6",
+              "seedance-2.6-flash"
             ],
             "title": "Model",
             "type": "string"
@@ -4583,7 +5063,9 @@
               "seedance-2",
               "seedance-2-fast",
               "seedance-2-mini",
-              "seedance-2.5"
+              "seedance-2.5",
+              "seedance-2.6",
+              "seedance-2.6-flash"
             ],
             "title": "Model",
             "type": "string"
@@ -5288,7 +5770,9 @@
               "seedance-2",
               "seedance-2-fast",
               "seedance-2-mini",
-              "seedance-2.5"
+              "seedance-2.5",
+              "seedance-2.6",
+              "seedance-2.6-flash"
             ],
             "title": "Model",
             "type": "string"
@@ -5991,7 +6475,9 @@
               "seedance-2",
               "seedance-2-fast",
               "seedance-2-mini",
-              "seedance-2.5"
+              "seedance-2.5",
+              "seedance-2.6",
+              "seedance-2.6-flash"
             ],
             "title": "Model",
             "type": "string"
@@ -6719,7 +7205,9 @@
               "seedance-2",
               "seedance-2-fast",
               "seedance-2-mini",
-              "seedance-2.5"
+              "seedance-2.5",
+              "seedance-2.6",
+              "seedance-2.6-flash"
             ],
             "title": "Model",
             "type": "string"
@@ -7447,7 +7935,9 @@
               "seedance-2",
               "seedance-2-fast",
               "seedance-2-mini",
-              "seedance-2.5"
+              "seedance-2.5",
+              "seedance-2.6",
+              "seedance-2.6-flash"
             ],
             "title": "Model",
             "type": "string"

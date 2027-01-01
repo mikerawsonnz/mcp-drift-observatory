@@ -6,7 +6,7 @@ Observed by the [MCP Drift Observatory](../../README.md). We record what this se
 
 | Endpoint | Tools | Hash | Declared since |
 |---|---|---|---|
-| `https://aient.ai/mcp/advisories` | 2 | [`f6ac58ba089c`](09f325a10f05d42c23d2.json) | 2026-12-04 |
+| `https://aient.ai/mcp/advisories` | 2 | [`de04afc6ba10`](09f325a10f05d42c23d2.json) | 2027-01-01 |
 | `https://aient.ai/mcp` | 2 | [`abf25e7155f2`](7e1a6afbaa08fbb9992b.json) | 2026-09-18 |
 
 ## Tools at `https://aient.ai/mcp/advisories`
@@ -21,7 +21,7 @@ Observed by the [MCP Drift Observatory](../../README.md). We record what this se
 
 ## Changes
 
-- None observed since we started watching.
+- 2027-01-01: [annotation changed, field changed](../../deltas/2027-01-01/09f325a10f05d42c23d2.json): `10 field(s) changed`
 
 ## Check it from your agent
 

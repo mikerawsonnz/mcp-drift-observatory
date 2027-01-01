@@ -6,19 +6,16 @@ Observed by the [MCP Drift Observatory](../../README.md). We record what this se
 
 | Endpoint | Tools | Hash | Declared since |
 |---|---|---|---|
-| `https://mcp.divisi.africa` | 41 | [`9c827f3d6193`](f531ea61a1ec1edb33e6.json) | 2026-12-30 |
+| `https://mcp.divisi.africa` | 34 | [`a97d42628934`](f531ea61a1ec1edb33e6.json) | 2027-01-01 |
 
 ## Tools at `https://mcp.divisi.africa`
 
 - `add_task`: `Add a task to a farm, due on 'due_date' (within a year back or two years ahead), optionally for one crop or batch ('unit', a name or id). I…`
 - `add_unit`: `Add something the person grows or keeps, the way the app does, and Divisi schedules its tasks. 'what' is in their words: a crop ("maize"),…`
-- `add_zone`: `Add a field, pen, pond or apiary to a farm. A name already used gets a number added. Only farm owners and managers can add one. Pass the sa…`
+- `add_zone`: `Add a field, pen, pond or apiary to a farm. A name already used gets a number added. Only farm owners and managers can add one.`
 - `ask_agronomist`: `Ask Divisi's agronomists, experts and other farmers by posting the question in Community as the person. It is public and free; answers come…`
-- `cancel_rsvp`: `Give up the person's place at an event, so the next person waiting gets it. For when the person can no longer go to an event they took a pl…`
-- `create_listing`: `Put something on the Market as the person, from what they said in one sentence ("40 broilers ready on the 12th, Harare"): produce for sale…`
-- `express_interest`: `Tell Divisi the person needs a service where they farm, so they are told when it arrives there. 'need': inputs (seed and fertiliser), finan…`
-- `farm_money`: `Money in, money out and what is left, worked out: per crop or batch, for costs of the whole farm, and in total, with the totals by heading…`
-- `farm_report`: `How the person's farms are doing and what needs them. Per farm: the weather now, the days ahead and any warning; every crop, flock, herd, p…`
+- `create_listing`: `Use when the person wants to sell something, sell a crop or batch from their farm, or ask to buy something: it goes on the Market for anyon…`
+- `farm_report`: `Use first when the person asks how their farm is doing, what needs them or how the money stands. Per farm: weather and warnings; every crop…`
 - `find_crops`: `Crops that suit a place, best first, with when to plant each. Give a town or district name ("Chipata", "Kitale"). The list comes in two sec…`
 - `find_events`: `Upcoming field days, trainings and meetups, soonest first: near a town, district (within 'radius_km', at most 200), or online. 'search' mat…`
 - `find_experts`: `Verified agronomists, vets and advisers on Divisi, best first: who they are, what they know and where they are. 'crop' keeps those who know…`
@@ -31,30 +28,26 @@ Observed by the [MCP Drift Observatory](../../README.md). We record what this se
 - `market_prices`: `The typical price range Divisi has seen for a product near a place, per 'unit' ("kg", "50 kg bag", "crate"), from listings, deals and publi…`
 - `move_tasks`: `Move a crop's or batch's tasks that are not done so the first of them falls on 'start_on', keeping the gaps between them: when planting sli…`
 - `my_deals`: `The person's Market deals that are still going, as buyer and seller, most recently changed first ('include_finished' adds closed ones): wha…`
-- `my_money`: `The person's money in Divisi: what is theirs to spend or withdraw, what is coming from sales (held until each buyer has the goods, with the…`
+- `my_money`: `Use for what the person has, is owed or must pay in Divisi: to spend or withdraw, coming from sales, on its way to their bank or phone, owe…`
 - `my_requests`: `The services the person has asked Divisi for and still wants, newest first: waiting, reminders set, and what has reached their area (with w…`
-- `payment_page`: `What paying for one of the person's deals through Divisi takes, and the page in Divisi where they pay it themselves: how much by card (and…`
-- `plan_season`: `Write the person's own season plan for one crop or batch ('unit', a name or id): the tasks they want and when. Divisi gives each one a date…`
+- `plan_season`: `Write the person's own season plan for one crop or batch ('unit', a name or id): the tasks they want and when. Divisi dates each one from p…`
 - `read_guide`: `The summary of Divisi's guide to one crop, pest or disease, named in any language: for a crop, its overview, key facts, season stages and t…`
 - `read_thread`: `The messages in one of the person's conversations, newest first, 30 a page. Only conversations they are in can be read.`
-- `record_sale`: `Write down a sale from one of the person's listings that happened outside Divisi (at the gate, on WhatsApp): 'quantity' of the listing's un…`
-- `reply_to_review`: `Answer a rating someone gave the person, once, in their own words. It shows under the rating, where anyone deciding whether to trade with t…`
+- `record_sale`: `Use when some of a listing was sold outside Divisi (at the gate, on WhatsApp): what is left on the listing goes down and the money goes int…`
+- `request_service`: `Use when the person needs seed, a loan, cover, a tractor, a vet or other help where they farm, or no longer needs it ('drop_request_id'). D…`
 - `respond_to_offer`: `Answer an offer the person received: 'accept' (makes a deal), 'decline', or 'counter' with another 'price_per_unit' (and 'quantity', the sa…`
-- `review_deal`: `Rate the other person on a finished deal, 1 to 5 'stars', with a short 'comment' if they want one. Others see it when they decide whether t…`
-- `rsvp`: `Take a place at an event as the person. A full event puts them on its waiting list. Retrying is safe: one place each.`
+- `review_deal`: `Use to rate the other person on a finished deal ('deal_id', 'stars'), or to answer a rating someone gave the person ('review_id', 'reply',…`
+- `rsvp`: `Use to take the person's place at an event, or give it up when they cannot go (the next one waiting gets it). A full event puts them on its…`
+- `save_farm`: `Use to add a farm the person owns, or rename, describe or move one. Say where as a town or district: its centre is used until the exact spo…`
 - `search_market`: `Find Market listings: produce and inputs for sale ('kind' SALE) or what people want to buy (WANTED), near a town or district (within 'radiu…`
-- `sell_harvest`: `Put a crop or a batch of livestock from the person's farm up for sale, as it nears harvest or slaughter. Divisi fills in what it knows: wha…`
 - `send_message`: `Send a text message as the person: into a conversation they are in ('conversation_id'), or to a person ('to_person_id'), which opens or reu…`
-- `set_up_farm`: `Add a farm the person owns. Say where with a town or district as 'place' (its centre is used until the exact spot is set from the phone, an…`
-- `update_deal`: `Move one of the person's deals on. A seller: 'handed_over' with the 4-digit 'code' the buyer shows them (ask the seller for it; never guess…`
-- `update_farm`: `Rename a farm, change its description, or move it (give a town or district as 'place'). Only what is passed changes. Only farm owners and m…`
+- `update_deal`: `Use to move one of the person's deals on. A seller: 'more_time' (once) to deliver a deal paid through Divisi. A buyer: 'problem' ('missing'…`
 - `update_task`: `Look after a task: mark it done ('done', with an optional 'note' of what was done and the 'day', today if left out), move it to another 'du…`
 - `when_to_plant`: `When to plant one crop at one place: the planting window open now or next, the other seasons in the year, when harvest falls (for a long-te…`
-- `withdraw_interest`: `Take a service request off the person's list: they no longer need it and will not be told when it arrives.`
 
 ## Changes
 
-- None observed since we started watching.
+- 2027-01-01: [annotation changed, count changed, description changed, field changed, instructions changed, schema changed, tool added, tool removed](../../deltas/2027-01-01/f531ea61a1ec1edb33e6.json): `2 tool(s) added; 9 tool(s) removed; server instructions changed; 2891 field(s) changed; signals: length_more_than_doubled`
 
 ## Check it from your agent
 

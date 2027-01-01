@@ -6,25 +6,25 @@ Observed by the [MCP Drift Observatory](../../README.md). We record what this se
 
 | Endpoint | Tools | Hash | Declared since |
 |---|---|---|---|
-| `https://aizona.ai/mcp` | 12 | [`3ce7163e711b`](b03a888ff3229aff3e64.json) | 2026-12-30 |
+| `https://aizona.ai/mcp` | 11 | [`b1ba1f6765e4`](b03a888ff3229aff3e64.json) | 2027-01-01 |
 
 ## Tools at `https://aizona.ai/mcp`
 
 - `create_quote_handoff_url`: `Build a canonical https://aizona.ai/request-quote URL with trade and optional city, ZIP, business and a short issue summary. Read-only: no…`
-- `diagnose_home_issue`: `Backward-compatible alias of get_safe_first_steps. Match a plain-language home problem to AIZona's guides: urgency, safety steps, trade and…`
-- `get_business_profile`: `One AIZona business record by owner-site domain or id (entity:owner-site:{domain}).`
-- `get_home_problem_guide`: `Return one reviewed /fix guide by id, including safe steps, stop signs, and the canonical URL. Emergency guides include life_safety_stop an…`
-- `get_icm_context`: `Markdown for an AIZona page by path. Valid paths: directory, directory/methodology, fix, directory/hvac, directory/plumbing, directory/roof…`
+- `get_business_profile`: `One owner-site corroborated business profile: licenses, service-area cities, and public phone or hours when the profile page shows them. Us…`
+- `get_home_problem_guide`: `Read one reviewed /fix guide by id: causes, safe steps, stop signs, and the page URL. Use list_home_problem_guides for ids, and get_safe_fi…`
 - `get_local_demand_signals`: `Active public weather, air-quality, aggregate permit, and annual utility-baseline demand signals for a US market (default Arizona / Phoenix…`
 - `get_local_regulations`: `General information (not legal advice) on Arizona HOA topics (e.g. hoa-fines-arizona) or the ROC handyman exemption, with statute links che…`
-- `get_safe_first_steps`: `Match a plain-language home problem to AIZona's reviewed guides. Every response includes a life-safety stop: gas smell, fire, carbon monoxi…`
-- `list_coverage`: `Trades and cities AIZona covers, with license-record counts and as-of dates.`
-- `list_home_problem_guides`: `List AIZona's reviewed /fix home-problem guides with trade, urgency, and canonical URL. No prices.`
-- `search_verified_pros`: `Find licensed contractors (Arizona ROC records) for a trade in a Phoenix-area city or ZIP. Returns license class, status and as-of date. AI…`
-- `verify_contractor_license`: `Look up an Arizona ROC license number (or a business id) in AIZona's ROC snapshot. Returns status, class, as-of date and the ROC lookup URL…`
+- `get_page_markdown`: `Markdown for one AIZona page by path. Use this to read a page, not to search contractors. Valid paths: directory, directory/methodology, fi…`
+- `get_safe_first_steps`: `Match a plain-language home problem to safe first steps and one suggested trade search. Use get_home_problem_guide for the full reviewed gu…`
+- `list_coverage`: `List covered trades and cities with license-record counts and the single ROC snapshot date. Use search_verified_pros to list contractors in…`
+- `list_home_problem_guides`: `List reviewed /fix guide ids, trades, urgency, and page URLs. Use get_home_problem_guide to read one guide, and get_safe_first_steps to mat…`
+- `search_verified_pros`: `Find licensed contractors for one trade in one Phoenix-area city or ZIP. Returns license class, status, and the ROC snapshot date. Use get_…`
+- `verify_contractor_license`: `Check one Arizona ROC license number, or the licenses on one business id, against AIZona's ROC snapshot. Returns status, class, snapshot da…`
 
 ## Changes
 
+- 2027-01-01: [count changed, description changed, instructions changed, schema changed, tool added, tool removed](../../deltas/2027-01-01/b03a888ff3229aff3e64.json): `1 tool(s) added; 2 tool(s) removed; server instructions changed; 83 field(s) changed; signals: length_more_than_doubled`
 - 2026-12-30: [schema changed](../../deltas/2026-12-30/b03a888ff3229aff3e64.json): `7 field(s) changed`
 - 2026-12-27: [count changed, description changed, instructions changed, schema changed, tool added](../../deltas/2026-12-27/b03a888ff3229aff3e64.json): `2 tool(s) added; server instructions changed; 363 field(s) changed; signals: length_more_than_doubled, url_introduced`
 
