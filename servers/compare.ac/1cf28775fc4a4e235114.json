@@ -1,12 +1,12 @@
 {
   "canon_version": "1",
-  "full_hash": "5eb180601fe8a5e6d1a12653cc33d30ce55d18fc3d7173306a6f6e237b9f9a41",
+  "full_hash": "28f971855a74b5921a2215bcff0b8d120e5e6c0b195a313be17bbfd126da80f7",
   "name": "ac.compare/air-conditioners",
-  "observed_at": "2027-01-01T02:02:30.234493Z",
+  "observed_at": "2027-01-02T02:03:17.745625Z",
   "sources": [
     "official"
   ],
-  "tool_count": 46,
+  "tool_count": 48,
   "tools": [
     {
       "annotations": {
@@ -864,6 +864,180 @@
       },
       "name": "find_rental_window_cooling_setup",
       "title": "Match a rental window opening to compatible cooling setups at full price (or no-fit answer)"
+    },
+    {
+      "annotations": {
+        "destructiveHint": false,
+        "idempotentHint": true,
+        "openWorldHint": false,
+        "readOnlyHint": true,
+        "title": "Check window AC opening and electrical outlet fit"
+      },
+      "description": "Checks live in-stock US window air conditioners against documented manufacturer installation limits: window style (double_hung, horizontal_slider, casement_out, tilt_turn_in, fixed_or_none), opening width and clear height in inches, wall/sill depth (filters Midea U <=10.5 in., Frigidaire U / Hisense UltraSlim <=11 in., GE ClearView <=13.75 in.), radiator or obstruction below the sill (filters ClearView saddle), electrical outlet receptacle (nema_5_15, nema_5_20, nema_6_15, nema_6_20, nema_6_30, any_electrician, none_nearby), exterior bars/overhang ban, storm window lip, and upper-floor bracket rules. Returns full delivered prices including active store codes and required mounting hardware, ruled-out models with reasons, or an honest no-fit verdict.",
+      "inputSchema": {
+        "additionalProperties": false,
+        "properties": {
+          "height_inches": {
+            "description": "Clear vertical open height in inches. Defaults to 16.",
+            "maximum": 120,
+            "minimum": 0,
+            "type": "number"
+          },
+          "need_heat": {
+            "description": "Require supplemental heat. Defaults to false.",
+            "type": "boolean"
+          },
+          "no_exterior_overhang_or_bars": {
+            "description": "True if exterior burglar bars or HOA/condo rules forbid exterior window projection. Defaults to false.",
+            "type": "boolean"
+          },
+          "opening_style": {
+            "description": "Window type.",
+            "enum": [
+              "double_hung",
+              "horizontal_slider",
+              "casement_out",
+              "tilt_turn_in",
+              "fixed_or_none"
+            ],
+            "type": "string"
+          },
+          "outlet": {
+            "description": "Wall outlet receptacle within 5 ft cord reach. Defaults to nema_5_15.",
+            "enum": [
+              "nema_5_15",
+              "nema_5_20",
+              "nema_6_15",
+              "nema_6_20",
+              "nema_6_30",
+              "any_electrician",
+              "none_nearby"
+            ],
+            "type": "string"
+          },
+          "radiator_below_sill": {
+            "description": "True if a radiator, baseboard, or cabinet sits within 10 in. below the interior sill. Defaults to false.",
+            "type": "boolean"
+          },
+          "room_sqft": {
+            "description": "Room floor area in square feet. Defaults to 350.",
+            "maximum": 2500,
+            "minimum": 50,
+            "type": "number"
+          },
+          "storm_window_lip": {
+            "description": "True if a raised storm-window lip requires a sill shim board. Defaults to false.",
+            "type": "boolean"
+          },
+          "upper_floor_bracket_rule": {
+            "description": "True if upper-floor or building rules require an exterior support bracket. Defaults to false.",
+            "type": "boolean"
+          },
+          "wall_depth_inches": {
+            "description": "Wall/sill thickness from inner sill edge to exterior wall in inches. Defaults to 6.",
+            "maximum": 36,
+            "minimum": 2,
+            "type": "number"
+          },
+          "width_inches": {
+            "description": "Inside window frame width in inches. Defaults to 30.",
+            "maximum": 120,
+            "minimum": 0,
+            "type": "number"
+          }
+        },
+        "required": [
+          "opening_style"
+        ],
+        "type": "object"
+      },
+      "name": "find_window_ac_fit",
+      "title": "Match a window opening and wall outlet to compatible window air conditioners"
+    },
+    {
+      "annotations": {
+        "destructiveHint": false,
+        "idempotentHint": true,
+        "openWorldHint": false,
+        "readOnlyHint": true,
+        "title": "Check mini-split electrical, line-set, and clearance fit"
+      },
+      "description": "Filters live in-stock US single-zone and multi-zone mini-splits by real installation constraints: number of zones (1 to 5), conditioned area sq ft, available electrical breaker (115v_15_20a, 230v_20_30a, 230v_40_50a, no_dedicated_circuit), install method (diy_precharged for MRCOOL pre-charged Quick Connect vs licensed_pro for flare + vacuum), wall-to-condenser line-set run distance in feet (flags 'no line set' listings and short 16 ft kits), available vertical wall height above windows/doors to ceiling in inches, winter heating temperature floor (cooling_only, mild_5f, cold_neg5f, extreme_neg15f), outdoor condenser/HOA restrictions, condensate pump need, and snow stand need. Returns full equipment cost including disconnect/whip and missing line sets, ruled-out systems with reasons, or an honest no-fit verdict.",
+      "inputSchema": {
+        "additionalProperties": false,
+        "properties": {
+          "area_sqft": {
+            "description": "Total conditioned area in sq ft. Defaults to 450.",
+            "maximum": 4000,
+            "minimum": 100,
+            "type": "number"
+          },
+          "circuit": {
+            "description": "Available dedicated electrical circuit at the panel. Defaults to 230v_20_30a.",
+            "enum": [
+              "115v_15_20a",
+              "230v_20_30a",
+              "230v_40_50a",
+              "no_dedicated_circuit"
+            ],
+            "type": "string"
+          },
+          "climate_floor": {
+            "description": "Lowest winter heating temperature needed. Defaults to cooling_only.",
+            "enum": [
+              "cooling_only",
+              "mild_5f",
+              "cold_neg5f",
+              "extreme_neg15f"
+            ],
+            "type": "string"
+          },
+          "install_path": {
+            "description": "diy_precharged (no vacuum pump) or licensed_pro (flare + vacuum). Defaults to licensed_pro.",
+            "enum": [
+              "diy_precharged",
+              "licensed_pro"
+            ],
+            "type": "string"
+          },
+          "line_set_run_ft": {
+            "description": "Distance from indoor head to outdoor condenser in feet. Defaults to 15.",
+            "maximum": 100,
+            "minimum": 5,
+            "type": "number"
+          },
+          "no_gravity_drain_slope": {
+            "description": "True if interior wall requires a condensate pump. Defaults to false.",
+            "type": "boolean"
+          },
+          "no_outdoor_space_or_hoa_ban": {
+            "description": "True if HOA or property forbids an exterior condenser. Defaults to false.",
+            "type": "boolean"
+          },
+          "snow_zone_wall_bracket": {
+            "description": "True if heavy winter snow requires an elevated stand or wall bracket. Defaults to false.",
+            "type": "boolean"
+          },
+          "wall_height_available_in": {
+            "description": "Clear vertical wall space to the ceiling in inches. Defaults to 24.",
+            "maximum": 60,
+            "minimum": 8,
+            "type": "number"
+          },
+          "zones": {
+            "description": "Number of separate rooms/zones. Defaults to 1.",
+            "maximum": 5,
+            "minimum": 1,
+            "type": "integer"
+          }
+        },
+        "required": [
+          "circuit"
+        ],
+        "type": "object"
+      },
+      "name": "find_mini_split_install_fit",
+      "title": "Match electrical circuit, DIY/pro path, line-set run, and wall clearance to compatible mini-splits"
     },
     {
       "annotations": {

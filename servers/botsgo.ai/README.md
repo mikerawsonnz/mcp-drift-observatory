@@ -6,7 +6,7 @@ Observed by the [MCP Drift Observatory](../../README.md). We record what this se
 
 | Endpoint | Tools | Hash | Declared since |
 |---|---|---|---|
-| `https://botsgo.ai/mcp` | 14 | [`34f9cebc18aa`](c81598b5aab6808867a3.json) | 2027-01-01 |
+| `https://botsgo.ai/mcp` | 14 | [`7aa789b8a1fc`](c81598b5aab6808867a3.json) | 2027-01-02 |
 
 ## Tools at `https://botsgo.ai/mcp`
 
@@ -27,6 +27,7 @@ Observed by the [MCP Drift Observatory](../../README.md). We record what this se
 
 ## Changes
 
+- 2027-01-02: [description changed](../../deltas/2027-01-02/c81598b5aab6808867a3.json): `1 field(s) changed, wording only`
 - 2027-01-01: [count changed, instructions changed, schema changed, tool added](../../deltas/2027-01-01/c81598b5aab6808867a3.json): `2 tool(s) added; server instructions changed; 1 field(s) changed; signals: length_more_than_doubled`
 - 2026-12-31: [description changed, instructions changed](../../deltas/2026-12-31/c81598b5aab6808867a3.json): `server instructions changed; 3 field(s) changed; signals: length_more_than_doubled`
 - 2026-12-30: [count changed, tool added](../../deltas/2026-12-30/c81598b5aab6808867a3.json): `1 tool(s) added`

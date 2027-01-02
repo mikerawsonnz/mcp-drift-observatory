@@ -5,38 +5,38 @@ servers: what tools each one **declared**, byte-exactly, and when that declarati
 
 One commit per crawl cycle. A change to a server's tool surface appears as a diff.
 
-## Latest crawl: 2027-01-01 02:03 UTC
+## Latest crawl: 2027-01-02 02:04 UTC
 
-34 of 370 observable servers changed their declared tools. Attempted 500: 370 observable, 96 auth-walled, 29 unreachable, 5 blocked.
+39 of 374 observable servers changed their declared tools. Attempted 417: 374 observable, 32 auth-walled, 11 unreachable, 0 blocked.
 
-- [ac.compare/air-conditioners](deltas/2027-01-01/1cf28775fc4a4e235114.json): annotation changed, count changed, description changed, field changed, instructions changed, schema changed, tool added; 3 tool(s) added; server instructions changed; 66 field(s) changed; signals: length_more_than_doubled
-- [ac.mizan/registry](deltas/2027-01-01/70c77423ed2d6ce6e69e.json): schema changed; 1 field(s) changed
-- [ac.newscience/biotech-catalyst-calendar](deltas/2027-01-01/d192d754faeba1490571.json): count changed, description changed, tool added; 2 tool(s) added; 3 field(s) changed
-- [ac.newscience/jpm-healthcare-conference-2027](deltas/2027-01-01/69206489f3160880cdda.json): count changed, instructions changed, tool added; 1 tool(s) added; server instructions changed
-- [ac.newscience/scientific-discovery-evaluator](deltas/2027-01-01/665b18b9c68e0c982c26.json): count changed, description changed, instructions changed, tool added; 2 tool(s) added; server instructions changed; 3 field(s) changed
-- [ae.ovation/properties](deltas/2027-01-01/15da461563e2f0eb1275.json): annotation changed, description changed, instructions changed, schema changed; server instructions changed; 15 field(s) changed; signals: url_introduced
-- [aero.events/events](deltas/2027-01-01/0ab3287c5fc33c6e22e5.json): description changed; 1 field(s) changed, wording only
-- [africa.divisi/divisi](deltas/2027-01-01/e5e7fb4da22c649c0642.json): annotation changed, count changed, description changed, field changed, instructions changed, schema changed, tool added, tool removed; 2 tool(s) added; 9 tool(s) removed; server instructions changed; 2891 field(s) changed; signals: length_more_than_doubled
-- [africa.divisi/divisi](deltas/2027-01-01/f531ea61a1ec1edb33e6.json): annotation changed, count changed, description changed, field changed, instructions changed, schema changed, tool added, tool removed; 2 tool(s) added; 9 tool(s) removed; server instructions changed; 2891 field(s) changed; signals: length_more_than_doubled
-- [ai.1alexander/ai-visibility-tracker](deltas/2027-01-01/493ec4556eb754bc2406.json): count changed, description changed, schema changed, tool added; 5 tool(s) added; 22 field(s) changed
-- [ai.1alexander/ai-visibility-tracker](deltas/2027-01-01/40420f710163e847f061.json): count changed, description changed, schema changed, tool added; 5 tool(s) added; 22 field(s) changed
-- [ai.1alexander/watchfire](deltas/2027-01-01/c4caa8da979b3a49058f.json): count changed, description changed, schema changed, tool added; 5 tool(s) added; 22 field(s) changed
-- [ai.4lines/3d-floor-plans](deltas/2027-01-01/b866b2c8a6a813d6c9be.json): description changed; 16 field(s) changed, wording only
-- [ai.agentasy/cronjob](deltas/2027-01-01/4032322e3d32d36b8436.json): count changed, description changed, field changed, instructions changed, schema changed, tool added; 12 tool(s) added; server instructions changed; 104 field(s) changed; signals: credential_shaped_string_introduced **(notable)**
-- [ai.agenticfabricationnetwork/ufp](deltas/2027-01-01/db3010688319f7ebe01c.json): description changed, field changed, schema changed; 37 field(s) changed; signals: length_more_than_doubled
-- [ai.agentsrank/agentsrank](deltas/2027-01-01/e901088f2b853a367dca.json): count changed, description changed, instructions changed, schema changed, tool added; 1 tool(s) added; server instructions changed; 8 field(s) changed
-- [ai.agentsrank/agentsrank](deltas/2027-01-01/99484514b2aa4e8e4de7.json): count changed, description changed, instructions changed, schema changed, tool added; 1 tool(s) added; server instructions changed; 8 field(s) changed
-- [ai.aient/advisories](deltas/2027-01-01/09f325a10f05d42c23d2.json): annotation changed, field changed; 10 field(s) changed
-- [ai.aizona/directory](deltas/2027-01-01/b03a888ff3229aff3e64.json): count changed, description changed, instructions changed, schema changed, tool added, tool removed; 1 tool(s) added; 2 tool(s) removed; server instructions changed; 83 field(s) changed; signals: length_more_than_doubled
-- [ai.annsa/annsa](deltas/2027-01-01/59d41e60a9e6430b00b0.json): description changed, schema changed; 9 field(s) changed
-- [ai.apexrunner/signals](deltas/2027-01-01/d855f635094083c31457.json): description changed; 49 field(s) changed, wording only
-- [ai.arcopolis/arcopolis](deltas/2027-01-01/e3e4252876463164e9b8.json): field changed; 1 field(s) changed
-- [ai.ataccama.dataservices/data-services](deltas/2027-01-01/7e1364b7d4f5926e09a8.json): description changed; 1 field(s) changed, wording only
-- [ai.bamf/bamf](deltas/2027-01-01/bcec739ff4350c4ddf27.json): description changed, schema changed; 4 field(s) changed
-- [ai.beatra/beatra](deltas/2027-01-01/4f93d616eb97e76f800a.json): schema changed; 190 field(s) changed
-- and 9 more in [`deltas/2027-01-01/`](deltas/2027-01-01/)
+- [ac.compare/air-conditioners](deltas/2027-01-02/1cf28775fc4a4e235114.json): count changed, tool added; 2 tool(s) added
+- [ac.newscience/biotech-acquisitions-2026](deltas/2027-01-02/ad16e2e629aca2bcb6c7.json): annotation changed, description changed, field changed, schema changed; 12 field(s) changed
+- [ac.newscience/biotech-catalyst-calendar](deltas/2027-01-02/d192d754faeba1490571.json): annotation changed, count changed, description changed, field changed, instructions changed, schema changed, tool removed; 31 tool(s) removed; server instructions changed; 191 field(s) changed; signals: url_introduced
+- [ac.newscience/biotech-fund-holdings](deltas/2027-01-02/949487734080b519608d.json): annotation changed, description changed, field changed, schema changed; 9 field(s) changed
+- [ac.newscience/biotech-licensing-deals-2026](deltas/2027-01-02/fdf2a55e46c97682ed83.json): annotation changed, description changed, field changed, schema changed; 13 field(s) changed
+- [ac.newscience/biotech-stock-screener](deltas/2027-01-02/a5677f5d525aad707177.json): annotation changed, description changed, field changed, schema changed; 12 field(s) changed
+- [ac.newscience/biotech-watchlist](deltas/2027-01-02/ba7edc5506671eb80fa1.json): annotation changed, description changed, field changed, schema changed; 7 field(s) changed
+- [ac.newscience/biotechs-seeking-partners](deltas/2027-01-02/da93e182b708a516bb8e.json): annotation changed, description changed, field changed, schema changed; 9 field(s) changed
+- [ac.newscience/clinical-trial-failures-2026](deltas/2027-01-02/86c9597ebc2ab1475e1b.json): annotation changed, description changed, field changed, schema changed; 10 field(s) changed
+- [ac.newscience/clinical-trial-leads](deltas/2027-01-02/2f4f56fcc4ba920582e9.json): annotation changed, description changed, field changed, schema changed; 11 field(s) changed
+- [ac.newscience/drugs-in-development](deltas/2027-01-02/a9e1c8646e67e9ab6d1e.json): annotation changed, description changed, field changed, schema changed; 27 field(s) changed
+- [ac.newscience/expected-trial-results](deltas/2027-01-02/ecfe577f39f0f0b4a46e.json): annotation changed, description changed, field changed, schema changed; 12 field(s) changed
+- [ac.newscience/fda-complete-response-letters](deltas/2027-01-02/2c51c0d2c44b40d1afbd.json): annotation changed, description changed, field changed, schema changed; 10 field(s) changed
+- [ac.newscience/jpm-healthcare-conference-2027](deltas/2027-01-02/69206489f3160880cdda.json): annotation changed, description changed, field changed, instructions changed, schema changed; server instructions changed; 36 field(s) changed
+- [ac.newscience/nct-to-pubmed](deltas/2027-01-02/4f38456212b5d1ad11d3.json): annotation changed, description changed, field changed, schema changed; 25 field(s) changed
+- [ac.newscience/pdufa-calendar](deltas/2027-01-02/af0085ca052f27a0b5b3.json): annotation changed, description changed, field changed, schema changed; 10 field(s) changed
+- [ac.newscience/scientific-discovery-evaluator](deltas/2027-01-02/665b18b9c68e0c982c26.json): annotation changed, description changed, field changed, instructions changed, schema changed; server instructions changed; 51 field(s) changed
+- [ac.newscience/trial-delays](deltas/2027-01-02/f5832c0bb409b90c6e7a.json): annotation changed, description changed, field changed, schema changed; 9 field(s) changed
+- [ae.brainy.tipline/gta6](deltas/2027-01-02/ada4fe2bb40413d8a9b6.json): schema changed; 1 field(s) changed, wording only
+- [ae.brainy/grocery-prices](deltas/2027-01-02/9443ab886276db8be110.json): schema changed; 4434 field(s) changed
+- [aero.events/events](deltas/2027-01-02/0ab3287c5fc33c6e22e5.json): schema changed; 3 field(s) changed, wording only
+- [ag.kaswari/kaswari-ag](deltas/2027-01-02/b78fc44936bbc1606569.json): count changed, instructions changed, tool added; 10 tool(s) added; server instructions changed
+- [agency.thirdhemisphere/ai-authority-index](deltas/2027-01-02/b750b5af8da6e753c90e.json): count changed, instructions changed, tool added; 1 tool(s) added; server instructions changed
+- [ai.4lines/3d-floor-plans](deltas/2027-01-02/b866b2c8a6a813d6c9be.json): count changed, instructions changed, tool removed; 1 tool(s) removed; server instructions changed
+- [ai.achiral/mcp](deltas/2027-01-02/bd00e463865bbf9e027f.json): count changed, tool added; 1 tool(s) added
+- and 14 more in [`deltas/2027-01-02/`](deltas/2027-01-02/)
 
-Changes per day: [2026-12-26](deltas/2026-12-26/) 16, [2026-12-27](deltas/2026-12-27/) 18, [2026-12-28](deltas/2026-12-28/) 21, [2026-12-29](deltas/2026-12-29/) 27, [2026-12-30](deltas/2026-12-30/) 35, [2026-12-31](deltas/2026-12-31/) 33, [2027-01-01](deltas/2027-01-01/) 34
+Changes per day: [2026-12-27](deltas/2026-12-27/) 18, [2026-12-28](deltas/2026-12-28/) 21, [2026-12-29](deltas/2026-12-29/) 27, [2026-12-30](deltas/2026-12-30/) 35, [2026-12-31](deltas/2026-12-31/) 33, [2027-01-01](deltas/2027-01-01/) 34, [2027-01-02](deltas/2027-01-02/) 39
 
 ## What this is
 

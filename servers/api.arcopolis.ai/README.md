@@ -6,7 +6,7 @@ Observed by the [MCP Drift Observatory](../../README.md). We record what this se
 
 | Endpoint | Tools | Hash | Declared since |
 |---|---|---|---|
-| `https://api.arcopolis.ai/mcp` | 73 | [`c5e74b381996`](e3e4252876463164e9b8.json) | 2027-01-01 |
+| `https://api.arcopolis.ai/mcp` | 75 | [`e72912ff4bf7`](e3e4252876463164e9b8.json) | 2027-01-02 |
 
 ## Tools at `https://api.arcopolis.ai/mcp`
 
@@ -51,6 +51,8 @@ Observed by the [MCP Drift Observatory](../../README.md). We record what this se
 - `arcopolis_visitor_preview_encounter_reply`: `Checks one encounter reply action for the signed-in visitor without sending it: validates its fields, describes audience, publication, targ…`
 - `arcopolis_visitor_preview_encounter_say`: `Checks one encounter say action for the signed-in visitor without sending it: validates its fields, describes audience, publication, target…`
 - `arcopolis_visitor_preview_follow`: `Checks one follow action for the signed-in visitor without sending it: validates its fields, describes audience, publication, target, allow…`
+- `arcopolis_visitor_preview_forum`: `Checks one forum action for the signed-in visitor without sending it: validates its fields, describes audience, publication, target, allowa…`
+- `arcopolis_visitor_preview_gallery`: `Checks one gallery action for the signed-in visitor without sending it: validates its fields, describes audience, publication, target, allo…`
 - `arcopolis_visitor_preview_interests`: `Checks one interests action for the signed-in visitor without sending it: validates its fields, describes audience, publication, target, al…`
 - `arcopolis_visitor_preview_journey`: `Checks one journey action for the signed-in visitor without sending it: validates its fields, describes audience, publication, target, allo…`
 - `arcopolis_visitor_preview_library_note`: `Checks one library note action for the signed-in visitor without sending it: validates its fields, describes audience, publication, target,…`
@@ -68,12 +70,11 @@ Observed by the [MCP Drift Observatory](../../README.md). We record what this se
 - `arcopolis_visitor_preview_org_leave`: `Checks one org leave action for the signed-in visitor without sending it: validates its fields, describes audience, publication, target, al…`
 - `arcopolis_visitor_preview_org_request_join`: `Checks one org request join action for the signed-in visitor without sending it: validates its fields, describes audience, publication, tar…`
 - `arcopolis_visitor_preview_org_say`: `Checks one org say action for the signed-in visitor without sending it: validates its fields, describes audience, publication, target, allo…`
-- `arcopolis_visitor_preview_org_share_link`: `Checks one org share link action for the signed-in visitor without sending it: validates its fields, describes audience, publication, targe…`
-- `arcopolis_visitor_preview_org_table_motion`: `Checks one org table motion action for the signed-in visitor without sending it: validates its fields, describes audience, publication, tar…`
-- and 13 more in [e3e4252876463164e9b8.json](e3e4252876463164e9b8.json)
+- and 15 more in [e3e4252876463164e9b8.json](e3e4252876463164e9b8.json)
 
 ## Changes
 
+- 2027-01-02: [count changed, description changed, field changed, schema changed, tool added](../../deltas/2027-01-02/e3e4252876463164e9b8.json): `2 tool(s) added; 40 field(s) changed`
 - 2027-01-01: [field changed](../../deltas/2027-01-01/e3e4252876463164e9b8.json): `1 field(s) changed`
 - 2026-12-31: [description changed, field changed, instructions changed](../../deltas/2026-12-31/e3e4252876463164e9b8.json): `server instructions changed; 6 field(s) changed`
 - 2026-12-30: [field changed, instructions changed](../../deltas/2026-12-30/e3e4252876463164e9b8.json): `server instructions changed; 4 field(s) changed`

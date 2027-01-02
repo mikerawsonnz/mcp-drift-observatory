@@ -6,7 +6,7 @@ Observed by the [MCP Drift Observatory](../../README.md). We record what this se
 
 | Endpoint | Tools | Hash | Declared since |
 |---|---|---|---|
-| `https://mcp.aimodelrouter.ai/v1/mcp` | 3 | [`83819c50f6ec`](f6fc513832e474692ac9.json) | 2027-01-01 |
+| `https://mcp.aimodelrouter.ai/v1/mcp` | 3 | [`83819c50f6ec`](f6fc513832e474692ac9.json) | 2027-01-02 |
 
 ## Tools at `https://mcp.aimodelrouter.ai/v1/mcp`
 
@@ -16,7 +16,7 @@ Observed by the [MCP Drift Observatory](../../README.md). We record what this se
 
 ## Changes
 
-- None observed since we started watching.
+- 2027-01-02: [instructions changed](../../deltas/2027-01-02/f6fc513832e474692ac9.json): `server instructions changed`
 
 ## Check it from your agent
 

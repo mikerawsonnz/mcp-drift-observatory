@@ -6,7 +6,7 @@ Observed by the [MCP Drift Observatory](../../README.md). We record what this se
 
 | Endpoint | Tools | Hash | Declared since |
 |---|---|---|---|
-| `https://mcp.kaswari.ag/ag` | 169 | [`8740ac12ef9e`](b78fc44936bbc1606569.json) | 2026-12-31 |
+| `https://mcp.kaswari.ag/ag` | 179 | [`44f3a6be1a13`](b78fc44936bbc1606569.json) | 2027-01-02 |
 
 ## Tools at `https://mcp.kaswari.ag/ag`
 
@@ -70,10 +70,11 @@ Observed by the [MCP Drift Observatory](../../README.md). We record what this se
 - `kaswari_enterprise_meeting_room`: `Enterprise meeting room. GET /api/v10/kaswari/marketplace/meeting-room. An empty surface reads the index. 0 outcome units.`
 - `kaswari_enterprise_us_agroforestry`: `US agroforestry meeting file. GET /api/v10/kaswari/listing-underwriting/us-agroforestry. Purchase stays false. Recording is not adoption. 0…`
 - `kaswari_farm_twin_catalog`: `Farm twin structure catalog. GET /api/v10/kaswari/developers/farm-twin/catalog. Requires a Bearer key.`
-- and 109 more in [b78fc44936bbc1606569.json](b78fc44936bbc1606569.json)
+- and 119 more in [b78fc44936bbc1606569.json](b78fc44936bbc1606569.json)
 
 ## Changes
 
+- 2027-01-02: [count changed, instructions changed, tool added](../../deltas/2027-01-02/b78fc44936bbc1606569.json): `10 tool(s) added; server instructions changed`
 - 2026-12-31: [count changed, description changed, schema changed, tool added](../../deltas/2026-12-31/b78fc44936bbc1606569.json): `2 tool(s) added; 5 field(s) changed`
 - 2026-12-18: [description changed](../../deltas/2026-12-18/b78fc44936bbc1606569.json): `2 field(s) changed, wording only`
 - 2026-12-15: [annotation changed, count changed, description changed, instructions changed, schema changed, tool added, tool removed](../../deltas/2026-12-15/b78fc44936bbc1606569.json): `1 tool(s) added; 10 tool(s) removed; server instructions changed; 54 field(s) changed; signals: length_more_than_doubled, url_introduced`

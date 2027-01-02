@@ -6,7 +6,7 @@ Observed by the [MCP Drift Observatory](../../README.md). We record what this se
 
 | Endpoint | Tools | Hash | Declared since |
 |---|---|---|---|
-| `https://aiphotoanimator.ai/api/mcp` | 10 | [`5505813a4783`](3a58aab8be84c56ca46b.json) | 2026-12-11 |
+| `https://aiphotoanimator.ai/api/mcp` | 10 | [`885d0e96e3b6`](3a58aab8be84c56ca46b.json) | 2027-01-02 |
 
 ## Tools at `https://aiphotoanimator.ai/api/mcp`
 
@@ -23,6 +23,7 @@ Observed by the [MCP Drift Observatory](../../README.md). We record what this se
 
 ## Changes
 
+- 2027-01-02: [instructions changed, schema changed](../../deltas/2027-01-02/3a58aab8be84c56ca46b.json): `server instructions changed; 12 field(s) changed`
 - 2026-12-11: [schema changed](../../deltas/2026-12-11/3a58aab8be84c56ca46b.json): `14 field(s) changed`
 - 2026-12-07: [description changed, schema changed](../../deltas/2026-12-07/3a58aab8be84c56ca46b.json): `29 field(s) changed`
 

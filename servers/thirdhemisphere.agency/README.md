@@ -6,7 +6,7 @@ Observed by the [MCP Drift Observatory](../../README.md). We record what this se
 
 | Endpoint | Tools | Hash | Declared since |
 |---|---|---|---|
-| `https://thirdhemisphere.agency/mcp` | 12 | [`2f8a26e0ef45`](b750b5af8da6e753c90e.json) | 2026-12-25 |
+| `https://thirdhemisphere.agency/mcp` | 13 | [`335df560b92e`](b750b5af8da6e753c90e.json) | 2027-01-02 |
 
 ## Tools at `https://thirdhemisphere.agency/mcp`
 
@@ -17,6 +17,7 @@ Observed by the [MCP Drift Observatory](../../README.md). We record what this se
 - `get_edition_results`: `The published results of one AI Authority Index™ edition section: each company's Star Chart cell, CRISP™ score where it has one, the five f…`
 - `get_market_standing`: `The companies in one market with a Standing Report, most named in AI answers first. Read-only. Every result carries its citation and link.`
 - `get_my_blueprint_plan`: `Your Blueprint's ranked strategy plays and 90-day moves, each with an item_id, what to do, when, and how the next Blueprint measures it, wi…`
+- `get_topic_company_results`: `How many AI answers named and recommended each company on each topic of one published AI Authority Index™ edition, and the same by engine.…`
 - `list_index_editions`: `Every published edition of Third Hemisphere's AI Authority Index™, with its markets (sections), publication date, DOI where recorded, and l…`
 - `list_markets`: `Every market the AI Authority Index™ measures, with how many Standing Reports it has and when it was last measured. Read-only. Every result…`
 - `list_my_blueprints`: `The AI Authority Blueprints sent to the address this key belongs to. Needs a key on a plan that includes DIY Blueprint tools. DIY Blueprint…`
@@ -25,6 +26,7 @@ Observed by the [MCP Drift Observatory](../../README.md). We record what this se
 
 ## Changes
 
+- 2027-01-02: [count changed, instructions changed, tool added](../../deltas/2027-01-02/b750b5af8da6e753c90e.json): `1 tool(s) added; server instructions changed`
 - 2026-12-25: [instructions changed](../../deltas/2026-12-25/b750b5af8da6e753c90e.json): `server instructions changed; signals: url_introduced`
 - 2026-11-14: [description changed](../../deltas/2026-11-14/b750b5af8da6e753c90e.json): `6 field(s) changed`
 - 2026-11-12: [field changed](../../deltas/2026-11-12/b750b5af8da6e753c90e.json): `1 field(s) changed`

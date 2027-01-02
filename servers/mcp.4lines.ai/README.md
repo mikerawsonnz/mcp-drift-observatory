@@ -6,7 +6,7 @@ Observed by the [MCP Drift Observatory](../../README.md). We record what this se
 
 | Endpoint | Tools | Hash | Declared since |
 |---|---|---|---|
-| `https://mcp.4lines.ai/mcp` | 72 | [`3c88b3d52869`](b866b2c8a6a813d6c9be.json) | 2027-01-01 |
+| `https://mcp.4lines.ai/mcp` | 71 | [`dd6b4c3f498a`](b866b2c8a6a813d6c9be.json) | 2027-01-02 |
 
 ## Tools at `https://mcp.4lines.ai/mcp`
 
@@ -42,7 +42,6 @@ Observed by the [MCP Drift Observatory](../../README.md). We record what this se
 - `duplicate_plan`: `Makes an independent copy of a draft, with its own plan_token and claim_url, so you can work on the copy and leave the original as it is. U…`
 - `duplicate_project`: `Make a copy of an authorized account project in the same account, to work on the copy and leave the original untouched. Use it when the use…`
 - `edit_project_image`: `Changes something in a render: the floor, a wall color, a material, the lighting, a piece of furniture. Retouch one image of an authorized…`
-- `edit_project_view`: `Widget-only modelling operation on the displayed floor. Requires OAuth, this project view session, model-edit grant, expected revision and…`
 - `export_drawings`: `Makes files of the sheets of an authorized project, to deliver or print (entregar, imprimir, exportar, PDF, DXF). "pdf": one file with a pa…`
 - `get_capabilities`: `Returns what this 4lines.ai MCP server can do for you right now: contract version, available tools, limits, and how to start. On demand, us…`
 - `get_drawings`: `Reads the presentation side of an authorized project (láminas, cajetín, vistas CAD, capas, carpinterías) and the revision a change needs. W…`
@@ -70,10 +69,12 @@ Observed by the [MCP Drift Observatory](../../README.md). We record what this se
 - `request_project_access`: `Create a short-lived account-bound link to the 4lines project consent screen. The owner chooses the project and read or edit permission in…`
 - `resolve_claimed_project`: `Resolve the original draft plan_id to its saved account project after claim. Requires the owner OAuth and explicit project permission. draf…`
 - `set_room`: `Labels rooms. Pass "rooms" to label or rename a WHOLE FLOOR in one call — ten rooms, one call — or the single-room fields to create or repl…`
-- and 12 more in [b866b2c8a6a813d6c9be.json](b866b2c8a6a813d6c9be.json)
+- `set_zone`: `Names a ZONE of an area scheme: an anchor point inside the region the zone lines enclose, plus name, use (dwelling / commercial / common /…`
+- and 11 more in [b866b2c8a6a813d6c9be.json](b866b2c8a6a813d6c9be.json)
 
 ## Changes
 
+- 2027-01-02: [count changed, instructions changed, tool removed](../../deltas/2027-01-02/b866b2c8a6a813d6c9be.json): `1 tool(s) removed; server instructions changed`
 - 2027-01-01: [description changed](../../deltas/2027-01-01/b866b2c8a6a813d6c9be.json): `16 field(s) changed, wording only`
 
 ## Check it from your agent

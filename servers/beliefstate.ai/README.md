@@ -6,7 +6,7 @@ Observed by the [MCP Drift Observatory](../../README.md). We record what this se
 
 | Endpoint | Tools | Hash | Declared since |
 |---|---|---|---|
-| `https://beliefstate.ai/v1/research/mcp` | 27 | [`068d003db74e`](d29176e06366706dabab.json) | 2027-01-01 |
+| `https://beliefstate.ai/v1/research/mcp` | 27 | [`97fc06b2571f`](d29176e06366706dabab.json) | 2027-01-02 |
 
 ## Tools at `https://beliefstate.ai/v1/research/mcp`
 
@@ -16,7 +16,7 @@ Observed by the [MCP Drift Observatory](../../README.md). We record what this se
 - `get_catalysts`: `Retrieves evidence-linked catalysts for one company, research subject, investment case or the explicitly selected released corpus. Returns…`
 - `get_changes`: `Track changes in analyst research and investor theses by company, subject, case or explicitly selected released corpus. The ordered journal…`
 - `get_companies`: `Find SEC-registered U.S. companies and selected verified international listings by symbol or name. Search by market, sector or exchange-qua…`
-- `get_company_facts`: `Returns retained financial facts, company references, segment metrics, operating KPIs, management guidance and site milestones for one tick…`
+- `get_company_facts`: `Returns retained company facts for one ticker. For record_type=financial_fact and fact_source=sec_inline, comparison=prior_year compares fi…`
 - `get_comparison`: `Retrieves a cited engine comparison of two distinct investment cases using their returned belief_id and compare_to_belief_id. Returns a cit…`
 - `get_context_assessment`: `Retrieves a dated engine context assessment by its returned assessment identifier, including permitted supporting evidence and coverage lim…`
 - `get_credit_dispersion`: `Ranks verified private borrowers by the gap between BDCs’ fair-value-to-cost ratios. Borrower spreads require linked SEC evidence of privat…`
@@ -40,6 +40,7 @@ Observed by the [MCP Drift Observatory](../../README.md). We record what this se
 
 ## Changes
 
+- 2027-01-02: [description changed, schema changed](../../deltas/2027-01-02/d29176e06366706dabab.json): `34691 field(s) changed; signals: length_more_than_doubled, url_introduced`
 - 2027-01-01: [description changed, schema changed](../../deltas/2027-01-01/d29176e06366706dabab.json): `8613 field(s) changed; signals: length_more_than_doubled, url_introduced`
 - 2026-12-31: [description changed, schema changed](../../deltas/2026-12-31/d29176e06366706dabab.json): `13415 field(s) changed; signals: length_more_than_doubled, url_introduced`
 - 2026-12-28: [description changed, schema changed](../../deltas/2026-12-28/d29176e06366706dabab.json): `35 field(s) changed, wording only; signals: length_more_than_doubled`
@@ -59,7 +60,6 @@ Observed by the [MCP Drift Observatory](../../README.md). We record what this se
 - 2026-11-15: [description changed, schema changed](../../deltas/2026-11-15/d29176e06366706dabab.json): `2720 field(s) changed; signals: length_more_than_doubled, url_introduced`
 - 2026-11-14: [description changed, schema changed](../../deltas/2026-11-14/d29176e06366706dabab.json): `8006 field(s) changed; signals: length_more_than_doubled, url_introduced`
 - 2026-11-12: [schema changed](../../deltas/2026-11-12/d29176e06366706dabab.json): `3 field(s) changed`
-- 2026-11-11: [description changed, schema changed](../../deltas/2026-11-11/d29176e06366706dabab.json): `6011 field(s) changed; signals: length_more_than_doubled`
 
 ## Check it from your agent
 

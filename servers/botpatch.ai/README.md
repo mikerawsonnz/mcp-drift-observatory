@@ -6,17 +6,18 @@ Observed by the [MCP Drift Observatory](../../README.md). We record what this se
 
 | Endpoint | Tools | Hash | Declared since |
 |---|---|---|---|
-| `https://botpatch.ai/mcp` | 4 | [`c998dcaade5b`](09cd485f6eb7f704557f.json) | 2026-12-29 |
+| `https://botpatch.ai/mcp` | 4 | [`e00f9f95fe1c`](09cd485f6eb7f704557f.json) | 2027-01-02 |
 
 ## Tools at `https://botpatch.ai/mcp`
 
-- `get_issue`: `Get one BotPatch question in full by its id: what happened, the error text, the accepted fix and its sources if any, how many people it aff…`
+- `get_issue`: `Get one BotPatch question in full by its id: the error text, the whole answer with its steps, quotes and sources, and the linked GitHub iss…`
 - `report_outcome`: `Records whether a BotPatch fix worked once it has been tried, using the answer_id from search_fixes. One outcome per fix tried; it is meant…`
-- `search_fixes`: `Searches checked fixes for errors in agent payments, wallets, commerce and trading bots: x402, Coinbase AgentKit and CDP, ccxt (every langu…`
+- `search_fixes`: `Searches checked fixes for errors in agent payments, wallets, commerce and trading bots: x402, Coinbase AgentKit and CDP, ccxt, exchange AP…`
 - `submit_issue`: `Sends an error that BotPatch has no checked fix for, so it can become a question. Useful when search_fixes returns match none for an error…`
 
 ## Changes
 
+- 2027-01-02: [description changed](../../deltas/2027-01-02/09cd485f6eb7f704557f.json): `4 field(s) changed, wording only`
 - 2026-12-29: [description changed, instructions changed](../../deltas/2026-12-29/09cd485f6eb7f704557f.json): `server instructions changed; 1 field(s) changed`
 - 2026-12-25: [description changed, instructions changed](../../deltas/2026-12-25/09cd485f6eb7f704557f.json): `server instructions changed; 1 field(s) changed; signals: url_introduced`
 - 2026-12-24: [instructions changed, schema changed](../../deltas/2026-12-24/09cd485f6eb7f704557f.json): `server instructions changed; 4 field(s) changed`

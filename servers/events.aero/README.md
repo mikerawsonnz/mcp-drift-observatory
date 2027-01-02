@@ -6,7 +6,7 @@ Observed by the [MCP Drift Observatory](../../README.md). We record what this se
 
 | Endpoint | Tools | Hash | Declared since |
 |---|---|---|---|
-| `https://events.aero/mcp/events` | 5 | [`883c1a491a07`](0ab3287c5fc33c6e22e5.json) | 2027-01-01 |
+| `https://events.aero/mcp/events` | 5 | [`1e7a3f4658c0`](0ab3287c5fc33c6e22e5.json) | 2027-01-02 |
 
 ## Tools at `https://events.aero/mcp/events`
 
@@ -18,6 +18,7 @@ Observed by the [MCP Drift Observatory](../../README.md). We record what this se
 
 ## Changes
 
+- 2027-01-02: [schema changed](../../deltas/2027-01-02/0ab3287c5fc33c6e22e5.json): `3 field(s) changed, wording only`
 - 2027-01-01: [description changed](../../deltas/2027-01-01/0ab3287c5fc33c6e22e5.json): `1 field(s) changed, wording only`
 - 2026-11-17: [description changed, schema changed](../../deltas/2026-11-17/0ab3287c5fc33c6e22e5.json): `2 field(s) changed`
 - 2026-10-11: [schema changed](../../deltas/2026-10-11/0ab3287c5fc33c6e22e5.json): `4 field(s) changed`

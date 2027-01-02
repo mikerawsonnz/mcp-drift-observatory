@@ -6,7 +6,7 @@ Observed by the [MCP Drift Observatory](../../README.md). We record what this se
 
 | Endpoint | Tools | Hash | Declared since |
 |---|---|---|---|
-| `https://compare.ac/api/mcp` | 46 | [`5eb180601fe8`](1cf28775fc4a4e235114.json) | 2027-01-01 |
+| `https://compare.ac/api/mcp` | 48 | [`28f971855a74`](1cf28775fc4a4e235114.json) | 2027-01-02 |
 
 ## Tools at `https://compare.ac/api/mcp`
 
@@ -40,10 +40,12 @@ Observed by the [MCP Drift Observatory](../../README.md). We record what this se
 - `find_heat_pump_rebates`: `Lists the 2026/2027 rebates US states, utilities and a number of cities and counties pay towards a heat pump or mini split: who pays, how m…`
 - `find_home_safety_monitors`: `Finds live in-stock US carbon monoxide alarms, smoke-and-CO combos, digital and Wi-Fi thermometer-hygrometers, and HVAC/basement water leak…`
 - `find_humidifiers`: `Finds US humidifiers in stock at a tracked store today, cheapest first: plug-in room and console humidifiers and furnace humidifiers. Each…`
+- `find_mini_split_install_fit`: `Filters live in-stock US single-zone and multi-zone mini-splits by real installation constraints: number of zones (1 to 5), conditioned are…`
 - `find_rental_window_cooling_setup`: `Starts from a tenant's exact window or door opening (double_hung, horizontal_slider, casement_out, tilt_turn_in, sliding_door, or fixed_or_…`
 - `find_replacement_filter`: `Finds in-stock OEM replacement HEPA air purifier filters, humidifier water panels or wicks, crawl-space/whole-house dehumidifier MERV filte…`
 - `find_space_heaters`: `Finds US electric space heaters in stock at a tracked store today, cheapest first, with each one's wattage, voltage, type (ceramic, fan, oi…`
 - `find_vevor_diesel_heaters`: `Compares all 38 VEVOR US diesel air heaters by DOE-calculated real heat output (debunking 8 kW listing titles: actual output is 3.1 to 4.3…`
+- `find_window_ac_fit`: `Checks live in-stock US window air conditioners against documented manufacturer installation limits: window style (double_hung, horizontal_…`
 - `find_winter_deals`: `Finds live US clearance markdowns and verified checkout promo codes across space heaters, propane and garage heaters, air purifiers, humidi…`
 - `get_air_conditioner`: `Everything compare.ac holds on one US air conditioner, mini split or heat pump, found by its model number (e.g. "LW1022RD", "DIY-12-HP-WM-1…`
 - `get_appliance`: `Looks up one US space heater, air purifier, humidifier or dehumidifier by its model number (e.g. "HPA5300", "HCE840B") or its brand and nam…`
@@ -59,6 +61,7 @@ Observed by the [MCP Drift Observatory](../../README.md). We record what this se
 
 ## Changes
 
+- 2027-01-02: [count changed, tool added](../../deltas/2027-01-02/1cf28775fc4a4e235114.json): `2 tool(s) added`
 - 2027-01-01: [annotation changed, count changed, description changed, field changed, instructions changed, schema changed, tool added](../../deltas/2027-01-01/1cf28775fc4a4e235114.json): `3 tool(s) added; server instructions changed; 66 field(s) changed; signals: length_more_than_doubled`
 - 2026-12-31: [description changed, schema changed](../../deltas/2026-12-31/1cf28775fc4a4e235114.json): `8 field(s) changed; signals: length_more_than_doubled`
 - 2026-12-30: [description changed, instructions changed, schema changed](../../deltas/2026-12-30/1cf28775fc4a4e235114.json): `server instructions changed; 41 field(s) changed; signals: length_more_than_doubled`

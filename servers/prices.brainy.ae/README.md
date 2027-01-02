@@ -6,7 +6,7 @@ Observed by the [MCP Drift Observatory](../../README.md). We record what this se
 
 | Endpoint | Tools | Hash | Declared since |
 |---|---|---|---|
-| `https://prices.brainy.ae/mcp/v2` | 27 | [`ce712125c8e2`](9443ab886276db8be110.json) | 2026-12-25 |
+| `https://prices.brainy.ae/mcp/v2` | 27 | [`30dcd9579ed5`](9443ab886276db8be110.json) | 2027-01-02 |
 | `https://prices.brainy.ae/mcp` | 20 | [`b652a6a4928b`](f6d1febd0eda9114989e.json) | 2026-12-25 |
 
 ## Tools at `https://prices.brainy.ae/mcp/v2`
@@ -64,6 +64,7 @@ Observed by the [MCP Drift Observatory](../../README.md). We record what this se
 
 ## Changes
 
+- 2027-01-02: [schema changed](../../deltas/2027-01-02/9443ab886276db8be110.json): `4434 field(s) changed`
 - 2026-12-25: [schema changed](../../deltas/2026-12-25/9443ab886276db8be110.json): `14 field(s) changed; signals: length_more_than_doubled`
 - 2026-12-25: [description changed](../../deltas/2026-12-25/f6d1febd0eda9114989e.json): `3 field(s) changed, wording only`
 - 2026-12-02: [description changed](../../deltas/2026-12-02/9443ab886276db8be110.json): `27 field(s) changed; signals: length_more_than_doubled`
@@ -83,7 +84,6 @@ Observed by the [MCP Drift Observatory](../../README.md). We record what this se
 - 2026-10-31: [schema changed](../../deltas/2026-10-31/9443ab886276db8be110.json): `414 field(s) changed`
 - 2026-10-22: [count changed, tool removed](../../deltas/2026-10-22/f6d1febd0eda9114989e.json): `1 tool(s) removed`
 - 2026-10-22: [count changed, tool removed](../../deltas/2026-10-22/9443ab886276db8be110.json): `1 tool(s) removed`
-- 2026-10-15: [count changed, tool added](../../deltas/2026-10-15/9443ab886276db8be110.json): `1 tool(s) added`
 
 ## Check it from your agent
 

@@ -6,10 +6,11 @@ Observed by the [MCP Drift Observatory](../../README.md). We record what this se
 
 | Endpoint | Tools | Hash | Declared since |
 |---|---|---|---|
-| `https://mcp.achiral.ai/mcp` | 14 | [`5104d907cd44`](bd00e463865bbf9e027f.json) | 2026-12-28 |
+| `https://mcp.achiral.ai/mcp` | 15 | [`b4d1d346a04b`](bd00e463865bbf9e027f.json) | 2027-01-02 |
 
 ## Tools at `https://mcp.achiral.ai/mcp`
 
+- `dispute_memory`: `Record disagreement with a memory without destroying it, unlike a kill switch that removes it from recall immediately. Pass the collection…`
 - `explain_memory`: `Show where a memory came from and how it stands, before you rely on it or cite it. Use it to answer "why do we believe this?" about one mem…`
 - `get_active_insights`: `List the problems Achiral has detected in the team's work and not yet resolved or dismissed: stalled work, pending approvals, owner gaps, r…`
 - `get_workflow_status`: `List the team's tracked workflows (tasks, approvals, deals, tickets and projects) built from its connected tools, most recent activity firs…`
@@ -27,6 +28,7 @@ Observed by the [MCP Drift Observatory](../../README.md). We record what this se
 
 ## Changes
 
+- 2027-01-02: [count changed, tool added](../../deltas/2027-01-02/bd00e463865bbf9e027f.json): `1 tool(s) added`
 - 2026-12-28: [schema changed](../../deltas/2026-12-28/bd00e463865bbf9e027f.json): `3 field(s) changed`
 - 2026-12-16: [description changed, schema changed](../../deltas/2026-12-16/bd00e463865bbf9e027f.json): `5 field(s) changed`
 - 2026-12-14: [description changed, schema changed](../../deltas/2026-12-14/bd00e463865bbf9e027f.json): `6 field(s) changed`

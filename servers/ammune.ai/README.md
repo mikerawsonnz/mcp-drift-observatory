@@ -6,7 +6,7 @@ Observed by the [MCP Drift Observatory](../../README.md). We record what this se
 
 | Endpoint | Tools | Hash | Declared since |
 |---|---|---|---|
-| `https://ammune.ai/mcp` | 4 | [`79b5549e2f40`](6ac3b64dcc96ab8a6fe0.json) | 2026-12-30 |
+| `https://ammune.ai/mcp` | 4 | [`79b5549e2f40`](6ac3b64dcc96ab8a6fe0.json) | 2027-01-02 |
 
 ## Tools at `https://ammune.ai/mcp`
 
@@ -17,7 +17,7 @@ Observed by the [MCP Drift Observatory](../../README.md). We record what this se
 
 ## Changes
 
-- None observed since we started watching.
+- 2027-01-02: [instructions changed](../../deltas/2027-01-02/6ac3b64dcc96ab8a6fe0.json): `server instructions changed`
 
 ## Check it from your agent
 
